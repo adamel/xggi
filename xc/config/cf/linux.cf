@@ -429,6 +429,7 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #  define HasDlopen		YES
 # endif
 #endif
+#define HasWeakSymbols		UseElfFormat
 #ifndef HasShadowPasswd
 # if UseElfFormat
 #  define HasShadowPasswd	YES

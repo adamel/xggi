@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -307,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -917,7 +917,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -930,11 +930,21 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
+
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
 
 emptyrule::
 
@@ -945,7 +955,7 @@ Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -958,7 +968,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::

@@ -275,6 +275,9 @@ XCOMM SunPro C++ CplusplusCompilerMajorVersion./**/CplusplusCompilerMinorVersion
 # if OSMinorVersion > 5
 #  define HasSnprintf YES
 # endif
+# if OSMinorVersion > 7
+#  define HasStrlcat YES
+# endif
 # define HasVFork          NO
 # define HasDlopen         YES
 # define InstKmemFlags	  -g sys -m 2711

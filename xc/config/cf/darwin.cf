@@ -25,6 +25,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  * Define the operating system's capabilities
  */
 #define HasSnprintf             YES
+#define HasStrlcat		YES
 #define HasPutenv               YES
 #define HasBSD44Sockets         YES
 #define Malloc0ReturnsNull      NO
@@ -67,6 +68,9 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 # define CaseSensitiveFileSystem NO
 #endif
 
+
+/* we don't need -lm */
+#define MathLibrary		/**/
 
 #define TermcapLibrary          -lcurses
 #define SetTtyGroup             YES             /* for xterm */

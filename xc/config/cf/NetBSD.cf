@@ -34,6 +34,9 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 #define HasNdbm         	YES
 #define HasPutenv       	YES
+#if OSMajorVersion == 1 && OSMinorVersion >= 4 || OSMajorVersion > 1
+# define HasStrlcat		YES
+#endif
 #define HasSnprintf		YES
 #define HasBSD44Sockets 	YES
 #define Malloc0ReturnsNull	NO
@@ -178,7 +181,8 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  *
  * Disabled for NetBSD/vax until I figure out the scheme. --CS 
  */
-#if (OSMajorVersion > 0) && defined(i386Architecture)
+#if ((OSMajorVersion > 0) && defined(i386Architecture)) || \
+    defined(PpcArchitecture)
 #  ifndef DoLoadableServer
 #  define DoLoadableServer	YES
 #  endif
@@ -193,6 +197,9 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #else
 #define DlLibrary		/**/
 #endif
+
+/* All ELF NetBSD systems support Weak symbols */
+#define HasWeakSymbols		UseElfFormat 
 
 #ifdef i386Architecture
 # ifndef DefaultGcc2i386Opt

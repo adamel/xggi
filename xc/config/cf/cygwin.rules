@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/config/cf/cygwin.rules,v 3.25 2003/10/21 17:41:44 tsi Exp $
+XCOMM $XFree86: xc/config/cf/cygwin.rules,v 3.27 2003/10/26 18:17:37 herrb Exp $
 
 /*
  * Cygwin shared library rules (DLL versions)
@@ -7,11 +7,11 @@ XCOMM $XFree86: xc/config/cf/cygwin.rules,v 3.25 2003/10/21 17:41:44 tsi Exp $
 #define HasSharedLibraries	YES
 #define NeedLibInsideFlag	NO
 #define ForceNormalLib		NO
-#define SharedLibXaw		NO /* For these we need new binutils */
-#define SharedLibXmu		NO
-#define SharedLibXt		NO
+#define SharedLibXaw		YES
+#define SharedLibXmu		YES
+#define SharedLibXt		YES
 #define SharedLibFont		NO
-#define SharedLibXaw6		NO
+#define SharedLibXaw6		YES
 #define SharedLibSM		YES
 #define SharedLibICE		YES
 #define SharedLibXext		YES
@@ -320,21 +320,6 @@ all:: binary								@@\
 	RemoveFile($(BUILDBINDIR)/binary)				@@\
 	cd $(BUILDBINDIR) && $(CP) $(BUILDBINTOP)/$(CURRENT_DIR)/binary .
 #endif /* LinkBuildBinary */
-
-
-/*
- * ComplexProgramTarget - Imake.rules doesn't wrap the program name
- * with ProgramTargetName(), so we need this rule for Cygwin.
- */
-
-#define ComplexProgramTarget(program)					@@\
-	AllTarget(ProgramTargetName(program))				@@\
-	ProgramTargetHelper(program,SRCS,OBJS,DEPLIBS,$(LOCAL_LIBRARIES),NullParameter) @@\
-	DependTarget()							@@\
-	LintTarget()							@@\
-									@@\
-clean::									@@\
-	RemoveFile(ProgramTargetName(program))
 
 
 #if CrossCompiling
