@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.11 2003/11/19 19:29:33 cegger Exp $
+/* $Id: graphics.c,v 1.12 2003/11/20 19:13:40 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -54,8 +54,11 @@
 
 static PixmapFormatRec pixmap_formats[MAXFORMATS] = {
 	{ 1,	1,	BITMAP_SCANLINE_PAD },
+#if 0
+/* Not supported by mfb/cfb/mi sw renderers. Thus we can't use it... :( */
 	{ 2,	8,	BITMAP_SCANLINE_PAD },
 	{ 4,	8,	BITMAP_SCANLINE_PAD },
+#endif
 	{ 8,	8,	BITMAP_SCANLINE_PAD },
 	{ 15,	16,	BITMAP_SCANLINE_PAD },
 	{ 16,	16,	BITMAP_SCANLINE_PAD },
