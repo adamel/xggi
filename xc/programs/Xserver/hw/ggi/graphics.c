@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.10 2003/11/19 15:24:01 cegger Exp $
+/* $Id: graphics.c,v 1.11 2003/11/19 19:29:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -74,7 +74,8 @@ struct xggiGlobalInfo xggiInfo = {
 	1, 1,	/* Screen rows and columns */
 	1,	/* Allow zapping ? */
 	1,	/* Automaticly set GII_CTRLALT_VTSWITCH */
-	0	/* Don't open new VT by default. */
+	0,	/* Don't open new VT by default. */
+	0,	/* XGGIGeneration */
 };
 
 
