@@ -120,7 +120,8 @@
 #endif
 
 /*
- * We enable gzip'd fonts
+ * This adds support for gzip'd fonts
+ * additionally, so we enable it by default.
  */
 #ifdef GzipFontCompression
 # if !GzipFontCompression
