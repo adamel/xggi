@@ -1,13 +1,13 @@
+/* $XFree86: xc/programs/Xserver/os/osinit.c,v 3.27 2002/06/17 08:04:18 alanh Exp $ */
 /***********************************************************
 
-Copyright (c) 1987  X Consortium
+Copyright 1987, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -15,13 +15,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -45,14 +45,17 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 ******************************************************************/
-/* $XConsortium: osinit.c /main/45 1996/12/02 10:23:13 lehors $ */
-/* $XFree86: xc/programs/Xserver/os/osinit.c,v 3.12 1997/01/18 06:58:02 dawes Exp $ */
+/* $Xorg: osinit.c,v 1.4 2001/02/09 02:05:23 xorgcvs Exp $ */
 
 #include <stdio.h>
 #include "X.h"
 #include "os.h"
 #include "osdep.h"
 #include "Xos.h"
+
+#ifdef SMART_SCHEDULE
+#include "dixstruct.h"
+#endif
 
 #ifndef PATH_MAX
 #ifdef MAXPATHLEN
@@ -62,7 +65,11 @@ SOFTWARE.
 #endif
 #endif
 
-#if !defined(SYSV) && !defined(AMOEBA) && !defined(_MINIX) && !defined(WIN32) && !defined(Lynx)
+#if defined(Lynx) || defined(SCO) || defined(SCO325)
+#include <sys/wait.h>
+#endif
+
+#if !defined(SYSV) && !defined(WIN32) && !defined(Lynx) && !defined(QNX4)
 #include <sys/resource.h>
 #endif
 
@@ -83,11 +90,16 @@ int limitNoFile = -1;
 
 Bool OsDelayInitColors = FALSE;
 
+#ifdef XFree86LOADER
+extern void xf86WrapperInit(void);
+#endif
+
 void
 OsInit()
 {
-#ifndef AMOEBA
     static Bool been_here = FALSE;
+    static char* admpath = ADMPATH;
+    static char* devnull = "/dev/null";
     char fname[PATH_MAX];
 
 #ifdef macII
@@ -95,27 +107,38 @@ OsInit()
 #endif
 
     if (!been_here) {
-#if !defined(MINIX) && !defined(SCO)
+#ifdef XFree86LOADER
+	xf86WrapperInit();
+#endif
+#if !defined(SCO) && !defined(__CYGWIN__)
 	fclose(stdin);
 	fclose(stdout);
 #endif
-	/* hack test to decide where to log errors */
-	if (write (2, fname, 0)) 
+	/* 
+	 * If a write of zero bytes to stderr returns non-zero, i.e. -1, 
+	 * then writing to stderr failed, and we'll write somewhere else 
+	 * instead. (Apparently this never happens in the Real World.)
+	 */
+	if (write (2, fname, 0) == -1) 
 	{
 	    FILE *err;
-	    sprintf (fname, ADMPATH, display);
+
+	    if (strlen (display) + strlen (admpath) + 1 < sizeof fname)
+		sprintf (fname, admpath, display);
+	    else
+		strcpy (fname, devnull);
 	    /*
 	     * uses stdio to avoid os dependencies here,
 	     * a real os would use
  	     *  open (fname, O_WRONLY|O_APPEND|O_CREAT, 0666)
 	     */
 	    if (!(err = fopen (fname, "a+")))
-		err = fopen ("/dev/null", "w");
+		err = fopen (devnull, "w");
 	    if (err && (fileno(err) != 2)) {
 		dup2 (fileno (err), 2);
 		fclose (err);
 	    }
-#if defined(SYSV) || defined(SVR4) || defined(MINIX) || defined(__EMX__) || defined(WIN32)
+#if defined(SYSV) || defined(SVR4) || defined(__UNIXOS2__) || defined(WIN32) || defined(__CYGWIN__)
 	    {
 	    static char buf[BUFSIZ];
 	    setvbuf (stderr, buf, _IOLBF, BUFSIZ);
@@ -176,8 +199,10 @@ OsInit()
 		    rlim.rlim_cur = limitNoFile;
 		else
 		    rlim.rlim_cur = rlim.rlim_max;
+#if 0
 		if (rlim.rlim_cur > MAXSOCKS)
 		    rlim.rlim_cur = MAXSOCKS;
+#endif
 		(void)setrlimit(RLIMIT_NOFILE, &rlim);
 	    }
 	}
@@ -187,10 +212,14 @@ OsInit()
 #endif
 	been_here = TRUE;
     }
-#endif /* AMOEBA */
     TimerInit();
 #ifdef DDXOSINIT
     OsVendorInit();
+#endif
+#ifdef SMART_SCHEDULE
+    if (!SmartScheduleDisable)
+	if (!SmartScheduleInit ())
+	    SmartScheduleDisable = TRUE;
 #endif
     OsInitAllocator();
     if (!OsDelayInitColors) OsInitColors();

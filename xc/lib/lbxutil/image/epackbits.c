@@ -1,4 +1,4 @@
-/* $XConsortium: epackbits.c /main/2 1995/10/18 16:46:01 mor $ */
+/* $Xorg: epackbits.c,v 1.4 2000/08/17 19:46:41 cpqbld Exp $ */
 /*
  * Copyright (c) 1988, 1989, 1990, 1991, 1992 Sam Leffler
  * Copyright (c) 1991, 1992 Silicon Graphics, Inc.
@@ -44,12 +44,10 @@
     
 
 static int
-EncodePackBits (inbuf, numPixels, outbuf, bytesLeft)
-
-char *inbuf;
-int numPixels;
-char **outbuf;
-int *bytesLeft;
+EncodePackBits (char *inbuf,
+		int numPixels,
+		char **outbuf,
+		int *bytesLeft)
 
 {
     register int pixelsLeft = numPixels;
@@ -57,7 +55,6 @@ int *bytesLeft;
     register char *lastliteral;
     register int n, b;
     enum { BASE, LITERAL, RUN, LITERAL_RUN } state;
-    int slop;
 
     state = BASE;
     lastliteral = 0;
@@ -176,17 +173,14 @@ int *bytesLeft;
 
 
 int
-LbxImageEncodePackBits (inbuf, outbuf, outbufSize, format, depth,
-    num_scan_lines, scan_line_size, bytesCompressed)
-
-char *inbuf;
-char *outbuf;
-int outbufSize;
-int format;
-int depth;
-int num_scan_lines;
-int scan_line_size;
-int *bytesCompressed;
+LbxImageEncodePackBits (char *inbuf,
+			char *outbuf,
+			int outbufSize,
+			int format,
+			int depth,
+			int num_scan_lines,
+			int scan_line_size,
+			int *bytesCompressed)
 
 {
     char *outbuf_start = outbuf;

@@ -62,23 +62,18 @@ extern struct xggiScreenInfo *xggiScreens;
 
 #define MASTER_VIS	(xggiScreens[0].vis)
 
-extern Bool
-xggiScreenInit();
+extern Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
+			int xsize, int ysize, int dpix, int dpiy, int width);
 
-extern void
-xggiQueueKeyboardEvent();
+extern void xggiQueueKeyboardEvent(ggi_event *ev);
 
-extern int
-xggiKeybdProc();
+extern int xggiKeybdProc(DeviceIntPtr pDevice, int onoff);
 
-extern void
-xggiUnmapDisplay(void);
+extern void xggiUnmapDisplay(void);
 
-extern void
-xggiMapDisplay(void);
+extern void xggiMapDisplay(void);
 
-extern int
-xggiGetScreenIdx(ScreenPtr screen);
+extern int xggiGetScreenIdx(ScreenPtr screen);
 
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
 

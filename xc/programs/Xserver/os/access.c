@@ -1,15 +1,13 @@
-/* $XConsortium: access.c /main/68 1996/12/15 22:57:09 rws $ */
-/* $XFree86: xc/programs/Xserver/os/access.c,v 3.18.2.6 1998/12/22 11:23:30 hohndel Exp $ */
+/* $Xorg: access.c,v 1.5 2001/02/09 02:05:23 xorgcvs Exp $ */
 /***********************************************************
 
-Copyright (c) 1987  X Consortium
+Copyright 1987, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -17,13 +15,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -47,6 +45,7 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 ******************************************************************/
+/* $XFree86: xc/programs/Xserver/os/access.c,v 3.42 2002/07/07 20:11:52 herrb Exp $ */
 
 #ifdef WIN32
 #include <X11/Xwinsock.h>
@@ -55,43 +54,19 @@ SOFTWARE.
 #include <stdio.h>
 #include <X11/Xtrans.h>
 #include <X11/Xauth.h>
-#include "X.h"
-#include "Xproto.h"
+#include <X.h>
+#include <Xproto.h>
 #include "misc.h"
 #include "site.h"
 #include <errno.h>
 #include <sys/types.h>
 #ifndef WIN32
-#if !defined(AMOEBA) && !defined(MINIX)
-#ifdef ESIX
-#include <lan/socket.h>
-#else
 #ifndef Lynx
 #include <sys/socket.h>
 #else
 #include <socket.h>
 #endif
-#endif
 #include <sys/ioctl.h>
-#else
-#ifdef AMOEBA
-#define port am_port_t
-#include <amoeba.h>
-#include <cmdreg.h>
-#include <stdcom.h>
-#include <stderr.h>
-#include <ampolicy.h>
-#include <server/ip/hton.h>
-#include <server/ip/types.h>
-#include <server/ip/tcpip.h>
-#include <server/ip/tcp_io.h>
-#include <server/ip/gen/in.h>
-#include <server/ip/gen/tcp.h>
-#include <server/ip/gen/tcp_io.h>
-#include <server/ip/gen/socket.h>
-#undef port
-#endif
-#endif /* AMOEBA || MINIX */
 #include <ctype.h>
 
 #if defined(TCPCONN) || defined(STREAMSCONN) || defined(ISC) || defined(SCO)
@@ -106,27 +81,24 @@ SOFTWARE.
 #if defined(DGUX)
 #include <sys/ioctl.h>
 #include <sys/socket.h>
-#include <sys/_int_if_ioctl.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <ctype.h>
 #include <sys/utsname.h>
 #include <sys/stream.h>
-#include <sys/_int_streams_ioctl.h>
 #include <sys/stropts.h>
 #include <sys/param.h>
 #include <sys/sockio.h>
 #endif
 
 
-#if !defined(AMOEBA)
-#ifdef hpux
+#if defined(hpux) || defined(QNX4)
 # include <sys/utsname.h>
 # ifdef HAS_IFREQ
 #  include <net/if.h>
 # endif
 #else
-#if defined(SVR4) ||  (defined(SYSV) && defined(i386)) || defined(MINIX) || defined(__GNU__)
+#if defined(SVR4) ||  (defined(SYSV) && defined(i386)) || defined(__GNU__)
 # include <sys/utsname.h>
 #endif
 #if defined(SYSV) &&  defined(i386)
@@ -136,20 +108,13 @@ SOFTWARE.
 #  include <sys/sioctl.h>
 # endif /* ISC */
 #endif
-#ifdef ESIX
-# include <lan/if.h>
-#else
 #ifdef __GNU__
 #undef SIOCGIFCONF
 #include <netdb.h>
 #else /*!__GNU__*/
-#ifndef MINIX
 # include <net/if.h>
-#endif
 #endif /*__GNU__ */
-#endif
 #endif /* hpux */
-#endif /* !AMOEBA */
 
 #ifdef SVR4
 #ifndef SCO
@@ -158,22 +123,7 @@ SOFTWARE.
 #include <sys/stropts.h>
 #endif
 
-#ifdef ESIX
-#include <lan/netdb.h>
-#else
-#if !defined(AMOEBA) && !defined(MINIX)
 #include <netdb.h>
-#else
-#ifdef AMOEBA
-#include <server/ip/gen/netdb.h>
-#endif
-#ifdef MINIX
-#include <net/hton.h>
-#include <net/gen/netdb.h>
-#define INADDR_BROADCAST 0xFFFFFFFF
-#endif
-#endif /* AMOEBA || MINIX */
-#endif /* ESIX */
 
 #ifdef CSRG_BASED
 #include <sys/param.h>
@@ -182,8 +132,14 @@ SOFTWARE.
 #endif
 #endif
 
-#if defined(Lynx) && defined(BSD44SOCKETS)
+#ifdef BSD44SOCKETS
+#ifndef VARIABLE_IFREQ
 #define VARIABLE_IFREQ
+#endif
+#endif
+
+#ifdef HAS_GETIFADDRS
+#include <ifaddrs.h>
 #endif
 
 #endif /* WIN32 */
@@ -203,6 +159,9 @@ SOFTWARE.
 #endif
 #endif 
 
+#define X_INCLUDE_NETDB_H
+#include <X11/Xos_r.h>
+
 #include "dixstruct.h"
 #include "osdep.h"
 
@@ -220,29 +179,17 @@ Bool defeatAccessControl = FALSE;
 			  (length) == (host)->len &&\
 			  !acmp (address, (host)->addr, length))
 
-static int ConvertAddr(
-#if NeedFunctionPrototypes
-    struct sockaddr */*saddr*/,
-    int */*len*/,
-    pointer */*addr*/
-#endif
-);
+static int ConvertAddr(struct sockaddr */*saddr*/,
+		       int */*len*/,
+		       pointer */*addr*/);
 
-static int CheckAddr(
-#if NeedFunctionPrototypes
-    int /*family*/,
-    pointer /*pAddr*/,
-    unsigned /*length*/
-#endif
-);
+static int CheckAddr(int /*family*/,
+		     pointer /*pAddr*/,
+		     unsigned /*length*/);
 
-static Bool NewHost(
-#if NeedFunctionPrototypes
-    int /*family*/,
-    pointer /*addr*/,
-    int /*len*/
-#endif
-);
+static Bool NewHost(int /*family*/,
+		    pointer /*addr*/,
+		    int /*len*/);
 
 typedef struct _host {
 	short		family;
@@ -252,6 +199,7 @@ typedef struct _host {
 } HOST;
 
 #define MakeHost(h,l)	(h)=(HOST *) xalloc(sizeof *(h)+(l));\
+                        if((h))\
 			(h)->addr=(unsigned char *) ((h) + 1);
 #define FreeHost(h)	xfree(h)
 static HOST *selfhosts = NULL;
@@ -267,7 +215,7 @@ static int UsingXdmcp = FALSE;
  */
 
 void
-EnableLocalHost ()
+EnableLocalHost (void)
 {
     if (!UsingXdmcp)
     {
@@ -280,7 +228,7 @@ EnableLocalHost ()
  * called when authorization is enabled to keep us secure
  */
 void
-DisableLocalHost ()
+DisableLocalHost (void)
 {
     HOST *self;
 
@@ -295,7 +243,7 @@ DisableLocalHost ()
  */
 
 void
-AccessUsingXdmcp ()
+AccessUsingXdmcp (void)
 {
     UsingXdmcp = TRUE;
     LocalHostEnabled = FALSE;
@@ -307,10 +255,7 @@ AccessUsingXdmcp ()
 /* Deal with different SIOCGIFCONF ioctl semantics on these OSs */
 
 static int
-ifioctl (fd, cmd, arg)
-    int fd;
-    int cmd;
-    char *arg;
+ifioctl (int fd, int cmd, char *arg)
 {
     struct strioctl ioc;
     int ret;
@@ -372,25 +317,14 @@ ifioctl (fd, cmd, arg)
 #include <tiuser.h>
 
 #include <sys/stream.h>
-
-#if defined(DGUX)
-#include <sys/_int_streams_ioctl.h>
-#endif
-
 #include <net/if.h>
-
-#if defined(DGUX)
-#include <sys/_int_if_ioctl.h>
-#endif
-
 #include <netinet/ip.h>
 #include <netinet/ip_var.h>
 #include <netinet/in.h>
 #include <netinet/in_var.h>
 
 void
-DefineSelf (fd)
-    int fd;
+DefineSelf (int fd)
 {
     /*
      * The Wolongong drivers used by NCR SVR4/MP-RAS don't understand the
@@ -512,10 +446,9 @@ DefineSelf (fd)
 
 #else /* WINTCP */
 
-#if !defined(SIOCGIFCONF) || (defined (hpux) && ! defined (HAS_IFREQ))
+#if !defined(SIOCGIFCONF) || (defined (hpux) && ! defined (HAS_IFREQ)) || defined(QNX4)
 void
-DefineSelf (fd)
-    int fd;
+DefineSelf (int fd)
 {
 #if !defined(TCPCONN) && !defined(STREAMSCONN) && !defined(UNIXCONN) && !defined(MNX_TCPCONN)
     return;
@@ -536,14 +469,26 @@ DefineSelf (fd)
 	
     struct	sockaddr_in	*inetaddr;
     struct sockaddr_in broad_addr;
+#ifdef XTHREADS_NEEDS_BYNAMEPARAMS
+    _Xgethostbynameparams hparams;
+#endif
 
     /* Why not use gethostname()?  Well, at least on my system, I've had to
      * make an ugly kernel patch to get a name longer than 8 characters, and
      * uname() lets me access to the whole string (it smashes release, you
      * see), whereas gethostname() kindly truncates it for me.
      */
+#ifndef QNX4
     uname(&name);
-    hp = gethostbyname (name.nodename);
+#else
+    /* QNX4's uname returns node number in name.nodename, not the hostname
+       have to overwrite it */
+    char hname[1024];
+    gethostname(hname, 1024);
+    name.nodename = hname;
+#endif
+
+    hp = _XGethostbyname(name.nodename, hparams);
     if (hp != NULL)
     {
 	saddr.sa.sa_family = hp->h_addrtype;
@@ -618,22 +563,33 @@ DefineSelf (fd)
 		      p->ifr_addr.sa_len - sizeof (p->ifr_addr) : 0))
 #define ifraddr_size(a) (a.sa_len)
 #else
+#ifdef QNX4
+#define ifr_size(p) (p->ifr_addr.sa_len + IFNAMSIZ)
+#define ifraddr_size(a) (a.sa_len)
+#else
 #define ifr_size(p) (sizeof (struct ifreq))
 #define ifraddr_size(a) (sizeof (a))
 #endif
+#endif
+
+#ifdef DEF_SELF_DEBUG
+#include <arpa/inet.h>
+#endif
 
 void
-DefineSelf (fd)
-    int fd;
+DefineSelf (int fd)
 {
+#ifndef HAS_GETIFADDRS
     char		buf[2048], *cp, *cplim;
     struct ifconf	ifc;
-    register int	n;
+    register struct ifreq *ifr;
+#else 
+    struct ifaddrs *	ifap, *ifr;
+#endif
     int 		len;
     unsigned char *	addr;
     int 		family;
     register HOST 	*host;
-    register struct ifreq *ifr;
     
 #ifdef DNETCONN
     struct dn_naddr *dnaddr = getnodeadd();
@@ -663,17 +619,18 @@ DefineSelf (fd)
 	    }
 	}
     }
-#endif
+#endif /* DNETCONN */
+#ifndef HAS_GETIFADDRS
     ifc.ifc_len = sizeof (buf);
     ifc.ifc_buf = buf;
-    if (ifioctl (fd, (int) SIOCGIFCONF, (pointer) &ifc) < 0)
+    if (ifioctl (fd, SIOCGIFCONF, (pointer) &ifc) < 0)
         Error ("Getting interface configuration (4)");
 
 #ifdef ISC
 #define IFC_IFC_REQ (struct ifreq *) ifc.ifc_buf
 #else
 #define IFC_IFC_REQ ifc.ifc_req
-#endif
+#endif /* ISC */
 
     cplim = (char *) IFC_IFC_REQ + ifc.ifc_len;
     
@@ -695,7 +652,7 @@ DefineSelf (fd)
 	if (family == FamilyInternet) 
 	    ErrorF("Xserver: DefineSelf(): ifname = %s, addr = %d.%d.%d.%d\n",
 		   ifr->ifr_name, addr[0], addr[1], addr[2], addr[3]);
-#endif
+#endif /* DEF_SELF_DEBUG */
         for (host = selfhosts;
  	     host && !addrEqual (family, addr, len, host);
 	     host = host->next)
@@ -753,16 +710,84 @@ DefineSelf (fd)
 		else
 		    continue;
 	    }
-#endif
+#endif /* SIOCGIFBRDADDR */
 #ifdef DEF_SELF_DEBUG
 	    ErrorF("Xserver: DefineSelf(): ifname = %s, baddr = %s\n",
 		   ifr->ifr_name,
 	           inet_ntoa(((struct sockaddr_in *) &broad_addr)->sin_addr));
-#endif
+#endif /* DEF_SELF_DEBUG */
 	    XdmcpRegisterBroadcastAddress ((struct sockaddr_in *) &broad_addr);
 	}
-#endif
+#endif /* XDMCP */
     }
+#else /* HAS_GETIFADDRS */
+    if (getifaddrs(&ifap) < 0) {
+	ErrorF("Warning: getifaddrs returns %s\n", strerror(errno));
+	return;
+    }
+    for (ifr = ifap; ifr != NULL; ifr = ifr->ifa_next) {
+#ifdef DNETCONN
+	if (ifr->ifa_addr.sa_family == AF_DECnet) 
+	    continue;
+#endif /* DNETCONN */
+	family = ConvertAddr(ifr->ifa_addr, &len, (pointer *)&addr);
+	if (family == -1 || family == FamilyLocal) 
+	    continue;
+#ifdef DEF_SELF_DEBUG
+	if (family == FamilyInternet) 
+	    ErrorF("Xserver: DefineSelf(): ifname = %s, addr = %d.%d.%d.%d\n",
+		   ifr->ifa_name, addr[0], addr[1], addr[2], addr[3]);
+#endif /* DEF_SELF_DEBUG */
+	for (host = selfhosts; 
+	     host != NULL && !addrEqual(family, addr, len, host);
+	     host = host->next) 
+	    ;
+	if (host != NULL) 
+	    continue;
+	MakeHost(host, len);
+	if (host != NULL) {
+	    host->family = family;
+	    host->len = len;
+	    acopy(addr, host->addr, len);
+	    host->next = selfhosts;
+	    selfhosts = host;
+	}
+#ifdef XDMCP
+	{
+	    struct sockaddr broad_addr;
+	    /*
+	     * If this isn't an Internet Address, don't register it.
+	     */
+	    if (family != FamilyInternet) 
+		continue;
+	    /* 
+	     * ignore 'localhost' entries as they're not usefule
+	     * on the other end of the wire
+	     */
+	    if (len == 4 && 
+		addr[0] == 127 && addr[1] == 0 &&
+		addr[2] == 0 && addr[2] == 1) 
+		continue;
+	    XdmcpRegisterConnection(family, (char *)addr, len);
+	    if ((ifr->ifa_flags & IFF_BROADCAST) &&
+		(ifr->ifa_flags & IFF_UP))
+		broad_addr = *ifr->ifa_broadaddr;
+	    else
+		continue;
+#ifdef DEF_SELF_DEBUG
+	    ErrorF("Xserver: DefineSelf(): ifname = %s, baddr = %s\n",
+		   ifr->ifa_name,
+	           inet_ntoa(((struct sockaddr_in *) &broad_addr)->sin_addr));
+#endif /* DEF_SELF_DEBUG */
+	    XdmcpRegisterBroadcastAddress((struct sockaddr_in *)
+					  &broad_addr);
+	}
+#endif /* XDMCP */
+		
+    } /* for */
+    freeifaddrs(ifap);
+#endif /* HAS_GETIFADDRS */
+
     /*
      * add something of FamilyLocalHost
      */
@@ -787,9 +812,7 @@ DefineSelf (fd)
 
 #ifdef XDMCP
 void
-AugmentSelf(from, len)
-    pointer from;
-    int	    len;
+AugmentSelf(pointer from, int len)
 {
     int family;
     pointer addr;
@@ -815,7 +838,7 @@ AugmentSelf(from, len)
 #endif
 
 void
-AddLocalHosts ()
+AddLocalHosts (void)
 {
     HOST    *self;
 
@@ -825,8 +848,7 @@ AddLocalHosts ()
 
 /* Reset access control list to initial hosts */
 void
-ResetHosts (display)
-    char *display;
+ResetHosts (char *display)
 {
     register HOST	*host;
     char                lhostname[120], ohostname[120];
@@ -836,7 +858,6 @@ ResetHosts (display)
     FILE		*fd;
     char		*ptr;
     int                 i, hostlen;
-#ifndef AMOEBA
     union {
         struct sockaddr	sa;
 #if defined(TCPCONN) || defined(STREAMSCONN) || defined(MNX_TCPCONN)
@@ -846,7 +867,6 @@ ResetHosts (display)
         struct sockaddr_dn dn;
 #endif
     } 			saddr;
-#endif /* AMOEBA */
 #ifdef DNETCONN
     struct nodeent 	*np;
     struct dn_naddr 	dnaddr, *dnaddrp, *dnet_addr();
@@ -855,44 +875,39 @@ ResetHosts (display)
     krb5_principal      princ;
     krb5_data		kbuf;
 #endif
-    int			family;
+    int			family = 0;
     pointer		addr;
     int 		len;
     register struct hostent *hp;
 
     AccessEnabled = defeatAccessControl ? FALSE : DEFAULT_ACCESS_CONTROL;
     LocalHostEnabled = FALSE;
-    while (host = validhosts)
+    while ((host = validhosts) != 0)
     {
         validhosts = host->next;
         FreeHost (host);
     }
-#ifndef __EMX__
 #define ETC_HOST_PREFIX "/etc/X"
 #define ETC_HOST_SUFFIX ".hosts"
-#else
-#define ETC_HOST_PREFIX "/XFree86/lib/X11/X"
-#define ETC_HOST_SUFFIX ".hosts"
-#endif /* __EMX__ */
     fnamelen = strlen(ETC_HOST_PREFIX) + strlen(ETC_HOST_SUFFIX) +
 		strlen(display) + 1;
     if (fnamelen > sizeof(fname))
-	FatalError("Display name `%s' is too long\n");
+	FatalError("Display name `%s' is too long\n", display);
     sprintf(fname, ETC_HOST_PREFIX "%s" ETC_HOST_SUFFIX, display);
-#ifdef __EMX__
+#ifdef __UNIXOS2__
     strcpy(fname, (char*)__XOS2RedirRoot(fname));
-#endif /* __EMX__ */
+#endif /* __UNIXOS2__ */
 
-    if (fd = fopen (fname, "r")) 
+    if ((fd = fopen (fname, "r")) != 0)
     {
         while (fgets (ohostname, sizeof (ohostname), fd))
 	{
 	if (*ohostname == '#')
 	    continue;
-    	if (ptr = strchr(ohostname, '\n'))
+    	if ((ptr = strchr(ohostname, '\n')) != 0)
     	    *ptr = 0;
-#ifdef __EMX__
-    	if (ptr = strchr(ohostname, '\r'))
+#ifdef __UNIXOS2__
+    	if ((ptr = strchr(ohostname, '\r')) != 0)
     	    *ptr = 0;
 #endif
         hostlen = strlen(ohostname) + 1;
@@ -978,9 +993,14 @@ ResetHosts (display)
 #endif /* SECURE_RPC */
 #if defined(TCPCONN) || defined(STREAMSCONN) || defined(MNX_TCPCONN)
 	{
+#ifdef XTHREADS_NEEDS_BYNAMEPARAMS
+	    _Xgethostbynameparams hparams;
+#endif
+
     	    /* host name */
-    	    if (family == FamilyInternet && (hp = gethostbyname (hostname)) ||
-		 (hp = gethostbyname (hostname)))
+    	    if ((family == FamilyInternet &&
+		 ((hp = _XGethostbyname(hostname, hparams)) != 0)) ||
+		((hp = _XGethostbyname(hostname, hparams)) != 0))
 	    {
     		saddr.sa.sa_family = hp->h_addrtype;
 		len = sizeof(saddr.sa);
@@ -1006,8 +1026,7 @@ ResetHosts (display)
 }
 
 /* Is client on the local host */
-Bool LocalClient(client)
-    ClientPtr client;
+Bool LocalClient(ClientPtr client)
 {
     int    		alen, family, notused;
     Xtransaddr		*from = NULL;
@@ -1052,9 +1071,57 @@ Bool LocalClient(client)
     return FALSE;
 }
 
+/*
+ * Return the uid and gid of a connected local client
+ * or the uid/gid for nobody those ids cannot be determinded
+ * 
+ * Used by XShm to test access rights to shared memory segments
+ */
+int
+LocalClientCred(ClientPtr client, int *pUid, int *pGid)
+{
+    int fd;
+    XtransConnInfo ci;
+#ifdef HAS_GETPEEREID
+    uid_t uid;
+    gid_t gid;
+#elif defined(SO_PEERCRED)
+    struct ucred peercred;
+    socklen_t so_len = sizeof(peercred);
+#endif
+
+    if (client == NULL)
+	return -1;
+    ci = ((OsCommPtr)client->osPrivate)->trans_conn;
+    /* We can only determine peer credentials for Unix domain sockets */
+    if (!_XSERVTransIsLocal(ci)) {
+	return -1;
+    }
+    fd = _XSERVTransGetConnectionNumber(ci);
+#ifdef HAS_GETPEEREID
+    if (getpeereid(fd, &uid, &gid) == -1) 
+	    return -1;
+    if (pUid != NULL)
+	    *pUid = uid;
+    if (pGid != NULL)
+	    *pGid = gid;
+    return 0;
+#elif defined(SO_PEERCRED)
+    if (getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &peercred, &so_len) == -1) 
+	    return -1;
+    if (pUid != NULL)
+	    *pUid = peercred.uid;
+    if (pGid != NULL)
+	    *pGid = peercred.gid;
+    return 0;
+#else
+    /* No system call available to get the credentials of the peer */
+    return -1;
+#endif
+}
+
 static Bool
-AuthorizedClient(client)
-    ClientPtr client;
+AuthorizedClient(ClientPtr client)
 {
     if (!client || defeatAccessControl)
 	return TRUE;
@@ -1065,11 +1132,10 @@ AuthorizedClient(client)
  * called from the dispatcher */
 
 int
-AddHost (client, family, length, pAddr)
-    ClientPtr		client;
-    int                 family;
-    unsigned            length;        /* of bytes in pAddr */
-    pointer             pAddr;
+AddHost (ClientPtr	client,
+	 int            family,
+	 unsigned       length,        /* of bytes in pAddr */
+	 pointer        pAddr)
 {
     int			len;
 
@@ -1111,23 +1177,12 @@ AddHost (client, family, length, pAddr)
 }
 
 Bool
-#if NeedFunctionPrototypes
-ForEachHostInFamily (
-    int	    family,
-    Bool    (*func)(
-#if NeedNestedPrototypes
-            unsigned char * /* addr */,
-            short           /* len */,
-            pointer         /* closure */
-#endif
-            ),
-    pointer closure)
-#else
-ForEachHostInFamily (family, func, closure)
-    int	    family;
-    Bool    (*func)();
-    pointer closure;
-#endif
+ForEachHostInFamily (int	    family,
+		     Bool    (*func)(
+			 unsigned char * /* addr */,
+			 short           /* len */,
+			 pointer         /* closure */),
+		     pointer closure)
 {
     HOST    *host;
 
@@ -1140,10 +1195,9 @@ ForEachHostInFamily (family, func, closure)
 /* Add a host to the access control list. This is the internal interface 
  * called when starting or resetting the server */
 static Bool
-NewHost (family, addr, len)
-    int		family;
-    pointer	addr;
-    int		len;
+NewHost (int		family,
+	 pointer	addr,
+	 int		len)
 {
     register HOST *host;
 
@@ -1166,11 +1220,11 @@ NewHost (family, addr, len)
 /* Remove a host from the access control list */
 
 int
-RemoveHost (client, family, length, pAddr)
-    ClientPtr		client;
-    int                 family;
-    unsigned            length;        /* of bytes in pAddr */
-    pointer             pAddr;
+RemoveHost (
+    ClientPtr		client,
+    int                 family,
+    unsigned            length,        /* of bytes in pAddr */
+    pointer             pAddr)
 {
     int			len;
     register HOST	*host, **prev;
@@ -1220,11 +1274,11 @@ RemoveHost (client, family, length, pAddr)
 
 /* Get all hosts in the access control list */
 int
-GetHosts (data, pnHosts, pLen, pEnabled)
-    pointer		*data;
-    int			*pnHosts;
-    int			*pLen;
-    BOOL		*pEnabled;
+GetHosts (
+    pointer		*data,
+    int			*pnHosts,
+    int			*pLen,
+    BOOL		*pEnabled)
 {
     int			len;
     register int 	n = 0;
@@ -1266,10 +1320,10 @@ GetHosts (data, pnHosts, pLen, pEnabled)
 
 /*ARGSUSED*/
 static int
-CheckAddr (family, pAddr, length)
-    int			family;
-    pointer		pAddr;
-    unsigned		length;
+CheckAddr (
+    int			family,
+    pointer		pAddr,
+    unsigned		length)
 {
     int	len;
 
@@ -1277,11 +1331,7 @@ CheckAddr (family, pAddr, length)
     {
 #if defined(TCPCONN) || defined(STREAMSCONN) || defined(AMTCPCONN) || defined(MNX_TCPCONN)
       case FamilyInternet:
-#if !defined(AMOEBA)
 	if (length == sizeof (struct in_addr))
-#else
-	if (length == sizeof(ipaddr_t))
-#endif
 	    len = length;
 	else
 	    len = -1;
@@ -1311,13 +1361,10 @@ CheckAddr (family, pAddr, length)
 /* Check if a host is not in the access control list. 
  * Returns 1 if host is invalid, 0 if we've found it. */
 
-InvalidHost (saddr, len)
-#ifndef AMOEBA_ORIG
-    register struct sockaddr	*saddr;
-#else
-    register ipaddr_t		*saddr;
-#endif
-    int				len;
+int
+InvalidHost (
+    register struct sockaddr	*saddr,
+    int				len)
 {
     int 			family;
     pointer			addr;
@@ -1358,16 +1405,11 @@ InvalidHost (saddr, len)
 }
 
 static int
-ConvertAddr (saddr, len, addr)
-#ifndef AMOEBA_ORIG
-    register struct sockaddr	*saddr;
-#else
-    register ipaddr_t		*saddr;
-#endif
-    int				*len;
-    pointer			*addr;
+ConvertAddr (
+    register struct sockaddr	*saddr,
+    int				*len,
+    pointer			*addr)
 {
-#ifndef AMOEBA
     if (*len == 0)
         return (FamilyLocal);
     switch (saddr->sa_family)
@@ -1402,18 +1444,12 @@ ConvertAddr (saddr, len, addr)
     default:
         return -1;
     }
-#else /* AMOEBA */
-    if (*len == 0) return -1;
-    *len = sizeof (ipaddr_t);
-    *addr = (pointer) saddr;
-    return FamilyInternet;
-#endif /* AMOEBA */
 }
 
 int
-ChangeAccessControl(client, fEnabled)
-    ClientPtr client;
-    int fEnabled;
+ChangeAccessControl(
+    ClientPtr client,
+    int fEnabled)
 {
     if (!AuthorizedClient(client))
 	return BadAccess;
@@ -1423,8 +1459,7 @@ ChangeAccessControl(client, fEnabled)
 
 /* returns FALSE if xhost + in effect, else TRUE */
 int
-GetAccessControl()
+GetAccessControl(void)
 {
     return AccessEnabled;
 }
-

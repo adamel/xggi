@@ -1,4 +1,4 @@
-/* $XConsortium: dpackbits.c /main/2 1995/10/18 16:45:17 mor $ */
+/* $Xorg: dpackbits.c,v 1.4 2000/08/17 19:46:40 cpqbld Exp $ */
 /*
  * Copyright (c) 1988, 1989, 1990, 1991, 1992 Sam Leffler
  * Copyright (c) 1991, 1992 Silicon Graphics, Inc.
@@ -22,7 +22,7 @@
  * LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE 
  * OF THIS SOFTWARE.
  */
-/* $XFree86: xc/lib/lbxutil/image/dpackbits.c,v 1.1.1.1.2.2 1998/10/04 15:22:56 hohndel Exp $ */
+/* $XFree86: xc/lib/lbxutil/image/dpackbits.c,v 1.4 2001/01/17 19:43:35 dawes Exp $ */
 
 #include <X11/Xos.h>
 #include <X11/Xfuncproto.h>
@@ -35,11 +35,9 @@
  */
 
 static void
-DecodePackBits (inbuf, numPixels, outbuf)
-
-char **inbuf;
-int numPixels;
-char *outbuf;
+DecodePackBits (char **inbuf,
+		int numPixels,
+		char *outbuf)
 
 {
     register char *inptr = *inbuf;
@@ -81,18 +79,15 @@ char *outbuf;
 
 
 int
-LbxImageDecodePackBits (inbuf, outbuf, num_scan_lines, scan_line_size)
-
-char *inbuf;
-char *outbuf;
-int num_scan_lines;
-int scan_line_size;
+LbxImageDecodePackBits (char *inbuf,
+			char *outbuf,
+			int num_scan_lines,
+			int scan_line_size)
 
 {
     char *outbuf_start = outbuf;
     int padded_scan_line_size = (scan_line_size % 4) ?
 	scan_line_size + (4 - scan_line_size % 4) : scan_line_size;
-    int scan_line = 0;
 
     while (num_scan_lines > 0)
     {

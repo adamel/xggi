@@ -1,13 +1,13 @@
+/* $XFree86: xc/programs/Xserver/os/WaitFor.c,v 3.38 2002/05/31 18:46:05 dawes Exp $ */
 /***********************************************************
 
-Copyright (c) 1987  X Consortium
+Copyright 1987, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -15,13 +15,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -46,8 +46,7 @@ SOFTWARE.
 
 ******************************************************************/
 
-/* $XConsortium: WaitFor.c /main/55 1996/12/02 10:22:24 lehors $ */
-/* $XFree86: xc/programs/Xserver/os/WaitFor.c,v 3.11.2.4 1998/10/20 20:51:28 hohndel Exp $ */
+/* $Xorg: WaitFor.c,v 1.4 2001/02/09 02:05:22 xorgcvs Exp $ */
 
 /*****************************************************************
  * OS Dependent input routines:
@@ -61,62 +60,42 @@ SOFTWARE.
 #include <X11/Xwinsock.h>
 #endif
 #include "Xos.h"			/* for strings, fcntl, time */
-
 #include <errno.h>
-#ifdef X_NOT_STDC_ENV
-extern int errno;
-#endif
-
 #include <stdio.h>
 #include "X.h"
 #include "misc.h"
 
-#ifdef MINIX
-#include <sys/nbio.h>
-#define select(n,r,w,x,t) nbio_select(n,r,w,x,t)
-#endif
-#ifdef __EMX__
+#ifdef __UNIXOS2__
 #define select(n,r,w,x,t) os2PseudoSelect(n,r,w,x,t)
 #endif
-#include <X11/Xpoll.h>
 #include "osdep.h"
+#include <X11/Xpoll.h>
 #include "dixstruct.h"
 #include "opaque.h"
+#ifdef DPMSExtension
+#include "dpmsproc.h"
+#endif
 
 /* modifications by raphael */
-#define ffs mffs
-int mffs(fd_mask mask) {
-    register i;
-    if ( ! mask ) return 0;
+int
+mffs(fd_mask mask)
+{
+    int i;
+
+    if (!mask) return 0;
     i = 1;
-    while (! (mask & 1)) {
-		i++;
-		mask = mask >> 1;
+    while (!(mask & 1))
+    {
+	i++;
+	mask >>= 1;
     }
     return i;
 }
 
 #ifdef DPMSExtension
+#define DPMS_SERVER
 #include "dpms.h"
-extern void DPMSSet();
 #endif
-
-extern fd_set AllSockets;
-extern fd_set AllClients;
-extern fd_set LastSelectMask;
-extern fd_set WellKnownConnections;
-extern fd_set EnabledDevices;
-extern fd_set ClientsWithInput;
-extern fd_set ClientsWriteBlocked;
-extern fd_set OutputPending;
-
-extern int ConnectionTranslation[];
-
-extern Bool NewOutputPending;
-extern Bool AnyClientsWriteBlocked;
-
-extern WorkQueuePtr workQueue;
-
 
 #ifdef XTESTEXT1
 /*
@@ -132,7 +111,7 @@ struct _OsTimerRec {
     pointer		arg;
 };
 
-static void DoTimer();
+static void DoTimer(OsTimerPtr timer, CARD32 now, OsTimerPtr *prev);
 static OsTimerPtr timers;
 
 /*****************
@@ -154,17 +133,15 @@ static OsTimerPtr timers;
 
 static INT32 timeTilFrob = 0;		/* while screen saving */
 
-#if !defined(AMOEBA)
-
 int
 WaitForSomething(pClientsReady)
     int *pClientsReady;
 {
     int i;
     struct timeval waittime, *wt;
-    INT32 timeout;
+    INT32 timeout = 0;
 #ifdef DPMSExtension
-    INT32 standbyTimeout, suspendTimeout, offTimeout;
+    INT32 standbyTimeout = 0, suspendTimeout = 0, offTimeout = 0;
 #endif
     fd_set clientsReadable;
     fd_set clientsWritable;
@@ -172,7 +149,10 @@ WaitForSomething(pClientsReady)
     int selecterr;
     int nready;
     fd_set devicesReadable;
-    CARD32 now;
+    CARD32 now = 0;
+#ifdef SMART_SCHEDULE
+    Bool    someReady = FALSE;
+#endif
 
     FD_ZERO(&clientsReadable);
 
@@ -183,12 +163,32 @@ WaitForSomething(pClientsReady)
 	/* deal with any blocked jobs */
 	if (workQueue)
 	    ProcessWorkQueue();
-
 	if (XFD_ANYSET (&ClientsWithInput))
 	{
-	    XFD_COPYSET (&ClientsWithInput, &clientsReadable);
-	    break;
+#ifdef SMART_SCHEDULE
+	    if (!SmartScheduleDisable)
+	    {
+		someReady = TRUE;
+		waittime.tv_sec = 0;
+		waittime.tv_usec = 0;
+		wt = &waittime;
+	    }
+	    else
+#endif
+	    {
+		XFD_COPYSET (&ClientsWithInput, &clientsReadable);
+		break;
+	    }
 	}
+#ifdef SMART_SCHEDULE
+	if (someReady)
+	{
+	    XFD_COPYSET(&AllSockets, &LastSelectMask);
+	    XFD_UNSET(&LastSelectMask, &ClientsWithInput);
+	}
+	else
+	{
+#endif
 #ifdef DPMSExtension
 	if (ScreenSaverTime > 0 || DPMSEnabled || timers)
 #else
@@ -198,7 +198,7 @@ WaitForSomething(pClientsReady)
 	wt = NULL;
 	if (timers)
 	{
-	    while (timers && timers->expires <= now)
+	    while (timers && (int) (timers->expires - now) <= 0)
 		DoTimer(timers, now, &timers);
 	    if (timers)
 	    {
@@ -209,19 +209,18 @@ WaitForSomething(pClientsReady)
 		wt = &waittime;
 	    }
 	}
+	if (ScreenSaverTime > 0
 #ifdef DPMSExtension
-	if (ScreenSaverTime > 0 ||
-	    (DPMSEnabled &&
-	     (DPMSStandbyTime > 0 || DPMSSuspendTime > 0 || DPMSOffTime > 0)))
-#else
-	if (ScreenSaverTime > 0)
+	    || (DPMSEnabled &&
+	     (DPMSStandbyTime > 0 || DPMSSuspendTime > 0 || DPMSOffTime > 0))
 #endif
-	{
+	) {
 #ifdef DPMSExtension
-
 	    if (ScreenSaverTime > 0)
+#endif
 		timeout = (ScreenSaverTime -
 			   (now - lastDeviceEventTime.milliseconds));
+#ifdef DPMSExtension
 	    if (DPMSStandbyTime > 0)
 		standbyTimeout = (DPMSStandbyTime -
 				  (now - lastDeviceEventTime.milliseconds));
@@ -231,16 +230,14 @@ WaitForSomething(pClientsReady)
 	    if (DPMSOffTime > 0)
 		offTimeout = (DPMSOffTime -
 			      (now - lastDeviceEventTime.milliseconds));
-#else
-	    timeout = (ScreenSaverTime -
-		       (now - lastDeviceEventTime.milliseconds));
 #endif /* DPMSExtension */
+
+	    if (
+		timeout <= 0
 #ifdef DPMSExtension
-	    if (timeout <= 0 && ScreenSaverTime > 0)
-#else
-	    if (timeout <= 0) /* may be forced by AutoResetServer() */
+		 && ScreenSaverTime > 0
 #endif /* DPMSExtension */
-	    {
+	    ) {
 		INT32 timeSinceSave;
 
 		timeSinceSave = -timeout;
@@ -283,7 +280,7 @@ WaitForSomething(pClientsReady)
 		    timeout = offTimeout;
 	    }
 #endif
-	    if (timeout > 0 && (!wt || timeout < (timers->expires - now)))
+	    if (timeout > 0 && (!wt || timeout < (int) (timers->expires - now)))
 	    {
 		waittime.tv_sec = timeout / MILLI_PER_SECOND;
 		waittime.tv_usec = (timeout % MILLI_PER_SECOND) *
@@ -292,8 +289,7 @@ WaitForSomething(pClientsReady)
 	    }
 #ifdef DPMSExtension
 	    /* don't bother unless it's switched on */
-	    if (DPMSEnabled)
-	    {
+	    if (DPMSEnabled) {
 		/*
 		 * If this mode's enabled, and if the time's come
 		 * and if we're still at a lesser mode, do it now.
@@ -327,6 +323,10 @@ WaitForSomething(pClientsReady)
 #endif
 	}
 	XFD_COPYSET(&AllSockets, &LastSelectMask);
+#ifdef SMART_SCHEDULE
+	}
+	SmartScheduleIdle = TRUE;
+#endif
 	BlockHandler((pointer)&wt, (pointer)&LastSelectMask);
 	if (NewOutputPending)
 	    FlushAllOutput();
@@ -343,10 +343,12 @@ WaitForSomething(pClientsReady)
 	else if (AnyClientsWriteBlocked)
 	{
 	    XFD_COPYSET(&ClientsWriteBlocked, &clientsWritable);
-	    i = Select (MAXSOCKS, &LastSelectMask, &clientsWritable, NULL, wt);
+	    i = Select (MaxClients, &LastSelectMask, &clientsWritable, NULL, wt);
 	}
-	else
-	    i = Select (MAXSOCKS, &LastSelectMask, NULL, NULL, wt);
+	else 
+	{
+	    i = Select (MaxClients, &LastSelectMask, NULL, NULL, wt);
+	}
 	selecterr = errno;
 	WakeupHandler(i, (pointer)&LastSelectMask);
 #ifdef XTESTEXT1
@@ -354,13 +356,21 @@ WaitForSomething(pClientsReady)
 	    i = XTestProcessInputAction (i, &waittime);
 	}
 #endif /* XTESTEXT1 */
+#ifdef SMART_SCHEDULE
+	if (i >= 0)
+	{
+	    SmartScheduleIdle = FALSE;
+	    SmartScheduleIdleCount = 0;
+	    if (SmartScheduleTimerStopped)
+		(void) SmartScheduleStartTimer ();
+	}
+#endif
 	if (i <= 0) /* An error or timeout occurred */
 	{
-
 	    if (dispatchException)
 		return 0;
-	    FD_ZERO(&clientsWritable);
 	    if (i < 0) 
+	    {
 		if (selecterr == EBADF)    /* Some client disconnected */
 		{
 		    CheckConnections ();
@@ -377,10 +387,22 @@ WaitForSomething(pClientsReady)
 		    ErrorF("WaitForSomething(): select: errno=%d\n",
 			selecterr);
 		}
+	    }
+#ifdef SMART_SCHEDULE
+	    else if (someReady)
+	    {
+		/*
+		 * If no-one else is home, bail quickly
+		 */
+		XFD_COPYSET(&ClientsWithInput, &LastSelectMask);
+		XFD_COPYSET(&ClientsWithInput, &clientsReadable);
+		break;
+	    }
+#endif
 	    if (timers)
 	    {
 		now = GetTimeInMillis();
-		while (timers && timers->expires <= now)
+		while (timers && (int) (timers->expires - now) <= 0)
 		    DoTimer(timers, now, &timers);
 	    }
 	    if (*checkForInput[0] != *checkForInput[1])
@@ -388,9 +410,11 @@ WaitForSomething(pClientsReady)
 	}
 	else
 	{
-#ifdef WIN32
 	    fd_set tmp_set;
-#endif
+#ifdef SMART_SCHEDULE
+	    if (someReady)
+		XFD_ORSET(&LastSelectMask, &ClientsWithInput, &LastSelectMask);
+#endif	    
 	    if (AnyClientsWriteBlocked && XFD_ANYSET (&clientsWritable))
 	    {
 		NewOutputPending = TRUE;
@@ -402,12 +426,8 @@ WaitForSomething(pClientsReady)
 
 	    XFD_ANDSET(&devicesReadable, &LastSelectMask, &EnabledDevices);
 	    XFD_ANDSET(&clientsReadable, &LastSelectMask, &AllClients); 
-#ifndef WIN32
-	    if (LastSelectMask.fds_bits[0] & WellKnownConnections.fds_bits[0]) 
-#else
 	    XFD_ANDSET(&tmp_set, &LastSelectMask, &WellKnownConnections);
 	    if (XFD_ANYSET(&tmp_set))
-#endif
 		QueueWorkProc(EstablishNewConnections, NULL,
 			      (pointer)&LastSelectMask);
 #ifdef DPMSExtension
@@ -425,7 +445,7 @@ WaitForSomething(pClientsReady)
 #ifndef WIN32
 	for (i=0; i<howmany(XFD_SETSIZE, NFDBITS); i++)
 	{
-	    int highest_priority;
+	    int highest_priority = 0;
 
 	    while (clientsReadable.fds_bits[i])
 	    {
@@ -435,7 +455,7 @@ WaitForSomething(pClientsReady)
 		client_index = /* raphael: modified */
 			ConnectionTranslation[curclient + (i * (sizeof(fd_mask) * 8))];
 #else
-	int highest_priority;
+	int highest_priority = 0;
 	fd_set savedClientsReadable;
 	XFD_COPYSET(&clientsReadable, &savedClientsReadable);
 	for (i = 0; i < XFD_SETCOUNT(&savedClientsReadable); i++)
@@ -477,7 +497,7 @@ WaitForSomething(pClientsReady)
 		    pClientsReady[nready++] = client_index;
 		}
 #ifndef WIN32
-		clientsReadable.fds_bits[i] &= ~(((fd_mask)1) << curclient);
+		clientsReadable.fds_bits[i] &= ~(((fd_mask)1L) << curclient);
 	    }
 #else
 	    FD_CLR(curclient, &clientsReadable);
@@ -503,173 +523,9 @@ ANYSET(src)
 }
 #endif
 
-#else /* AMOEBA */
-
-#define dbprintf(list)  /* printf list */
-
-int
-WaitForSomething(pClientsReady)
-    int		*pClientsReady;
-{
-    register int	i, wt, nt;
-    struct timeval	*wtp;
-    long        	alwaysCheckForInput[2];
-    int 		nready;
-    int 		timeout;
-    unsigned long	now;
-
-    WakeupInitWaiters();
-
-    /* Be sure to check for input on every sweep in the dispatcher.
-     * This routine should be in InitInput, but since this is more
-     * or less a device dependent routine, and the semantics of it
-     * are device independent I decided to put it here.
-     */
-    alwaysCheckForInput[0] = 0;
-    alwaysCheckForInput[1] = 1;
-    SetInputCheck(&alwaysCheckForInput[0], &alwaysCheckForInput[1]);
-
-    while (1) {
-	/* deal with any blocked jobs */
-	if (workQueue)
-	    ProcessWorkQueue();
-
-	if (ANYSET(ClientsWithInput)) {
-	    FdSet clientsReadable;
-	    int highest_priority;
-
-	    COPYBITS(ClientsWithInput, clientsReadable);
-	    dbprintf(("WaitFor: "));
-	    nready = 0;
-	    for (i=0; i < mskcnt; i++) {
-		while (clientsReadable[i]) {
-		    int client_priority, curclient, client_index;
-
-		    curclient = ffs (clientsReadable[i]) - 1;
-		    client_index = ConnectionTranslation[curclient + (i << 5)];
-		    dbprintf(("%d has input\n", curclient));
-#ifdef XSYNC
-		    client_priority = clients[client_index]->priority;
-		    if (nready == 0 || client_priority > highest_priority)
-		    {
-		        pClientsReady[0] = client_index;
-		        highest_priority = client_priority;
-		        nready = 1;
-		    }
-		    else if (client_priority == highest_priority)
-#endif
-		    {
-		        pClientsReady[nready++] = client_index;
-		    }
-		    clientsReadable[i] &= ~(((FdMask)1) << curclient);
-		}
-	    }
-	    break;
-	}	
-
-	wt = -1;
-	now = GetTimeInMillis();
-	if (timers)
-	{
-	    while (timers && timers->expires <= now)
-		DoTimer(timers, now, &timers);
-	    if (timers)
-	    {
-		timeout = timers->expires - now;
-		wt = timeout;
-	    }
-	}
-	if (ScreenSaverTime) {
-	    timeout = ScreenSaverTime - TimeSinceLastInputEvent();
-	    if (timeout <= 0) { /* may be forced by AutoResetServer() */
-		long timeSinceSave;
-
-		timeSinceSave = -timeout;
-		if ((timeSinceSave >= timeTilFrob) && (timeTilFrob >= 0)) {
-		    SaveScreens(SCREEN_SAVER_ON, ScreenSaverActive);
-		    if (ScreenSaverInterval)
-			/* round up to the next ScreenSaverInterval */
-			timeTilFrob = ScreenSaverInterval *
-				((timeSinceSave + ScreenSaverInterval) /
-					ScreenSaverInterval);
-		    else
-			timeTilFrob = -1;
-		}
-		timeout = timeTilFrob - timeSinceSave;
-	    } else {
-		if (timeout > ScreenSaverTime)
-		    timeout = ScreenSaverTime;
-		timeTilFrob = 0;
-	    }
-	    
-	    if (wt < 0 || (timeTilFrob >= 0 && wt > timeout)) {
-		wt = timeout;
-	    }
-	}
-
-	/* Check for new clients. We do this here and not in the listener
-	 * threads because we cannot be sure that dix is re-entrant, and
-	 * we need to call some dix routines during startup.
-	 */
-	if (nNewConns) {
-	    QueueWorkProc(EstablishNewConnections, NULL,
-			  (pointer) 0);
-	}
-
-	/* Call device dependent block handlers, which may want to
-	 * specify a different timeout (e.g. used for key auto-repeat).
-	 */
-	wtp = (struct timeval *) NULL;
-	BlockHandler((pointer)&wtp, (pointer)NULL);
-	if (wtp) wt = (wtp->tv_sec * 1000) + (wtp->tv_usec / 1000);
-
-	if (NewOutputPending)
-	    FlushAllOutput();
-
-	/* TODO: XTESTEXT1 */
-
-	nready = AmFindReadyClients(pClientsReady, AllSockets);
-
-	/* If we found some work, or the iop server has us informed about
-	 * new device events, we return.
-	 */
-	if (nready || AmoebaEventsAvailable())
-	    break;
-
-	if (dispatchException)
-	    return 0;
-
-	/* Nothing interesting is available. Go to sleep with a timeout.
-	 * The other threads will wake us when needed.
-	 */
-	i = SleepMainThread(wt);
-
-	/* Wake up any of the sleeping handlers */
-	WakeupHandler((unsigned long)0, (pointer)NULL);
-
-	/* TODO: XTESTEXT1 */
-
-	if (dispatchException)
-	    return 0;
-
-	if (i == -1) {
-	    /* An error or timeout occurred */
-	    return 0;
-	}
-    }
-
-    dbprintf(("WaitForSomething: %d clients ready\n", nready));
-    return nready;
-}
-
-#endif /* AMOEBA */
-
 
 static void
-DoTimer(timer, now, prev)
-    register OsTimerPtr timer;
-    CARD32 now;
-    OsTimerPtr *prev;
+DoTimer(OsTimerPtr timer, CARD32 now, OsTimerPtr *prev)
 {
     CARD32 newTime;
 
@@ -725,7 +581,7 @@ TimerSet(timer, flags, millis, func, arg)
 	    return timer;
     }
     for (prev = &timers;
-	 *prev && millis > (*prev)->expires;
+	 *prev && (int) ((*prev)->expires - millis) <= 0;
 	 prev = &(*prev)->next)
 	;
     timer->next = *prev;
@@ -738,7 +594,6 @@ TimerForce(timer)
     register OsTimerPtr timer;
 {
     register OsTimerPtr *prev;
-    register CARD32 newTime;
 
     for (prev = &timers; *prev; prev = &(*prev)->next)
     {
@@ -785,7 +640,7 @@ TimerCheck()
 {
     register CARD32 now = GetTimeInMillis();
 
-    while (timers && timers->expires <= now)
+    while (timers && (int) (timers->expires - now) <= 0)
 	DoTimer(timers, now, &timers);
 }
 
@@ -794,7 +649,7 @@ TimerInit()
 {
     OsTimerPtr timer;
 
-    while (timer = timers)
+    while ((timer = timers))
     {
 	timers = timer->next;
 	xfree(timer);

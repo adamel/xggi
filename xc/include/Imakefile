@@ -1,13 +1,21 @@
-XCOMM $TOG: Imakefile /main/93 1997/06/13 15:34:58 kaleb $
+XCOMM $Xorg: Imakefile,v 1.3 2000/08/18 04:05:43 coskrey Exp $
 
 
 
 
-XCOMM $XFree86: xc/include/Imakefile,v 3.9.2.1 1997/06/15 07:25:25 dawes Exp $
+XCOMM $XFree86: xc/include/Imakefile,v 3.29 2001/08/27 17:40:56 dawes Exp $
 #define IHaveSubdirs
 #define PassCDebugFlags /**/
 
-SUBDIRS = bitmaps extensions fonts
+#if BuildGlxExt || BuildGLXLibrary
+GLXDIR = GL
+#endif
+
+#if BuildDPSLibrary
+DPSDIR = DPS
+#endif
+
+SUBDIRS = bitmaps extensions fonts $(GLXDIR) $(DPSDIR)
 
 #ifdef Win32Architecture
 EXTRA_HEADERS = Xw32defs.h Xwinsock.h
@@ -17,9 +25,12 @@ HEADERS = DECkeysym.h \
 	HPkeysym.h \
 	Sunkeysym.h \
 	X.h \
+	XF86keysym.h \
 	XWDFile.h \
 	Xalloca.h \
+	Xarch.h \
 	Xatom.h \
+	Xdefs.h \
 	Xfuncproto.h \
 	Xfuncs.h \
 	Xmd.h \
@@ -39,19 +50,30 @@ all::
 
 BuildIncludes($(HEADERS),X11,..)
 
+#if BuildLibraries
 InstallMultipleFlags($(HEADERS),$(INCDIR)/X11,$(INSTINCFLAGS))
+#endif
 MakeSubdirs($(SUBDIRS))
+DependSubdirs($(SUBDIRS))
 
-InstallLinkKitNonExecFile(X.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xalloca.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xfuncproto.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xfuncs.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xmd.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xos.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xosdefs.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xproto.h,$(LINKKITDIR)/include/X11)
-InstallLinkKitNonExecFile(Xprotostr.h,$(LINKKITDIR)/include/X11)
+InstallDriverSDKNonExecFile(X.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xalloca.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xarch.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xdefs.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xdefs.h,$(DRIVERSDKINCLUDEDIR)/X11)
+InstallDriverSDKNonExecFile(Xfuncproto.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xfuncs.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xmd.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xosdefs.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xproto.h,$(DRIVERSDKINCLUDEDIR))
+InstallDriverSDKNonExecFile(Xprotostr.h,$(DRIVERSDKINCLUDEDIR))
 
-depend::
-
-clean::
+XCOMM For the Linux/OpenGL base standard
+#if LinkGLToUsrInclude && AlternateIncRoot
+install::
+	MakeDir($(DESTDIR)$(SYSTEMUSRINCDIR))
+	-$(RM) $(DESTDIR)$(SYSTEMUSRINCDIR)/GL
+	@if [ ! -d $(DESTDIR)$(SYSTEMUSRINCDIR)/GL ]; then \
+		set -x; $(LN) $(INCDIR)/GL $(DESTDIR)$(SYSTEMUSRINCDIR)/GL; \
+	fi
+#endif

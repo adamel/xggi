@@ -1,7 +1,31 @@
-/* $XConsortium: lbxprop.c /main/23 1996/12/22 12:33:09 rws $ */
+/* $Xorg: lbxprop.c,v 1.4 2001/02/09 02:05:17 xorgcvs Exp $ */
+/*
+
+Copyright 1986, 1998  The Open Group
+
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of The Open Group shall not be
+used in advertising or otherwise to promote the sale, use or other dealings
+in this Software without prior written authorization from The Open Group.
+
+*/
 /*
  * Copyright 1993 Network Computing Devices, Inc.
- * Copyright 1996 X Consortium, Inc.
  *
  * Permission to use, copy, modify, distribute, and sell this software and
  * its documentation for any purpose is hereby granted without fee, provided
@@ -22,6 +46,7 @@
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  *
  */
+/* $XFree86: xc/programs/Xserver/lbx/lbxprop.c,v 1.5 2001/12/14 20:00:00 dawes Exp $ */
 
 /* various bits of DIX-level mangling */
 
@@ -37,6 +62,7 @@
 #include "resource.h"
 #include "servermd.h"
 #include "propertyst.h"
+#include "colormapst.h"
 #include "windowstr.h"
 #define _XLBX_SERVER_
 #include "lbxstr.h"
@@ -47,15 +73,11 @@
 #define _SECURITY_SERVER
 #include "extensions/security.h"
 #endif
-
-extern int  (*ProcVector[256]) ();
-extern void (*ReplySwapVector[256]) ();
-extern void CopySwap16Write(), CopySwap32Write(), Swap32Write();
+#include "swaprep.h"
 
 void
-LbxStallPropRequest(client, pProp)
-    ClientPtr   client;
-    PropertyPtr pProp;
+LbxStallPropRequest(ClientPtr   client,
+		    PropertyPtr pProp)
 {
     xReq *req = (xReq *) client->requestBuffer;
     register char n;
@@ -115,19 +137,17 @@ LbxStallPropRequest(client, pProp)
 }
 
 int
-LbxChangeWindowProperty(client, pWin, property, type, format, mode, len,
-			have_data, value, sendevent, tag)
-    ClientPtr   client;
-    WindowPtr   pWin;
-    Atom        property,
-                type;
-    int         format,
-                mode;
-    unsigned long len;
-    Bool        have_data;
-    pointer     value;
-    Bool        sendevent;
-    XID        *tag;
+LbxChangeWindowProperty(ClientPtr   	client,
+			WindowPtr   	pWin,
+			Atom        	property,
+			Atom	    	type,
+			int         	format,
+			int	    	mode,
+			unsigned long	len,
+			Bool        	have_data,
+			pointer     	value,
+			Bool        	sendevent,
+			XID            *tag)
 {
     PropertyPtr pProp;
     xEvent      event;
@@ -264,8 +284,7 @@ LbxChangeWindowProperty(client, pWin, property, type, format, mode, len,
 }
 
 int
-LbxChangeProperty(client)
-    ClientPtr   client;
+LbxChangeProperty(ClientPtr client)
 {
     WindowPtr   pWin;
     char        format,
@@ -346,9 +365,8 @@ LbxChangeProperty(client)
 }
 
 static void
-LbxWriteGetpropReply(client, rep)
-    ClientPtr   client;
-    xLbxGetPropertyReply *rep;
+LbxWriteGetpropReply(ClientPtr   	   client,
+		     xLbxGetPropertyReply *rep)
 {
     int         n;
 
@@ -364,8 +382,7 @@ LbxWriteGetpropReply(client, rep)
 }
 
 int
-LbxGetProperty(client)
-    ClientPtr   client;
+LbxGetProperty(ClientPtr client)
 {
     PropertyPtr pProp,
                 prevProp;
@@ -501,13 +518,13 @@ LbxGetProperty(client)
     if (len) {
 	switch (reply.format) {
 	case 32:
-	    client->pSwapReplyFunc = CopySwap32Write;
+	    client->pSwapReplyFunc = (ReplySwapPtr)CopySwap32Write;
 	    break;
 	case 16:
-	    client->pSwapReplyFunc = CopySwap16Write;
+	    client->pSwapReplyFunc = (ReplySwapPtr)CopySwap16Write;
 	    break;
 	default:
-	    client->pSwapReplyFunc = (void (*) ()) WriteToClient;
+	    client->pSwapReplyFunc = (ReplySwapPtr) WriteToClient;
 	    break;
 	}
 	WriteSwappedDataToClient(client, len,

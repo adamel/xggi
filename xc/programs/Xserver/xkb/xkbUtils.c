@@ -1,5 +1,4 @@
-/* $XConsortium: xkbUtils.c /main/24 1996/09/28 17:16:26 rws $ */
-/* $XFree86: xc/programs/Xserver/xkb/xkbUtils.c,v 3.9 1996/12/23 07:10:15 dawes Exp $ */
+/* $Xorg: xkbUtils.c,v 1.3 2000/08/17 19:53:48 cpqbld Exp $ */
 /************************************************************
 Copyright (c) 1993 by Silicon Graphics Computer Systems, Inc.
 
@@ -25,6 +24,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION  WITH
 THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ********************************************************/
+/* $XFree86: xc/programs/Xserver/xkb/xkbUtils.c,v 3.13 2001/08/23 14:33:26 alanh Exp $ */
 
 #include <stdio.h>
 #include <ctype.h>
@@ -363,7 +363,7 @@ register unsigned	key;
 	XkbApplyCompatMapToKey(xkb,key,changes);
     }
 
-    if (changes->map.changed&XkbVirtualModMapMask|XkbModifierMapMask) {
+    if (changes->map.changed&(XkbVirtualModMapMask|XkbModifierMapMask)) {
         unsigned char           newVMods[XkbNumVirtualMods];
         register  unsigned      bit,i;
         unsigned                present;
@@ -855,22 +855,22 @@ XkbComputeDerivedState(xkbi)
 {
 XkbStatePtr	state= &xkbi->state;
 XkbControlsPtr	ctrls= xkbi->desc->ctrls;
-unsigned	grp;
+char		grp;
 
     state->mods= (state->base_mods|state->latched_mods);
     state->mods|= state->locked_mods;
     state->lookup_mods= state->mods&(~ctrls->internal.mask);
     state->grab_mods= state->lookup_mods&(~ctrls->ignore_lock.mask);
     state->grab_mods|= 
-		(state->base_mods|state->latched_mods&ctrls->ignore_lock.mask);
+	((state->base_mods|state->latched_mods)&ctrls->ignore_lock.mask);
 
 
     grp= state->locked_group;
-    if (grp>=ctrls->num_groups)
+    if ((grp>=ctrls->num_groups) || (grp<0))
 	state->locked_group= XkbAdjustGroup(grp,ctrls);
 
     grp= state->locked_group+state->base_group+state->latched_group;
-    if (grp>=ctrls->num_groups)
+    if ((grp>=ctrls->num_groups) || (grp<0))
 	 state->group= XkbAdjustGroup(grp,ctrls);
     else state->group= grp;
     XkbComputeCompatState(xkbi);
@@ -1138,5 +1138,3 @@ XkbConvertCase(sym, lower, upper)
         break;
     }
 }
-
-

@@ -1,0 +1,94 @@
+1. Build Instructions
+2. Starting XGGI
+3. Troubleshooting
+4. How can I help out?
+
+
+1. Build Instructions
+=====================
+
+This quick summary is no substitute for reading the full build instruc-
+tions later in this document.
+
+Edit xc/config/cf/site.def for local preferences.  If you want to
+install and use the installation from somewhere other than /usr, change
+ProjectRoot. (Do not use DESTDIR.)
+
+If you are cross compiling you will want to use DESTDIR to specify where
+the installation should take place. Failure to do so will corrupt your
+native installation of X.
+
+Check the appropriate vendor-specific .cf file in xc/config/cf/ to make
+sure that OSMajorVersion, OSMinorVersion, and OSTeenyVersion are set
+correctly for your system. On most systems imake will figure these out
+automatically; but you may override them in your xc/config/cf/site.def
+if you want.
+
+See if there is a BootstrapCFlags mentioned in the comments in the ven-
+dor-specific .cf file. (Most systems don't have or need one. The Boot-
+strapCFlags in sun.cf is for SunOS 4.0.x, so if you're building on SunOS
+4.1.x or SunOS 5/Solaris 2 then BootstrapCFlags doesn't apply.) If there
+isn't one, cd to the xc directory and type (in csh):
+
+	% make World >& world.log
+
+
+If there is an applicable BootstrapCFlags, take its value and type:
+
+	% make World BOOTSTRAPCFLAGS="value" >& world.log
+
+
+After a successful build you find the binary in programs/Xserver/.
+It's called XGGI.
+
+
+While the system is building (or if things fail), read the full
+installation instructions in doc/INSTALL-X.org.
+
+
+Eventually you are going to make changes to the sources, for example by
+applying any public patches that may be released or to fix any bugs you
+may have found.
+
+If only source files are changed, rebuild by going to the base of your
+source tree xc and typing:
+
+	% make >& make.log
+
+If there are imake configuration file changes, the best thing to do is
+type:
+
+	% make Everything >& every.log
+
+"Everything" is similar to "World" in that it rebuilds every Makefile,
+but unlike "World" it does not delete the existing objects, libraries,
+and executables, and only rebuilds what is out of date.
+
+
+
+2. Starting XGGI
+================
+
+Adapt the startx.sh script to start your favourite window manager
+and the right keymapping.
+
+Then simply type:
+
+	% startx.sh &
+
+
+
+3. Troubleshooting
+==================
+
+See http://www.ggi-project.org/contact.html
+
+
+
+4. How can I help out?
+======================
+
+You can help out in improving code, documentation
+and quality assurance in any way.
+
+See http.//www.ggi-project.org/contact.html#become_a_developer

@@ -1,7 +1,7 @@
-/* $TOG: inffast.h /main/3 1997/02/26 17:43:15 kaleb $ */
+/* $Xorg: inffast.h,v 1.3 2000/08/17 19:46:47 cpqbld Exp $ */
 
 /* inffast.h -- header to use inffast.c
- * Copyright (C) 1995-1996 Mark Adler
+ * Copyright (C) 1995-1998 Mark Adler
  * For conditions of distribution and use, see copyright notice in zlib.h 
  */
 

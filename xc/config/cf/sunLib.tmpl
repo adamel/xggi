@@ -1,9 +1,10 @@
-XCOMM $TOG: sunLib.tmpl /main/45 1997/02/13 13:52:59 kaleb $
+XCOMM $Xorg: sunLib.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
 
 
 
-XCOMM $XFree86: xc/config/cf/sunLib.tmpl,v 3.7.2.1 1997/05/03 09:43:09 dawes Exp $
+
+XCOMM $XFree86: xc/config/cf/sunLib.tmpl,v 3.12 2001/01/17 16:38:49 dawes Exp $
 
 /*
  * SunOS shared library template
@@ -31,7 +32,7 @@ XCOMM $XFree86: xc/config/cf/sunLib.tmpl,v 3.7.2.1 1997/05/03 09:43:09 dawes Exp
 #define SharedXmuRev 4.20
 #endif
 #ifndef SharedXextRev
-#define SharedXextRev 4.40
+#define SharedXextRev 4.50
 #endif
 #ifndef SharedXiRev
 #define SharedXiRev 4.20
@@ -80,8 +81,12 @@ ICONV_INBUF_DEFINE = -DICONV_INBUF_CONST=const
 # if HasCplusplus
 #  if HasGcc2ForCplusplus
 UNSHARED_CXXLIB = -static -lC
-#  else
+#  elif HasSunCplusplus
+#   if CplusplusCompilerMajorVersion > 3
+UNSHARED_CXXLIB = -Bstatic -L/opt/SUNWspro/SC4.0/lib -lC -Bdynamic
+#   else
 UNSHARED_CXXLIB = -Bstatic -lC -Bdynamic -lm -lc -Bstatic
+#   endif
 #  endif
 # endif
 

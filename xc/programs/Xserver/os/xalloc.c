@@ -1,3 +1,4 @@
+#define FATALERRORS 1
 /*
 Copyright (C) 1995 Pascal Haible.  All Rights Reserved.
 
@@ -25,22 +26,14 @@ dealings in this Software without prior written authorization from
 Pascal Haible.
 */
 
-/* $XFree86: xc/programs/Xserver/os/xalloc.c,v 3.12.2.3 1998/12/18 11:56:34 dawes Exp $ */
+/* $XFree86: xc/programs/Xserver/os/xalloc.c,v 3.33 2002/04/04 14:05:57 eich Exp $ */
 
 /* Only used if INTERNAL_MALLOC is defined
  * - otherwise xalloc() in utils.c is used
  */
 #ifdef INTERNAL_MALLOC
 
-#if defined(__STDC__) || defined(AMOEBA)
-#ifndef NOSTDHDRS
 #include <stdlib.h>	/* for malloc() etc. */
-#endif
-#else
-extern char *malloc();
-extern char *calloc();
-extern char *realloc();
-#endif
 
 #include "Xos.h"
 #include "misc.h"
@@ -186,11 +179,17 @@ extern Bool Must_have_memory;
 #define TAIL_SIZE		0
 #endif
 
-#ifdef __alpha__
+#if defined(__alpha__) || defined(__alpha) || \
+    defined(__ia64__) || defined(ia64) || \
+    defined(__sparc64__) || \
+    defined(__s390x__) || \
+    defined(__x86_64__) || defined(x86_64)
 #define MAGIC			0x1404196414071968
+#define MAGIC_FREE              0x1506196615061966
 #define MAGIC2			0x2515207525182079
 #else
 #define MAGIC			0x14071968
+#define MAGIC_FREE              0x15061966
 #define MAGIC2			0x25182079
 #endif
 
@@ -242,7 +241,18 @@ static unsigned long *free_lists[MAX_SMALL/SIZE_STEPS];
 #include <sys/types.h>
 #include <sys/mman.h>
 #include <asm/page.h>	/* PAGE_SIZE */
+#define HAS_SC_PAGESIZE	/* _SC_PAGESIZE may be an enum for Linux */
+#define HAS_GETPAGESIZE
 #endif /* linux */
+
+#if defined(__GNU__)
+#define HAS_MMAP_ANON
+#include <sys/types.h>
+#include <sys/mman.h>
+#include <mach/vm_param.h>     /* PAGE_SIZE */
+#define HAS_SC_PAGESIZE
+#define HAS_GETPAGESIZE
+#endif /* __GNU__ */
 
 #if defined(CSRG_BASED)
 #define HAS_MMAP_ANON
@@ -257,7 +267,6 @@ static unsigned long *free_lists[MAX_SMALL/SIZE_STEPS];
 #include <sys/types.h>
 #include <sys/mman.h>
 #include <unistd.h>
-#include <sys/_int_unistd.h>
 #endif /* DGUX */
 
 #if defined(SVR4) && !defined(DGUX)
@@ -285,15 +294,18 @@ static int pagesize;
 #ifdef MMAP_DEV_ZERO
 static int devzerofd = -1;
 #include <errno.h>
-#ifdef X_NOT_STDC_ENV
-extern int errno;
-#endif
 #endif
 
+/*
+ * empty trap function for gdb. Breakpoint here
+ * to find who tries to free a free area
+ */
+void XfreeTrap(void)
+{
+}
 
-unsigned long *
-Xalloc (amount)
-    unsigned long amount;
+void *
+Xalloc (unsigned long amount)
 {
     register unsigned long *ptr;
     int indx;
@@ -303,7 +315,7 @@ Xalloc (amount)
     /* zero size requested */
     if (amount == 0) {
 	LOG_ALLOC("Xalloc=0", amount, 0);
-	return (unsigned long *)NULL;
+	return NULL;
     }
     /* negative size (or size > 2GB) - what do we do? */
     if ((long)amount < 0) {
@@ -314,11 +326,17 @@ Xalloc (amount)
  	ErrorF("Xalloc warning: Xalloc(<0) ignored..\n");
 #endif
  	LOG_ALLOC("Xalloc<0", amount, 0);
-	return (unsigned long *)NULL;
+	return NULL;
     }
 
     /* alignment check */
-#if defined(__alpha__) || defined(__sparc__) || defined(__mips__)
+#if defined(__alpha__) || defined(__alpha) || \
+    defined(__sparc__) || \
+    defined(__mips__) || \
+    defined(__powerpc__) || \
+    defined(__arm32__) || \
+    defined(__ia64__) || defined(ia64) || \
+    defined(__s390x__) || defined(__s390__)
     amount = (amount + (sizeof(long)-1)) & ~(sizeof(long)-1);
 #endif
 
@@ -338,12 +356,13 @@ Xalloc (amount)
 		if (NULL!=ptr) {
 			int i;
 			unsigned long *p1, *p2;
+			p1 = 0;
 			p2 = (unsigned long *)((char *)ptr + SIZE_HEADER);
 			for (i=0; i<(amount<100 ? 40 : 20); i++) {
 				p1 = p2;
 				p1[-2] = amount;
 #ifdef XALLOC_DEBUG
-				p1[-1] = MAGIC;
+				p1[-1] = MAGIC_FREE;
 #endif /* XALLOC_DEBUG */
 #ifdef SIZE_TAIL
 				*(unsigned long *)((unsigned char *)p1 + amount) = MAGIC2;
@@ -358,14 +377,18 @@ Xalloc (amount)
 			/* take the fist one */
 			ptr = (unsigned long *)((char *)ptr + SIZE_HEADER);
 			LOG_ALLOC("Xalloc-S", amount, ptr);
-			return ptr;
+			ptr[-1] = MAGIC;
+			return (void *)ptr;
 		} /* else fall through to 'Out of memory' */
 	} else {
 		/* take that piece of mem out of the list */
 		free_lists[indx] = *((unsigned long **)ptr);
 		/* already has size (and evtl. magic) filled in */
+#ifdef XALLOC_DEBUG
+		ptr[-1] = MAGIC;
+#endif /* XALLOC_DEBUG */
 		LOG_ALLOC("Xalloc-S", amount, ptr);
-		return ptr;
+		return (void *)ptr;
 	}
 
 #if defined(HAS_MMAP_ANON) || defined(MMAP_DEV_ZERO)
@@ -399,11 +422,11 @@ Xalloc (amount)
 		ptr[1] = MAGIC;
 #endif /* XALLOC_DEBUG */
 #ifdef SIZE_TAIL
-		((unsigned long *)((char *)ptr + amount))[-1] = MAGIC2;
+		((unsigned long *)((char *)ptr + amount - TAIL_SIZE))[0] = MAGIC2;
 #endif /* SIZE_TAIL */
 		ptr = (unsigned long *)((char *)ptr + SIZE_HEADER);
 		LOG_ALLOC("Xalloc-L", amount, ptr);
-		return ptr;
+		return (void *)ptr;
 	} /* else fall through to 'Out of memory' */
 #endif /* HAS_MMAP_ANON || MMAP_DEV_ZERO */
     } else {
@@ -422,13 +445,13 @@ Xalloc (amount)
 #endif /* SIZE_TAIL */
 		ptr = (unsigned long *)((char *)ptr + SIZE_HEADER);
 		LOG_ALLOC("Xalloc-M", amount, ptr);
-		return ptr;
+		return (void *)ptr;
 	}
     }
     if (Must_have_memory)
 	FatalError("Out of memory");
     LOG_ALLOC("Xalloc-oom", amount, 0);
-    return (unsigned long *)NULL;
+    return NULL;
 }
 
 /*****************
@@ -436,16 +459,15 @@ Xalloc (amount)
  * "no failure" realloc, alternate interface to Xalloc w/o Must_have_memory
  *****************/
 
-unsigned long *
-XNFalloc (amount)
-    unsigned long amount;
+pointer
+XNFalloc (unsigned long amount)
 {
-    register unsigned long *ptr;
+    register pointer ptr;
 
     /* zero size requested */
     if (amount == 0) {
 	LOG_ALLOC("XNFalloc=0", amount, 0);
-	return (unsigned long *)NULL;
+	return NULL;
     }
     /* negative size (or size > 2GB) - what do we do? */
     if ((long)amount < 0) {
@@ -470,14 +492,31 @@ XNFalloc (amount)
  * Xcalloc
  *****************/
 
-unsigned long *
-Xcalloc (amount)
-    unsigned long   amount;
+pointer
+Xcalloc (unsigned long amount)
 {
-    unsigned long   *ret;
+    pointer ret;
 
     ret = Xalloc (amount);
-    if (ret
+    if (ret != 0
+#if defined(HAS_MMAP_ANON) || defined(MMAP_DEV_ZERO)
+	    && (amount < MIN_LARGE)	/* mmaped anonymous mem is already cleared */
+#endif
+       )
+	bzero ((char *) ret, (int) amount);
+    return ret;
+}
+
+/*****************
+ * XNFcalloc
+ *****************/
+void *
+XNFcalloc (unsigned long amount)
+{
+    pointer ret;
+
+    ret = XNFalloc (amount);
+    if (ret != 0
 #if defined(HAS_MMAP_ANON) || defined(MMAP_DEV_ZERO)
 	    && (amount < MIN_LARGE)	/* mmaped anonymous mem is already cleared */
 #endif
@@ -490,10 +529,8 @@ Xcalloc (amount)
  * Xrealloc
  *****************/
 
-unsigned long *
-Xrealloc (ptr, amount)
-    register pointer ptr;
-    unsigned long amount;
+void *
+Xrealloc (pointer ptr, unsigned long amount)
 {
     register unsigned long *new_ptr;
 
@@ -502,7 +539,7 @@ Xrealloc (ptr, amount)
 	if (ptr)
 		Xfree(ptr);
 	LOG_REALLOC("Xrealloc=0", ptr, amount, 0);
-	return (unsigned long *)NULL;
+	return NULL;
     }
     /* negative size (or size > 2GB) - what do we do? */
     if ((long)amount < 0) {
@@ -515,7 +552,7 @@ Xrealloc (ptr, amount)
 	if (ptr)
 		Xfree(ptr);	/* ?? */
 	LOG_REALLOC("Xrealloc<0", ptr, amount, 0);
-	return (unsigned long *)NULL;
+	return NULL;
     }
 
     new_ptr = Xalloc(amount);
@@ -524,14 +561,29 @@ Xrealloc (ptr, amount)
 	old_size = ((unsigned long *)ptr)[-2];
 #ifdef XALLOC_DEBUG
 	if (MAGIC != ((unsigned long *)ptr)[-1]) {
+	    if (MAGIC_FREE == ((unsigned long *)ptr)[-1]) {
 #ifdef FATALERRORS
+		XfreeTrap();
+		FatalError("Xalloc error: range already freed in Xrealloc() :-(\n");
+#else
+		ErrorF("Xalloc error: range already freed in Xrealloc() :-(\a\n");
+		sleep(5);
+		XfreeTrap();
+#endif
+		LOG_REALLOC("Xalloc error: ranged already freed in Xrealloc() :-(",
+			ptr, amount, 0);
+		return NULL;
+	    }
+#ifdef FATALERRORS
+	    XfreeTrap();
 		FatalError("Xalloc error: header corrupt in Xrealloc() :-(\n");
 #else
 		ErrorF("Xalloc error: header corrupt in Xrealloc() :-(\n");
+		XfreeTrap();
 #endif
 		LOG_REALLOC("Xalloc error: header corrupt in Xrealloc() :-(",
 			ptr, amount, 0);
-		return (unsigned long *)NULL;
+		return NULL;
 	}
 #endif /* XALLOC_DEBUG */
 	/* copy min(old size, new size) */
@@ -541,12 +593,12 @@ Xrealloc (ptr, amount)
 	Xfree(ptr);
     if (new_ptr) {
 	LOG_REALLOC("Xrealloc", ptr, amount, new_ptr);
-	return new_ptr;
+	return (void *)new_ptr;
     }
     if (Must_have_memory)
 	FatalError("Out of memory");
     LOG_REALLOC("Xrealloc", ptr, amount, 0);
-    return (unsigned long *)NULL;
+    return NULL;
 }
                     
 /*****************
@@ -554,16 +606,14 @@ Xrealloc (ptr, amount)
  * "no failure" realloc, alternate interface to Xrealloc w/o Must_have_memory
  *****************/
 
-unsigned long *
-XNFrealloc (ptr, amount)
-    register pointer ptr;
-    unsigned long amount;
+void *
+XNFrealloc (pointer ptr, unsigned long amount)
 {
     if (( ptr = (pointer)Xrealloc( ptr, amount ) ) == NULL)
     {
         FatalError( "Out of memory" );
     }
-    return ((unsigned long *)ptr);
+    return ptr;
 }
 
 /*****************
@@ -572,8 +622,7 @@ XNFrealloc (ptr, amount)
  *****************/    
 
 void
-Xfree(ptr)
-    register pointer ptr;
+Xfree(pointer ptr)
 {
     unsigned long size;
     unsigned long *pheader;
@@ -586,10 +635,24 @@ Xfree(ptr)
 #ifdef XALLOC_DEBUG
     if (MAGIC != pheader[1]) {
 	/* Diagnostic */
+	if (MAGIC_FREE == pheader[1]) {
 #ifdef FATALERRORS
+	    XfreeTrap();
+	    FatalError("Xalloc error: range already freed in Xrealloc() :-(\n");
+#else
+	    ErrorF("Xalloc error: range already freed in Xrealloc() :-(\a\n");
+	    sleep(5);
+	    XfreeTrap();
+#endif
+	    LOG_FREE("Xalloc error: ranged already freed in Xrealloc() :-(", ptr);
+	    return;
+	}
+#ifdef FATALERRORS
+	XfreeTrap();
 	FatalError("Xalloc error: Header corrupt in Xfree() :-(\n");
 #else
 	ErrorF("Xalloc error: Header corrupt in Xfree() :-(\n");
+	XfreeTrap();
 #endif
 	LOG_FREE("Xalloc error:  Header corrupt in Xfree() :-(", ptr);
 	return;
@@ -606,9 +669,11 @@ Xfree(ptr)
 	if (MAGIC2 != *(unsigned long *)((char *)ptr + size)) {
 		/* Diagnostic */
 #ifdef FATALERRORS
+	    	XfreeTrap();
 		FatalError("Xalloc error: Tail corrupt in Xfree() for small block (adr=0x%x, val=0x%x)\n",(char *)ptr + size,*(unsigned long *)((char *)ptr + size));
 #else
 		ErrorF("Xalloc error: Tail corrupt in Xfree() for small block (adr=0x%x, val=0x%x)\n",(char *)ptr + size,*(unsigned long *)((char *)ptr + size));
+		XfreeTrap();
 #endif
 		LOG_FREE("Xalloc error: Tail corrupt in Xfree() for small block", ptr);
 		return;
@@ -618,7 +683,9 @@ Xfree(ptr)
 #ifdef XFREE_ERASES
 	memset(ptr,0xF0,size);
 #endif /* XFREE_ERASES */
-
+#ifdef XALLOC_DEBUG
+	pheader[1] = MAGIC_FREE;
+#endif
 	/* put this small block at the head of the list */
 	indx = (size-1) / SIZE_STEPS;
 	*(unsigned long **)(ptr) = free_lists[indx];
@@ -635,9 +702,11 @@ Xfree(ptr)
 	if (MAGIC2 != ((unsigned long *)((char *)ptr + size))[0]) {
 		/* Diagnostic */
 #ifdef FATALERRORS
+	    XfreeTrap();
 		FatalError("Xalloc error: Tail corrupt in Xfree() for big block (adr=0x%x, val=0x%x)\n",(char *)ptr+size,((unsigned long *)((char *)ptr + size))[0]);
 #else
 		ErrorF("Xalloc error: Tail corrupt in Xfree() for big block (adr=0x%x, val=0x%x)\n",(char *)ptr+size,((unsigned long *)((char *)ptr + size))[0]);
+		XfreeTrap();
 #endif
 		LOG_FREE("Xalloc error: Tail corrupt in Xfree() for big block", ptr);
 		return;
@@ -659,9 +728,11 @@ Xfree(ptr)
 	if (MAGIC2 != *(unsigned long *)((char *)ptr + size)) {
 		/* Diagnostic */
 #ifdef FATALERRORS
+	    XfreeTrap();
 		FatalError("Xalloc error: Tail corrupt in Xfree() for medium block (adr=0x%x, val=0x%x)\n",(char *)ptr + size,*(unsigned long *)((char *)ptr + size));
 #else
 		ErrorF("Xalloc error: Tail corrupt in Xfree() for medium block (adr=0x%x, val=0x%x)\n",(char *)ptr + size,*(unsigned long *)((char *)ptr + size));
+		XfreeTrap();
 #endif
 		LOG_FREE("Xalloc error: Tail corrupt in Xfree() for medium block", ptr);
 		return;
@@ -671,6 +742,9 @@ Xfree(ptr)
 #ifdef XFREE_ERASES
 	memset(pheader,0xF0,size+SIZE_HEADER);
 #endif /* XFREE_ERASES */
+#ifdef XALLOC_DEBUG
+	pheader[1] = MAGIC_FREE;
+#endif
 
 	LOG_FREE("Xfree", ptr);
 	free((char *)pheader);
@@ -678,7 +752,7 @@ Xfree(ptr)
 }
 
 void
-OsInitAllocator ()
+OsInitAllocator (void)
 {
     static Bool beenhere = FALSE;
 
@@ -688,8 +762,12 @@ OsInitAllocator ()
 
 #if defined(HAS_MMAP_ANON) || defined (MMAP_DEV_ZERO)
     pagesize = -1;
-#if defined(_SC_PAGESIZE) /* || defined(linux) */
+#if defined(_SC_PAGESIZE) || defined(HAS_SC_PAGESIZE)
     pagesize = sysconf(_SC_PAGESIZE);
+#endif
+#ifdef _SC_PAGE_SIZE
+    if (pagesize == -1)
+	pagesize = sysconf(_SC_PAGE_SIZE);
 #endif
 #ifdef HAS_GETPAGESIZE
     if (pagesize == -1)

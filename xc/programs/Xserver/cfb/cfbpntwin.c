@@ -1,17 +1,13 @@
-#define USE_GGI
-
-/* $XConsortium: cfbpntwin.c,v 5.18 94/04/17 20:28:57 dpw Exp $ */
-/* $XFree86: xc/programs/Xserver/cfb/cfbpntwin.c,v 3.0 1996/06/29 09:05:45 dawes Exp $ */
+/* $Xorg: cfbpntwin.c,v 1.4 2001/02/09 02:04:38 xorgcvs Exp $ */
 /***********************************************************
 
-Copyright (c) 1987  X Consortium
+Copyright 1987, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -19,13 +15,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -49,6 +45,7 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 ******************************************************************/
+/* $XFree86: xc/programs/Xserver/cfb/cfbpntwin.c,v 3.6 2001/12/14 19:59:24 dawes Exp $ */
 
 #include "X.h"
 
@@ -61,9 +58,9 @@ SOFTWARE.
 #include "cfbmskbits.h"
 #include "mi.h"
 
-#ifdef USE_GGI
-#include <ggi/ggi.h>
-#include "../hw/ggi/xggi.h"
+#ifdef PANORAMIX
+#include "panoramiX.h"
+#include "panoramiXsrv.h"
 #endif
 
 void
@@ -76,6 +73,7 @@ cfbPaintWindow(pWin, pRegion, what)
     WindowPtr	pBgWin;
 
     pPrivWin = cfbGetWindowPrivate(pWin);
+
 
     switch (what) {
     case PW_BACKGROUND:
@@ -99,11 +97,22 @@ cfbPaintWindow(pWin, pRegion, what)
 	    }
 	    else
 	    {
+		int xorg = pWin->drawable.x;
+		int yorg = pWin->drawable.y;
+#ifdef PANORAMIX
+		if(!noPanoramiXExtension) {
+		    int index = pWin->drawable.pScreen->myNum;
+		    if(WindowTable[index] == pWin) {
+			xorg -= panoramiXdataPtr[index].x;
+			yorg -= panoramiXdataPtr[index].y;
+		    }
+		}
+#endif
 		cfbFillBoxTileOdd ((DrawablePtr)pWin,
 				   (int)REGION_NUM_RECTS(pRegion),
 				   REGION_RECTS(pRegion),
 				   pWin->background.pixmap,
-				   (int) pWin->drawable.x, (int) pWin->drawable.y);
+				   xorg, yorg);
 	    }
 	    break;
 	case BackgroundPixel:
@@ -131,16 +140,30 @@ cfbPaintWindow(pWin, pRegion, what)
 	}
 	else
 	{
+	    int xorg, yorg;
+
 	    for (pBgWin = pWin;
 		 pBgWin->backgroundState == ParentRelative;
 		 pBgWin = pBgWin->parent);
+
+	    xorg = pBgWin->drawable.x;
+	    yorg = pBgWin->drawable.y;
+
+#ifdef PANORAMIX
+	    if(!noPanoramiXExtension) {
+		int index = pWin->drawable.pScreen->myNum;
+		if(WindowTable[index] == pBgWin) {
+		    xorg -= panoramiXdataPtr[index].x;
+		    yorg -= panoramiXdataPtr[index].y;
+		}
+	    }
+#endif
 
 	    cfbFillBoxTileOdd ((DrawablePtr)pWin,
 			       (int)REGION_NUM_RECTS(pRegion),
 			       REGION_RECTS(pRegion),
 			       pWin->border.pixmap,
-			       (int) pBgWin->drawable.x,
- 			       (int) pBgWin->drawable.y);
+			       xorg, yorg);
 	}
 	break;
     }
@@ -200,45 +223,26 @@ cfbFillBoxSolid (pDrawable, nBox, pBox, pixel)
     BoxPtr	    pBox;
     unsigned long   pixel;
 {
-    unsigned long   *pdstBase;
+    CfbBits   *pdstBase;
     int		    widthDst;
     register int    h;
-    register unsigned long   rrop_xor;
-    register unsigned long   *pdst;
-    register unsigned long   leftMask, rightMask;
+    register CfbBits   rrop_xor;
+    register CfbBits   *pdst;
     int		    nmiddle;
-    register int    m;
     int		    w;
-    int		    scr;
 #if PSZ == 24
     int leftIndex, rightIndex;
-    unsigned long piQxelArray[3], xOffset, *pdstULC; /*upper left corner*/
-#endif
+    CfbBits piQxelArray[3], *pdstULC; /*upper left corner*/
 
-    cfbGetLongWidthAndPointer(pDrawable, widthDst, pdstBase);
-
-    scr = xggiGetScreenIdx(pDrawable->pScreen);
-#ifdef USE_GGI
-    if (pdstBase == (unsigned long*) xggiScreens[scr].pfbMemory) {
-	    ggiResourceRelease(xggiScreens[scr].dbuf->resource);
-	    ggiSetGCForeground(xggiScreens[scr].vis, pixel);
-	    for (; nBox; nBox--, pBox++) {
-		    ggiDrawBox(xggiScreens[scr].vis, pBox->x1, pBox->y1,
-			       pBox->x2 - pBox->x1, pBox->y2 - pBox->y1);
-	    }
-	    if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
-				   GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0) {
-		    FatalError("Unable to re-acquire DirectBuffer\n");
-	    }
-	    return;
-    }
-#endif
-
-#if PSZ == 24
     piQxelArray[0] = (pixel&0xFFFFFF) | ((pixel&0xFF)<<24);
     piQxelArray[1] = ((pixel&0xFFFF00)>>8) | ((pixel&0xFFFF)<<16);
     piQxelArray[2] = ((pixel&0xFFFFFF)<<8) | ((pixel&0xFF0000)>>16);
+#else
+    register CfbBits   leftMask, rightMask;
+    register int    m;
 #endif
+
+    cfbGetLongWidthAndPointer(pDrawable, widthDst, pdstBase);
 
     rrop_xor = PFILL(pixel);
     for (; nBox; nBox--, pBox++)
@@ -468,29 +472,30 @@ cfbFillBoxTile32 (pDrawable, nBox, pBox, tile)
     BoxPtr 	    pBox;	/* pointer to list of boxes to fill */
     PixmapPtr	    tile;	/* rotated, expanded tile */
 {
-    register unsigned long  rrop_xor;	
-    register unsigned long  *pdst;
-    register int	    m;
-    unsigned long	    *psrc;
+    register CfbBits  *pdst;
+    CfbBits	    *psrc;
     int			    tileHeight;
 
     int			    widthDst;
     int			    w;
     int			    h;
-    register unsigned long  leftMask;
-    register unsigned long  rightMask;
     int			    nmiddle;
     int			    y;
     int			    srcy;
 
-    unsigned long	    *pdstBase;
+    CfbBits	    *pdstBase;
 #if PSZ == 24
     int			    leftIndex, rightIndex;
-    unsigned long piQxelArray[3], xOffset, *pdstULC;
+    CfbBits piQxelArray[3], *pdstULC;
+#else
+    register CfbBits  rrop_xor;	
+    register CfbBits  leftMask;
+    register CfbBits  rightMask;
+    register int      m;
 #endif
 
     tileHeight = tile->drawable.height;
-    psrc = (unsigned long *)tile->devPrivate.ptr;
+    psrc = (CfbBits *)tile->devPrivate.ptr;
 
     cfbGetLongWidthAndPointer (pDrawable, widthDst, pdstBase);
 

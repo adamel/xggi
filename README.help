@@ -1,0 +1,150 @@
+
+XGGI doesn't start up, because
+
+
+I get the following error:
+
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: server already running
+
+Fatal server error:
+Cannot establish any listening sockets - Make sure an X server isn't already running
+
+
+Cause:
+
+A prior X-server was not shutdown cleanly
+and left a socketpipe file in /tmp/.X11-unix/
+
+
+Solution:
+
+Remove the file in /tmp/.X11-unix/ and try again
+
+--------------------------------------------------------------------
+
+XGGI doesn't start up, because
+
+
+I get the following error:
+
+
+_XSERVTransmkdir: Owner of /tmp/.X11-unix should be set to root
+LibGGI: No explicit target specified.
+LibGGI: Try to use X target...
+db 16777217
+Could not init font path element /usr/X11R6/lib/X11/fonts/misc/, removing from list!
+Could not init font path element /usr/X11R6/lib/X11/fonts/75dpi/, removing from list!
+Could not init font path element /usr/X11R6/lib/X11/fonts/100dpi/, removing from list!
+
+Fatal server error:
+could not open default font 'fixed'
+
+
+Cause:
+
+The font path couldn't be initialized because
+
+
+Solution:
+
+
+
+--------------------------------------------------------------------
+
+XGGI doesn't start up, because
+
+
+I get the following error:
+
+
+Fatal server error:
+could not open default font 'fixed'
+
+
+Cause 1:
+
+'fixed' is not a font called 'fixed'. It's a family of fonts.
+'Courier' is one of them. They aren't installed properly or
+misconfigured.
+
+
+Cause 2:
+
+Different charsets are used. i.e. your terminal uses
+iso8859-15 and X uses iso8859-1. In this example case,
+the Euro sign won't work in X.
+
+
+Solution 1:
+
+Installed and configured the fonts correctly.
+
+
+Solution 2:
+
+X's charset must be the same or a superset the
+system environment uses.
+
+
+--------------------------------------------------------------------
+
+
+
+XGGI doesn't start up, because
+
+
+I get the following error:
+
+LibGGI: No explicit target specified.
+LibGGI: Try to use X target...
+LibGGI: Try to use fbdev target (framebuffer console)...
+LibGG: unable to open lib: /Users/christop/devel/ggiroot/lib/ggi/display/fbdev.so: File could not be accessed.
+LibGGI: Try to use svgalib target...
+LibGG: unable to open lib: /Users/christop/devel/ggiroot/lib/ggi/display/svgalib.so: File could not be accessed.
+LibGGI: Try to use AAlib target...
+LibGG: unable to open lib: /Users/christop/devel/ggiroot/lib/ggi/display/aa.so: File could not be accessed.
+
+Fatal server error:
+Unable to open LibGGI visual: "(NULL)"
+
+
+Cause:
+
+LibGGI couldn't open a default target (autodetection failed).
+
+
+Solution:
+
+Specify the target by the GGI_DISPLAY environment variable.
+See man libggi for more details.
+
+
+--------------------------------------------------------------------
+
+
+XGGI doesn't start up, because
+
+
+I get the following error:
+
+Fatal server error:
+Server is already active for display 0
+        If this server is no longer running, remove /tmp/.X0-lock
+        and start again.
+
+
+Cause:
+
+Another Xserver is already running.
+
+
+Solution:
+
+Use another display number. Example: XGGI :2  and use DISPLAY=":2" then.
+
+
+--------------------------------------------------------------------
+
+
+

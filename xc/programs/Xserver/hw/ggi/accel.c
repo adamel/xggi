@@ -1,4 +1,4 @@
-/* $Id:$
+/* $Id: accel.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -27,11 +27,13 @@
 */
 
 #define PSZ 8
+#include <ggi/gg.h>
+
 #include "mi.h"
 #include "cfb.h"
-#include "../../hw/xfree86/common/cfb16.h"
-#include "../../hw/xfree86/common/cfb24.h"
-#include "../../hw/xfree86/common/cfb32.h"
+#include "cfb16.h"
+#include "cfb24.h"
+#include "cfb32.h"
 
 #include "scrnintstr.h"
 #include "mibstore.h"
@@ -40,8 +42,7 @@
 #include "xggi.h"
 
 
-static unsigned long
-mask2offset(unsigned long mask)
+static unsigned long mask2offset(unsigned long mask)
 {
 	int i;
 	
@@ -194,6 +195,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
+			ggiFlush(xggiScreens[scr].vis);
 		}
 		if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
@@ -211,8 +213,8 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
  * xggiScreenInit
  *
  */
-extern miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
-extern miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
+/*extern int miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
+extern int miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;*/
 
 Bool
 xggiScreenInit(ScreenPtr pScreen, pointer pbits,
@@ -230,7 +232,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	VisualPtr visual;
 	pointer oldDevPrivate = 0;
 	int scr;
-	miBSFuncPtr bsFuncs;
 
 	scr = xggiGetScreenIdx(pScreen);
 
@@ -309,7 +310,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 
 	switch (rootdepth) {
 	case 1:
-		bsFuncs = &mfbBSFuncRec;
 		pScreen->GetImage = mfbGetImage;
 		pScreen->GetSpans = mfbGetSpans;
 		pScreen->PaintWindowBackground = mfbPaintWindow;
@@ -330,7 +330,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
 		break;
 	case 8:
-		bsFuncs = &cfbBSFuncRec;
 		pScreen->GetImage = cfbGetImage;
 		pScreen->GetSpans = cfbGetSpans;
 		pScreen->PaintWindowBackground = cfbPaintWindow;
@@ -352,7 +351,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		break;
 	case 15:
 	case 16:
-		bsFuncs = &cfb16BSFuncRec;
 		pScreen->GetImage = cfb16GetImage;
 		pScreen->GetSpans = cfb16GetSpans;
 		pScreen->PaintWindowBackground = cfb16PaintWindow;
@@ -375,7 +373,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	case 24:
 	case 32:
 		if (xggiScreens[scr].bitsPerPixel == 24) {
-			bsFuncs = &cfb24BSFuncRec;
 			pScreen->GetImage = cfb24GetImage;
 			pScreen->GetSpans = cfb24GetSpans;
 			pScreen->PaintWindowBackground = cfb24PaintWindow;
@@ -396,7 +393,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 		} else {
-			bsFuncs = &cfb32BSFuncRec;
 			pScreen->GetImage = cfb32GetImage;
 			pScreen->GetSpans = cfb32GetSpans;
 			pScreen->PaintWindowBackground = cfb32PaintWindow;
@@ -437,7 +433,7 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 
 	Rstatus = miScreenInit(pScreen, pbits, xsize, ysize, dpix, dpiy, width,
 			       rootdepth, ndepths, depths, defaultVisual,
-			       nvisuals, visuals, bsFuncs);
+			       nvisuals, visuals);
 
 	switch (rootdepth) {
 	case 1:
@@ -449,27 +445,33 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	case 15:
 	case 16:
 		pScreen->CloseScreen = cfb16CloseScreen;
+		/*
 		pScreen->CreateScreenResources = cfb16CreateScreenResources;
 		pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr
 			= pScreen->devPrivate;
 		pScreen->devPrivate = oldDevPrivate;
+		*/
 		break;
 	case 24:
 	case 32:
 		if (xggiScreens[scr].bitsPerPixel == 24) {
 			pScreen->CloseScreen = cfb24CloseScreen;
+			/*
 			pScreen->CreateScreenResources
 				= cfb24CreateScreenResources;
 			pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr
 				= pScreen->devPrivate;
 			pScreen->devPrivate = oldDevPrivate;
+			*/
 		} else {
 			pScreen->CloseScreen = cfb32CloseScreen;
+			/*
 			pScreen->CreateScreenResources 
 				= cfb32CreateScreenResources;
 			pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr
 				= pScreen->devPrivate;
 			pScreen->devPrivate = oldDevPrivate;
+			*/
 		}
 		break;
 	}

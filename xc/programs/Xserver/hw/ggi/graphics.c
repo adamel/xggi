@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.6 2000/10/15 12:48:00 marcus Exp $
+/* $Id: graphics.c,v 1.7 2000/10/15 18:18:28 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -34,10 +34,9 @@
 
 #define PSZ 8
 #include "cfb.h"
-#include "../../hw/xfree86/common/cfb16.h"
-#include "../../hw/xfree86/common/cfb24.h"
-#include "../../hw/xfree86/common/cfb32.h"
-
+#include "cfb16.h"
+#include "cfb24.h"
+#include "cfb32.h"
 #include "scrnintstr.h"
 #include "servermd.h"
 #include "colormapst.h"
@@ -61,9 +60,11 @@ static char *targetlist = NULL, *modelist = NULL;
 static int defaultbpp = 0;
 static int ggiinit = 0;
 
+void DPMSSet(int leve)
+{
+}
 
-static void *
-safe_alloc(long siz)
+static void * safe_alloc(long siz)
 {
 	void *ret;
 
@@ -74,8 +75,7 @@ safe_alloc(long siz)
 }
 
 
-static void
-_ggiexit(void)
+static void _ggiexit(void)
 {
 	int i;
 
@@ -91,32 +91,27 @@ _ggiexit(void)
 	}
 }
 	
-void
-AbortDDX(void)
+void AbortDDX(void)
 {
 	_ggiexit();
 }
 
-void
-ddxGiveUp(void)
+void ddxGiveUp(void)
 {
 	_ggiexit();
 }
 
 
-void
-OsVendorInit(void)
+void OsVendorInit(void)
 {
 }
 
-void
-OsVendorFatalError(void)
+void OsVendorFatalError(void)
 {
 	_ggiexit();
 }
 
-void
-ddxUseMsg(void)
+void ddxUseMsg(void)
 {
 	ErrorF(
 "XGGI adds the following arguments:\n"
@@ -209,18 +204,16 @@ ddxProcessArgument(int argc, char *argv[], int i)
 }
 
 #ifdef DDXTIME /* from ServerOSDefines */
-CARD32
-GetTimeInMillis(void)
+CARD32 GetTimeInMillis(void)
 {
 	struct timeval  tp;
 
-	X_GETTIMEOFDAY(&tp);
+	ggCurTime(&tp);
 	return TVAL2TIME(tp);
 }
 #endif
 
-int
-xggiGetScreenIdx(ScreenPtr screen)
+int xggiGetScreenIdx(ScreenPtr screen)
 {
 	int i;
 
@@ -238,8 +231,7 @@ xggiGetScreenIdx(ScreenPtr screen)
 
 static ColormapPtr InstalledMaps[MAXSCREENS];
 
-static int
-xggiListInstalledColormaps(ScreenPtr pScreen, Colormap *pmaps)
+static int xggiListInstalledColormaps(ScreenPtr pScreen, Colormap *pmaps)
 {
 	/* By the time we are processing requests, we can guarantee that there
 	 * is always a colormap installed */
@@ -248,54 +240,52 @@ xggiListInstalledColormaps(ScreenPtr pScreen, Colormap *pmaps)
 }
 
 
-static void
-xggiInstallColormap(ColormapPtr pmap)
+static void xggiInstallColormap(ColormapPtr pmap)
 {
 	int index = pmap->pScreen->myNum;
 	ColormapPtr oldpmap = InstalledMaps[index];
 
 	if (pmap != oldpmap) {
-			int entries;
-			VisualPtr pVisual;
-			Pixel *     ppix;
-			xrgb *      prgb;
-			xColorItem *defs;
-			int i;
+		int entries;
+		VisualPtr pVisual;
+		Pixel *     ppix;
+		xrgb *      prgb;
+		xColorItem *defs;
+		int i;
 
-			if (oldpmap != (ColormapPtr)None)
-				WalkTree(pmap->pScreen, TellLostMap, (char *)&oldpmap->mid);
-			/* Install pmap */
-			InstalledMaps[index] = pmap;
-			WalkTree(pmap->pScreen, TellGainedMap, (char *)&pmap->mid);
+		if (oldpmap != (ColormapPtr)None)
+			WalkTree(pmap->pScreen, TellLostMap, (char *)&oldpmap->mid);
+		/* Install pmap */
+		InstalledMaps[index] = pmap;
+		WalkTree(pmap->pScreen, TellGainedMap, (char *)&pmap->mid);
 
-			entries = pmap->pVisual->ColormapEntries;
-			pVisual = pmap->pVisual;
+		entries = pmap->pVisual->ColormapEntries;
+		pVisual = pmap->pVisual;
 
-			ppix = (Pixel *)ALLOCATE_LOCAL(entries * sizeof(Pixel));
-			prgb = (xrgb *)ALLOCATE_LOCAL(entries * sizeof(xrgb));
-			defs = (xColorItem *)ALLOCATE_LOCAL(entries * sizeof(xColorItem));
+		ppix = (Pixel *)ALLOCATE_LOCAL(entries * sizeof(Pixel));
+		prgb = (xrgb *)ALLOCATE_LOCAL(entries * sizeof(xrgb));
+		defs = (xColorItem *)ALLOCATE_LOCAL(entries * sizeof(xColorItem));
 
-			for (i = 0; i < entries; i++)  ppix[i] = i;
-			/* XXX truecolor */
-			QueryColors(pmap, entries, ppix, prgb);
+		for (i = 0; i < entries; i++)  ppix[i] = i;
+		/* XXX truecolor */
+		QueryColors(pmap, entries, ppix, prgb);
 
-			for (i = 0; i < entries; i++) { /* convert xrgbs to xColorItems */
-				defs[i].pixel = ppix[i] & 0xff; /* change pixel to index */
-				defs[i].red = prgb[i].red;
-				defs[i].green = prgb[i].green;
-				defs[i].blue = prgb[i].blue;
-				defs[i].flags =  DoRed|DoGreen|DoBlue;
-			}
-			(*pmap->pScreen->StoreColors)(pmap, entries, defs);
-
-			DEALLOCATE_LOCAL(ppix);
-			DEALLOCATE_LOCAL(prgb);
-			DEALLOCATE_LOCAL(defs);
+		for (i = 0; i < entries; i++) { /* convert xrgbs to xColorItems */
+			defs[i].pixel = ppix[i] & 0xff; /* change pixel to index */
+			defs[i].red = prgb[i].red;
+			defs[i].green = prgb[i].green;
+			defs[i].blue = prgb[i].blue;
+			defs[i].flags =  DoRed|DoGreen|DoBlue;
 		}
+		(*pmap->pScreen->StoreColors)(pmap, entries, defs);
+
+		DEALLOCATE_LOCAL(ppix);
+		DEALLOCATE_LOCAL(prgb);
+		DEALLOCATE_LOCAL(defs);
+	}
 }
 
-static void
-xggiUninstallColormap(ColormapPtr pmap)
+static void xggiUninstallColormap(ColormapPtr pmap)
 {
 	ColormapPtr curpmap = InstalledMaps[pmap->pScreen->myNum];
 
@@ -309,8 +299,7 @@ xggiUninstallColormap(ColormapPtr pmap)
 	}
 }
 
-static void
-xggiStoreColors(ColormapPtr pmap, int ndef, xColorItem  *pdefs)
+static void xggiStoreColors(ColormapPtr pmap, int ndef, xColorItem  *pdefs)
 {
 	int i;
 	ggi_color cmap[MAX_COLORS];
@@ -345,8 +334,7 @@ xggiStoreColors(ColormapPtr pmap, int ndef, xColorItem  *pdefs)
 	ggiSetPalette(xggiScreens[scr].vis, 0, MAX_COLORS, cmap);
 }
 
-static Bool
-xggiSaveScreen(ScreenPtr pScreen, int on)
+static Bool xggiSaveScreen(ScreenPtr pScreen, int on)
 {
 #if 0
 	switch (what) {
@@ -368,9 +356,8 @@ xggiSaveScreen(ScreenPtr pScreen, int on)
 }
 
 
-static void
-do_blit(ScreenPtr pScreen, int bits_per_pixel,
-	DrawablePtr src, DrawablePtr dest)
+static void do_blit(ScreenPtr pScreen, int bits_per_pixel,
+			DrawablePtr src, DrawablePtr dest)
 {
 	DDXPointRec pixPt;
 	BoxRec    pixBox;
@@ -381,7 +368,7 @@ do_blit(ScreenPtr pScreen, int bits_per_pixel,
 	pixBox.y1 = 0;
 	pixBox.y2 = pScreen->height;
 	pixPt.x = pixPt.y = 0;
-	pScreen->RegionInit(&pixReg, &pixBox, 1);
+	/*pScreen->RegionInit(&pixReg, &pixBox, 1);*/
 
 	if (bits_per_pixel == 1) {
 		mfbDoBitblt(src, dest, GXcopy, &pixReg, &pixPt);
@@ -397,9 +384,9 @@ do_blit(ScreenPtr pScreen, int bits_per_pixel,
 }
 
 
-static void
-dounmap(int idx)
+static void dounmap(int idx)
 {
+#if 0
 	ScreenPtr pScreen = xggiScreens[idx].screen;
 	int bits_per_pixel = xggiScreens[idx].bitsPerPixel;
 	PixmapPtr frontbuf;
@@ -412,11 +399,11 @@ dounmap(int idx)
 	}
 
 	if (bits_per_pixel == 16) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 24) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 32) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else {
 		frontbuf = (PixmapPtr)pScreen->devPrivate;
 	}
@@ -427,22 +414,23 @@ dounmap(int idx)
 
 	frontbuf->devPrivate.ptr = xggiScreens[idx].backbuffer->devPrivate.ptr;
 	xggiScreens[idx].ismapped = 0;
+#endif
 }
 
 	
-static void
-domap(int idx)
+static void domap(int idx)
 {
+#if 0
 	ScreenPtr pScreen = xggiScreens[idx].screen;
 	int bits_per_pixel = xggiScreens[idx].bitsPerPixel;
 	PixmapPtr frontbuf;
 
 	if (bits_per_pixel == 16) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 24) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 32) {
-		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr;
+		frontbuf = (PixmapPtr)pScreen->devPrivates[cfbScreenPrivateIndex].ptr;
 	} else {
 		frontbuf = (PixmapPtr)pScreen->devPrivate;
 	}
@@ -456,6 +444,7 @@ domap(int idx)
 	pScreen->DestroyPixmap(xggiScreens[idx].backbuffer);
 	xggiScreens[idx].backbuffer = NULL;
 	xggiScreens[idx].ismapped = 1;
+#endif
 }
 
 
@@ -811,6 +800,7 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 		for (j = 0;
 		     (dbuf = ggiDBGetBuffer(xggiScreens[i].vis, j)) != NULL;
 		     j++) {
+		        fprintf(stderr, "db %d\n", dbuf->type);
 			if ((dbuf->type & GGI_DB_SIMPLE_PLB)
 			    && ((8*dbuf->buffer.plb.stride) % size) == 0) {
 				xggiScreens[i].dbuf = dbuf;

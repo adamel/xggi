@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/glxStub/glxstub.c,v 1.4.2.3 1997/05/30 13:50:38 hohndel Exp $ */
+/* $XFree86: xc/programs/Xserver/glxStub/glxstub.c,v 1.4 1997/05/03 09:15:55 dawes Exp $ */
 
 /*
  * Copyright 1997  The XFree86 Project
@@ -36,23 +36,20 @@
 void
 GlxExtensionInit(INITARGS)
 {
-#if 0
-   /* we don't want this message as it confuses the users */
    ErrorF("GLX extension library not linked, use linkkit\n");
-#endif
 }
 
-Bool
+int
 GlxInitVisuals (
 #if NeedFunctionPrototypes
-    VisualPtr *       visualp,
-    DepthPtr *        depthp,
-    int *             nvisualp,
-    int *             ndepthp,
-    int *             rootDepthp,
-    VisualID *        defaultVisp,
-    unsigned long     sizes,
-    int               bitsPerRGB
+    VisualPtr * 	visualp,
+    DepthPtr * 	depthp,
+    int * 		nvisualp,
+    int * 		ndepthp,
+    int * 		rootDepthp,
+    VisualID * 	defaultVisp,
+    unsigned long 	sizes,
+    int 		bitsPerRGB
 #endif
 ) {}
 

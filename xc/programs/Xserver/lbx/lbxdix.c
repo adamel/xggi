@@ -1,7 +1,31 @@
-/* $XConsortium: lbxdix.c /main/28 1996/12/26 11:58:11 rws $ */
+/* $Xorg: lbxdix.c,v 1.4 2001/02/09 02:05:16 xorgcvs Exp $ */
+/*
+
+Copyright 1998  The Open Group
+
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of The Open Group shall not be
+used in advertising or otherwise to promote the sale, use or other dealings
+in this Software without prior written authorization from The Open Group.
+
+*/
 /*
  * Copyright 1993 Network Computing Devices, Inc.
- * Copyright 1996 X Consortium, Inc.
  *
  * Permission to use, copy, modify, distribute, and sell this software and
  * its documentation for any purpose is hereby granted without fee, provided
@@ -22,6 +46,7 @@
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  *
  */
+/* $XFree86: xc/programs/Xserver/lbx/lbxdix.c,v 1.8 2001/12/14 19:59:59 dawes Exp $ */
 
 /* various bits of DIX-level mangling */
 
@@ -48,18 +73,15 @@
 #include "lbxtags.h"
 #include "lbxdata.h"
 #include "Xfuncproto.h"
+#ifdef XAPPGROUP
+#include "Xagsrv.h"
+#endif
+#include "swaprep.h"
 
-extern void CopySwap32Write();
-extern int  (*ProcVector[256]) ();
-extern int  (*SwappedProcVector[256]) ();
-extern void (*ReplySwapVector[256]) ();
-
-extern void LbxWriteSConnSetupPrefix();
-
-int         lbx_font_private;
+int         lbx_font_private = -1;
 
 void
-LbxDixInit()
+LbxDixInit(void)
 {
     TagInit();
     lbx_font_private = AllocateFontPrivateIndex();
@@ -67,23 +89,20 @@ LbxDixInit()
 
 /* ARGSUSED */
 void
-LbxAllowMotion(client, num)
-    ClientPtr	client;
-    int		num;
+LbxAllowMotion(ClientPtr       	client,
+	       int		num)
 {
     LbxProxyPtr proxy = LbxProxy(client);
     proxy->motion_allowed_events += num;
 }
 
-extern WindowPtr *WindowTable;
 extern xConnSetupPrefix connSetupPrefix;
 extern char *ConnectionInfo;
 extern int  connBlockScreenStart;
 
 int
-LbxSendConnSetup(client, reason)
-    ClientPtr   client;
-    char       *reason;
+LbxSendConnSetup(ClientPtr   client,
+		 char       *reason)
 {
     int		dlength;
     int         i, ndex, lim, wndex;
@@ -166,13 +185,10 @@ LbxSendConnSetup(client, reason)
     return client->noClientException;
 }
 
-extern InputInfo inputInfo;
-
 static XID modifier_map_tag;
 
 int
-LbxGetModifierMapping(client)
-    ClientPtr   client;
+LbxGetModifierMapping(ClientPtr   client)
 {
     TagData     td;
     pointer     tagdata;
@@ -221,7 +237,7 @@ LbxGetModifierMapping(client)
 }
 
 void
-LbxFlushModifierMapTag()
+LbxFlushModifierMapTag(void)
 {
 
     if (modifier_map_tag)
@@ -231,8 +247,7 @@ LbxFlushModifierMapTag()
 static XID keyboard_map_tag;
 
 int
-LbxGetKeyboardMapping(client)
-    ClientPtr   client;
+LbxGetKeyboardMapping(ClientPtr   client)
 {
     TagData     td;
     pointer     tagdata;
@@ -294,7 +309,7 @@ LbxGetKeyboardMapping(client)
     WriteToClient(client, sizeof(xLbxGetKeyboardMappingReply), (char *)&rep);
 
     if (send_data) {
-	client->pSwapReplyFunc = CopySwap32Write;
+	client->pSwapReplyFunc = (ReplySwapPtr)CopySwap32Write;
 	WriteSwappedDataToClient(client,
 			curKeySyms->mapWidth * stuff->count * sizeof(KeySym),
 	    &curKeySyms->map[(stuff->firstKeyCode - curKeySyms->minKeyCode) *
@@ -304,7 +319,7 @@ LbxGetKeyboardMapping(client)
 }
 
 void
-LbxFlushKeyboardMapTag()
+LbxFlushKeyboardMapTag(void)
 {
     if (keyboard_map_tag)
 	TagDeleteTag(keyboard_map_tag);
@@ -312,8 +327,7 @@ LbxFlushKeyboardMapTag()
 
 /* counts number of bits needed to hold value */
 static int
-_bitsize(val)
-    int         val;
+_bitsize(int val)
 {
     int         bits = 1;  /* always need one for sign bit */
 
@@ -340,10 +354,9 @@ _bitsize(val)
 int  _lbx_fi_junklen = sizeof(BYTE) * 2 + sizeof(CARD16) + sizeof(CARD32);
 
 static int
-squish_font_info(qfr, rlen, sqrep)
-    xQueryFontReply *qfr;
-    int         rlen;
-    xLbxFontInfo **sqrep;
+squish_font_info(xQueryFontReply *qfr,
+		 int             rlen,
+		 xLbxFontInfo    **sqrep)
 {
     int         len,
                 hlen;
@@ -435,8 +448,7 @@ squish_font_info(qfr, rlen, sqrep)
 }
 
 int
-LbxQueryFont(client)
-    ClientPtr   client;
+LbxQueryFont(ClientPtr   client)
 {
     xQueryFontReply *reply;
     xLbxQueryFontReply lbxrep;
@@ -572,8 +584,7 @@ LbxQueryFont(client)
 }
 
 void
-LbxFreeFontTag(pfont)
-    FontPtr     pfont;
+LbxFreeFontTag(FontPtr     pfont)
 {
     FontTagInfoPtr ftip;
 
@@ -582,19 +593,18 @@ LbxFreeFontTag(pfont)
 	TagDeleteTag(ftip->tid);
 }
 
-LbxInvalidateTag(client, tag)
-    ClientPtr   client;
-    XID         tag;
+int
+LbxInvalidateTag(ClientPtr   client,
+		 XID         tag)
 {
     TagClearProxy(tag, LbxProxyID(client));
     return client->noClientException;
 }
 
 void
-LbxSendInvalidateTag(client, tag, tagtype)
-    ClientPtr   client;
-    XID         tag;
-    int         tagtype;
+LbxSendInvalidateTag(ClientPtr   client,
+		     XID         tag,
+		     int         tagtype)
 {
     xLbxInvalidateTagEvent ev;
     int         n;
@@ -617,10 +627,9 @@ LbxSendInvalidateTag(client, tag, tagtype)
 }
 
 static void
-LbxSendSendTagData(pid, tag, tagtype)
-    int         pid;
-    XID         tag;
-    int         tagtype;
+LbxSendSendTagData(int         pid,
+		   XID         tag,
+		   int         tagtype)
 {
     xLbxSendTagDataEvent ev;
     int         n;
@@ -629,7 +638,7 @@ LbxSendSendTagData(pid, tag, tagtype)
     LbxClientPtr lbxcp;
 
     proxy = LbxPidToProxy(pid);
-    lbxcp = proxy->lbxClients[0];
+    lbxcp = (proxy != NULL) ? proxy->lbxClients[0] : NULL;
     if (lbxcp && (client = lbxcp->client)) {
 	ev.type = LbxEventCode;
 	ev.lbxType = LbxSendTagDataEvent;
@@ -669,16 +678,15 @@ static SendTagQPtr queried_tags = NULL;
 #define	LbxSendTagAlreadySent	1
 
 static Bool
-LbxQueueSendTag(client, tag)
-    ClientPtr   client;
-    XID         tag;
+LbxQueueSendTag(ClientPtr   client,
+		XID         tag)
 {
     SendTagQPtr stqp, *prev, new;
     ClientPtr  *newlist;
 
 
     /* see if we're asking for one already in the pipeline */
-    for (prev = &queried_tags; stqp = *prev; prev = &stqp->next) {
+    for (prev = &queried_tags; (stqp = *prev); prev = &stqp->next) {
 	if (stqp->tag == tag) {
 	    /* add new client to list */
 	    newlist = (ClientPtr *) xrealloc(stqp->stalled_clients,
@@ -711,9 +719,8 @@ LbxQueueSendTag(client, tag)
     return LbxSendTagSendIt;
 }
 
-SendTagQPtr
-LbxFindQTag(tag)
-    XID tag;
+static SendTagQPtr
+LbxFindQTag(XID tag)
 {
     SendTagQPtr stqp;
 
@@ -725,20 +732,18 @@ LbxFindQTag(tag)
 }
 
 static void
-LbxFreeQTag(stqp)
-    SendTagQPtr stqp;
+LbxFreeQTag(SendTagQPtr stqp)
 {
     xfree(stqp->stalled_clients);
     xfree(stqp);
 }
 
 static void
-LbxRemoveQTag(tag)
-    XID	tag;
+LbxRemoveQTag(XID	tag)
 {
     SendTagQPtr stqp, *prev;
 
-    for (prev = &queried_tags; stqp = *prev; prev = &stqp->next) {
+    for (prev = &queried_tags; (stqp = *prev); prev = &stqp->next) {
 	if (stqp->tag == tag) {
 	    *prev = stqp->next;
 	    LbxFreeQTag(stqp);
@@ -748,8 +753,7 @@ LbxRemoveQTag(tag)
 }
 
 Bool
-LbxFlushQTag(tag)
-    XID tag;
+LbxFlushQTag(XID tag)
 {
     SendTagQPtr stqp;
     ClientPtr *cp;
@@ -764,7 +768,7 @@ LbxFlushQTag(tag)
 }
 
 void
-ProcessQTagZombies()
+ProcessQTagZombies(void)
 {
     SendTagQPtr stqp;
     ClientPtr *out, *in;
@@ -786,11 +790,10 @@ ProcessQTagZombies()
  */
 
 void
-LbxQueryTagData(client, owner_pid, tag, tagtype)
-    ClientPtr   client;
-    int         owner_pid;
-    XID         tag;
-    int         tagtype;
+LbxQueryTagData(ClientPtr   client,
+		int         owner_pid,
+		XID         tag,
+		int         tagtype)
 {
     /* save the info and the client being stalled */
     if (LbxQueueSendTag(client, tag) == LbxSendTagSendIt)
@@ -801,11 +804,10 @@ LbxQueryTagData(client, owner_pid, tag, tagtype)
  * server recieves this
  */
 int
-LbxTagData(client, tag, len, data)
-    ClientPtr   client;
-    XID         tag;
-    unsigned long len;
-    pointer     data;
+LbxTagData(ClientPtr     client,
+	   XID           tag,
+	   unsigned long len,
+	   pointer       data)
 {
     TagData     td;
     PropertyPtr pProp;
@@ -848,7 +850,7 @@ LbxTagData(client, tag, len, data)
 
 /* when server resets, need to reset global tags */
 void
-LbxResetTags()
+LbxResetTags(void)
 {
     SendTagQPtr stqp;
 
@@ -856,7 +858,7 @@ LbxResetTags()
     keyboard_map_tag = 0;
 
     /* clean out any pending tag requests */
-    while (stqp = queried_tags) {
+    while ((stqp = queried_tags)) {
 	queried_tags = stqp->next;
 	LbxFreeQTag(stqp);
     }

@@ -1,13 +1,13 @@
+/* $XFree86: xc/programs/Xserver/mi/miinitext.c,v 3.68 2003/01/15 02:34:14 torrey Exp $ */
 /***********************************************************
 
-Copyright (c) 1987  X Consortium
+Copyright 1987, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -15,13 +15,13 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 
 Copyright 1987 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -45,27 +45,72 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 ******************************************************************/
-/* $XConsortium: miinitext.c /main/41 1996/09/28 17:15:08 rws $ */
-/* $XFree86: xc/programs/Xserver/mi/miinitext.c,v 3.17.2.3 1997/05/22 14:00:46 dawes Exp $ */
+/* $Xorg: miinitext.c,v 1.4 2001/02/09 02:05:21 xorgcvs Exp $ */
 
 #include "misc.h"
 #include "extension.h"
+#include "micmap.h"
 
 #ifdef NOPEXEXT /* sleaze for Solaris cpp building XsunMono */
 #undef PEXEXT
 #endif
 
+#if defined(QNX4) /* sleaze for Watcom on QNX4 ... */
+#undef PEXEXT
+#undef XIE
+#undef GLXEXT
+#endif
+
+#ifdef PANORAMIX
+extern Bool noPanoramiXExtension;
+#endif
 extern Bool noTestExtensions;
 #ifdef XKB
 extern Bool noXkbExtension;
 #endif
 
-#if NeedFunctionPrototypes
+#ifndef XFree86LOADER
 #define INITARGS void
-#else
-#define INITARGS /*nothing*/
-#endif
 typedef void (*InitExtension)(INITARGS);
+#else /* XFree86Loader */
+#include "loaderProcs.h"
+#endif
+
+#ifdef MITSHM
+#define _XSHM_SERVER_
+#include "shmstr.h"
+#endif
+#ifdef XTEST
+#define _XTEST_SERVER_
+#include "XTest.h"
+#endif
+#ifdef XKB
+#include "XKB.h"
+#endif
+#ifdef LBX
+#define _XLBX_SERVER_
+#include "lbxstr.h"
+#endif
+#ifdef XPRINT
+#include "Print.h"
+#endif
+#ifdef XAPPGROUP
+#define _XAG_SERVER_
+#include "Xagstr.h"
+#endif
+#ifdef XCSECURITY
+#define _SECURITY_SERVER
+#include "securstr.h"
+#endif
+#ifdef PANORAMIX
+#include "panoramiXproto.h"
+#endif
+#ifdef XF86BIGFONT
+#include "xf86bigfstr.h"
+#endif
+#ifdef RES
+#include "XResproto.h"
+#endif
 
 /* FIXME: this whole block of externs should be from the appropriate headers */
 #ifdef BEZIER
@@ -77,17 +122,20 @@ extern void XTestExtension1Init(INITARGS);
 #ifdef SHAPE
 extern void ShapeExtensionInit(INITARGS);
 #endif
+#ifdef EVI
+extern void EVIExtensionInit(INITARGS);
+#endif
 #ifdef MITSHM
 extern void ShmExtensionInit(INITARGS);
 #endif
 #ifdef PEXEXT
-#ifndef PEX_MODULE
 extern void PexExtensionInit(INITARGS);
-#endif
-InitExtension PexExtensionInitPtr = NULL;
 #endif
 #ifdef MULTIBUFFER
 extern void MultibufferExtensionInit(INITARGS);
+#endif
+#ifdef PANORAMIX
+extern void PanoramiXExtensionInit(INITARGS);
 #endif
 #ifdef XINPUT
 extern void XInputExtensionInit(INITARGS);
@@ -112,12 +160,10 @@ extern void ScreenSaverExtensionInit (INITARGS);
 #endif
 #ifdef XV
 extern void XvExtensionInit(INITARGS);
+extern void XvMCExtensionInit(INITARGS);
 #endif
 #ifdef XIE
-#ifndef XIE_MODULE
 extern void XieInit(INITARGS);
-#endif
-InitExtension XieInitPtr = NULL;
 #endif
 #ifdef XSYNC
 extern void SyncExtensionInit(INITARGS);
@@ -132,10 +178,10 @@ extern void XCMiscExtensionInit(INITARGS);
 extern void RecordExtensionInit(INITARGS);
 #endif
 #ifdef LBX
-extern void     LbxExtensionInit(INITARGS);
+extern void LbxExtensionInit(INITARGS);
 #endif
 #ifdef DBE
-extern void     DbeExtensionInit(INITARGS);
+extern void DbeExtensionInit(INITARGS);
 #endif
 #ifdef XAPPGROUP
 extern void XagExtensionInit(INITARGS);
@@ -144,27 +190,55 @@ extern void XagExtensionInit(INITARGS);
 extern void SecurityExtensionInit(INITARGS);
 #endif
 #ifdef XPRINT
-extern void	XpExtensionInit(INITARGS);
+extern void XpExtensionInit(INITARGS);
+#endif
+#ifdef XF86BIGFONT
+extern void XFree86BigfontExtensionInit(INITARGS);
 #endif
 #ifdef XF86VIDMODE
-extern void	XFree86VidModeExtensionInit(INITARGS);
+extern void XFree86VidModeExtensionInit(INITARGS);
 #endif
 #ifdef XF86MISC
-extern void	XFree86MiscExtensionInit(INITARGS);
+extern void XFree86MiscExtensionInit(INITARGS);
 #endif
 #ifdef XFreeXDGA
 extern void XFree86DGAExtensionInit(INITARGS);
 #endif
+#ifdef GLXEXT
+#ifndef __DARWIN__
+extern void GlxExtensionInit(INITARGS);
+extern void GlxWrapInitVisuals(miInitVisualsProcPtr *);
+#else
+extern void DarwinGlxExtensionInit(INITARGS);
+extern void DarwinGlxWrapInitVisuals(miInitVisualsProcPtr *);
+#endif
+#endif
+#ifdef XF86DRI
+extern void XFree86DRIExtensionInit(INITARGS);
+#endif
+#ifdef TOGCUP
+extern void XcupExtensionInit(INITARGS);
+#endif
 #ifdef DPMSExtension
 extern void DPMSExtensionInit(INITARGS);
 #endif
-#ifdef GLXEXT
-#ifndef GLX_MODULE
-extern void GlxExtensionInit(INITARGS);
-#else
-InitExtension GlxExtensionInitPtr = NULL;
+#ifdef DPSEXT
+extern void DPSExtensionInit(INITARGS);
 #endif
+#ifdef FONTCACHE
+extern void FontCacheExtensionInit(INITARGS);
 #endif
+#ifdef RENDER
+extern void RenderExtensionInit(INITARGS);
+#endif
+#ifdef RANDR
+extern void RRExtensionInit(INITARGS);
+#endif
+#ifdef RES
+extern void ResExtensionInit(INITARGS);
+#endif
+
+#ifndef XFree86LOADER
 
 /*ARGSUSED*/
 void
@@ -172,6 +246,11 @@ InitExtensions(argc, argv)
     int		argc;
     char	*argv[];
 {
+#ifdef PANORAMIX
+# if !defined(PRINT_ONLY_SERVER) && !defined(NO_PANORAMIX)
+  if (!noPanoramiXExtension) PanoramiXExtensionInit();
+# endif
+#endif
 #ifdef BEZIER
     BezierExtensionInit();
 #endif
@@ -184,19 +263,16 @@ InitExtensions(argc, argv)
 #ifdef MITSHM
     ShmExtensionInit();
 #endif
-#ifdef PEXEXT
-#ifndef PEX_MODULE
-    PexExtensionInit();
-#else
-    if (PexExtensionInitPtr != NULL) {
-	(*PexExtensionInitPtr)();
-    }
+#ifdef EVI
+    EVIExtensionInit();
 #endif
+#ifdef PEXEXT
+    PexExtensionInit();
 #endif
 #ifdef MULTIBUFFER
     MultibufferExtensionInit();
 #endif
-#ifdef XINPUT
+#if defined(XINPUT) && !defined(NO_HW_ONLY_EXTS)
     XInputExtensionInit();
 #endif
 #ifdef XTEST
@@ -214,25 +290,20 @@ InitExtensions(argc, argv)
 #ifdef XTRAP
     if (!noTestExtensions) DEC_XTRAPInit();
 #endif
-#ifdef SCREENSAVER
+#if defined(SCREENSAVER) && !defined(PRINT_ONLY_SERVER)
     ScreenSaverExtensionInit ();
 #endif
 #ifdef XV
     XvExtensionInit();
+    XvMCExtensionInit();
 #endif
 #ifdef XIE
-#ifndef XIE_MODULE
     XieInit();
-#else
-    if (XieInitPtr != NULL) {
-	(*XieInitPtr)();
-    }
-#endif
 #endif
 #ifdef XSYNC
     SyncExtensionInit();
 #endif
-#ifdef XKB
+#if defined(XKB) && !defined(PRINT_ONLY_SERVER) && !defined(NO_HW_ONLY_EXTS)
     if (!noXkbExtension) XkbExtensionInit();
 #endif
 #ifdef XCMISC
@@ -256,25 +327,227 @@ InitExtensions(argc, argv)
 #ifdef XPRINT
     XpExtensionInit();
 #endif
-#if defined(XF86VIDMODE) && !defined(PRINT_ONLY_SERVER)
-    XFree86VidModeExtensionInit();
+#ifdef TOGCUP
+    XcupExtensionInit();
 #endif
-#if defined(XF86MISC) && !defined(PRINT_ONLY_SERVER)
-    XFree86MiscExtensionInit();
-#endif
-#if defined(XFreeXDGA) && !defined(PRINT_ONLY_SERVER)
-    XFree86DGAExtensionInit();
-#endif
-#if defined(DPMSExtension) && !defined(PRINT_ONLY_SERVER)
+#if defined(DPMSExtension) && !defined(NO_HW_ONLY_EXTS)
     DPMSExtensionInit();
 #endif
+#ifdef FONTCACHE
+    FontCacheExtensionInit();
+#endif
+#ifdef XF86BIGFONT
+    XFree86BigfontExtensionInit();
+#endif
+#if !defined(PRINT_ONLY_SERVER) && !defined(NO_HW_ONLY_EXTS)
+#if defined(XF86VIDMODE)
+    XFree86VidModeExtensionInit();
+#endif
+#if defined(XF86MISC)
+    XFree86MiscExtensionInit();
+#endif
+#if defined(XFreeXDGA)
+    XFree86DGAExtensionInit();
+#endif
+#ifdef XF86DRI
+    XFree86DRIExtensionInit();
+#endif
+#endif
 #ifdef GLXEXT
-#ifndef GLX_MODULE
+#ifndef XPRINT	/* we don't want Glx in the Xprint server */
+#ifndef __DARWIN__
     GlxExtensionInit();
 #else
-    if (GlxExtensionInitPtr != NULL) {
-        (*GlxExtensionInitPtr)();
-    }
+    DarwinGlxExtensionInit();
+#endif
+#endif
+#endif
+#ifdef DPSEXT
+#ifndef XPRINT
+    DPSExtensionInit();
+#endif
+#endif
+#ifdef RENDER
+    RenderExtensionInit();
+#endif
+#ifdef RANDR
+    RRExtensionInit();
+#endif
+#ifdef RES
+    ResExtensionInit();
+#endif
+}
+
+void
+InitVisualWrap()
+{
+    miResetInitVisuals();
+#ifdef GLXEXT
+#ifndef XPRINT
+#ifndef __DARWIN__
+    GlxWrapInitVisuals(&miInitVisualsProc);
+#else
+    DarwinGlxWrapInitVisuals(&miInitVisualsProc);
+#endif
 #endif
 #endif
 }
+
+#else /* XFree86LOADER */
+#if 0
+/* FIXME:The names here must come from the headers. those with ?? are 
+   not included in X11R6.3 sample implementation, so there's a problem... */
+/* XXX use the correct #ifdefs for symbols not present when an extension
+   is disabled */
+ExtensionModule extension[] =
+{
+    { NULL, "BEZIER", NULL, NULL },	/* ?? */
+    { NULL, "XTEST1", &noTestExtensions, NULL }, /* ?? */
+    { NULL, "SHAPE", NULL, NULL },
+    { NULL, "MIT-SHM", NULL, NULL },
+    { NULL, "X3D-PEX", NULL, NULL },
+    { NULL, "Multi-Buffering", NULL, NULL },
+    { NULL, "XInputExtension", NULL, NULL },
+    { NULL, "XTEST", &noTestExtensions, NULL },
+    { NULL, "BIG-REQUESTS", NULL, NULL },
+    { NULL, "MIT-SUNDRY-NONSTANDARD", NULL, NULL },
+    { NULL, "XIDLE", NULL, NULL },	/* ?? */
+    { NULL, "XTRAP", &noTestExtensions, NULL }, /* ?? */
+    { NULL, "MIT-SCREEN-SAVER", NULL, NULL },
+    { NULL, "XVideo", NULL, NULL },	/* ?? */
+    { NULL, "XIE", NULL, NULL },
+    { NULL, "SYNC", NULL, NULL },
+#ifdef XKB
+    { NULL, "XKEYBOARD", &noXkbExtension, NULL },
+#else
+    { NULL, "NOXKEYBOARD", NULL, NULL },
+#endif
+    { NULL, "XC-MISC", NULL, NULL },
+    { NULL, "RECORD", &noTestExtensions, NULL },
+    { NULL, "LBX", NULL, NULL },
+    { NULL, "DOUBLE-BUFFER", NULL, NULL },
+    { NULL, "XC-APPGROUP", NULL, NULL },
+    { NULL, "SECURITY", NULL, NULL },
+    { NULL, "XpExtension", NULL, NULL },
+    { NULL, "XFree86-VidModeExtension", NULL, NULL },
+    { NULL, "XFree86-Misc", NULL, NULL },
+    { NULL, "XFree86-DGA", NULL, NULL },
+    { NULL, "DPMS", NULL, NULL },
+    { NULL, "GLX", NULL, NULL },
+    { NULL, "TOG-CUP", NULL, NULL },
+    { NULL, "Extended-Visual-Information", NULL, NULL },
+#ifdef PANORAMIX
+    { NULL, "XINERAMA", &noPanoramiXExtension, NULL },
+#else
+    { NULL, "NOXINERAMA", NULL, NULL },
+#endif
+    { NULL, "XFree86-Bigfont", NULL, NULL },
+    { NULL, "XFree86-DRI", NULL, NULL },
+    { NULL, "Adobe-DPS-Extension", NULL, NULL },
+    { NULL, "FontCache", NULL, NULL },
+    { NULL, "RENDER", NULL, NULL },
+    { NULL, "RANDR", NULL, NULL },
+    { NULL, "X-Resource", NULL, NULL },
+    { NULL, NULL, NULL, NULL }
+};
+#endif
+
+/* List of built-in (statically linked) extensions */
+static ExtensionModule staticExtensions[] = {
+#ifdef BEZIER
+    { BezierExtensionInit, "BEZIER", NULL, NULL, NULL },
+#endif
+#ifdef XTESTEXT1
+    { XTestExtension1Init, "XTEST1", &noTestExtensions, NULL, NULL },
+#endif
+#ifdef MITSHM
+    { ShmExtensionInit, SHMNAME, NULL, NULL, NULL },
+#endif
+#ifdef XINPUT
+    { XInputExtensionInit, "XInputExtension", NULL, NULL, NULL },
+#endif
+#ifdef XTEST
+    { XTestExtensionInit, XTestExtensionName, &noTestExtensions, NULL, NULL },
+#endif
+#ifdef XIDLE
+    { XIdleExtensionInit, "XIDLE", NULL, NULL, NULL },
+#endif
+#ifdef XKB
+    { XkbExtensionInit, XkbName, &noXkbExtension, NULL, NULL },
+#endif
+#ifdef LBX
+    { LbxExtensionInit, LBXNAME, NULL, NULL, NULL },
+#endif
+#ifdef XAPPGROUP
+    { XagExtensionInit, XAGNAME, NULL, NULL, NULL },
+#endif
+#ifdef XCSECURITY
+    { SecurityExtensionInit, SECURITY_EXTENSION_NAME, NULL, NULL, NULL },
+#endif
+#ifdef XPRINT
+    { XpExtensionInit, XP_PRINTNAME, NULL, NULL, NULL },
+#endif
+#ifdef PANORAMIX
+    { PanoramiXExtensionInit, PANORAMIX_PROTOCOL_NAME, &noPanoramiXExtension, NULL, NULL },
+#endif
+#ifdef XF86BIGFONT
+    { XFree86BigfontExtensionInit, XF86BIGFONTNAME, NULL, NULL, NULL },
+#endif
+#ifdef RENDER
+    { RenderExtensionInit, "RENDER", NULL, NULL, NULL },
+#endif
+#ifdef RANDR
+    { RRExtensionInit, "RANDR", NULL, NULL, NULL },
+#endif
+    { NULL, NULL, NULL, NULL, NULL }
+};
+    
+/*ARGSUSED*/
+void
+InitExtensions(argc, argv)
+    int		argc;
+    char	*argv[];
+{
+    int i;
+    ExtensionModule *ext;
+    static Bool listInitialised = FALSE;
+
+    if (!listInitialised) {
+	/* Add built-in extensions to the list. */
+	for (i = 0; staticExtensions[i].name; i++)
+	    LoadExtension(&staticExtensions[i], TRUE);
+
+	/* Sort the extensions according the init dependencies. */
+	LoaderSortExtensions();
+	listInitialised = TRUE;
+    }
+
+    for (i = 0; ExtensionModuleList[i].name != NULL; i++) {
+	ext = &ExtensionModuleList[i];
+	if (ext->initFunc != NULL && 
+	    (ext->disablePtr == NULL || 
+	     (ext->disablePtr != NULL && !*ext->disablePtr))) {
+	    (ext->initFunc)();
+	}
+    }
+}
+
+static void (*__miHookInitVisualsFunction)(miInitVisualsProcPtr *);
+
+void
+InitVisualWrap()
+{
+    miResetInitVisuals();
+    if (__miHookInitVisualsFunction)
+	(*__miHookInitVisualsFunction)(&miInitVisualsProc);
+}
+
+void miHookInitVisuals(void (**old)(miInitVisualsProcPtr *),
+		       void (*new)(miInitVisualsProcPtr *))
+{
+    if (old)
+	*old = __miHookInitVisualsFunction;
+    __miHookInitVisualsFunction = new;
+}
+
+#endif /* XFree86LOADER */

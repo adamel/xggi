@@ -1,4 +1,4 @@
-XCOMM platform:  $XConsortium: ibm.cf /main/80 1996/12/26 08:52:31 kaleb $
+XCOMM platform:  $Xorg: ibm.cf,v 1.3 2000/08/17 19:41:47 cpqbld Exp $
 
 #ifndef OSName
 # define OSName		DefaultOSName
@@ -23,6 +23,7 @@ XCOMM operating system:  OSName (OSMajorVersion.OSMinorVersion.OSTeenyVersion)
 #if OSMajorVersion > 3 || (OSMajorVersion == 3 && OSMinorVersion >= 2)
 #define HasBSD44Sockets		YES
 #define HasPutenv		YES
+#define HasPlugin		YES
 /*
  * If you do not have threads support installed, put
  * #define HasPosixThreads	NO
@@ -101,8 +102,6 @@ baseobj.Osuf:	basedep.CCsuf						@@\
 #define CppCmd			/usr/ccs/lib/cpp
 #define ExpandManNames		YES
 #define ExtensionOSDefines	-DXTESTEXT1
-#define XibmServer		YES
-#define ibmIncludeSKYWAY	YES
 
 /* IBM cpp has slightly non-standard line directives, but supports -P */
 #define CppNoLineInfoOption	-P

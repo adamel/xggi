@@ -1,4 +1,4 @@
-/* $XConsortium: lbx_zlib_io.c /main/4 1996/11/13 14:45:25 lehors $ */
+/* $Xorg: lbx_zlib_io.c,v 1.3 2000/08/17 19:46:41 cpqbld Exp $ */
 
 /*
  * Copyright 1993 Network Computing Devices
@@ -22,7 +22,7 @@
  *
  * Author:  Dale Tonogai, Network Computing Devices
  */
-/* $XFree86: xc/lib/lbxutil/lbx_zlib/lbx_zlib_io.c,v 1.3.2.4 1998/10/04 13:36:40 hohndel Exp $ */
+/* $XFree86: xc/lib/lbxutil/lbx_zlib/lbx_zlib_io.c,v 1.12 2001/07/25 15:04:57 dawes Exp $ */
 
 #ifdef WIN32
 #define _WILLWINSOCK_
@@ -30,9 +30,6 @@
 #include <X11/Xos.h>
 #include <X11/Xfuncs.h>
 #include <errno.h>
-#ifdef X_NOT_STDC_ENV
-extern int errno;
-#endif
 #if !defined(WIN32) && !defined(Lynx)
 #include <sys/param.h>
 #endif
@@ -40,9 +37,7 @@ extern int errno;
 #include "lbx_zlib.h"
 #include "os.h"
 
-#ifndef NULL
-#define NULL		0
-#endif
+#include <stddef.h>
 
 
 /*
@@ -109,7 +104,7 @@ GetInputPtr(fd, inbuf, reqlen, ppkt)
     int		 fd;
     ZlibBufferPtr inbuf;
     int		 reqlen;
-    char	 **ppkt;
+    unsigned char **ppkt;
 {
     int		 readbytes;
     int		 gotbytes;
@@ -118,7 +113,7 @@ GetInputPtr(fd, inbuf, reqlen, ppkt)
 	inbuf->bufptr = inbuf->bufbase;
 
     if (reqlen <= inbuf->bufcnt) {
-	*ppkt = inbuf->bufptr;
+	*ppkt = (unsigned char *)inbuf->bufptr;
 	return 1;
     }
 
@@ -130,7 +125,7 @@ GetInputPtr(fd, inbuf, reqlen, ppkt)
     gotbytes = read(fd, inbuf->bufptr + inbuf->bufcnt, readbytes);
     if (gotbytes > 0) {
 	if (reqlen <= (inbuf->bufcnt += gotbytes)) {
-	    *ppkt = inbuf->bufptr;
+	    *ppkt = (unsigned char *)inbuf->bufptr;
 	    return 1;
 	}
     }
@@ -150,7 +145,7 @@ GetInputPtr(fd, inbuf, reqlen, ppkt)
 int
 StuffInput(inbuf, pkt, reqlen)
     ZlibBufferPtr inbuf;
-    char	 *pkt;
+    unsigned char *pkt;
     int		 reqlen;
 {
     int		 readbytes;

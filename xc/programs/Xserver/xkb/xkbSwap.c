@@ -1,5 +1,4 @@
-/* $XConsortium: xkbSwap.c /main/9 1996/02/02 14:39:39 kaleb $ */
-/* $XFree86: xc/programs/Xserver/xkb/xkbSwap.c,v 3.0 1996/08/25 14:14:04 dawes Exp $ */
+/* $Xorg: xkbSwap.c,v 1.3 2000/08/17 19:53:48 cpqbld Exp $ */
 /************************************************************
 Copyright (c) 1993 by Silicon Graphics Computer Systems, Inc.
 
@@ -25,6 +24,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION  WITH
 THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ********************************************************/
+/* $XFree86: xc/programs/Xserver/xkb/xkbSwap.c,v 3.2 2001/08/23 14:33:26 alanh Exp $ */
 
 #include "stdio.h"
 #include "X.h"
@@ -112,7 +112,7 @@ register int n;
     swaps(&stuff->selectAll,n);
     swaps(&stuff->affectMap,n);
     swaps(&stuff->map,n);
-    if (stuff->affectWhich&(~XkbMapNotifyMask)!=0)  {
+    if ((stuff->affectWhich&(~XkbMapNotifyMask))!=0)  {
 	union {
 	    BOOL	*b;
 	    CARD8	*c8;

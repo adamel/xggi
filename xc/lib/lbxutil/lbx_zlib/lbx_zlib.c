@@ -1,16 +1,14 @@
-/* $XConsortium: lbx_zlib.c /main/8 1996/12/08 14:33:17 rws $ */
+/* $Xorg: lbx_zlib.c,v 1.6 2001/02/09 02:04:05 xorgcvs Exp $ */
 
 /*
 
-Copyright (c) 1995  X Consortium
+Copyright 1995, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be
 included in all copies or substantial portions of the Software.
@@ -18,15 +16,15 @@ included in all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR
+IN NO EVENT SHALL THE OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR
 OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall
+Except as contained in this notice, the name of The Open Group shall
 not be used in advertising or otherwise to promote the sale, use or
 other dealings in this Software without prior written authorization
-from the X Consortium.
+from The Open Group.
 
 */
 
@@ -52,7 +50,7 @@ from the X Consortium.
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  * 
  */
-/* $XFree86: xc/lib/lbxutil/lbx_zlib/lbx_zlib.c,v 1.3.2.1 1998/10/04 13:36:40 hohndel Exp $ */
+/* $XFree86: xc/lib/lbxutil/lbx_zlib/lbx_zlib.c,v 1.10 2001/12/14 19:56:59 dawes Exp $ */
 
 #ifdef WIN32
 #define _WILLWINSOCK_
@@ -61,10 +59,6 @@ from the X Consortium.
 #include <X11/Xfuncs.h>
 #include <stdio.h>
 #include <errno.h>
-#ifdef X_NOT_STDC_ENV
-extern int errno;
-#endif
-#include "lbxzlib.h"
 #include <sys/types.h>
 #if !defined(WIN32) && !defined(Lynx)
 #include <sys/param.h>
@@ -72,8 +66,7 @@ extern int errno;
 #include "lbxbufstr.h"
 #include "lbx_zlib.h"
 #include "os.h"
-
-void ZlibFree();
+#include "lbxzlib.h"
 
 unsigned long stream_out_compressed;
 unsigned long stream_out_uncompressed;
@@ -98,9 +91,8 @@ struct ZlibInfo {
 };
 
 static int
-init_compress(priv, level)
-    struct compress_private *priv;	/* local pointer to private data */
-    int level;				/* compression level */
+init_compress(struct compress_private *priv,/* local pointer to private data */
+	      int level)	/* compression level */
 {
     priv->cp_outputcount = 0;
 
@@ -121,8 +113,7 @@ init_compress(priv, level)
 }
 
 static int
-init_decompress(priv)
-    struct compress_private *priv;	/* local pointer to private data */
+init_decompress(struct compress_private *priv)/* local pointer to private data */
 {
     priv->cp_outputcount = 0;
 
@@ -153,10 +144,8 @@ init_decompress(priv)
 
 
 static void
-do_compress (priv, flush)
-
-struct compress_private *priv;
-int flush;
+do_compress (struct compress_private *priv,
+	     int flush)
 
 {
     priv->stream.next_in = priv->cp_inputbuf;
@@ -173,9 +162,7 @@ int flush;
 
 
 static void
-do_decompress (priv)
-
-struct compress_private *priv;
+do_decompress (struct compress_private *priv)
 
 {
     priv->stream.next_in = priv->cp_inputbuf;
@@ -193,8 +180,7 @@ struct compress_private *priv;
 }
 
 static int
-GetNewPacket(comp)
-    struct ZlibInfo *comp;
+GetNewPacket(struct ZlibInfo *comp)
 {
     register struct compress_private *priv = &comp->decompress_state;
     int				     len;
@@ -224,8 +210,7 @@ GetNewPacket(comp)
 }
 
 static int
-NewPacketAvail(comp)
-    struct ZlibInfo *comp;
+NewPacketAvail(struct ZlibInfo *comp)
 {
     register struct compress_private *priv = &comp->decompress_state;
     char 			     *pkt;
@@ -237,7 +222,7 @@ NewPacketAvail(comp)
 	priv->cp_packet = NULL;
     }
 
-    if (pkt = BYTES_AVAIL(&comp->inbuf, ZLIB_PACKET_HDRLEN)) {
+    if ((pkt = BYTES_AVAIL(&comp->inbuf, ZLIB_PACKET_HDRLEN))) {
 	len = ZLIB_GET_DATALEN(pkt);
 	if (BYTES_AVAIL(&comp->inbuf, len + ZLIB_PACKET_HDRLEN))
 	    return TRUE;
@@ -247,10 +232,9 @@ NewPacketAvail(comp)
 }
 
 static int
-PlainWrite(comp, buffer, buflen)
-    struct ZlibInfo *comp;
-    unsigned char  *buffer;
-    int            buflen;
+PlainWrite(struct ZlibInfo *comp,
+	   unsigned char  *buffer,
+	   int            buflen)
 {
     int		   retval;
     int		   lenleft = buflen;
@@ -259,7 +243,7 @@ PlainWrite(comp, buffer, buflen)
 	register struct iovec *iov = comp->iovbuf;
 	while (lenleft) {
 	    int outlen, written;
-	    if (outlen = iov[1].iov_len) {
+	    if ((outlen = iov[1].iov_len)) {
 		iov[1].iov_base = (caddr_t) buffer;
 	    }
 	    else {
@@ -303,13 +287,10 @@ static struct ZlibInfo	*per_fd[MAX_FDS];
  * Initialize ZLIB compressor
  */
 void *
-ZlibInit(fd, level)
-    int fd;
-    int level;		/* compression level */
+ZlibInit(int fd,
+	 int level)		/* compression level */
 {
-    register struct compress_private *priv;
     struct ZlibInfo		     *comp;
-    int				     Hsize;
     int				     ret1, ret2;
 
     if ((comp = (struct ZlibInfo *)Xalloc(sizeof(struct ZlibInfo))) == NULL)
@@ -341,8 +322,7 @@ ZlibInit(fd, level)
 }
 
 void
-ZlibFree(comp)
-    struct ZlibInfo *comp;
+ZlibFree(struct ZlibInfo *comp)
 {
     if (!comp)
 	return;
@@ -359,7 +339,7 @@ ZlibFree(comp)
 }
 
 int
-ZlibFlush(fd)
+ZlibFlush(int fd)
 {
     struct ZlibInfo *comp = per_fd[fd];
     struct compress_private *priv = &comp->compress_state;
@@ -379,10 +359,9 @@ ZlibFlush(fd)
 }
 
 int
-ZlibStuffInput(fd,buffer,buflen)
-    int		    fd;
-    unsigned char   *buffer;
-    int		    buflen;
+ZlibStuffInput(int fd,
+	       unsigned char *buffer,
+	       int buflen)
 {
     struct ZlibInfo	    *comp = per_fd[fd];
 
@@ -392,24 +371,21 @@ ZlibStuffInput(fd,buffer,buflen)
 }
 
 void
-ZlibCompressOn(fd)
-    int fd;
+ZlibCompressOn(int fd)
 {
     per_fd[fd]->compress_off = FALSE;
 }
 
 void
-ZlibCompressOff(fd)
-    int fd;
+ZlibCompressOff(int fd)
 {
     per_fd[fd]->compress_off = TRUE;
 }
 
 int
-ZlibWriteV(fd, iov, iovcnt)
-    int		   fd;
-    struct iovec   *iov;
-    int		   iovcnt;
+ZlibWriteV(int		   fd,
+	   struct iovec   *iov,
+	   int		   iovcnt)
 {
     int	i;
     int	total = 0;
@@ -417,7 +393,8 @@ ZlibWriteV(fd, iov, iovcnt)
 
     for (i = 0; i < iovcnt; i++)
     {
-	this_time = ZlibWrite(fd, iov[i].iov_base, iov[i].iov_len);
+	this_time = ZlibWrite(fd, (unsigned char *)iov[i].iov_base,
+				iov[i].iov_len);
 	if (this_time > 0)
 	    total += this_time;
 	if (this_time != iov[i].iov_len)
@@ -431,10 +408,9 @@ ZlibWriteV(fd, iov, iovcnt)
 }
 
 int
-ZlibWrite(fd, buffer, buflen)
-    int		   fd;
-    unsigned char  *buffer;
-    int            buflen;
+ZlibWrite(int		   fd,
+	  unsigned char  *buffer,
+	  int            buflen)
 {
     struct ZlibInfo	    *comp = per_fd[fd];
     struct compress_private *priv = &comp->compress_state;
@@ -480,17 +456,16 @@ ZlibWrite(fd, buffer, buflen)
 }
 
 int
-ZlibRead(fd, buffer, buflen)
-    int		   fd;
-    unsigned char  *buffer;
-    int		   buflen;
+ZlibRead(int		fd,
+	 unsigned char  *buffer,
+	 int		buflen)
 {
     struct ZlibInfo	    *comp = per_fd[fd];
     struct compress_private *priv = &comp->decompress_state;
     unsigned char	    *p = buffer;
     int			    lenleft = buflen;
     int			    len;
-    int			    retval;
+    int			    retval = -1;
 
     /*
      * First check if there is any data Zlib decompressed already but
@@ -556,8 +531,7 @@ ZlibRead(fd, buffer, buflen)
 }
 
 int
-ZlibInputAvail(fd)
-    int	fd;
+ZlibInputAvail(int fd)
 {
     struct ZlibInfo	    *comp = per_fd[fd];
     struct compress_private *priv = &comp->decompress_state;

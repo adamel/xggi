@@ -1,15 +1,13 @@
-/* $XConsortium: Xlib.h /main/119 1996/09/28 16:35:29 rws $ */
-/* $XFree86: xc/lib/X11/Xlib.h,v 3.10.2.2 1998/11/04 08:01:35 hohndel Exp $ */
+/* $Xorg: Xlib.h,v 1.6 2001/02/09 02:03:38 xorgcvs Exp $ */
 /* 
 
-Copyright (c) 1985, 1986, 1987, 1991  X Consortium
+Copyright 1985, 1986, 1987, 1991, 1998  The Open Group
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
 
 The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
@@ -17,15 +15,16 @@ all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
-X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
 AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Except as contained in this notice, the name of the X Consortium shall not be
+Except as contained in this notice, the name of The Open Group shall not be
 used in advertising or otherwise to promote the sale, use or other dealings
-in this Software without prior written authorization from the X Consortium.
+in this Software without prior written authorization from The Open Group.
 
 */
+/* $XFree86: xc/lib/X11/Xlib.h,v 3.23 2002/05/31 18:45:42 dawes Exp $ */
 
 
 /*
@@ -72,7 +71,7 @@ in this Software without prior written authorization from the X Consortium.
 #ifndef X_WCHAR
 #include <stddef.h>
 #else
-#ifdef __EMX__
+#ifdef __UNIXOS2__
 #include <stdlib.h>
 #else
 /* replace this with #include or typedef appropriate for your system */
@@ -87,6 +86,10 @@ typedef unsigned long wchar_t;
 #define mbtowc(a,b,c)	_Xmbtowc(a,b,c)
 #endif
 #endif
+
+/* API mentioning "UTF8" or "utf8" is an XFree86 extension, introduced in
+   November 2000. Its presence is indicated through the following macro. */
+#define X_HAVE_UTF8_STRING 1
 
 typedef char *XPointer;
 
@@ -582,7 +585,7 @@ typedef struct {
 	Bool send_event;	/* true if this came from a SendEvent request */
 	Display *display;	/* Display the event was read from */
 	Window window;	        /* "event" window it is reported relative to */
-	Window root;	        /* root window that the event occured on */
+	Window root;	        /* root window that the event occurred on */
 	Window subwindow;	/* child window */
 	Time time;		/* milliseconds */
 	int x, y;		/* pointer x, y coordinates in event window */
@@ -600,7 +603,7 @@ typedef struct {
 	Bool send_event;	/* true if this came from a SendEvent request */
 	Display *display;	/* Display the event was read from */
 	Window window;	        /* "event" window it is reported relative to */
-	Window root;	        /* root window that the event occured on */
+	Window root;	        /* root window that the event occurred on */
 	Window subwindow;	/* child window */
 	Time time;		/* milliseconds */
 	int x, y;		/* pointer x, y coordinates in event window */
@@ -618,7 +621,7 @@ typedef struct {
 	Bool send_event;	/* true if this came from a SendEvent request */
 	Display *display;	/* Display the event was read from */
 	Window window;	        /* "event" window reported relative to */
-	Window root;	        /* root window that the event occured on */
+	Window root;	        /* root window that the event occurred on */
 	Window subwindow;	/* child window */
 	Time time;		/* milliseconds */
 	int x, y;		/* pointer x, y coordinates in event window */
@@ -635,7 +638,7 @@ typedef struct {
 	Bool send_event;	/* true if this came from a SendEvent request */
 	Display *display;	/* Display the event was read from */
 	Window window;	        /* "event" window reported relative to */
-	Window root;	        /* root window that the event occured on */
+	Window root;	        /* root window that the event occurred on */
 	Window subwindow;	/* child window */
 	Time time;		/* milliseconds */
 	int x, y;		/* pointer x, y coordinates in event window */
@@ -1312,7 +1315,7 @@ typedef	unsigned short	XIMStringConversionType;
 typedef	unsigned short	XIMStringConversionOperation;
 
 #define	XIMStringConversionSubstitution	(0x0001)
-#define	XIMStringConversionRetrival	(0x0002)
+#define	XIMStringConversionRetrieval	(0x0002)
 
 typedef enum {
     XIMForwardChar, XIMBackwardChar,
@@ -1633,8 +1636,8 @@ extern Cursor XCreateGlyphCursor(
     Font		/* mask_font */,
     unsigned int	/* source_char */,
     unsigned int	/* mask_char */,
-    XColor*		/* foreground_color */,
-    XColor*		/* background_color */
+    XColor _Xconst *	/* foreground_color */,
+    XColor _Xconst *	/* background_color */
 #endif
 );
 extern Cursor XCreateFontCursor(
@@ -2684,8 +2687,8 @@ extern int XDrawLine(
     Drawable		/* d */,
     GC			/* gc */,
     int			/* x1 */,
-    int			/* x2 */,
     int			/* y1 */,
+    int			/* x2 */,
     int			/* y2 */
 #endif
 );
@@ -4244,16 +4247,10 @@ extern int XWriteBitmapFile(
 #endif
 );
 
-extern Bool XSupportsLocale(
-#if NeedFunctionPrototypes
-    void
-#endif
-);
+extern Bool XSupportsLocale (void);
 
 extern char *XSetLocaleModifiers(
-#if NeedFunctionPrototypes
-    _Xconst char*	/* modifier_list */
-#endif
+    const char*		/* modifier_list */
 );
 
 extern XOM XOpenOM(
@@ -4407,6 +4404,14 @@ extern int XwcTextEscapement(
 #endif
 );
 
+extern int Xutf8TextEscapement(
+#if NeedFunctionPrototypes
+    XFontSet		/* font_set */,
+    _Xconst char*	/* text */,
+    int			/* bytes_text */
+#endif
+);
+
 extern int XmbTextExtents(
 #if NeedFunctionPrototypes
     XFontSet		/* font_set */,
@@ -4422,6 +4427,16 @@ extern int XwcTextExtents(
     XFontSet		/* font_set */,
     _Xconst wchar_t*	/* text */,
     int			/* num_wchars */,
+    XRectangle*		/* overall_ink_return */,
+    XRectangle*		/* overall_logical_return */
+#endif
+);
+
+extern int Xutf8TextExtents(
+#if NeedFunctionPrototypes
+    XFontSet		/* font_set */,
+    _Xconst char*	/* text */,
+    int			/* bytes_text */,
     XRectangle*		/* overall_ink_return */,
     XRectangle*		/* overall_logical_return */
 #endif
@@ -4455,6 +4470,20 @@ extern Status XwcTextPerCharExtents(
 #endif
 );
 
+extern Status Xutf8TextPerCharExtents(
+#if NeedFunctionPrototypes
+    XFontSet		/* font_set */,
+    _Xconst char*	/* text */,
+    int			/* bytes_text */,
+    XRectangle*		/* ink_extents_buffer */,
+    XRectangle*		/* logical_extents_buffer */,
+    int			/* buffer_size */,
+    int*		/* num_chars */,
+    XRectangle*		/* overall_ink_return */,
+    XRectangle*		/* overall_logical_return */
+#endif
+);
+
 extern void XmbDrawText(
 #if NeedFunctionPrototypes
     Display*		/* display */,
@@ -4475,6 +4504,18 @@ extern void XwcDrawText(
     int			/* x */,
     int			/* y */,
     XwcTextItem*	/* text_items */,
+    int			/* nitems */
+#endif
+);
+
+extern void Xutf8DrawText(
+#if NeedFunctionPrototypes
+    Display*		/* display */,
+    Drawable		/* d */,
+    GC			/* gc */,
+    int			/* x */,
+    int			/* y */,
+    XmbTextItem*	/* text_items */,
     int			/* nitems */
 #endif
 );
@@ -4505,6 +4546,19 @@ extern void XwcDrawString(
 #endif
 );
 
+extern void Xutf8DrawString(
+#if NeedFunctionPrototypes
+    Display*		/* display */,
+    Drawable		/* d */,
+    XFontSet		/* font_set */,
+    GC			/* gc */,
+    int			/* x */,
+    int			/* y */,
+    _Xconst char*	/* text */,
+    int			/* bytes_text */
+#endif
+);
+
 extern void XmbDrawImageString(
 #if NeedFunctionPrototypes
     Display*		/* display */,
@@ -4528,6 +4582,19 @@ extern void XwcDrawImageString(
     int			/* y */,
     _Xconst wchar_t*	/* text */,
     int			/* num_wchars */
+#endif
+);
+
+extern void Xutf8DrawImageString(
+#if NeedFunctionPrototypes
+    Display*		/* display */,
+    Drawable		/* d */,
+    XFontSet		/* font_set */,
+    GC			/* gc */,
+    int			/* x */,
+    int			/* y */,
+    _Xconst char*	/* text */,
+    int			/* bytes_text */
 #endif
 );
 
@@ -4606,6 +4673,12 @@ extern char *XmbResetIC(
 #endif
 );
 
+extern char *Xutf8ResetIC(
+#if NeedFunctionPrototypes
+    XIC /* ic */
+#endif
+);
+
 extern char *XSetICValues(
 #if NeedVarargsPrototypes
     XIC /* ic */, ...
@@ -4648,6 +4721,17 @@ extern int XwcLookupString(
     XKeyPressedEvent*	/* event */,
     wchar_t*		/* buffer_return */,
     int			/* wchars_buffer */,
+    KeySym*		/* keysym_return */,
+    Status*		/* status_return */
+#endif
+);
+
+extern int Xutf8LookupString(
+#if NeedFunctionPrototypes
+    XIC			/* ic */,
+    XKeyPressedEvent*	/* event */,
+    char*		/* buffer_return */,
+    int			/* bytes_buffer */,
     KeySym*		/* keysym_return */,
     Status*		/* status_return */
 #endif
@@ -4722,6 +4806,35 @@ extern void XRemoveConnectionWatch(
     Display*			/* dpy */,
     XConnectionWatchProc	/* callback */,
     XPointer			/* client_data */
+#endif
+);
+
+extern void XSetAuthorization(
+#if NeedFunctionPrototypes
+    char *			/* name */,
+    int				/* namelen */, 
+    char *			/* data */,
+    int				/* datalen */
+#endif
+);
+
+extern int _Xmbtowc(
+#if NeedFunctionPrototypes
+    wchar_t *			/* wstr */,
+#ifdef ISC
+    char const *		/* str */,
+    size_t			/* len */
+#else
+    char *			/* str */,
+    int				/* len */
+#endif
+#endif
+);
+
+extern int _Xwctomb(
+#if NeedFunctionPrototypes
+    char *			/* str */,
+    wchar_t			/* wc */
 #endif
 );
 

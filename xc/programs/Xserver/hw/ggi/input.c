@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
+/* $Id: input.c,v 1.6 2000/10/15 18:00:52 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -276,8 +276,9 @@ xggiDispatchEvents(void)
 					/* Disable pointer events */
 					ggiSetEventMask(MASTER_VIS, emCommand |
 							emExpose | emKeyboard);
+
 					/* We don't want any more events now */
-					goto end_of_eventloop;
+					return;
 				}
 			}
 			break;
@@ -296,7 +297,6 @@ xggiDispatchEvents(void)
 			break;
 		}
 	}
-  end_of_eventloop:
 }
 
 

@@ -6,8 +6,14 @@ SRCS = 	input.c keyboard.c graphics.c accel.c
 
 OBJS = 	input.o keyboard.o graphics.o accel.o
 
+#ifdef GGI_ROOT
+INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
+	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts \
+	-I/GGI_ROOT/include
+#else
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
 	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
+#endif
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 

@@ -1,164 +1,265 @@
-/*
- * Server identity
- */
-#define XVendorString	"The GGI Project"
+/* Get and set version information. */
 
+#include "version.def"
+#include "date.def"
 /*
- * The higly stripped down XGGI source tree doesn't contain this
+ * As of the development trunk after 4.0.2, XFree86 versions are
+ * M.m.P.s, and XFree86Version is:
  *
- */
-#define XprtServer			NO
-#define InstallXserverSetUID		NO
-#define BuildScreenSaverLibrary		NO
-#define BuildXF86MiscLibrary		NO
-#define BuildXF86DGALibrary		NO
-#define BuildXF86VidModeLibrary		NO
-#define BuildDPMSLibrary		NO
-#define BuildXF86VidModeExt		NO
-#define BuildXF86MiscExt		NO
-#define BuildXF86DGA			NO
-#define BuildDPMSExt			NO
-
-/*
- * LBX isn't multihead safe
+ *    M * 10000000 + m * 100000 + P * 1000 + s
+ *
+ * See xc/programs/Xserver/hw/xfree86/doc/Versions for further details.
+ *
+ * From 3.9.15 to 4.0.x, XFree86 release versions are X.Y.Z, and
+ * XFree86Version is:
+ *
+ *    X * 1000 + Y * 100 + Z
+ *
+ * For the 3.3.x branch, the versions are X.Y.Z.W, with XFree86Version
+ * calculated as:
+ *
+ *    X * 1000 + Y * 100 + Z * 10 + W
  *
  */
-#define BuildLBX			NO
+#ifndef XGGIVersion
+# ifdef XGGI_VERSION_CURRENT
+#  define XGGIVersion        XGGI_VERSION_CURRENT
+# else  /* Must be defined for bootstrapping purposes */
+#  define XGGIVersion        0
+# endif
+#endif
+
+#if !defined(XGGIVersionString) && \
+    defined(XGGI_VERSION_MAJOR) && defined(XGGI_VERSION_MINOR) && \
+    defined(XGGI_VERSION_PATCH) && defined(XGGI_VERSION_SNAP)
+# if XGGI_VERSION_SNAP == 0
+#define XGGIVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH | sed 's/ /./g'`
+#else
+#define XGGIVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH XGGI_VERSION_SNAP | sed s/ /./g'`
+# endif
+#endif
+   
+#if !defined(XGGIManVersionString) && \
+    defined(XGGI_VERSION_MAJOR) && defined(XGGI_VERSION_MINOR) && \
+    defined(XGGI_VERSION_PATCH) && defined(XGGI_VERSION_SNAP)
+# if XGGI_VERSION_SNAP == 0
+#define XGGIManVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+#else  
+#define XGGIManVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH XGGI_VERSION_SNAP | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# endif
+#endif
+    
+#if !defined(XGGIDateString) && defined(XGGI_DATE)
+# define XGGIDateString XGGI_DATE
+#endif
+
+#ifndef BuildDateCmd
+# define BuildDateCmd   date +%Y%m%d
+#endif
+
+#if !defined(BuildDate)
+# define BuildDate      `BuildDateCmd`
+#endif
+
+#ifndef XVendorString
+# define XVendorString  "The GGI Project"
+#endif
+
+#ifndef XVendorRelease
+# define XVendorRelease XGGIVersion
+#endif
+
+#ifndef XVendorManVersionString
+#define XVendorManVersionString XGGIManVersionString
+#endif
+
+#ifndef XVendorManNameString
+#define XVendorManNameString XGGI
+#endif
+
+
+#ifndef MakeDllModules
+#define MakeDllModules		NO
+#endif
+#ifndef DoLoadableServer
+#define DoLoadableServer	NO
+#endif
+
+#ifndef DebuggableLibraries
+#define DebuggableLibraries	YES
+#endif
+#ifndef DoDebugLib
+#define DoDebugLib		YES
+#endif
+#ifndef DoProfileLib
+#define DoProfileLib		NO
+#endif
+
+
+#define BuildServer		YES
 
 /*
- * PEX and XIE are large and seldom used.
- * Comment these three defines out if you need them.
- *
+ * You'll probably want BuildDebug to be YES if you are debugging :)
  */
-#define BuildPexExt			NO
-#define BuildXIE			NO
-#define BuildXIElib			NO
+#define BuildDebug		YES
+#define XGGIDevel		YES
 
 /*
- * If you have build-specific modifications in your host.def file, but
- * want an empty host.def file installed when doing 'make install',
- * uncomment the following
- *
+ * This enables some settings for developers.
  */
-#define InstallEmptyHostDef
+
+#ifndef XGGIDevel
+# if !defined(PatheticCpp) || !PatheticCpp
+#  if (XGGIVersion % 1000)
+#   define XGGIDevel         YES   
+#  else
+#   define XGGIDevel         NO
+#  endif
+# else
+#  define XGGIDevel          NO      /* Assume the worst */
+# endif
+#endif
+
 
 /*
- * Which servers do you wish to build, you can save a lot of disk space
- * by only compiling the server you will be using.  It will also save you
- * considerable compile time. The default is to build all servers supported
- * on your platform.
- *
- * The following servers are supported in Intel x86 platforms
- *
+ * Some commonly refered to directories are defined here.
  */
-#define XF86SVGAServer          NO
-#define XF86VGA16Server         NO
-#define XF86VGA16DualServer	NO
-#define XF86MonoServer          NO
-#define XF86MonoDualServer	NO
-#define XF86S3Server            NO
-#define XF86S3VServer           NO
-#define XF86I8514Server         NO
-#define XF86Mach8Server         NO
-#define XF86Mach32Server        NO
-#define XF86Mach64Server        NO
-#define XF86P9000Server		NO
-#define XF86AGXServer		NO
-#define XF86W32Server		NO
-#define XF86I128Server		NO
-#define XF86GLINTServer		NO
-#define XF86FBDevServer		NO
+
+       XGGISRC = $(SERVERSRC)/hw/ggi
+
 
 /*
- * Which servers do you wish to build, you can save a lot of disk space
- * by only compiling the server you will be using.  It will also save you
- * considerable compile time.
- *
- * The following servers are supported on Digital Alpha platforms:
- *
+ * Xinerama is multiple monitor support and will require special code,
  */
-#define XF86SVGAServer          NO
-#define XF86MonoServer          NO
-#define XF86S3Server            NO
-#define XF86S3VServer           NO
-#define XF86P9000Server		NO
-#define XF86TGAServer		NO
-#define XF86GLINTServer		NO
-#define XF86Mach64Server	NO
-#define XF86I128Server		NO
+#define BuildXinerama		NO
 
 /*
- * Which servers do you wish to build, you can save a lot of disk space
- * by only compiling the server you will be using.  It will also save you
- * considerable compile time.
- *
- * The following server is supported on Mips/Arc platforms:
- *
+ * PEX and XIE were deprecated on 2001-05-29, as Keith Packard says,
+ * "they are so broken as to be unusable in real applications," furthermore,
+ * "neither PEX nor XIE have seen any development for almost a decade".
+ * 
+ * XIE is the X Image Extension Protocol, not to be confused with
+ * XInputExt, which is the X Input Extension.
  */
-#define XF86S3Server            NO
+#define BuildPexExt		NO
+#define BuildXIE		NO
+
+#define BuildXTrap		YES
 
 /*
- * The following server is supported on Motorola 68k platforms:
- *
+ * Rush is a non standard extension for cooperation between the glide
+ * library and the X server.  GGI will never need Rush.
  */
-#define XF68FBDevServer		NO
+#define BuildXF86RushExt	NO
+
+#define UseRgbTxt               YES
 
 /*
- * To disable building the Xnest server, uncomment this.
- *
+ * DPMS is the Display Power Management System.  GGI doesn't
+ * own the display hardware, so it doesn't make sense
+ * for Cygwin/XFree86 to try to provide power management.
  */
-#define XnestServer		NO
+#define BuildDPMS		NO
+#define BuildDPMSExt		NO
+#define DPMSDefines		/**/
+
+#define BuildGlxExt             NO
+#define BuildXInputExt		NO
+#define BuildXF86VidModeExt     NO
+#define BuildXF86DGA		NO	/* No direct access to hardware */
+#define BuildXvExt		NO
+#define BuildXvMCLibrary	NO
+#define BuildXF86MiscExt	NO
+#define BuildRender		YES
+#define BuildRandR		YES
+#define BuildXF86DRI		NO	/* No direct access to hardware */
+#define BuildXF86DRM		NO	/* No direct access to hardware */
+#define BuildXKB		YES
+#define BuildXCMiscExt		YES
+#define BuildTestExt		YES
+#define BuildMITMiscExt		YES
+#define BuildSyncExt		YES
+#define BuildBigReqsExt		YES
+#define BuildEVI		YES
+#define BuildXF86BigfontExt	YES
+#define BuildRECORD		YES
+#define BuildDBE		YES
+#define BuildFontCache		YES
+#define BuildLBX		YES
+#define BuildCup		YES
+#define BuildXCSecurity		YES
+#define BuildAppgroup		YES
+#define BuildShapeExt		YES
+#define BuildScanpci		NO	/* No direct access to hardware */
+
+#define BuildScreenSaverExt	NO
 
 /*
- * To disable building Xvfb, uncomment this.
- *
+ * What is Plugin?
  */
-#define XVirtualFramebufferServer	NO
+#define BuildPlugin		NO
 
 /*
- * To disable building the font server, uncomment this.
- *
+ * DPS is the Adobe Display Postscript (r) library.
+ * It seems that we do not yet have a postscript client library
+ * to work in conjunction with DPS; the remedy to this may be
+ * as simple as flipping a build switch or instaling Ghostscript.
+ * In any case, some work needs to be done before DPS will work. 
  */
-#define BuildFontServer		NO
+#define BuildDPS		NO
 
 /*
- * Do you want to Build Fonts (Usually you only want to build and install
- * fonts once, if this is a first time install you will want to build the
- * fonts)
- *
+ * Don't build the XFree86 server
+ */
+#define XF86Server		NO
+
+/*
+ * Don't build the fonts
  */
 #define BuildFonts		NO
 
 /*
- * To not install the local font directory, uncomment the following
- *
+ * Try to avoid building anything related to graphics cards
  */
-#define MakeLocalFontDir	NO
+#define XFShadowFB		NO
+#define XF24_32Bpp		NO
+#define XF8_16Bpp		NO
+#define XF8_32Bpp		NO
+#define XF4Bpp			NO
+#define XF1Bpp			NO
+#define XF86VgaHw		NO
+#define XF86FBDevHw		NO
+#define XF86XAA			NO
+#define XF86Ramdac		NO
+#define XF86I2C			NO
+#define XF86DDC			NO
+#define XF86RAC			NO
+#define XF86Int10		NO
+
+#define XF86AFB			NO
+
+#define XF86CardDrivers		/**/
+
+/* Server build rules */
+#define XnestServer			NO
+#define BuildXprint			NO
+#define XprtServer			NO
+#define XVirtualFramebufferServer	NO
+#define XWinServer			NO
+
+/* Yes, this is what it's all about */
+#define XGGIServer		YES
 
 /*
- * To build only the servers with a cut-down source tree, uncomment
- * this.
+ * Define this to the default installation directory.
+ * (Must be an absolute path)
+ * Makes possible to build XGGI against libggi installed
+ * in non-default directory.
  *
+ * Comment it out, when libggi is installed in
+ * default directory.
  */
-#define BuildServersOnly	YES
+#define GGI_ROOT		/Users/christop/devel/ggiroot
 
-/*
- * To disable building XInput support, uncomment this
- *
- */
-#define BuildXInputExt		NO
-
-/*
- * if your system supports dynamic loading of modules using
- * dlopen set this to YES.
- *
- */
-#define BuildDynamicLoading	YES
-
-/*
- * By default the application defaults files are always installed.
- * Uncommenting the the following will prevent exising application
- * defaults files from being over-written.
- *
- */
-#define InstallAppDefFiles	NO
+#include <xggi_compiler.cf>
+#include <xggi.rules>
