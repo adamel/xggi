@@ -1,4 +1,4 @@
-/* $Id: accel_gc.c,v 1.5 2003/10/29 12:41:33 cegger Exp $
+/* $Id: copyarea.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -83,8 +83,12 @@ RegionPtr xggiCopyArea(
 	origDest.x = dstx;
 	origDest.y = dsty;
 
+	scr = xggiGetScreenIdx(pGC->pScreen);
 
-	if (pGC->alu != GXcopy) {
+	if (((!DRAWABLE_HAS_MASTER_VISUAL_BPP(pSrcDrawable, scr))
+	  || (!DRAWABLE_HAS_MASTER_VISUAL_BPP(pDstDrawable, scr)))
+	  && (pGC->alu != GXcopy))
+	{
 		prgnExposed = GCBACKUP_OPS(scr, pGC)->CopyArea(
 					pSrcDrawable, pDstDrawable,
 					pGC, srcx, srcy, width, height,
@@ -97,7 +101,6 @@ RegionPtr xggiCopyArea(
 		(*pSrcDrawable->pScreen->SourceValidate)
 			(pSrcDrawable, srcx, srcy, width, height);
 	}
-	scr = xggiGetScreenIdx(pGC->pScreen);
 
 	srcx += pSrcDrawable->x;
 	srcy += pSrcDrawable->y;
