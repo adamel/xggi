@@ -88,6 +88,13 @@ extern struct xggiScreenInfo *xggiScreens;
 #define SCREEN_VIS(scr, visnr)		(SCREEN(scr).visuals[visnr])
 #define SCREEN_ROOTDEPTH(scr)		(SCREEN(scr).rootdepth)
 
+#define SCREEN_GC(scr)			SCREEN(scr).GC
+#define SCREEN_GC_FUNCS(scr)		SCREEN_GC(scr)->funcs
+#define SCREEN_GC_OPS(scr)		SCREEN_GC(scr)->ops
+#define SCREEN_GC_FUNC			SCREEN_GC_FUNCS
+#define SCREEN_GC_OP			SCREEN_GC_OPS
+
+
 
 #define VISUAL(scr, visnr)		(SCREEN_VIS(scr, visnr))
 #define VISUAL_ID(scr, visnr)		(SCREEN_VIS(scr, visnr).visualid)
@@ -120,6 +127,7 @@ extern struct xggiScreenInfo *xggiScreens;
 #define MASTER_VISUAL_ISMAPPED(scr)	VISUAL_ISMAPPED(scr, MASTER_VISUAL_NR)
 
 
+
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
 
 #ifndef MIN
@@ -132,6 +140,9 @@ extern struct xggiScreenInfo *xggiScreens;
 
 /* accel */
 Bool xggiAccelInit(ScreenPtr pScreen, int scr);
+
+
+/* accel_gc */
 Bool xggiAccelSetupGC(int scr, GCPtr pGC);
 
 
