@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
+/* $Id: accel.c,v 1.3 2003/09/04 21:35:16 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -36,7 +36,6 @@
 #include "cfb32.h"
 
 #include "scrnintstr.h"
-#include "mibstore.h"
 #include "gcstruct.h"
 
 #include "xggi.h"
@@ -137,7 +136,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 	unsigned int *ordering;
 	GC    dummyGC;
     
-	dummyGC.subWindowMode = ~IncludeInferiors;
+	dummyGC.subWindowMode = ~(unsigned)IncludeInferiors;
     
 	REGION_INIT(pWin->drawable.pScreen, &rgnDst, NullBox, 0);
 
@@ -160,16 +159,16 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				 &dummyGC, nbox, pboxOrig,
 				 ptOldOrg.x, ptOldOrg.y,
 				 pWin->drawable.x, pWin->drawable.y, ordering);
-		ggiResourceRelease(xggiScreens[scr].dbuf->resource);
+		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 		for (i = 0; i < nbox; i++) {
 			pbox = &pboxOrig[ordering[i]];
-			ggiCopyBox(xggiScreens[scr].vis,
+			ggiCopyBox(MASTER_VISUAL(scr).vis,
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
-			ggiFlush(xggiScreens[scr].vis);
+			ggiFlush(MASTER_VISUAL(scr).vis);
 		}
-		if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
+		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
 		    != 0)
 		{
@@ -264,7 +263,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 		break;
 	case 24:
 	case 32:
-		if (xggiScreens[scr].bitsPerPixel == 24) {
+		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
 			pScreen->GetImage = cfb24GetImage;
 			pScreen->GetSpans = cfb24GetSpans;
 			pScreen->PaintWindowBackground = cfb24PaintWindow;

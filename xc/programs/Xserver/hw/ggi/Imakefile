@@ -2,17 +2,15 @@ XCOMM Makefile for XGGI files
 
 #include <Server.tmpl>
 
-SRCS = 	accel.c graphics.c input.c keyboard.c screen.c
+SRCS = 	accel.c graphics.c input.c keyboard.c misc.c screen.c visual.c
 
-OBJS = 	accel.o graphics.o input.o keyboard.o screen.o
+OBJS = 	accel.o graphics.o input.o keyboard.o misc.o screen.o visual.o
 
-#if GGI_NON_DEFAULT_INSTALLDIR
-INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
-	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts \
-	-I/GGI_ROOT/include
-#else
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
 	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
 #endif
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)

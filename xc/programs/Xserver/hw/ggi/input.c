@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.1.1.1 2003/08/26 19:49:46 cegger Exp $
+/* $Id: input.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -82,7 +82,7 @@ xggiQueueMouseEvent(ggi_event *ev)
 	switch (ev->any.type) {
 	case evPtrAbsolute:
 		miPointerDeltaCursor(ev->pmove.x - oldx, ev->pmove.y - oldy,
-				     TVAL2TIME(ev->any.time));
+				     (unsigned)TVAL2TIME(ev->any.time));
 		oldx = ev->pmove.x;
 		oldy = ev->pmove.y;
 		return;
@@ -90,7 +90,7 @@ xggiQueueMouseEvent(ggi_event *ev)
 	case evPtrRelative:
 		MouseQueueMovement((DeviceIntPtr)pMouse,
 				   ev->pmove.x, ev->pmove.y,
-				   TVAL2TIME(ev->any.time));
+				   (unsigned)TVAL2TIME(ev->any.time));
 		oldx += ev->pmove.x;
 		oldy += ev->pmove.y;
 		return;
@@ -130,19 +130,19 @@ xggiQueueMouseEvent(ggi_event *ev)
 static int xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 {
 	BYTE *map;
-	int i;
+	uint32 i;
 	DevicePtr pDev = (DevicePtr)pDevice;
 
 	switch (onoff) {
 	case DEVICE_INIT:
-		if ((map = malloc(sizeof(BYTE)*(xggiScreens[0].ptrbuttons+1)))
+		if ((map = malloc(sizeof(BYTE)*(MASTER_SCREEN.ptrbuttons + 1)))
 		    == NULL) {
 			FatalError("xggiMouseProc: Cannot allocate temporary memory!\n");
 		}
-		for (i = 0; i <= xggiScreens[0].ptrbuttons; i++) {
+		for (i = 0; i <= MASTER_SCREEN.ptrbuttons; i++) {
 			map[i] = i;
 		}
-		InitPointerDeviceStruct(pDev, map, xggiScreens[0].ptrbuttons,
+		InitPointerDeviceStruct(pDev, map, (int)MASTER_SCREEN.ptrbuttons,
 					miPointerGetMotionEvents,
 					(PtrCtrlProcPtr)NoopDDA,
 					miPointerGetMotionBufferSize());
@@ -173,7 +173,7 @@ void ProcessInputEvents(void)
 
 static void hotkeys_reset(void)
 {
-	int i, j;
+	unsigned int i, j;
 
 	for (i = 0; i < NUMHANDLERS; i++) {
 		hotkeys[i].mask = 0;
@@ -194,8 +194,9 @@ static void handle_serverkill(void)
 
 static void handle_hotkeys(ggi_event *ev)
 {
+	unsigned int i, j;
+
 	if (ev->any.type == evKeyPress) {
-		int i, j;
 		for (i = 0; i < NUMHANDLERS; i++) {
 			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
 				if (ev->key.sym == hotkeys[i].keys[j]) {
@@ -207,7 +208,6 @@ static void handle_hotkeys(ggi_event *ev)
 			}
 		}
 	} else {
-		int i, j;
 		for (i = 0; i < NUMHANDLERS; i++) {
 			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
 				if (ev->key.sym == hotkeys[i].keys[j]) {
@@ -225,13 +225,13 @@ static void xggiDispatchEvents(void)
 	int n;
 	int screen = 0;
 
-	if (! ggiEventPoll(MASTER_VIS, emAll, &tv)) return;
+	if (! ggiEventPoll(MASTER_VISUAL_VIS(MASTER_SCREEN_NR), emAll, &tv)) return;
 
-	n = ggiEventsQueued(MASTER_VIS, emAll);
+	n = ggiEventsQueued(MASTER_VISUAL_VIS(MASTER_SCREEN_NR), emAll);
 	while (n--) {
 		ggi_event ev;
 
-		ggiEventRead(MASTER_VIS, &ev, emAll);
+		ggiEventRead(MASTER_VISUAL_VIS(MASTER_SCREEN_NR), &ev, emAll);
 		
 		switch (ev.any.type) {
 		case evPtrRelative:
@@ -249,27 +249,26 @@ static void xggiDispatchEvents(void)
 			break;
 
 		case evCommand:
-			if (!xggiScreens[screen].ismapped) break;
+			if (!MASTER_VISUAL_ISMAPPED(screen)) break;
 
 			if (ev.cmd.code == GGICMD_REQUEST_SWITCH) {
-				ggi_cmddata_switchrequest *data = (void*)
-					ev.cmd.data;
+				ggi_cmddata_switchrequest *data = (void*)ev.cmd.data;
 				if (data->request == GGI_REQSW_UNMAP) {
-					ggi_event ev;
+					ggi_event ev2;
 
-					ev.cmd.size = sizeof(gii_cmd_nodata_event);
-					ev.cmd.type = evCommand;
-					ev.cmd.code =GGICMD_ACKNOWLEDGE_SWITCH;
+					ev2.cmd.size = sizeof(gii_cmd_nodata_event);
+					ev2.cmd.type = evCommand;
+					ev2.cmd.code = GGICMD_ACKNOWLEDGE_SWITCH;
 
 					/* Map X display away */
 					xggiUnmapDisplay();
 					/* Reset hotkey state */
 					hotkeys_reset();
 					/* Acknowledge unmap */
-					ggiEventSend(MASTER_VIS, &ev);
+					ggiEventSend(MASTER_VISUAL_VIS(MASTER_SCREEN_NR), &ev2);
 					/* Disable pointer events */
-					ggiSetEventMask(MASTER_VIS, emCommand |
-							emExpose | emKeyboard);
+					ggiSetEventMask(MASTER_VISUAL_VIS(MASTER_SCREEN_NR),
+							emCommand | emExpose | emKeyboard);
 
 					/* We don't want any more events now */
 					return;
@@ -281,8 +280,8 @@ static void xggiDispatchEvents(void)
 			if (!xggiScreens[screen].ismapped) {
 				xggiMapDisplay();
 				/* Enable pointer events */
-				ggiSetEventMask(MASTER_VIS, emCommand |
-						emExpose |
+				ggiSetEventMask(MASTER_VISUAL_VIS(MASTER_SCREEN_NR),
+						emCommand | emExpose |
 						emKeyboard | emPointer);
 			}
 			break;
@@ -295,15 +294,14 @@ static void xggiDispatchEvents(void)
 
 
 static CARD32
-xggiSnarf(OsTimerPtr timer, CARD32 time, pointer data)
+xggiSnarf(OsTimerPtr timer, CARD32 _time, pointer data)
 {
 	xggiDispatchEvents();
 
 	return 20 /* Millis */;
 }
 
-static void
-xggiInputTimer(void)
+static void xggiInputTimer(void)
 {
 	static OsTimerPtr timer;
 	timer = TimerSet(NULL, 0, 20 /* Millis */, xggiSnarf, NULL);
@@ -318,7 +316,8 @@ void InitInput(int argc, char *argv[])
 
 	DeviceIntPtr p, k;
 
-	ggiSetEventMask(MASTER_VIS, emCommand | emExpose
+	ggiSetEventMask(MASTER_VISUAL_VIS(MASTER_SCREEN_NR),
+			emCommand | emExpose
 			| emKeyboard | emPointer);
 
 	p = AddInputDevice(xggiMouseProc, TRUE);
@@ -334,7 +333,7 @@ void InitInput(int argc, char *argv[])
 	ev.cmd.size = sizeof(gii_cmd_nodata_event);
 	ev.cmd.type = evCommand;
 	ev.cmd.code = GGICMD_NOHALT_ON_UNMAP;
-	ggiEventSend(MASTER_VIS, &ev);
+	ggiEventSend(MASTER_VISUAL_VIS(MASTER_SCREEN_NR), &ev);
 
 	/* Init hotkey stuff */
 	hotkeys_reset();

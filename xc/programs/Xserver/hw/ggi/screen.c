@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
+/* $Id: screen.c,v 1.1 2003/09/04 21:35:16 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -40,6 +40,7 @@
 #include "gcstruct.h"
 
 #include "xggi.h"
+#include "xggi_misc.h"
 
 
 static unsigned long mask2offset(unsigned long mask)
@@ -51,6 +52,51 @@ static unsigned long mask2offset(unsigned long mask)
 	}
 	
 	return i;
+}
+
+
+static void reset_xggiscreen(int i)
+{
+	SCREEN(i).ptrbuttons = DEFAULT_PTRBUTTONS;
+	SCREEN(i).numvisuals = 0;
+	SCREEN(i).visuals = NULL;
+
+	SCREEN_SCR(i) = NULL;
+	SCREEN_BACKBUFFER(i) = NULL;
+	SCREEN_ISMAPPED(i) = 1;
+
+	return;
+}
+
+
+int xggiScreenAlloc(int numvisuals)
+{
+	int i;
+
+	xggiScreens = safe_alloc(sizeof(struct xggiScreenInfo)
+				* xggiInfo.numscreens);
+
+	for (i = 0; i < xggiInfo.numscreens; i++) {
+		reset_xggiscreen(i);
+		xggiVisualAlloc(&SCREEN(i), numvisuals);
+	}
+
+	return 0;
+}
+
+
+int xggiScreenFree(void)
+{
+	int i;
+
+	for (i = 0; i < xggiInfo.numscreens; i++) {
+		xggiVisualFree(&(SCREEN(i)));
+	}
+
+	xfree(xggiScreens);
+	xggiScreens = NULL;
+
+	return 0;
 }
 
 
@@ -82,11 +128,12 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	scr = xggiGetScreenIdx(pScreen);
 
 #ifdef XGGI_DEBUG
-	ErrorF("scr: %d, depth: %d, bpp:%d\n", scr, xggiScreens[scr].depth,
-	       xggiScreens[scr].bitsPerPixel);
+	ErrorF("scr: %d, depth: %d, bpp:%d\n", scr,
+		MASTER_VISUAL_DEPTH(scr),
+		MASTER_VISUAL_BPP(scr));
 #endif
 
-	switch (xggiScreens[scr].depth) {
+	switch (MASTER_VISUAL_DEPTH(scr)) {
 	case 8:
 		bitsPerRGB = 8;
 		break;
@@ -101,8 +148,8 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		break;
 	}
 
-	if (xggiScreens[scr].bitsPerPixel > 8) {
-		if (!cfbSetVisualTypes(xggiScreens[scr].depth,
+	if (MASTER_VISUAL_BPP(scr) > 8) {
+		if (!cfbSetVisualTypes(MASTER_VISUAL_DEPTH(scr),
 				       1 << TrueColor, bitsPerRGB))
 		{
 			ErrorF("cfbSetVisualTypes failed\n");
@@ -111,7 +158,7 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	}
 	if (!cfbInitVisuals(&visuals, &depths, &nvisuals, 
 			    &ndepths, &rootdepth, &defaultVisual,
-			    1 << (xggiScreens[scr].bitsPerPixel - 1),
+			    1U << (MASTER_VISUAL_BPP(scr) - 1),
 			    bitsPerRGB))
 	{
 		ErrorF("cfbInitVisuals failed\n");
@@ -127,13 +174,10 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		for (i = 0, visual = visuals; i < nvisuals; i++, visual++) {
 			if (visual->class == DirectColor
 			    || visual->class == TrueColor) {
-#define PIXFMT(scr)	((scr).dbuf->buffer.plb.pixelformat)
-				visual->redMask
-					= PIXFMT(xggiScreens[scr])->red_mask;
-				visual->greenMask
-					= PIXFMT(xggiScreens[scr])->green_mask;
-				visual->blueMask
-					= PIXFMT(xggiScreens[scr])->blue_mask;
+#define PIXFMT(scr)	(MASTER_VISUAL(scr).dbuf->buffer.plb.pixelformat)
+				visual->redMask = PIXFMT(scr)->red_mask;
+				visual->greenMask = PIXFMT(scr)->green_mask;
+				visual->blueMask = PIXFMT(scr)->blue_mask;
 #undef PIXFMT
 				visual->offsetRed
 					= mask2offset(visual->redMask);
@@ -186,7 +230,7 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		break;
 	case 24:
 	case 32:
-		if (xggiScreens[scr].bitsPerPixel == 24) {
+		if (MASTER_VISUAL_BPP(scr) == 24) {
 			pScreen->CloseScreen = cfb24CloseScreen;
 #if 0
 			pScreen->CreateScreenResources
@@ -209,5 +253,25 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	}
 	
 	return Rstatus;
+}
+
+
+
+
+int xggiGetScreenIdx(ScreenPtr screen)
+{
+	int i;
+
+	for (i = 0; i < xggiInfo.numscreens; i++) {
+		if (xggiScreens[i].screen == screen) return i;
+	}
+
+#if 0	/* What's this? */
+	*((uint32*)0) = 43;
+#endif
+	FatalError("Tried to operate on invalid screen\n");
+
+	/* Never reached */
+	return -1; 
 }
 
