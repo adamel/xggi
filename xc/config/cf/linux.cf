@@ -4,7 +4,7 @@ XCOMM platform:  $Xorg: linux.cf,v 1.3 2000/08/17 19:41:47 cpqbld Exp $
 
 
 
-XCOMM platform:  $XFree86: xc/config/cf/linux.cf,v 3.207 2003/06/27 15:21:04 eich Exp $
+XCOMM platform:  $XFree86: xc/config/cf/linux.cf,v 3.210 2003/06/27 15:21:04 eich Exp $
 
 #ifndef LinuxElfDefault
 # define LinuxElfDefault	YES
@@ -519,12 +519,6 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #   define DoLoadableServer	YES
 #  endif
 # endif
-#endif
-
-#if  (GccMajorVersion == 3) &&  (GccMinorVersion >= 1)
-# define GccAliasingArgs      -fno-strict-aliasing
-#else
-# define GccAliasingArgs      /* */
 #endif
 
 #if LinuxElfDefault
