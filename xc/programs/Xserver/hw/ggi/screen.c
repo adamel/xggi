@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.3 2003/10/02 16:42:41 cegger Exp $
+/* $Id: screen.c,v 1.4 2003/10/09 20:35:39 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -269,7 +269,7 @@ int xggiGetScreenIdx(ScreenPtr screen)
 	int i;
 
 	for (i = 0; i < xggiInfo.numscreens; i++) {
-		if (xggiScreens[i].screen == screen) return i;
+		if (SCREEN_SCR(i) == screen) return i;
 	}
 
 #if 0	/* What's this? */
