@@ -1,4 +1,4 @@
-/* $Id: getimage.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: getimage.c,v 1.2 2003/11/13 11:05:14 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -51,7 +51,9 @@ void xggiGetImage(DrawablePtr pDrawable,
 	/* We can only accelerate GXcopy until
 	 * libggiblt is available. *sigh*
 	 */
-	if ((planeMask == GXcopy) && (format == ZPixmap)) {
+	if ((DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
+	  && (planeMask == GXcopy) && (format == ZPixmap))
+	{
 		BoxRec box;
 		RegionRec rgnDst;
 
