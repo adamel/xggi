@@ -77,14 +77,18 @@ VerifyOS::
 version.def::
 	$(RM) $(IRULESRC)/version.def
 	$(RM) $(IRULESRC)/date.def
+	$(RM) $(IRULESRC)/host.def
 	$(LN) ../../$(XGGISRC)/xggiVersion.h $(IRULESRC)/version.def
 	$(LN) ../../$(XGGISRC)/xggiDate.h $(IRULESRC)/date.def
+	$(LN) xggi.cf $(IRULESRC)/host.def
 #else /*OS2Architecture*/
 version.def::
 	$(RM) $(IRULESRC)/version.def
 	$(RM) $(IRULESRC)/date.def
+	$(RM) $(IRULESRC)/host.def
 	$(CP) $(XGGISRC)/xggiVersion.h $(IRULESRC)/version.def
 	$(CP) $(XGGISRC)/xggiDate.h $(IRULESRC)/date.def
+	$(CP) $(IRULESRC)/host.def
 #endif
 
 includes::
