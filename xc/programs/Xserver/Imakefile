@@ -268,15 +268,19 @@ GGIDDXDIR = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
-GGIOBJS = hw/ggi/accel.o hw/ggi/graphics.o hw/ggi/input.o hw/ggi/keyboard.o hw/ggi/screen.o
+
+GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/graphics.o \
+		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o \
+		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o \
+		$(GGIDDXDIR)/visual.o
 GGILIBS = CFBLibs
 
 #if GGI_NON_DEFAULT_INSTALLDIR
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -L/GGI_ROOT/lib -lggi -lgii -lgg MathLibrary -lz)
+	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype MathLibrary -lz -L/GGI_ROOT/lib -lggi -lgii -lgg)
 #else
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -lggi -lgii -lgg MathLibrary -lz)
+	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype MathLibrary -lz -lggi -lgii -lgg)
 #endif
 #ifndef ServerToInstall
 #define ServerToInstall XGGI
