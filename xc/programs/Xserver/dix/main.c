@@ -249,6 +249,15 @@ main(int argc, char *argv[], char *envp[])
 
     display = "0";
 
+#ifndef XGGIServer
+    /* Quartz support on Mac OS X requires that the Cocoa event loop be in
+     * the main thread. This allows the X server main to be called again
+     * from another thread. */
+#if defined(__DARWIN__) && defined(DARWIN_WITH_QUARTZ)
+    DarwinHandleGUI(argc, argv, envp);
+#endif
+#endif
+
     /* Notice if we're restarted.  Probably this is because we jumped through
      * an uninitialized pointer */
     if (restart)
@@ -390,8 +399,7 @@ main(int argc, char *argv[], char *envp[])
 			defaultFontPath);
 	}
 	if (!SetDefaultFont(defaultTextFont))
-	    FatalError("could not open default font '%s'",
-			defaultTextFont);
+	    FatalError("could not open default font '%s'", defaultTextFont);
 	if (!(rootCursor = CreateRootCursor(defaultCursorFont, 0)))
 	    FatalError("could not open default cursor font '%s'",
 		       defaultCursorFont);

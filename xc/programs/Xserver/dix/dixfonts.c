@@ -1794,24 +1794,16 @@ SetFontPathElements(npaths, paths, bad, persist)
 		fpe->name[len] = '\0';
 		fpe->name_length = len;
 		fpe->type = DetermineFPEType(fpe->name);
-		if (fpe->type == -1) {
+		if (fpe->type == -1)
 		    err = BadValue;
-		} else {
-#ifdef BUILDDEBUG
-		    ErrorF("init_fpe: fpe->type = %i, fpe->name = %s!\n",
-				fpe->type, fpe->name);
-#endif
+		else
 		    err = (*fpe_functions[fpe->type].init_fpe) (fpe);
-		}
-		if (err != Successful) {
-		    if (persist) {
-#ifdef BUILDDEBUG
-			ErrorF("Error: %i, Could not init font path element %s, removing from list!\n",
-			       err, fpe->name);
-#else
+		if (err != Successful)
+		{
+		    if (persist)
+		    {
 			ErrorF("Could not init font path element %s, removing from list!\n",
 			       fpe->name);
-#endif
 		    }
 		    xfree (fpe->name);
 		    xfree (fpe);
@@ -1856,15 +1848,10 @@ SetFontPath(client, npaths, paths, error)
     int   err = Success;
 
     if (npaths == 0) {
-	if ((err = SetDefaultFontPath(defaultFontPath)) != Success) {
-	    fprintf(stderr, "SetFontPath(1): err = %i, args: defaultFontPath = %s\n",
-		err, defaultFontPath);
+	if (SetDefaultFontPath(defaultFontPath) != Success)
 	    return BadValue;
-	}
     } else {
 	err = SetFontPathElements(npaths, paths, error, FALSE);
-	fprintf(stderr, "SetFontPath(2): err = %i, args: npaths = %i, error = %i, paths = %s\n",
-		err, npaths, *error, paths);
     }
     return err;
 }
@@ -1905,10 +1892,6 @@ SetDefaultFontPath(path)
     *nump = (unsigned char) size;
 
     err = SetFontPathElements(num, newpath, &bad, TRUE);
-
-	fprintf(stderr, "SetDefaultFontPath: err = %i, args: num = %i, bad = %i, newpath = %s\n",
-		err, num, bad, newpath);
-
 
     DEALLOCATE_LOCAL(newpath);
 
