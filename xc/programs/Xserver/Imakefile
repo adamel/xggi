@@ -151,6 +151,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
         BSDEMUL = $(DEPXBSDLIB)
 #if DoLoadableServer
             MFB = mfb/ModuleLibraryTargetName(mfb)
+	     FB = fb/ModuleLibraryTargetName(fb)
             CFB = cfb/ModuleLibraryTargetName(cfb) \
 		  cfb16/ModuleLibraryTargetName(cfb16) \
 		  cfb24/ModuleLibraryTargetName(cfb24) \
@@ -168,6 +169,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
           LAYER = miext/layer/ModuleLibraryTargetName(layer) 
 #else 
             MFB = mfb/LibraryTargetName(mfb)
+	     FB = fb/LibraryTargetName(fb)
             CFB = cfb16/LibraryTargetName(cfb16) \
 		  cfb24/LibraryTargetName(cfb24) \
 		  cfb32/LibraryTargetName(cfb32) \
@@ -220,7 +222,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
            CBRT = mi/LibraryTargetName(cbrt)
 #endif
         STDDIRS = include dix os mi $(XPDDXDIR) $(EXTDIRS)
-
+	  FBDIR = fb
          MFBDIR = mfb
         CFB4DIR = cfb4
         CFB8DIR = cfb
@@ -269,6 +271,7 @@ MakeMutex($(STDDIRS) mfb fb cfb cfb16 cfb24 cfb32)
 XCOMM
 XCOMM Generic Graphics Interface X server
 XCOMM
+FBSUBDIR = fb
 MFBSUBDIR  = mfb
 CFB4SUBDIR = cfb4
 CFB8SUBDIR = cfb
@@ -276,7 +279,7 @@ CFB16SUBDIR = cfb16
 CFB24SUBDIR = cfb24
 CFB32SUBDIR = cfb32
 GGIDDXDIR = hw/ggi
-GGIDIRS = $(STDDIRS) $(MFBDIR) \
+GGIDIRS = $(STDDIRS) $(MFBDIR) $(FBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 
@@ -286,14 +289,13 @@ GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_bs.o \
 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o \
 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o \
 		$(GGIDDXDIR)/visual.o
-GGILIBS = CFBLibs
+GGILIBS = CFBLibs FBLibs
 
 GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary GzipLibrary
 #if GGI_NON_DEFAULT_INSTALLDIR
-GGI_DEPLIBS += -L/GGI_ROOT/lib -lggi -lgii -lgg
-#else
-GGI_DEPLIBS += -lggi -lgii -lgg
+GGI_DEPLIBS += -L/GGI_ROOT/lib
 #endif
+GGI_DEPLIBS += -lggi -lgii -lgg
 
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), $(GGILIBS),$(GGI_DEPLIBS))
 
