@@ -27,9 +27,9 @@
  * Author: Paulo César Pereira de Andrade
  */
 
-/* $XFree86: xc/programs/xedit/lisp/hash.c,v 1.4 2002/11/23 08:26:48 paulo Exp $ */
+/* $XFree86: xc/programs/xedit/lisp/hash.c,v 1.5 2003/04/27 18:17:32 tsi Exp $ */
 
-#include "hash.h"
+#include "lisp/hash.h"
 
 /* A simple hash-table implementation
  * TODO: implement SXHASH and WITH-HASH-TABLE-ITERATOR
