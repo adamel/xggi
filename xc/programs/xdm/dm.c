@@ -26,7 +26,7 @@ other dealings in this Software without prior written authorization
 from The Open Group.
 
 */
-/* $XFree86: xc/programs/xdm/dm.c,v 3.21 2002/12/07 20:31:04 herrb Exp $ */
+/* $XFree86: xc/programs/xdm/dm.c,v 3.22 2003/07/09 15:27:38 tsi Exp $ */
 
 /*
  * xdm - display manager daemon
@@ -73,7 +73,7 @@ from The Open Group.
 #endif
 
 
-#if defined(SVR4) && !defined(SCO)
+#if defined(SVR4) && !defined(SCO) && !defined(sun)
 extern FILE    *fdopen();
 #endif
 
@@ -86,7 +86,7 @@ static void	SetConfigFileTime (void);
 static void	StartDisplays (void);
 static void	TerminateProcess (int pid, int signal);
 
-int		Rescan;
+volatile int	Rescan;
 static long	ServersModTime, ConfigModTime, AccessFileModTime;
 
 int nofork_session = 0;
@@ -177,6 +177,7 @@ main (int argc, char **argv)
     SetAccessFileTime ();
 #ifdef XDMCP
     ScanAccessDatabase ();
+    UpdateListenSockets ();
 #endif
     ScanServers ();
     StartDisplays ();
@@ -281,6 +282,7 @@ RescanServers (void)
     SetAccessFileTime ();
 #ifdef XDMCP
     ScanAccessDatabase ();
+    UpdateListenSockets ();
 #endif
     StartDisplays ();
 }
@@ -339,6 +341,7 @@ RescanIfMod (void)
 	    LogInfo ("Rereading access file %s\n", accessFile);
 	    AccessFileModTime = statb.st_mtime;
 	    ScanAccessDatabase ();
+	    UpdateListenSockets();
 	}
     }
 #endif
