@@ -24,9 +24,13 @@ INCLUDES += -I $(SERVERSRC)/render
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
-all:: $(OBJS)
-
 XCOMM SpecialCObjectRule(input,$(ICONFIGFILES),$(EXT_DEFINES))
+
 NormalLibraryObjectRule()
+NormalLibraryTarget(xggi,$(OBJS))
 
 DependTarget()
+
+LintLibraryTarget(xggi, $(SRCS))
+NormalLintTarget($(SRCS))
+
