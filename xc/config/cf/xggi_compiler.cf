@@ -160,8 +160,10 @@
 # endif
 #endif 
 
-#ifndef GccAliasingArgs
-#define GccAliasingArgs /* */
+#if  (GccMajorVersion == 3) &&  (GccMinorVersion >= 1)
+# define GccAliasingArgs	-fno-strict-aliasing
+#else
+# define GccAliasingArgs	/* */
 #endif
 
 #if HasGcc2 && defined(i386Architecture)
