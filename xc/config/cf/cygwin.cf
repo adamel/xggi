@@ -194,7 +194,6 @@ XCOMM platform:  $XFree86: xc/config/cf/cygwin.cf,v 3.51 2003/07/25 15:48:41 tsi
 				XFree86LoaderDefines -DXGGIServer \
 				VidModeExtensionDefines \
 				XFree86XvMCDefines \
-				ServerSnprintfDefines \
 				SmartScheduleDefines \
 				DebugDefines XFree86XResDefines \
 				-DX_BYTE_ORDER=$(X_BYTE_ORDER)
