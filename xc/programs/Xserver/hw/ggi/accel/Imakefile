@@ -1,6 +1,7 @@
 XCOMM Makefile for XGGI files
 
 #include <Server.tmpl>
+#define IHaveSubdirs
 
 SRCS = init.c
 OBJS = init.o
