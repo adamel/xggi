@@ -2,7 +2,7 @@
  *	$Xorg: misc.c,v 1.3 2000/08/17 19:55:09 cpqbld Exp $
  */
 
-/* $XFree86: xc/programs/xterm/misc.c,v 3.75 2003/02/06 23:09:43 dickey Exp $ */
+/* $XFree86: xc/programs/xterm/misc.c,v 3.78 2003/05/27 22:27:12 tsi Exp $ */
 
 /*
  *
@@ -505,14 +505,15 @@ Bell(int which GCC_UNUSED, int percent)
 	lastBellTime = now_msecs;
     }
 
-    if (screen->visualbell)
+    if (screen->visualbell) {
 	VisualBell();
-    else
-#ifdef XKB
-	XkbStdBell(screen->display, TWindow(screen), percent, which);
+    } else {
+#if defined(HAVE_XKBBELL)
+	XkbBell(screen->display, VShellWindow, percent, which);
 #else
 	XBell(screen->display, percent);
 #endif
+    }
 
     if (screen->poponbell)
 	XRaiseWindow(screen->display, VShellWindow);
@@ -1199,14 +1200,14 @@ find_closest_color(Display * display, Colormap cmap, XColor * def)
     double tmp, distance, closestDistance;
     int i, closest, numFound, cmap_size;
     XColor *colortable;
-    XVisualInfo template, *visInfoPtr;
+    XVisualInfo myTemplate, *visInfoPtr;
     char *found;
     int attempts;
 
-    template.visualid = XVisualIDFromVisual(DefaultVisual(display,
-							  XDefaultScreen(display)));
+    myTemplate.visualid = XVisualIDFromVisual(DefaultVisual(display,
+							    XDefaultScreen(display)));
     visInfoPtr = XGetVisualInfo(display, (long) VisualIDMask,
-				&template, &numFound);
+				&myTemplate, &numFound);
     if (numFound < 1) {
 	/* FindClosestColor couldn't lookup visual */
 	return FALSE;
@@ -1590,7 +1591,6 @@ do_dcs(Char * dcsbuf, size_t dcslen)
     char *cp = (char *) dcsbuf;
     Bool okay;
     Bool clear_all;
-    Bool lock_keys;
 
     TRACE(("do_dcs(%s:%d)\n", (char *) dcsbuf, dcslen));
 
@@ -1739,7 +1739,6 @@ do_dcs(Char * dcsbuf, size_t dcslen)
     default:
 	if (isdigit(CharOf(*cp))) {	/* digits are DECUDK, otherwise ignore */
 	    clear_all = True;
-	    lock_keys = True;
 
 	    if (*cp == '0') {
 		cp++;
@@ -1757,7 +1756,6 @@ do_dcs(Char * dcsbuf, size_t dcslen)
 		cp++;
 	    } else if (*cp == '1') {
 		cp++;
-		lock_keys = False;
 	    }
 
 	    if (*cp++ != '|')
@@ -1814,7 +1812,7 @@ static void
 ChangeGroup(String attribute, char *value)
 {
     Arg args[1];
-    char *name = (value != 0) ? (char *) value : "";
+    const char *name = (value != 0) ? (char *) value : "";
 
     TRACE(("ChangeGroup(attribute=%s, value=%s)\n", attribute, name));
 #if OPT_SAME_NAME
@@ -2098,8 +2096,9 @@ Panic(char *s GCC_UNUSED, int a GCC_UNUSED)
 char *
 SysErrorMsg(int n)
 {
-    register char *s = strerror(n);
-    return s ? s : "unknown error";
+    static char unknown[] = "unknown error";
+    char *s = strerror(n);
+    return s ? s : unknown;
 }
 
 void
@@ -2516,6 +2515,7 @@ sortedOpts(OptionHelp * options, XrmOptionDescRec * descs, Cardinal numDescs)
 	int code;
 	char *mesg;
 #else
+	k = 0;
 	(void) k;
 	(void) descs;
 	(void) numDescs;
