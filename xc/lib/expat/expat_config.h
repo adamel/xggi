@@ -1,3 +1,4 @@
+/* $XFree86: xc/lib/expat/expat_config.h,v 1.3 2003/05/19 18:12:11 tsi Exp $ */
 /* config.h.  Generated automatically by configure.  */
 /* config.h.in.  Generated automatically from configure.in by autoheader.  */
 
@@ -37,13 +38,16 @@
 /* Define if you have the memmove function.  */
 #define HAVE_MEMMOVE 1
 
-#if 0
-/* XXX these are apparently unused by the library in 1.95.2*/
-/* whether byteorder is bigendian */
-/* #undef WORDS_BIGENDIAN */
+#if X_BYTE_ORDER==X_BIG_ENDIAN
+#define BYTEORDER 4321
+#endif
 
-/* 1234 = LIL_ENDIAN, 4321 = BIGENDIAN */
+#if X_BYTE_ORDER==X_LITTLE_ENDIAN
 #define BYTEORDER 1234
+#endif
+
+#ifndef BYTEORDER
+#error "Unknown byte order"
 #endif
 
 #define XML_NS
