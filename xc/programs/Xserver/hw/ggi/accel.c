@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.17 2003/10/26 23:12:47 cegger Exp $
+/* $Id: accel.c,v 1.18 2003/10/27 22:30:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -338,6 +338,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		return;
 	}
 
+#if 0	/* Too many small boxes are significantly slower than software rendering */
 	if (!pPix) {
 		ggi_pixel oldfg;
 
@@ -363,6 +364,9 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		return;
 
 	} else if (pPix->drawable.type == DRAWABLE_PIXMAP) {
+#else
+	if ((!pPix) || (pPix->drawable.type == DRAWABLE_PIXMAP)) {
+#endif
 
 		switch (SCREEN_ROOTDEPTH(scr)) {
 		case 1:
