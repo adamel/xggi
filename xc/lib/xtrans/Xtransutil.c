@@ -442,6 +442,7 @@ trans_mkdir(char *path, int mode)
 		  path, errno, 0);
 	    return -1;
 	}
+
 	if (S_ISDIR(buf.st_mode)) {
 	    int updateOwner = 0;
 	    int updateMode = 0;
@@ -486,14 +487,17 @@ trans_mkdir(char *path, int mode)
 			      path, 0, 0);
 			return -1;
 		    }
+#ifndef XGGIServer
 		    if (updateOwner && fchown(fd, 0, 0) == 0)
 			updatedOwner = 1;
+#endif
 		    if (updateMode && fchmod(fd, mode) == 0)
 			updatedMode = 1;
 		    close(fd);
 		}
 	    }
 #endif
+#ifndef XGGIServer
 	    if (updateOwner && !updatedOwner) {
 	  	PRMSG(1, "mkdir: Owner of %s should be set to root\n",
 		      path, 0, 0);
@@ -501,6 +505,7 @@ trans_mkdir(char *path, int mode)
 		sleep(5);
 #endif
 	    }
+#endif
 	    if (updateMode && !updatedMode) {
 	  	PRMSG(1, "mkdir: Mode of %s should be set to %04o\n",
 		      path, mode, 0);
