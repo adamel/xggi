@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.11 2003/10/16 13:22:56 cegger Exp $
+/* $Id: accel.c,v 1.12 2003/10/16 19:40:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -519,7 +519,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
 		pScreen->GetSpans = mfbGetSpans;
-//		pScreen->CreateGC = mfbCreateGC;
 		if (!mfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("mfbAllocatePrivates failed\n");
 			return FALSE;
@@ -536,7 +535,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		break;
 	case 8:
 		pScreen->GetSpans = cfbGetSpans;
-//		pScreen->CreateGC = cfbCreateGC;
 		if (!cfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfbAllocatePrivates failed\n");
 			return FALSE;
@@ -554,7 +552,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	case 15:
 	case 16:
 		pScreen->GetSpans = cfb16GetSpans;
-//		pScreen->CreateGC = cfb16CreateGC;
 		if (!cfb16AllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfb16AllocatePrivates failed\n");
 			return FALSE;
@@ -573,7 +570,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	case 32:
 		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
 			pScreen->GetSpans = cfb24GetSpans;
-//			pScreen->CreateGC = cfb24CreateGC;
 			if (!cfb24AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb24AllocatePrivates failed\n");
 				return FALSE;
@@ -590,7 +586,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 		} else {
 			pScreen->GetSpans = cfb32GetSpans;
-//			pScreen->CreateGC = cfb32CreateGC;
 			if (!cfb32AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb32AllocatePrivates failed\n");
 				return FALSE;
