@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: input.c,v 1.2 2003/11/02 23:13:23 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -81,7 +81,11 @@ xggiQueueMouseEvent(ggi_event *ev)
     
 	switch (ev->any.type) {
 	case evPtrAbsolute:
+#if 0
 		miPointerDeltaCursor(ev->pmove.x - oldx, ev->pmove.y - oldy,
+				     (unsigned)TVAL2TIME(ev->any.time));
+#endif
+		miPointerAbsoluteCursor(ev->pmove.x, ev->pmove.y,
 				     (unsigned)TVAL2TIME(ev->any.time));
 		oldx = ev->pmove.x;
 		oldy = ev->pmove.y;
@@ -337,4 +341,7 @@ void InitInput(int argc, char *argv[])
 
 	/* Init hotkey stuff */
 	hotkeys_reset();
+
+	/* Set Cursor to top/lef corner (hopefully) */
+	miPointerAbsoluteCursor(0, 0, 1);
 }
