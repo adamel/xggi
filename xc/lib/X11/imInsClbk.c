@@ -26,7 +26,7 @@ PERFORMANCE OF THIS SOFTWARE.
                                makoto@sm.sony.co.jp
 
 ******************************************************************/
-/* $XFree86: xc/lib/X11/imInsClbk.c,v 3.4 2003/11/17 22:20:11 dawes Exp $ */
+/* $XFree86: xc/lib/X11/imInsClbk.c,v 3.3 2003/05/27 22:26:26 tsi Exp $ */
 
 #include	<X11/Xatom.h>
 #define NEED_EVENTS
@@ -254,8 +254,18 @@ _XimUnRegisterIMInstantiateCallback(
 		    _XUnregisterFilter( display, RootWindow(display, 0),
 					_XimFilterPropertyNotify,
 					(XPointer)NULL );
+#if 0
+		    /*
+		     * don't unregister the event mask
+		     * (not even the PropertyNotify mask)
+		     * as others may be interested.
+		     * It shouldn't matter if we don't unregister
+		     * as we are in the root window anyway so the
+		     * event won't be propagated any further.
+		     */
 		    XSelectInput( display, RootWindow(display, 0),
 				  NoEventMask );
+#endif
 		}
 		else
 		    picb->next = icb->next;

@@ -1,3 +1,4 @@
+/* $XdotOrg: xc/lib/X11/SetLocale.c,v 1.1.4.3 2003/12/06 13:24:22 kaleb Exp $ */
 /* $Xorg: SetLocale.c,v 1.4 2001/02/09 02:03:36 xorgcvs Exp $ */
 
 /*
@@ -116,6 +117,17 @@ _Xsetlocale(
 }
 
 #else /* X_LOCALE */
+
+#ifdef __DARWIN__
+char *
+_Xsetlocale(
+    int           category,
+    _Xconst char  *name
+)
+{
+    return setlocale(category, name);
+}
+#endif /* __DARWIN__ */
 
 /*
  * _XlcMapOSLocaleName is an implementation dependent routine that derives

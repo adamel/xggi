@@ -91,6 +91,8 @@ _XimLocalIMFree(
     Xim		im)
 {
     XimFreeDefaultTree(im->private.local.top);
+    im->private.local.top = NULL;
+
     if(im->core.im_resources) {
 	Xfree(im->core.im_resources);
 	im->core.im_resources = NULL;
