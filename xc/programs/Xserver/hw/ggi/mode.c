@@ -1,4 +1,4 @@
-/* $Id: mode.c,v 1.1 2003/11/10 23:47:24 cegger Exp $
+/* $Id: mode.c,v 1.2 2003/11/11 06:36:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Mode handling
@@ -26,26 +26,6 @@
 
 ***************************************************************************
 */
-
-#include <stdlib.h>
-#include <string.h>
-#include <ctype.h>
-#include "X11/Xos.h"
-
-#define PSZ 8
-#include "cfb.h"
-#include "cfb16.h"
-#include "cfb24.h"
-#include "cfb32.h"
-#include "scrnintstr.h"
-#include "servermd.h"
-#include "colormapst.h"
-#include "mipointer.h"
-
-#ifdef RENDER
-#include "fb.h"
-#include "picturestr.h"
-#endif
 
 #include "xggi.h"
 
