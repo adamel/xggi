@@ -186,6 +186,8 @@
 #define BuildAppgroup		YES
 #define BuildBigReqsExt		YES
 #define BuildCup		YES
+#define BuildComposite		YES
+#define BuildDamage		YES
 #define BuildDBE		YES
 #define BuildEVI		YES
 #define BuildFontCache		YES
@@ -201,6 +203,7 @@
 #define BuildTestExt		YES
 #define BuildXCMiscExt		YES
 #define BuildXCSecurity		YES
+#define BuildXfixes		YES
 #define BuildXInputExt		NO
 #define BuildXF86BigfontExt	YES
 #define BuildXF86DGA		NO	/* No direct access to hardware */
