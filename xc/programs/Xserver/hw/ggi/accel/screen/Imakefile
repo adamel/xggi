@@ -16,10 +16,6 @@ INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 INCLUDES += -I/GGI_ROOT/include
 #endif
 
-#if BuildRender
-INCLUDES += -I$(SERVERSRC)/render
-#endif
-
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
