@@ -252,7 +252,7 @@
 #define BuildXKB		YES
 #define BuildScanpci		NO	/* No direct access to hardware */
 
-#define BuildScreenSaverExt	NO
+#define BuildScreenSaverExt	YES
 #define BuildXTrap		YES
 
 
