@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.8.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,22 +85,17 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,12 +162,14 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -157,7 +187,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -181,14 +211,15 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
@@ -220,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -253,7 +284,7 @@ MODLDCOMBINEFLAGS = -X -r
       PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -294,7 +325,7 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
@@ -302,18 +333,13 @@ MODLDCOMBINEFLAGS = -X -r
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -332,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -343,6 +370,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
+
+       INSTSRCDIR = /usr/X11R6/src
 
         ETCX11DIR = /etc/X11
 
@@ -372,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -405,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -432,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -448,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -504,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -556,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -570,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -580,10 +671,18 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
+
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
@@ -661,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -769,15 +876,16 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -801,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -809,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -855,6 +963,12 @@ XKBUILIB =  -lxkbui
 
 LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
+
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
 SOXTRAPREV = 6.4
@@ -876,6 +990,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -886,19 +1008,20 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
 # ----------------------------------------------------------------------
 # start of Imakefile
 
-# $XFree86: xc/programs/xedit/lisp/Imakefile,v 1.26 2003/05/20 21:44:48 tsi Exp $
+# $XFree86: xc/programs/xedit/lisp/Imakefile,v 1.25 2003/04/27 18:17:31 tsi Exp $
 
-# $XFree86: xc/programs/xedit/lisp/lisp.cf,v 1.6 2002/11/08 08:00:57 paulo Exp $
+# $XFree86$
 
 LISPDIR		= $(LIBDIR)/xedit/lisp
 
-# $XFree86: xc/programs/xedit/lisp/lisp.rules,v 1.11 2002/11/08 08:00:57 paulo Exp $
+# $XFree86$
 
        SYS_SRCS = $(RP_SRCS) $(STRCCMP_SRCS) $(SETENV_SRCS) $(SNPRINTF_SRCS)
        SYS_OBJS = $(RP_OBJS) $(STRCCMP_OBJS) $(SETENV_OBJS) $(SNPRINTF_OBJS)
@@ -917,14 +1040,14 @@ OBJS		= $(SYS_OBJS) 		bytecode.o 		core.o 		debugger.o 		format.o 		hash.o 		hel
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.23 2003/05/25 03:12:21 dawes Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.23tsi Exp $
 
          CC = /usr/bin/cc
 
-  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow -fno-common
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp -fno-common
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
 CDEBUGFLAGS = -Os
-CLIBDEBUGFLAGS = -g
+CLIBDEBUGFLAGS =
      CFLAGS = $(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES)
 
 LIBNAME = lisp
@@ -1005,7 +1128,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1025,11 +1148,21 @@ cleandir::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
+
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
 
 emptyrule::
 
@@ -1040,7 +1173,7 @@ Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1053,7 +1186,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1063,6 +1196,14 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
@@ -1198,445 +1339,11 @@ distclean::
 			 distclean); \
 	done
 
+    PREPROCESSMANPAGES = true
+
 distclean::
 	$(RM) Makefile Makefile.dep
 
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-bytecode.o: ../lisp/bytecode.h ../lisp/private.h /usr/include/stdio.h
-bytecode.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-bytecode.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-bytecode.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-bytecode.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-bytecode.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-bytecode.o: /usr/include/string.h /usr/include/setjmp.h
-bytecode.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-bytecode.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-bytecode.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-bytecode.o: /usr/include/signal.h /usr/include/sys/signal.h
-bytecode.o: /usr/include/sys/time.h /usr/include/time.h
-bytecode.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-bytecode.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-bytecode.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-bytecode.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-bytecode.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h
-bytecode.o: ../lisp/core.h ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-bytecode.o: ../lisp/write.h ../lisp/io.h ../lisp/compile.c
-core.o: ../lisp/io.h ../lisp/private.h /usr/include/stdio.h
-core.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-core.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-core.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-core.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-core.o: /usr/include/ppc/endian.h /usr/include/stdlib.h /usr/include/string.h
-core.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-core.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-core.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-core.o: /usr/include/sys/unistd.h /usr/include/signal.h
-core.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-core.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-core.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-core.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-core.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-core.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-core.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/format.h
-core.o: ../lisp/package.h ../lisp/write.h
-debugger.o: /usr/include/ctype.h /usr/include/runetype.h
-debugger.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
-debugger.o: /usr/include/ppc/ansi.h ../lisp/io.h ../lisp/private.h
-debugger.o: /usr/include/stdio.h /usr/include/sys/types.h
-debugger.o: /usr/include/sys/appleapiopts.h /usr/include/machine/types.h
-debugger.o: /usr/include/ppc/types.h /usr/include/machine/endian.h
-debugger.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-debugger.o: /usr/include/string.h /usr/include/setjmp.h
-debugger.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-debugger.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-debugger.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-debugger.o: /usr/include/signal.h /usr/include/sys/signal.h
-debugger.o: /usr/include/sys/time.h /usr/include/time.h
-debugger.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-debugger.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-debugger.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-debugger.o: /usr/include/limits.h /usr/include/sys/syslimits.h re/re.h
-debugger.o: ../lisp/core.h ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-debugger.o: ../lisp/debugger.h ../lisp/write.h
-format.o: ../lisp/io.h ../lisp/private.h /usr/include/stdio.h
-format.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-format.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-format.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-format.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-format.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-format.o: /usr/include/string.h /usr/include/setjmp.h
-format.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-format.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-format.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-format.o: /usr/include/signal.h /usr/include/sys/signal.h
-format.o: /usr/include/sys/time.h /usr/include/time.h
-format.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-format.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-format.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-format.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-format.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-format.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/write.h
-format.o: ../lisp/format.h
-hash.o: ../lisp/hash.h ../lisp/private.h /usr/include/stdio.h
-hash.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-hash.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-hash.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-hash.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-hash.o: /usr/include/ppc/endian.h /usr/include/stdlib.h /usr/include/string.h
-hash.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-hash.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-hash.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-hash.o: /usr/include/sys/unistd.h /usr/include/signal.h
-hash.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-hash.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-hash.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-hash.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-hash.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-hash.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-hash.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-helper.o: ../lisp/helper.h ../lisp/private.h /usr/include/stdio.h
-helper.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-helper.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-helper.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-helper.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-helper.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-helper.o: /usr/include/string.h /usr/include/setjmp.h
-helper.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-helper.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-helper.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-helper.o: /usr/include/signal.h /usr/include/sys/signal.h
-helper.o: /usr/include/sys/time.h /usr/include/time.h
-helper.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-helper.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-helper.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-helper.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-helper.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-helper.o: ../lisp/string.h ../lisp/struct.h ../lisp/pathname.h
-helper.o: ../lisp/package.h ../lisp/read.h ../lisp/io.h ../lisp/stream.h
-helper.o: ../lisp/write.h ../lisp/hash.h /usr/include/fcntl.h
-helper.o: /usr/include/sys/fcntl.h /usr/include/errno.h
-helper.o: /usr/include/sys/errno.h /usr/include/sys/stat.h
-io.o: ../lisp/io.h ../lisp/private.h /usr/include/stdio.h
-io.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-io.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-io.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-io.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-io.o: /usr/include/ppc/endian.h /usr/include/stdlib.h /usr/include/string.h
-io.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-io.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-io.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-io.o: /usr/include/sys/unistd.h /usr/include/signal.h
-io.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-io.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-io.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-io.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-io.o: /usr/include/limits.h /usr/include/sys/syslimits.h /usr/include/ctype.h
-io.o: /usr/include/runetype.h re/re.h ../lisp/core.h ../lisp/helper.h
-io.o: ../lisp/string.h ../lisp/struct.h /usr/include/errno.h
-io.o: /usr/include/sys/errno.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-io.o: /usr/include/stdarg.h /usr/include/sys/stat.h
-lisp.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-lisp.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-lisp.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-lisp.o: /usr/include/string.h /usr/include/ctype.h /usr/include/runetype.h
-lisp.o: /usr/include/errno.h /usr/include/sys/errno.h /usr/include/fcntl.h
-lisp.o: /usr/include/sys/fcntl.h /usr/include/sys/types.h
-lisp.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-lisp.o: /usr/include/ppc/endian.h /usr/include/stdarg.h /usr/include/signal.h
-lisp.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-lisp.o: /usr/include/ppc/signal.h /usr/include/sys/wait.h
-lisp.o: /usr/include/unistd.h /usr/include/sys/unistd.h ../lisp/bytecode.h
-lisp.o: ../lisp/private.h /usr/include/stdio.h /usr/include/setjmp.h
-lisp.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-lisp.o: /usr/include/sys/time.h /usr/include/time.h
-lisp.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-lisp.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-lisp.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-lisp.o: /usr/include/limits.h /usr/include/sys/syslimits.h re/re.h
-lisp.o: ../lisp/core.h ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-lisp.o: ../lisp/read.h ../lisp/io.h ../lisp/format.h ../lisp/math.h
-lisp.o: ../lisp/hash.h ../lisp/package.h ../lisp/pathname.h ../lisp/regex.h
-lisp.o: ../lisp/require.h ../lisp/stream.h ../lisp/time.h ../lisp/write.h
-math.o: ../lisp/math.h ../lisp/internal.h /usr/include/stdio.h
-math.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-math.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-math.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-math.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-math.o: /usr/include/ppc/endian.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-math.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-math.o: /usr/include/stdlib.h /usr/include/limits.h
-math.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-math.o: /usr/include/sys/syslimits.h /usr/include/ctype.h
-math.o: /usr/include/runetype.h /usr/include/string.h re/re.h
-math.o: ../lisp/private.h /usr/include/setjmp.h /usr/include/machine/setjmp.h
-math.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-math.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-math.o: /usr/include/sys/unistd.h /usr/include/signal.h
-math.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-math.o: ../lisp/core.h ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-math.o: ../lisp/mathimp.c
-package.o: ../lisp/package.h ../lisp/internal.h /usr/include/stdio.h
-package.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-package.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-package.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-package.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-package.o: /usr/include/ppc/endian.h ../lisp/lisp.h mp/mp.h
-package.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
-package.o: /usr/include/float.h /usr/include/stdlib.h /usr/include/limits.h
-package.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-package.o: /usr/include/sys/syslimits.h /usr/include/ctype.h
-package.o: /usr/include/runetype.h /usr/include/string.h re/re.h
-package.o: ../lisp/private.h /usr/include/setjmp.h
-package.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-package.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-package.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-package.o: /usr/include/signal.h /usr/include/sys/signal.h
-package.o: /usr/include/sys/time.h /usr/include/time.h ../lisp/core.h
-package.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-pathname.o: /usr/include/stdio.h /usr/include/sys/types.h
-pathname.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-pathname.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-pathname.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-pathname.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-pathname.o: /usr/include/dirent.h /usr/include/sys/dirent.h
-pathname.o: /usr/include/errno.h /usr/include/sys/errno.h
-pathname.o: /usr/include/sys/stat.h /usr/include/sys/time.h
-pathname.o: /usr/include/time.h /usr/include/machine/limits.h
-pathname.o: /usr/include/ppc/limits.h ../lisp/pathname.h ../lisp/internal.h
-pathname.o: ../lisp/lisp.h mp/mp.h /usr/include/math.h
-pathname.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-pathname.o: /usr/include/stdlib.h /usr/include/limits.h
-pathname.o: /usr/include/sys/syslimits.h /usr/include/ctype.h
-pathname.o: /usr/include/runetype.h /usr/include/string.h re/re.h
-pathname.o: ../lisp/private.h /usr/include/setjmp.h
-pathname.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-pathname.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-pathname.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-pathname.o: /usr/include/signal.h /usr/include/sys/signal.h ../lisp/core.h
-pathname.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-read.o: /usr/include/errno.h /usr/include/sys/errno.h
-read.o: /usr/include/sys/cdefs.h ../lisp/read.h ../lisp/io.h
-read.o: ../lisp/private.h /usr/include/stdio.h /usr/include/sys/types.h
-read.o: /usr/include/sys/appleapiopts.h /usr/include/machine/types.h
-read.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-read.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-read.o: /usr/include/ppc/endian.h /usr/include/stdlib.h /usr/include/string.h
-read.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-read.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-read.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-read.o: /usr/include/sys/unistd.h /usr/include/signal.h
-read.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-read.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-read.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-read.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-read.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-read.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-read.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/package.h
-read.o: ../lisp/write.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-read.o: /usr/include/stdarg.h
-regex.o: ../lisp/regex.h ../lisp/internal.h /usr/include/stdio.h
-regex.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-regex.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-regex.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-regex.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-regex.o: /usr/include/ppc/endian.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-regex.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-regex.o: /usr/include/stdlib.h /usr/include/limits.h
-regex.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-regex.o: /usr/include/sys/syslimits.h /usr/include/ctype.h
-regex.o: /usr/include/runetype.h /usr/include/string.h re/re.h
-regex.o: ../lisp/private.h /usr/include/setjmp.h
-regex.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-regex.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-regex.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-regex.o: /usr/include/signal.h /usr/include/sys/signal.h
-regex.o: /usr/include/sys/time.h /usr/include/time.h ../lisp/core.h
-regex.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-require.o: ../lisp/require.h ../lisp/private.h /usr/include/stdio.h
-require.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-require.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-require.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-require.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-require.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-require.o: /usr/include/string.h /usr/include/setjmp.h
-require.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-require.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-require.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-require.o: /usr/include/signal.h /usr/include/sys/signal.h
-require.o: /usr/include/sys/time.h /usr/include/time.h
-require.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-require.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-require.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-require.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-require.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h
-require.o: ../lisp/core.h ../lisp/helper.h ../lisp/string.h ../lisp/struct.h
-string.o: ../lisp/helper.h ../lisp/private.h /usr/include/stdio.h
-string.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-string.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-string.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-string.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-string.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-string.o: /usr/include/string.h /usr/include/setjmp.h
-string.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-string.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-string.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-string.o: /usr/include/signal.h /usr/include/sys/signal.h
-string.o: /usr/include/sys/time.h /usr/include/time.h
-string.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-string.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-string.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-string.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-string.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-string.o: ../lisp/string.h ../lisp/struct.h ../lisp/read.h ../lisp/io.h
-struct.o: ../lisp/struct.h ../lisp/private.h /usr/include/stdio.h
-struct.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-struct.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-struct.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-struct.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-struct.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-struct.o: /usr/include/string.h /usr/include/setjmp.h
-struct.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-struct.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-struct.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-struct.o: /usr/include/signal.h /usr/include/sys/signal.h
-struct.o: /usr/include/sys/time.h /usr/include/time.h
-struct.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-struct.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-struct.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-struct.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-struct.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-struct.o: ../lisp/helper.h ../lisp/string.h
-stream.o: ../lisp/read.h ../lisp/io.h ../lisp/private.h /usr/include/stdio.h
-stream.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-stream.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-stream.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-stream.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-stream.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-stream.o: /usr/include/string.h /usr/include/setjmp.h
-stream.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-stream.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-stream.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-stream.o: /usr/include/signal.h /usr/include/sys/signal.h
-stream.o: /usr/include/sys/time.h /usr/include/time.h
-stream.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-stream.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-stream.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-stream.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-stream.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-stream.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/stream.h
-stream.o: ../lisp/pathname.h ../lisp/write.h /usr/include/errno.h
-stream.o: /usr/include/sys/errno.h /usr/include/fcntl.h
-stream.o: /usr/include/sys/fcntl.h /usr/include/sys/wait.h
-time.o: ../lisp/time.h ../lisp/private.h /usr/include/stdio.h
-time.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-time.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-time.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-time.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-time.o: /usr/include/ppc/endian.h /usr/include/stdlib.h /usr/include/string.h
-time.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-time.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-time.o: /usr/include/ppc/signal.h /usr/include/unistd.h
-time.o: /usr/include/sys/unistd.h /usr/include/signal.h
-time.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-time.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-time.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-time.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-time.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-time.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-time.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/bytecode.h
-write.o: ../lisp/write.h ../lisp/io.h ../lisp/private.h /usr/include/stdio.h
-write.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-write.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-write.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-write.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-write.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-write.o: /usr/include/string.h /usr/include/setjmp.h
-write.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-write.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-write.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-write.o: /usr/include/signal.h /usr/include/sys/signal.h
-write.o: /usr/include/sys/time.h /usr/include/time.h
-write.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-write.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-write.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-write.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-write.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-write.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/hash.h
-xedit.o: ../../xedit/xedit.h /usr/include/stdio.h /usr/include/sys/types.h
-xedit.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xedit.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xedit.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xedit.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xedit.o: ../../../exports/include/X11/Intrinsic.h
-xedit.o: ../../../exports/include/X11/Xlib.h ../../../exports/include/X11/X.h
-xedit.o: ../../../exports/include/X11/Xfuncproto.h
-xedit.o: ../../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xedit.o: ../../../exports/include/X11/Xutil.h
-xedit.o: ../../../exports/include/X11/Xresource.h /usr/include/string.h
-xedit.o: ../../../exports/include/X11/Core.h
-xedit.o: ../../../exports/include/X11/Composite.h
-xedit.o: ../../../exports/include/X11/Constraint.h
-xedit.o: ../../../exports/include/X11/Object.h
-xedit.o: ../../../exports/include/X11/RectObj.h
-xedit.o: ../../../exports/include/X11/StringDefs.h
-xedit.o: ../../../exports/include/X11/cursorfont.h
-xedit.o: ../../../exports/include/X11/Xatom.h
-xedit.o: ../../../exports/include/X11/Xaw/Box.h
-xedit.o: ../../../exports/include/X11/Xmu/Converters.h
-xedit.o: ../../../exports/include/X11/Xaw/Command.h
-xedit.o: ../../../exports/include/X11/Xaw/Label.h
-xedit.o: ../../../exports/include/X11/Xaw/Simple.h
-xedit.o: ../../../exports/include/X11/Xaw/List.h
-xedit.o: ../../../exports/include/X11/Xaw/AsciiText.h
-xedit.o: ../../../exports/include/X11/Xaw/Text.h
-xedit.o: ../../../exports/include/X11/Xaw/TextSink.h
-xedit.o: ../../../exports/include/X11/Xaw/TextSrc.h
-xedit.o: ../../../exports/include/X11/Xaw/AsciiSrc.h
-xedit.o: ../../../exports/include/X11/Xaw/AsciiSink.h
-xedit.o: ../../../exports/include/X11/Xaw/MultiSrc.h
-xedit.o: ../../../exports/include/X11/Xaw/Paned.h
-xedit.o: ../../../exports/include/X11/Xaw/Viewport.h
-xedit.o: ../../../exports/include/X11/Xaw/Form.h
-xedit.o: ../../../exports/include/X11/Xaw/Reports.h
-xedit.o: ../../../exports/include/X11/Xaw/Cardinals.h
-xedit.o: ../../../exports/include/X11/Xaw/SimpleMenu.h
-xedit.o: ../../../exports/include/X11/Shell.h
-xedit.o: ../../../exports/include/X11/SM/SMlib.h
-xedit.o: ../../../exports/include/X11/SM/SM.h
-xedit.o: ../../../exports/include/X11/ICE/ICElib.h
-xedit.o: ../../../exports/include/X11/ICE/ICE.h
-xedit.o: ../../../exports/include/X11/IntrinsicP.h
-xedit.o: ../../../exports/include/X11/CoreP.h
-xedit.o: ../../../exports/include/X11/CompositeP.h
-xedit.o: ../../../exports/include/X11/ConstrainP.h
-xedit.o: ../../../exports/include/X11/ObjectP.h
-xedit.o: ../../../exports/include/X11/RectObjP.h
-xedit.o: ../../../exports/include/X11/Xaw/TextSinkP.h
-xedit.o: ../../../exports/include/X11/Xaw/TextP.h
-xedit.o: ../../../exports/include/X11/Xaw/SimpleP.h
-xedit.o: ../../../exports/include/X11/Xaw/XawInit.h
-xedit.o: ../../../exports/include/X11/Xaw/TextSrcP.h
-xedit.o: ../../../exports/include/X11/Xmu/Xmu.h
-xedit.o: ../../../exports/include/X11/Xmu/Atoms.h
-xedit.o: ../../../exports/include/X11/Xmu/CharSet.h
-xedit.o: ../../../exports/include/X11/Xmu/Drawing.h
-xedit.o: ../../../exports/include/X11/Xmu/Error.h
-xedit.o: ../../../exports/include/X11/Xmu/StdSel.h
-xedit.o: ../../../exports/include/X11/Xmu/SysUtil.h ../lisp/xedit.h
-xedit.o: ../lisp/private.h /usr/include/stdlib.h /usr/include/setjmp.h
-xedit.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xedit.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xedit.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-xedit.o: /usr/include/signal.h /usr/include/sys/signal.h
-xedit.o: /usr/include/sys/time.h /usr/include/time.h
-xedit.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-xedit.o: ../lisp/internal.h ../lisp/lisp.h mp/mp.h /usr/include/math.h
-xedit.o: /usr/include/architecture/ppc/math.h /usr/include/float.h
-xedit.o: /usr/include/limits.h /usr/include/sys/syslimits.h
-xedit.o: /usr/include/ctype.h /usr/include/runetype.h re/re.h ../lisp/core.h
-xedit.o: ../lisp/helper.h ../lisp/string.h ../lisp/struct.h ../lisp/io.h
-xedit.o: ../lisp/read.h ../lisp/write.h
