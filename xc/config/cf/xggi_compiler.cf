@@ -77,7 +77,6 @@
                                 XGGILoaderDefines -DXGGIServer \
                                 VidModeExtensionDefines \
                                 XGGIXvMCDefines \
-                                ServerSnprintfDefines \
                                 SmartScheduleDefines \
                                 DebugDefines XGGIXResDefines \
                                 -DX_BYTE_ORDER=ByteOrder
