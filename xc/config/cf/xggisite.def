@@ -551,3 +551,4 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
 #define X86EMU_LIBPATH /usr/local/lib
  */ 
 
+#include "xggi.cf"

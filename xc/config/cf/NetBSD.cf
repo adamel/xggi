@@ -2,7 +2,7 @@ XCOMM platform:  $Xorg: NetBSD.cf,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
 
 
-XCOMM platform:  $XFree86: xc/config/cf/NetBSD.cf,v 3.113 2003/07/11 22:17:40 tsi Exp $
+XCOMM platform:  $XFree86: xc/config/cf/NetBSD.cf,v 3.122 2003/11/18 18:09:45 dawes Exp $
 
 
 #ifndef OSName
@@ -46,6 +46,9 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #define HasSetProcTitle		YES
 #ifndef HasLibCrypt
 # define HasLibCrypt		YES
+#endif
+#ifndef BuildPDFdocs
+# define BuildPDFdocs NO
 #endif
 #ifndef HasShm
 # if OSMajorVersion == 0 && OSMinorVersion == 9 && OSTeenyVersion == 2
@@ -216,9 +219,9 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 # endif
 # define OptimizedCDebugFlags 	DefaultGcc2i386Opt
 # if OSMajorVersion < 1
-#  define ServerOSDefines	XGGIServerOSDefines -DXNO_SYSCONF
+#  define ServerOSDefines	XFree86ServerOSDefines -DXNO_SYSCONF
 # else
-#  define ServerOSDefines	XGGIServerOSDefines
+#  define ServerOSDefines	XFree86ServerOSDefines
 # endif
 # if OSMajorVersion == 1 && OSMinorVersion >= 1 || OSMajorVersion >= 2
 #  define ServerExtraSysLibs	-li386
@@ -228,11 +231,11 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 # if defined(SparcArchitecture)
 #  define ServerOSDefines 	-DDDXOSINIT
 # elif defined(AlphaArchitecture)
-#  define ServerOSDefines 	XGGIServerOSDefines
+#  define ServerOSDefines 	XFree86ServerOSDefines
 # elif defined(Arm32Architecture)
-#   define ServerOSDefines	XGGIServerOSDefines -DDDXTIME
+#   define ServerOSDefines	XFree86ServerOSDefines -DDDXTIME
 # elif defined(PpcArchitecture)
-#  define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
+#  define ServerOSDefines	XFree86ServerOSDefines -DDDXTIME -DDDXOSINIT
 # else
 #  define ServerOSDefines 	/**/
 # endif
@@ -243,8 +246,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 # endif
 #endif
 #ifdef i386Architecture
-# define ServerExtraDefines GccGasOption XGGIServerDefines
-# ifndef XGGIServer
+# define ServerExtraDefines GccGasOption XFree86ServerDefines
 # ifndef XFree86ConsoleDefines
 #  if (OSMajorVersion == 1 && ((OSMinorVersion == 3 && OSTeenyVersion >= 6) \
 	                       || OSMinorVersion >= 4) \
@@ -254,36 +256,29 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #   define XFree86ConsoleDefines -DPCCONS_SUPPORT -DPCVT_SUPPORT
 #  endif
 # endif
-# endif
 #elif defined(SparcArchitecture)
 #  if defined(Sparc64Architecture)
-#   define ServerExtraDefines XGGIServerDefines -D_XSERVER64
+#   define ServerExtraDefines XFree86ServerDefines -D_XSERVER64
 #  else
-#   define ServerExtraDefines XGGIServerDefines
+#   define ServerExtraDefines XFree86ServerDefines
 #  endif
 # elif defined(AlphaArchitecture)
 	/* XXX for the following */
-#  define ServerExtraDefines GccGasOption XGGIServerDefines -D_XSERVER64
-#  ifndef XGGIServer
+#  define ServerExtraDefines GccGasOption XFree86ServerDefines -D_XSERVER64
 #  ifndef XFree86ConsoleDefines
 #   define XFree86ConsoleDefines -DWSCONS_SUPPORT -DPCCONS_SUPPORT -DPCVT_SUPPORT
-#  endif
 #  endif
 #elif defined(AlphaArchitecture)
 #   define ServerExtraDefines GccGasOption -D_XSERVER64
 #elif defined(Arm32Architecture)
-#  define ServerExtraDefines GccGasOption XGGIServerDefines
-#  ifndef XGGIServer
+#  define ServerExtraDefines GccGasOption XFree86ServerDefines
 #  ifndef XFree86ConsoleDefines
 #    define XFree86ConsoleDefines -DPCCONS_SUPPORT
 #  endif
-#  endif
 #elif defined(PpcArchitecture)
-#  define ServerExtraDefines	GccGasOption XGGIServerDefines
-#  ifndef XGGIServer
+#  define ServerExtraDefines	GccGasOption XFree86ServerDefines
 #  ifndef XFree86ConsoleDefines
 #    define XFree86ConsoleDefines	-DWSCONS_SUPPORT
-#  endif
 #  endif
 #else
 #  define ServerExtraDefines GccGasOption
@@ -572,6 +567,10 @@ InstallManPageAliasesBase(file,destdir,aliases)
 #endif
 #endif
 
+#ifndef HasSharedLibraries
+#define HasSharedLibraries	NO
+#endif 
+
 /*
  * Unresolved references are fatal on NetBSD 1.5 for libGL, which is
  * built with -Bsymbolic.
@@ -580,21 +579,17 @@ InstallManPageAliasesBase(file,destdir,aliases)
 #define SharedGLReqs		$(LDPRELIBS) $(XLIB) -lc
 #endif
 
-#ifndef HasSharedLibraries
-#define HasSharedLibraries	NO
-#endif 
-
 #if HasSharedLibraries
 #include <bsdLib.rules>
 #endif /* HasSharedLibraries */
 
 /* Always build the XInput library, regardless of server support on this plattform */
 #if !defined(BuildXInputLib) && !defined(BuildServersOnly)
-#define BuildXInputLib		YES
+# define BuildXInputLib          YES
 #endif
 
 #if defined(i386Architecture) || defined(Arm32Architecture) || defined(AlphaArchitecture) || defined(PpcArchitecture)
-# include <xggi.cf>
+# include <xorg.cf>
 #endif
 
 /*
@@ -626,7 +621,7 @@ InstallManPageAliasesBase(file,destdir,aliases)
 #define BuildXF86VidModeExt	NO
 #define BuildXF86DGA		NO
 #define BuildXInputExt		NO
-#include <xggi.cf>
+#include <xorg.cf>
 #endif
 
 /*

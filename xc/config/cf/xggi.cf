@@ -1,34 +1,5 @@
 /* Get and set version information. */
 
-#include "version.def"
-#include "date.def"
-/*
- * As of the development trunk after 4.0.2, XFree86 versions are
- * M.m.P.s, and XFree86Version is:
- *
- *    M * 10000000 + m * 100000 + P * 1000 + s
- *
- * See xc/programs/Xserver/hw/xfree86/doc/Versions for further details.
- *
- * From 3.9.15 to 4.0.x, XFree86 release versions are X.Y.Z, and
- * XFree86Version is:
- *
- *    X * 1000 + Y * 100 + Z
- *
- * For the 3.3.x branch, the versions are X.Y.Z.W, with XFree86Version
- * calculated as:
- *
- *    X * 1000 + Y * 100 + Z * 10 + W
- *
- */
-#ifndef XGGIVersion
-# ifdef XGGI_VERSION_CURRENT
-#  define XGGIVersion        XGGI_VERSION_CURRENT
-# else  /* Must be defined for bootstrapping purposes */
-#  define XGGIVersion        0
-# endif
-#endif
-
 #if !defined(XGGIVersionString) && \
     defined(XGGI_VERSION_MAJOR) && defined(XGGI_VERSION_MINOR) && \
     defined(XGGI_VERSION_PATCH) && defined(XGGI_VERSION_SNAP)
@@ -38,17 +9,30 @@
 #define XGGIVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH XGGI_VERSION_SNAP | sed s/ /./g'`
 # endif
 #endif
-   
+
 #if !defined(XGGIManVersionString) && \
     defined(XGGI_VERSION_MAJOR) && defined(XGGI_VERSION_MINOR) && \
     defined(XGGI_VERSION_PATCH) && defined(XGGI_VERSION_SNAP)
 # if XGGI_VERSION_SNAP == 0
 #define XGGIManVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
-#else  
+#else
 #define XGGIManVersionString `echo XGGI_VERSION_MAJOR XGGI_VERSION_MINOR XGGI_VERSION_PATCH XGGI_VERSION_SNAP | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
 # endif
 #endif
-    
+
+
+#if !defined(XGGI_DATE) && defined(XORG_DATE)
+# define XGGI_DATE	XORG_DATE
+#endif
+
+#ifndef XGGIVersion
+# ifdef XGGI_VERSION_CURRENT
+#  define XGGIVersion        XGGI_VERSION_CURRENT
+# else  /* Must be defined for bootstrapping purposes */
+#  define XGGIVersion        0
+# endif
+#endif
+   
 #if !defined(XGGIDateString) && defined(XGGI_DATE)
 # define XGGIDateString XGGI_DATE
 #endif
@@ -109,24 +93,6 @@
 #define BuildIPv6               YES
 #endif
 
-
-/*
- * Debugging
- */
-#ifndef DebuggableLibraries
-#define DebuggableLibraries	YES
-#endif
-#ifndef DoDebugLib
-#define DoDebugLib		YES
-#endif
-
-
-/*
- * Profiling
- */
-#ifndef DoProfileLib
-#define DoProfileLib		NO
-#endif
 
 /*
  * This adds support for gzip'd fonts
@@ -274,6 +240,7 @@
  * Don't build the XFree86 server
  */
 #define XF86Server		NO
+#define XorgServer		NO
 
 /*
  * Don't build the fonts
@@ -342,5 +309,4 @@
 #define GGI_ROOT		/Users/christop/devel/ggiroot
 
 
-#include <xggi_compiler.cf>
-#include <xggi.rules>
+#include <xf86.rules>

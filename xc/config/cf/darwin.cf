@@ -1,4 +1,5 @@
-XCOMM platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
+XCOMM $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+XCOMM platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
 
 /* Darwin / Mac OS X configuration by John Carmack <johnc@idsoftware.com> */
 
@@ -25,29 +26,35 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  * Define the operating system's capabilities
  */
 #define HasSnprintf             YES
-#define HasStrlcat		YES
 #define HasPutenv               YES
 #define HasBSD44Sockets         YES
 #define Malloc0ReturnsNull      NO
 #define HasShadowPasswd         NO
 #define HasUsableFileMmap       YES
 #define HasZlib                 YES
-#define HasArc4Random		YES
-#define HasGetIfAddrs		YES
 #ifndef HasShm
 # define HasShm                 YES
 #endif
 #define HasNdbm                 YES
 #if OSMajorVersion >= 6
 # define HasNCurses             YES
+# define HasArc4Random          YES
+# define HasGetIfAddrs          YES
+# define HasStrlcat             YES
 #else
+# define HasBasename            NO
 # define HasNCurses             NO
 #endif
 #ifndef HasGroff
 # define HasGroff               YES
 #endif
 #ifndef HasGcc3
-# define HasGcc3                YES
+# define HasGcc3                NO
+#endif
+
+/* Older versions don't really support IPv6, but #define AF_INET6. */
+#if OSMajorVersion < 6
+# define BuildIPv6              NO
 #endif
 
 /* Thread support */
@@ -62,16 +69,76 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 
 /* Libtool on Darwin always uses minor numbers */
-#define LibtoolMinorVersions	YES
+#define LibtoolMinorVersions    YES
 
 /* The most common file system, HFS+, is not case sensitive. */
 #ifndef CaseSensitiveFileSystem
 # define CaseSensitiveFileSystem NO
 #endif
 
+/*
+ * This enables some settings for developers.
+ */
+#ifndef XFree86Devel
+# define XFree86Devel           NO
+#endif
+
+/*
+ * This enables Quartz compatibility.
+ * Turn off to build on raw Darwin systems.
+ */
+#ifndef DarwinQuartzSupport
+# define DarwinQuartzSupport    YES
+#endif
+
+#if DarwinQuartzSupport
+
+# if OSMajorVersion >= 7
+   PROJ_BUILD = xcodebuild
+# else
+   PROJ_BUILD = pbxbuild
+# endif
+
+# ifndef HasXplugin
+#  if OSMajorVersion >= 7
+#   define HasXplugin           YES
+#  else
+#   define HasXplugin           NO
+#  endif
+# endif
+
+# if HasXplugin
+#  ifndef XpLibDir
+#   define XpLibDir             /usr/lib
+#  endif
+#  ifndef XpIncDir
+#   define XpIncDir             $(SERVERSRC)/hw/darwin/quartz/xpr
+#  endif
+   XPLIBDIR = XpLibDir
+   XPINCDIR = XpIncDir
+#  define XpluginLibrary        Concat(-L,$(XPLIBDIR)) -lXplugin
+# else
+#  define XpluginLibrary        /**/
+# endif
+
+# ifndef BuildAppleDRI
+#  if HasXplugin
+#   define BuildAppleDRI        YES
+#  else
+#   define BuildAppleDRI        NO
+#  endif
+# endif
+
+# if BuildAppleDRI
+#  define GlxExtraDefines -DGLX_DIRECT_RENDERING -DGLX_USE_APPLEGL GlxArchDefines
+# endif
+
+#define BuildAppleWMLibrary     YES
+
+#endif  /* DarwinQuartzSupport */
 
 /* we don't need -lm */
-#define MathLibrary		/**/
+#define MathLibrary             /**/
 
 #define TermcapLibrary          -lcurses
 #define SetTtyGroup             YES             /* for xterm */
@@ -93,9 +160,10 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  * so we use the 3.1-based version.
  */
 #if OSMajorVersion >= 7
-# define CppCmd			/usr/bin/cpp3
+# define CppCmd                 /usr/bin/cpp3
+# define StandardCppOptions     -traditional -D__GNUC__
 #else
-# define CppCmd			/usr/bin/cpp
+# define CppCmd                 /usr/bin/cpp
 #endif
 #if HasGcc3
 # define RawCppCmd              CppCmd -undef
@@ -109,12 +177,11 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 
 /* default flags to pass to cc */
 #ifndef DefaultCCOptions
-#if XGGIDevel
-# define DefaultCCOptions	-Wall -Wpointer-arith -Wstrict-prototypes \
-				-Wmissing-prototypes -Wmissing-declarations \
-				-Wredundant-decls -Wnested-externs \
-				-no-cpp-precomp -Wsign-compare -Wconversion \
-				-Wreturn-types -Wswitch -Wshadow
+#if XFree86Devel
+# define DefaultCCOptions       -Wall -Wpointer-arith -Wstrict-prototypes \
+                                -Wmissing-prototypes -Wmissing-declarations \
+                                -Wredundant-decls -Wnested-externs \
+                                -no-cpp-precomp
 #else
 # define DefaultCCOptions       -Wall -Wpointer-arith -no-cpp-precomp
 #endif
@@ -128,15 +195,15 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 /* The cr implementation does not build with NEED_SCREEN_REGIONS,
    so play it safe. */
 #ifndef ServerCCOptions
-# define ServerCCOptions	DefaultCCOptions -UNEED_SCREEN_REGIONS
+# define ServerCCOptions        DefaultCCOptions -UNEED_SCREEN_REGIONS
 #endif
 
 #ifdef PpcDarwinArchitecture
 # define DarwinMachineDefines   -D__powerpc__
 # if HasGcc3
-#  define OptimizedCDebugFlags   -Os
+#  define OptimizedCDebugFlags  -Os
 # else
-#  define OptimizedCDebugFlags   -O2
+#  define OptimizedCDebugFlags  -O2
 # endif
 # define ByteOrder              X_BIG_ENDIAN
 #endif /* PpcDarwinArchitecture */
@@ -144,12 +211,19 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #ifdef i386DarwinArchitecture
 # define DarwinMachineDefines   -D__i386__
 # if HasGcc3
-#  define OptimizedCDebugFlags   -Os
+#  define OptimizedCDebugFlags  -Os
 # else
-#  define OptimizedCDebugFlags   -O2 -fno-strength-reduce
+#  define OptimizedCDebugFlags  -O2 -fno-strength-reduce
 # endif
 # define ByteOrder              X_LITTLE_ENDIAN
 #endif /* i386DarwinArchitecture */
+
+#if OSMajorVersion < 7
+# define DarwinLocaleDefines    -DX_LOCALE
+#else
+# define DarwinLocaleDefines    /**/
+# define XawI18nDefines         -DHAS_WCHAR_H -DHAS_WCTYPE_H -DNO_WIDEC_H
+#endif
 
 /*
  * __DARWIN__ will be used for platform specific #ifdefs that can't
@@ -157,24 +231,51 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  *
  * Darwin's alloca() seg faults (rather than returning NULL) on failed
  * allocations, so we can't use it.
- *
- * Darwin's setlocale() doesn't work properly, so use X11's instead.
  */
 #define StandardDefines         DarwinMachineDefines -D__DARWIN__ \
-                                -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED
+                                -DNO_ALLOCA -DCSRG_BASED DarwinLocaleDefines
 
-/* no server support for extra tablets and weird input devices */
-#define BuildXInputExt          NO
+/*
+ * Set this to NO to just build the client libs, which should work without
+ * having to write any platform specific code.
+ */
+#ifndef BuildServer
+# define BuildServer            YES
+
+/* our custom X server */
+# define XDarwinServer          YES
+#endif
+
+/* Thanks to the IOKit, the X server does not have to be SetUID. */
+#ifndef InstallXserverSetUID
+# define InstallXserverSetUID   NO
+#endif
+
+/* Allow Xtrans to work with non-SetUID server. */
+#ifndef XtransFailSoft
+# define XtransFailSoft         YES
+#endif
+
+/* disable XKB by default as it can cause problems */
+#define DfltDisableXKB          YES
+
+/* no direct graphics extension */
+#define BuildXF86DGA            NO
+
+/* Support for tablets and other non-standard input devices */
+#ifndef BuildXInputExt
+# define BuildXInputExt         YES
+#endif
 #define BuildXInputLib          YES
 
 /* no Display Power Management extension */
-#define BuildDPMS		NO
+#define BuildDPMS               NO
 
 /* no XFree86-Misc extension */
 #define BuildXF86MiscExt        NO
 
 /* no XFree86-VidMode extension */
-#define BuildXF86VidModeExt	NO
+#define BuildXF86VidModeExt     NO
 
 #define BuildLibPathVar         DYLD_LIBRARY_PATH
 
@@ -187,7 +288,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  */
 #ifndef BundleProgramTarget
 #define BundleProgramTarget(program,loader,subdirs,objs,deplib,syslib,dstdir) @@\
-									@@\
+                                                                        @@\
 AllTarget(program)							@@\
 									@@\
 program: loader subdirs objs deplib					@@\
@@ -200,7 +301,6 @@ clean::									@@\
 	RemoveFile(program)
 #endif /* BundleProgramTarget */
 
-
 /*
  * Darwin specific Imake Config files
  */
@@ -210,6 +310,6 @@ clean::									@@\
 	darwinLib.tmpl
 #endif
 
-/* include all the XGGI rules */
-#include <xggi.cf>
+/* include all the XFree86 rules */
+#include <xorg.cf>
 

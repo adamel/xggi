@@ -1,4 +1,5 @@
-XCOMM platform:  $XFree86: xc/config/cf/OpenBSD.cf,v 3.93 2003/10/11 10:07:10 herrb Exp $
+XCOMM platform:  $XFree86: xc/config/cf/OpenBSD.cf,v 3.100 2004/01/08 22:51:41 herrb Exp $
+XCOMM $XdotOrg: xc/config/cf/OpenBSD.cf,v 1.5 2004/07/24 16:32:39 herrb Exp $
 XCOMM
 
 #ifndef OSName
@@ -177,7 +178,8 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 #ifndef DefaultCCOptions
 #if defined(UseInstalled)
-#define DefaultCCOptions 	/**/
+   /* conform to OpenBSD's habits */
+#  define DefaultCCOptions	$(COPTS)
 #else
 #  ifdef  PpcArchitecture
 #    define DefaultCCOptions	-ansi -fsigned-char GccWarningOptions
@@ -208,8 +210,6 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 # define OverrideShlibRevs     HasGccStackProtector
 #endif
 
-
-#define StandardDefines	-DCSRG_BASED
 #define XawI18nDefines	-DUSE_XWCHAR_STRING -DUSE_XMBTOWC
 
 
@@ -385,30 +385,90 @@ install:: fonts.alias							@@\
 #  define HasWeakSymbols		YES
 # endif
 
+/* XXX Xvfb currently causes a linker error: */
+/* XXX crtbegin.c(.fini+0x10): relocation truncated to fit: BRADDR text */
+# ifdef XVirtualFramebufferServer
+#  undef XVirtualFramebufferServer
+# endif
+# define XVirtualFramebufferServer	NO
+# ifdef XnestServer
+#  undef XnestServer
+# endif
+# define XnestServer	NO
+
 # if (OSMajorVersion < 3)
 #  define HasSharedLibraries	NO
-#  define SharedLibXThrStub	NO
 # endif
 
-/* Definitions for building the XGGI server */
-# if XGGIServer
+# ifndef XorgServer
+#  if OSMajorVersion == 3 && OSMinorVersion >= 2 || OSMajorVersion > 3
+#    define XorgServer		YES
+#  else
+#    define XorgServer		NO
+#  endif
+# endif
+
+/* Definitions for building the XFree86 server */
+# if XorgServer
 #   ifndef HasNetBSDApertureDriver
 #     define HasNetBSDApertureDriver	YES
 #   endif
-#   define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
-#   define ServerExtraDefines	GccGasOption -D_XSERVER64 XGGIServerDefines
+#   define ServerOSDefines	XFree86ServerOSDefines  -DDDXOSINIT
+#   define ServerExtraDefines	GccGasOption -D_XSERVER64 XFree86ServerDefines
 #   define ServerExtraSysLibs	-lalpha
 #   ifndef DoLoadableServer
 #     define DoLoadableServer	YES
 #   endif
+#   define XF86OSCardDrivers	wsfb
+#   ifndef XFree86ConsoleDefines
+#     define XFree86ConsoleDefines -DWSCONS_SUPPORT -DPCVT_SUPPORT
+#   endif
 #   define UseMatroxHal		NO	/* Matrox HAL is i386 only */
 
-# endif /* XGGIServer */
+# endif /* XorgServer */
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* AlphaArchitecture */
 
+/*
+ * Definitions for the AMD64 architecture
+ */
+#ifdef AMD64Architecture
+
+# define HasWeakSymbols		YES
+# define HasSharedLibraries	YES
+# define HasDlopen		YES
+
+# define XorgServer		YES
+
+# ifndef DoLoadableServer
+#  define DoLoadableServer	NO
+# endif
+
+# ifndef HasNetBSDApertureDriver
+#  define HasNetBSDApertureDriver	YES
+# endif
+
+# define HasAgpGart		YES
+
+# define ServerExtraSysLibs	-lamd64
+# define ServerExtraDefines	GccGasOption -D_XSERVER64 XFree86ServerDefines
+
+# ifndef XFree86ConsoleDefines
+#  define XFree86ConsoleDefines	-DWSCONS_SUPPORT -DPCVT_SUPPORT
+# endif
+
+# ifndef HasMMXSupport
+#   define HasMMXSupport	YES
+# endif
+
+# ifndef HasX86Support
+#  define HasX86Support		YES
+# endif
+# include <xorg.cf>
+
+#endif /* AMD64Architecture */
 
 /*
  * Definitions for the i386 architecture
@@ -419,7 +479,17 @@ install:: fonts.alias							@@\
 #  define DoLoadableServer	YES
 # endif
 
-#define HasWeakSymbols		YES
+/* Direct rendering (OpenBSD 3.3 and up). */ 
+# if OSMajorVersion > 3 || (OSMajorVersion == 3 && OSMinorVersion > 2)
+#  ifndef BuildXF86DRI
+#   define BuildXF86DRI			NO
+#  endif 
+#  ifndef BuildXF86OldDRMCompat
+#   define BuildXF86OldDRMCompat	NO
+#  endif
+# endif 
+
+# define HasWeakSymbols		YES
 
 /* To use the NetBSD Aperture driver */
 # ifndef HasNetBSDApertureDriver
@@ -452,20 +522,15 @@ install:: fonts.alias							@@\
 #   endif
 # endif
 # define OptimizedCDebugFlags	DefaultGcc2i386Opt
-# define ServerOSDefines	XGGIServerOSDefines -DDDXTIME
+# define ServerOSDefines	XFree86ServerOSDefines -DDDXTIME
 # define ServerExtraSysLibs	-li386
 # define LdPostLib		/**/
-# define ServerExtraDefines GccGasOption XGGIServerDefines
-
-#define JoystickSupport	NO
-
-/* Support for USB Mices */
-# ifndef UsbMouseSupport
-#  if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion >= 6)
-#   define UsbMouseSupport		YES
-#  endif
+# define ServerExtraDefines GccGasOption XFree86ServerDefines
+# ifndef XFree86ConsoleDefines
+#   define XFree86ConsoleDefines -DWSCONS_SUPPORT -DPCVT_SUPPORT
 # endif
 
+# define JoystickSupport	NO
 
 /* A hack to work around an optimization problem with gcc 2.95.2 */
 # if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion >= 6)
@@ -482,7 +547,7 @@ install:: fonts.alias							@@\
 #  define HasX86Support		UseElfFormat
 # endif
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* i386Architecture */
 
@@ -501,7 +566,6 @@ install:: fonts.alias							@@\
  */
 
 # define PositionIndependentCFlags -fpic -fno-function-cse
-# define HasWeakSymbols		NO
 # define BuildGlxExt		NO
 # define BuildGLXLibrary	YES
  
@@ -517,9 +581,9 @@ install:: fonts.alias							@@\
 #  define BuildServer		NO
 # endif
 
-# define ServerExtraDefines	-DXGGIServer
+# define ServerExtraDefines	-DXFree86Server
 
-#include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* AmigaArchitecture */
 
@@ -538,9 +602,9 @@ install:: fonts.alias							@@\
 # define UseRgbTxt		NO
 # define UseRgb			YES
 
-# define ServerExtraDefines	-DXGGIServer
+# define ServerExtraDefines	-DXFree86Server
 
-#include <xggi.cf>
+#include <xorg.cf>
 
 #endif /* Hp300Architecture */
 
@@ -550,14 +614,13 @@ install:: fonts.alias							@@\
  */
 #ifdef Mac68kArchitecture
 
-
 # ifndef BuildServer
 #  define BuildServer		NO
 # endif
 
-# define ServerExtraDefines	-DXGGIServer
+# define ServerExtraDefines	-DXFree86Server
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* mac68kArchitecture */
 
@@ -571,9 +634,9 @@ install:: fonts.alias							@@\
 #  define BuildServer		NO
 # endif
 
-# define ServerExtraDefines	-DXGGIServer
+# define ServerExtraDefines	-DXFree86Server
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* Mvme68kArchitecture */
 
@@ -583,14 +646,14 @@ install:: fonts.alias							@@\
  */
 #ifdef Sun3Architecture
 
-# include <xggi.rules>
+# include <xf86.rules>
 
 # define ServerOSDefines       -DDDXOSINIT
 # define BootstrapCFlags       -Dsun3
 # define UnalignedReferencesAllowed	YES /* changes _XtCopyArgs() */
 /* Note: -ansi turns off -Dmc68000 */
 # define ServerExtraDefines    GccGasOption -Dmc68000 -Dmc68020 \
-				-DXGGIServer -DINCLUDE_CG2_HEADER
+				-DXFree86Server -DINCLUDE_CG2_HEADER
 
 # ifndef Xsun24Server
 #  define Xsun24Server		NO
@@ -628,9 +691,12 @@ install:: fonts.alias							@@\
  */
 #ifdef ArcArchitecture
 
-#  define ServerExtraDefines GccGasOption XGGIServerDefines
+#  define ServerExtraDefines GccGasOption XFree86ServerDefines
+#  ifndef XFree86ConsoleDefines
+#    define XFree86ConsoleDefines -DPCCONS_SUPPORT
+#  endif
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* ArcArchitecture */
 
@@ -657,12 +723,15 @@ install:: fonts.alias							@@\
 #ifdef PpcArchitecture
 
 # define XkbServerDefines	-DXKB_ALWAYS_USES_SOFT_REPEAT
+# ifndef XFree86ConsoleDefines
+#   define XFree86ConsoleDefines	-DWSCONS_SUPPORT
+# endif
 
 # if OSMajorVersion == 3 && OSMinorVersion > 1 || OSMajorVersion > 3
 #  define HasWeakSymbols	YES
 # endif
 # ifndef GccWarningOptions
-#  if defined(XGGIDevel) && XGGIDevel
+#  if defined(XFree86Devel) && XFree86Devel
 #   define GccWarningOptions -Wall -Wpointer-arith -Wstrict-prototypes \
 			  -Wmissing-prototypes -Wmissing-declarations \
 			  -Wnested-externs
@@ -671,26 +740,31 @@ install:: fonts.alias							@@\
 #  endif
 # endif
 
-# ifndef XGGIServer
-#   define XGGIServer		YES
+# ifndef XorgServer
+#   define XorgServer		YES
 # endif
 
 /* Definitions for building the X server */
-# if XGGIServer
-#   define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
-#   define ServerExtraDefines	GccGasOption XGGIServerDefines
+# if XorgServer
+#   define ServerOSDefines	XFree86ServerOSDefines -DDDXOSINIT
+#   define ServerExtraDefines	GccGasOption XFree86ServerDefines
 #   ifndef DoLoadableServer
-#     define DoLoadableServer	YES
+#     define DoLoadableServer	NO
+#   endif
+#   define XF86OSCardDrivers	wsfb
+#   ifndef XF86CardDrivers
+#    define XF86CardDrivers	ati mga glint s3virge sis savage\
+				trident chips tdfx \
+				DevelDrivers vga \
+				XF86OSCardDrivers XF86ExtraCardDrivers
+#   endif
+#   ifndef DevelDrivers 
+#    define DevelDrivers nv
 #   endif
 
-    /* Support for USB Mices */
-#   ifndef UsbMouseSupport
-#     define UsbMouseSupport		NO
-#   endif
+# endif /* XorgServer */
 
-# endif /* XGGIServer */
-
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* PpcArchitecture */
 
@@ -703,14 +777,21 @@ install:: fonts.alias							@@\
 # define BuildMITMiscExt	NO
 
 # if OSMajorVersion > 3 || OSMajorVersion == 3 && OSMinorVersion >= 2
-#  define HasWeakSymbols       YES
-# endif
+#  define HasWeakSymbols	YES
+#endif 
 
 # if OSMajorVersion == 2 || OSMajorVersion == 3 && OSMinorVersion < 2
-#  define ServerOSDefines	-DDDXOSINIT
-#  define ServerExtraDefines	-DAVOID_GLYPHBLT -DPIXPRIV  -DXGGIServer \
+#  define ServerOSDefines 	-DDDXOSINIT
+#  define ServerExtraDefines	-DAVOID_GLYPHBLT -DPIXPRIV  -DXFree86Server \
 				DebugDefines -DINCLUDE_CG2_HEADER \
 				-DX_BYTE_ORDER=$(X_BYTE_ORDER)
+#  define XOrgServer		NO
+# else
+#  define XorgServer		YES
+# endif 
+
+# if !XorgServer
+
 #  ifndef Xsun24Server
 #   define Xsun24Server		YES
 #  endif
@@ -720,7 +801,12 @@ install:: fonts.alias							@@\
 #  ifndef XsunMonoServer
 #   define XsunMonoServer	YES
 #  endif
-# else 
+#  ifndef InstallXserverSetUID
+#   define InstallXserverSetUID NO
+#  endif
+
+# else /* XF86Server */
+
 #  ifndef Xsun24Server
 #   define Xsun24Server		NO
 #  endif
@@ -730,14 +816,26 @@ install:: fonts.alias							@@\
 #  ifndef XsunMonoServer
 #   define XsunMonoServer	NO
 #  endif
+#  ifndef DoLoadableServer
+#    define DoLoadableServer	YES
+#  endif
+
+#  define XF86CardDrivers	wsfb
+#  define XFree86ConsoleDefines -DWSCONS_SUPPORT
+#  define BuildXInputExt	YES
+#  define ServerOSDefines	XFree86ServerOSDefines -DDDXTIME -DDDXOSINIT
+#  define ServerExtraDefines	GccGasOption XFree86ServerDefines
+
 # endif
 
 # define XkbServerDefines	-DXKB_ALWAYS_USES_SOFT_REPEAT
 
 # define BuildXF86VidModeExt	NO
 # define BuildXF86DGA		NO
-# define BuildXInputExt		NO
-# include <xggi.cf>
+# ifndef BuildXInputExt
+#  define BuildXInputExt	NO
+# endif
+# include <xorg.cf>
 
 #endif /* SparcArchitecture */
 
@@ -751,21 +849,23 @@ install:: fonts.alias							@@\
 #  define HasWeakSymbols	YES
 # endif
 
-# ifndef XGGIServer
-#  define XGGIServer		YES
+# ifndef XorgServer
+#  define XorgServer		YES
 # endif
 
-# define ServerExtraDefines	GccGasOption -D_XSERVER64 XGGIServerDefines
-# define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
+# define ServerExtraDefines	GccGasOption -D_XSERVER64 XFree86ServerDefines
+# define ServerOSDefines	XFree86ServerOSDefines -DDDXOSINIT
 # define XkbServerDefines	-DXKB_ALWAYS_USES_SOFT_REPEAT
 
-# if XGGIServer
+# if XorgServer
 #   ifndef DoLoadableServer
 #     define DoLoadableServer	NO
 #   endif
+#   define XF86OSCardDrivers	wsfb
+#   define XFree86ConsoleDefines -DWSCONS_SUPPORT
 # endif
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* Sparc64Architecture */
 
@@ -784,24 +884,28 @@ install:: fonts.alias							@@\
 # define UseRgbTxt		NO
 # define UseRgb			YES
 
-# define ServerExtraDefines	-DXGGIServer
-# define UnalignedReferencesAllowed	YES
+# define ServerExtraDefines	-DXFree86Server
+# define UnalignedReferencesAllowed YES
 # define HasSharedLibraries	NO
 # define HasDlopen		NO
 
 # define BuildGlxExt		NO
 # define BuildGLXLibrary	NO
 
-# include <xggi.cf>
+# include <xorg.cf>
 
 #endif /* VaxArchitecture */
-
+ 
 /* End or architecture specific section */
 
 /*
  * Generic settings for all architectures
  * which can be overridden by architecture specific sections above
  */
+
+#ifndef StandardDefines
+# define StandardDefines	-DCSRG_BASED 
+#endif
 
 #if !defined(OptimizedCDebugFlags)
 # define OptimizedCDebugFlags	-O2
@@ -825,14 +929,9 @@ install:: fonts.alias							@@\
 #if HasWeakSymbols == YES && (OSMajorVersion == 2 && OSMinorVersion >= 6 || OSMajorVersion >= 3)
 #  define HasPosixThreads		YES
 #  define ThreadedX			YES
-#  define SystemMTDefines		/**/
-#  define BuildThreadStubLibrary	YES 
-#  define NeedUIThrStubs		YES 
+#  define NeedUIThrStubs		YES
 #  define ThreadsCompileFlag		-pthread
 #  define ThreadsLibraries		-pthread
-#  define SharedX11Reqs			$(LDPRELIBS) $(XTHRSTUBLIB)
-#  define SharedXtReqs			$(LDPRELIB) $(XONLYLIB) $(SMLIB) \
-					$(ICELIB) $(XTHRSTUBLIB)
 #else
 #  define ThreadedX			NO
 #endif
@@ -863,10 +962,6 @@ install:: fonts.alias							@@\
 
 #ifndef BuildScreenSaverLibrary
 # define BuildScreenSaverLibrary	YES
-#endif
-
-#ifndef ForceNormalLib
-# define ForceNormalLib			YES
 #endif
 
 #ifndef CompressAllFonts
