@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.12 2003/10/16 19:40:07 cegger Exp $
+/* $Id: accel.c,v 1.13 2003/10/16 19:48:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -168,12 +168,12 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 		for (i = 0; i < nbox; i++) {
 			pbox = &pboxOrig[ordering[i]];
-			ggiCopyBox(MASTER_VISUAL(scr).vis,
+			ggiCopyBox(MASTER_VISUAL_VIS(scr),
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
 		}	/* for */
-		ggiFlush(MASTER_VISUAL(scr).vis);
+		ggiFlush(MASTER_VISUAL_VIS(scr));
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
 		    != 0)
@@ -223,9 +223,10 @@ static void xggiGetImage(DrawablePtr pDrawable,
 		box.y2 = h;
 		REGION_INIT(pScreen, &rgnDst, &box, 1);
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
-		ggiGetBox(MASTER_VISUAL(scr).vis,
+		ggiGetBox(MASTER_VISUAL_VIS(scr),
 			sx + pDrawable->x, sy + pDrawable->y,
 			w, h, (void *)pdstLine);
+		ggiFlush(MASTER_VISUAL_VIS(scr));
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
 		{
@@ -255,7 +256,7 @@ static void xggiGetImage(DrawablePtr pDrawable,
 		break;
 	case 24:
 	case 32:
-		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+		if (MASTER_VISUAL_BPP(scr) == 24) {
 			cfb24GetImage(pDrawable, sx, sy, w, h,
 				format, planeMask, pdstLine);
 		} else {
@@ -287,13 +288,13 @@ static void xggiGetSpans(
 
 	scr = xggiGetScreenIdx(pDrawable->pScreen);
 
-	ggiGetGCClipping(MASTER_VISUAL(scr).vis,
+	ggiGetGCClipping(MASTER_VISUAL_VIS(scr),
 			&left, &top, &right, &bottom);
 
 	while (nspans--) {
 		w = MIN(ppt->x + *pwidth, right) - ppt->x;
 
-		ggiGetHLine(MASTER_VISUAL(scr).vis,
+		ggiGetHLine(MASTER_VISUAL_VIS(scr),
 				ppt->x, ppt->y, w,
 				(void *)pchardstStart);
 		pchardstStart += w;
@@ -357,18 +358,18 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		ggi_pixel oldfg;
 
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
-		ggiGetGCForeground(MASTER_VISUAL(scr).vis, &oldfg);
-		ggiSetGCForeground(MASTER_VISUAL(scr).vis, (ggi_pixel)(fg));
+		ggiGetGCForeground(MASTER_VISUAL_VIS(scr), &oldfg);
+		ggiSetGCForeground(MASTER_VISUAL_VIS(scr), (ggi_pixel)(fg));
 
 		while (nBox--) {
-			ggiDrawBox(MASTER_VISUAL(scr).vis,
+			ggiDrawBox(MASTER_VISUAL_VIS(scr),
 				pBox->x1, pBox->y1, pBox->x2 - pBox->x1,
 				pBox->y2 - pBox->y1);
 			pBox++;
 		}	/* while */
 
-		ggiSetGCForeground(MASTER_VISUAL(scr).vis, oldfg);
-		ggiFlush(MASTER_VISUAL(scr).vis);
+		ggiSetGCForeground(MASTER_VISUAL_VIS(scr), oldfg);
+		ggiFlush(MASTER_VISUAL_VIS(scr));
 
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
@@ -392,7 +393,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			break;
 		case 24:
 		case 32:
-			if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+			if (MASTER_VISUAL_BPP(scr) == 24) {
 				cfb24PaintWindow(pWin, prgn, what);
 			} else {
 				cfb32PaintWindow(pWin, prgn, what);
@@ -454,7 +455,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 				while (ch > 0) {
 					int h = MIN(pHeight - cp, ch);
         
-					ggiPutBox(MASTER_VISUAL(scr).vis,
+					ggiPutBox(MASTER_VISUAL_VIS(scr),
 						x, cy, blit_w, h,
 						(void *)(pSrc + cp * srcwidth));
 
@@ -471,7 +472,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			}	/* while */
 			pBox++;
 		}	/* while */
-		ggiFlush(MASTER_VISUAL(scr).vis);
+		ggiFlush(MASTER_VISUAL_VIS(scr));
 
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
@@ -619,10 +620,3 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 
 	return TRUE;
 }	/* xggiAccelInit */
-
-
-
-Bool xggiAccelSetupGC(int scr, GCPtr pGC)
-{
-	return TRUE;
-}
