@@ -1,11 +1,13 @@
 //
-// $XFree86: xc/programs/xkbcomp/symbols/pc/us,v 1.3 2003/02/15 22:21:24 dawes Exp $
+// $XFree86: xc/programs/xkbcomp/symbols/pc/us,v 1.4 2003/04/19 12:22:12 pascal Exp $
 
 default
 partial hidden alphanumeric_keys modifier_keys 
 xkb_symbols "basic" {
 
     name[Group1]= "US/ASCII";
+
+    include "pc/pc(common)"
 
     // Alphanumeric section
     key <TLDE> {	[     grave,	asciitilde	]	};
