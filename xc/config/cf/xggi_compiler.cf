@@ -1,9 +1,3 @@
-#if !HasSnprintf
-# define ServerSnprintfDefines -DNEED_SNPRINTF
-#else
-# define ServerSnprintfDefines /**/
-#endif
-                                
 #ifndef UseSmartScheduler
 #define UseSmartScheduler YES
 #endif
