@@ -44,7 +44,7 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -58,7 +58,7 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.120 2003/07/07 15:34:20 eich Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.213 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.219 2003/09/09 03:20:27 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -414,7 +414,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
- CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES)
+ CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
 
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
@@ -806,8 +806,6 @@ XFTLIB =  -lXft
 
 LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
 SOFONTCONFIGREV = 1.0
@@ -823,6 +821,8 @@ FONTCONFIGINCLUDES = -I$(FONTCONFIGINCDIR)
 FCCACHE = set -x; $(CLIENTENVSETUP) $(PRELOADXFTSETUP) FONTCONFIG_PATH=$(FONTCONFIGLIBSRC) $(XBUILDBINDIR)/fc-cache
 
 FONTCONFIGDEFINES = -DFONTCONFIG
+
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
 
 LIBPNGINCDIR = /usr/include
 
@@ -901,7 +901,7 @@ CXXPROJECT_DEFINES =
 
   CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                                                    -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG $(SERVER_THREAD_DEFINES)
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                   -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
 CDEBUGFLAGS = -g
 EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
 OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
@@ -1270,9 +1270,8 @@ xkb.o: ../include/extnsionst.h ../include/extension.h modinit.h
 xkb.o: ../../../include/extensions/shapestr.h
 xkb.o: ../../../include/extensions/shape.h
 xkb.o: ../../../include/extensions/Xcupstr.h
-xkb.o: ../../../exports/include/X11/extensions/Xcup.h
-xkb.o: ../../../include/extensions/xkb.h ../../../include/extensions/XI.h
-xkb.o: ../../../include/extensions/XKBgeom.h
+xkb.o: ../../../exports/include/X11/extensions/Xcup.h xkb.h
+xkb.o: ../../../include/extensions/XI.h ../../../include/extensions/XKBgeom.h
 xkbUtils.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbUtils.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbUtils.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1307,8 +1306,7 @@ xkbUtils.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbUtils.o: ../../../exports/include/X11/extensions/XKM.h
 xkbUtils.o: ../../../exports/include/X11/extensions/XKBfile.h
 xkbUtils.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbUtils.o: ../../../exports/include/X11/extensions/XKBgeom.h
-xkbUtils.o: ../../../include/extensions/xkb.h
+xkbUtils.o: ../../../exports/include/X11/extensions/XKBgeom.h xkb.h
 xkbEvents.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbEvents.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbEvents.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1345,8 +1343,7 @@ xkbEvents.o: ../../../exports/include/X11/extensions/XKBproto.h
 xkbEvents.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbEvents.o: ../../../exports/include/X11/extensions/XKM.h
 xkbEvents.o: ../../../exports/include/X11/extensions/XKBfile.h
-xkbEvents.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbEvents.o: ../../../include/extensions/xkb.h
+xkbEvents.o: ../../../exports/include/X11/extensions/XKBrules.h xkb.h
 xkbAccessX.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbAccessX.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbAccessX.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1417,7 +1414,7 @@ xkbSwap.o: ../../../exports/include/X11/extensions/XKM.h
 xkbSwap.o: ../../../exports/include/X11/extensions/XKBfile.h
 xkbSwap.o: ../../../exports/include/X11/extensions/XKBrules.h
 xkbSwap.o: ../../../include/extensions/XKBstr.h ../include/extnsionst.h
-xkbSwap.o: ../include/extension.h ../../../include/extensions/xkb.h
+xkbSwap.o: ../include/extension.h xkb.h
 xkbLEDs.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbLEDs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbLEDs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1450,8 +1447,7 @@ xkbLEDs.o: ../../../exports/include/X11/extensions/XKBproto.h
 xkbLEDs.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbLEDs.o: ../../../exports/include/X11/extensions/XKM.h
 xkbLEDs.o: ../../../exports/include/X11/extensions/XKBfile.h
-xkbLEDs.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbLEDs.o: ../../../include/extensions/xkb.h
+xkbLEDs.o: ../../../exports/include/X11/extensions/XKBrules.h xkb.h
 xkbInit.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbInit.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbInit.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1490,8 +1486,7 @@ xkbInit.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbInit.o: ../../../exports/include/X11/extensions/XKM.h
 xkbInit.o: ../../../exports/include/X11/extensions/XKBfile.h
 xkbInit.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbInit.o: ../../../include/extensions/XKBgeom.h
-xkbInit.o: ../../../include/extensions/xkb.h xkbDflts.h
+xkbInit.o: ../../../include/extensions/XKBgeom.h xkb.h xkbDflts.h
 xkbActions.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbActions.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbActions.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1525,8 +1520,7 @@ xkbActions.o: ../../../exports/include/X11/extensions/XKBproto.h
 xkbActions.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbActions.o: ../../../exports/include/X11/extensions/XKM.h
 xkbActions.o: ../../../exports/include/X11/extensions/XKBfile.h
-xkbActions.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbActions.o: ../../../include/extensions/xkb.h
+xkbActions.o: ../../../exports/include/X11/extensions/XKBrules.h xkb.h
 xkbPrKeyEv.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkbPrKeyEv.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkbPrKeyEv.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1691,8 +1685,7 @@ xkbfmisc.o: ../../../exports/include/X11/extensions/XKMformat.h
 xkbfmisc.o: ../../../exports/include/X11/extensions/XKM.h
 xkbfmisc.o: ../../../exports/include/X11/extensions/XKBfile.h
 xkbfmisc.o: ../../../exports/include/X11/extensions/XKBrules.h
-xkbfmisc.o: ../../../exports/include/X11/extensions/XKBgeom.h
-xkbfmisc.o: ../../../include/extensions/xkb.h
+xkbfmisc.o: ../../../exports/include/X11/extensions/XKBgeom.h xkb.h
 xkberrs.o: /usr/include/stdio.h /usr/include/sys/types.h
 xkberrs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 xkberrs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -2322,8 +2315,8 @@ ddxLoad.o: ../../../exports/include/X11/extensions/XKBproto.h
 ddxLoad.o: ../../../exports/include/X11/extensions/XKMformat.h
 ddxLoad.o: ../../../exports/include/X11/extensions/XKBfile.h
 ddxLoad.o: ../../../exports/include/X11/extensions/XKBrules.h
-ddxLoad.o: ../../../include/extensions/XI.h ../../../include/extensions/xkb.h
-ddxLoad.o: /usr/include/paths.h /usr/include/sys/paths.h
+ddxLoad.o: ../../../include/extensions/XI.h xkb.h /usr/include/paths.h
+ddxLoad.o: /usr/include/sys/paths.h
 ddxList.o: /usr/include/stdio.h /usr/include/sys/types.h
 ddxList.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 ddxList.o: /usr/include/machine/types.h /usr/include/ppc/types.h
