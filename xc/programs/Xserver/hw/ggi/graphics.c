@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.12 2003/11/20 19:13:40 cegger Exp $
+/* $Id: graphics.c,v 1.13 2003/12/22 07:59:38 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -50,9 +50,9 @@
 #define MAX_COLORS 256 /* For the PseudoColor modes.. */
 
 
-/* Common pixmap formats */
+/* Common pixmap formats (never more than MAXFORMATS == 8) */
 
-static PixmapFormatRec pixmap_formats[MAXFORMATS] = {
+static PixmapFormatRec pixmap_formats[] = {
 	{ 1,	1,	BITMAP_SCANLINE_PAD },
 #if 0
 /* Not supported by mfb/cfb/mi sw renderers. Thus we can't use it... :( */
