@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/GL/Imakefile,v 1.41 2002/11/22 22:55:57 tsi Exp $
+XCOMM $XFree86: xc/lib/GL/Imakefile,v 1.43 2003/06/30 01:45:10 torrey Exp $
 
 XCOMM
 XCOMM Imake tokens which are significant to building libGL:
@@ -71,7 +71,7 @@ LIBGLBUILDDIR = GL
 #if BuildOSMesaLib || \
     (BuildXF86DRI && \
      (defined(DriDrivers) || GlxDriverUsesMesa || GlxBuiltInXMesa))
-     MESADIRS = mesa/src
+     MESADIRS = mesa
 #endif
 
 /*
@@ -79,7 +79,7 @@ LIBGLBUILDDIR = GL
  *   BuildOSMesaLib
  */
 #if BuildOSMesaLib
-   OSMESADIRS = mesa/src/OSmesa
+   OSMESADIRS = mesa/drivers/osmesa
 #endif
 
 /*
@@ -87,9 +87,20 @@ LIBGLBUILDDIR = GL
  *   BuildXF86DRI
  */
 #if BuildXF86DRI
-      DRIDIRS = dri
+      DRIDIRS = dri/drm
 #endif
 
+/*
+ * Need to build the DRI drivers in the following cases:
+ *   BuildXF86DRI && defined(DriDrivers)
+ */
+#if BuildXF86DRI && defined(DriDrivers)
+   DRIVERDIRS = mesa/drivers/dri
+#endif
+
+#if defined(DarwinArchitecture) && BuildAppleDRI
+      DRIDIRS = apple
+#endif
 
 /*
  * The build order depends on whether the drivers are loaded into libGL or
