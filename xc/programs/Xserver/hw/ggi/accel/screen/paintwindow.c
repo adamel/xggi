@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.19 2003/10/29 13:03:13 cegger Exp $
+/* $Id: paintwindow.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -128,7 +128,7 @@ void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		}	/* switch */
 		return;
 
-	} else if (pPix->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)) {
+	} else if (PIXMAP_HAS_MASTER_VISUAL_BPP(pPix, scr)) {
 
 		int x, y, phaseY, phaseX, phaseXB, height, width, blit_w;
 		int xorg, yorg;
