@@ -4,13 +4,13 @@
 #pragma GCC set_debug_pwd "/Users/christop/devel/ggi/xggi/xc/programs/xdm"
 
 # ----------------------------------------------------------------------
-# Makefile generated from "Imake.tmpl" and </tmp/IIf.DuhAn1>
+# Makefile generated from "Imake.tmpl" and </tmp/IIf.tAaUj9>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.150 2003/10/26 12:17:13 herrb Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -307,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -894,7 +894,7 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:54:14 cpqbld Exp $
 
-# $XFree86: xc/programs/xdm/Imakefile,v 3.58 2003/09/17 05:48:32 herrb Exp $
+# $XFree86: xc/programs/xdm/Imakefile,v 3.60 2003/10/25 01:33:12 dawes Exp $
 
 XPM_DEFINES = -DXPM
 GREETLIBS = $(XPMLIB)
@@ -914,7 +914,7 @@ VFORK_DEFINES = -DHAS_VFORK
         SUBDIRS = $(GREET_DIR) $(XDMCONFIGDIR)
 
 INCLUDES = $(KRB5_INCLUDE)
-DEPLIBS = $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXLIB) $(DEPXAUTHLIB) 	$(DEPXDMCPLIB) $(XINDEPLIBS)
+DEPLIBS = $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXLIB) $(DEPXAUTHLIB) 	  $(DEPXDMCPLIB) $(XINDEPLIBS)
 
 LOCAL_LIBRARIES = $(GREETLIBS) $(XMULIB) $(XTOOLLIB) $(XLIB) $(XAUTHLIB) 	$(XDMCPLIB) $(RPCLIB) $(PAM_LIBRARIES) $(DLLIBRARY) 	$(CRYPT_LIBRARIES) $(KRBIVLIB) $(XINLIBS)
 
@@ -927,9 +927,9 @@ LOCAL_LIBRARIES = $(GREETLIBS) $(XMULIB) $(XTOOLLIB) $(XLIB) $(XAUTHLIB) 	$(XDMC
 
           SRCS3 = chooser.c
           OBJS3 = chooser.o
-       DEPLIBS3 = $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(DEPXLIB)  $(DEPXDMCPLIB) 		  $(XINDEPLIBS)
+       DEPLIBS3 = $(XINDEPLIBS) $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(DEPXLIB)  		  $(DEPXDMCPLIB)
 
-          LIBS3 = $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(XLIB)  $(XDMCPLIB) $(XINLIBS)
+          LIBS3 = $(XINLIBS) $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(XLIB)  $(XDMCPLIB)
 
           SRCS4 = sessreg.c
           OBJS4 = sessreg.o
@@ -1028,7 +1028,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1379,11 +1379,21 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
+
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
 
 emptyrule::
 
@@ -1394,7 +1404,7 @@ Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1407,7 +1417,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::

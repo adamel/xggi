@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/cfb/cfbmskbits.h,v 3.13 2001/10/28 03:33:01 tsi Exp $ */
+/* $XFree86: xc/programs/Xserver/cfb/cfbmskbits.h,v 3.14 2003/10/29 22:44:53 tsi Exp $ */
 /************************************************************
 Copyright 1987 by Sun Microsystems, Inc. Mountain View, CA.
 
@@ -34,12 +34,9 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #include	"X.h"
 #include	"Xmd.h"
 #include	"servermd.h"
-
-#if defined(XGGI) || ( defined(__OpenBSD__) && defined(__alpha__) ) \
+#if defined(XFREE86) || ( defined(__OpenBSD__) && defined(__alpha__) ) \
 	|| (defined(__bsdi__))
-#if 0
 #include	"xf86_ansic.h"
-#endif
 #include	"compiler.h"
 #endif
 
@@ -449,7 +446,7 @@ getleftbits(psrc, w, dst)
 	}; \
 }
 
-#define putbits24(src, x, w, pdst, planemask, index) {\
+#define putbits24(src, w, pdst, planemask, index) {\
     register PixelGroup dstpixel; \
     register unsigned int idx; \
     switch(idx = ((index)&3)<<1){ \
@@ -534,7 +531,7 @@ getleftbits(psrc, w, dst)
     abort()
 #define getbits24(psrc, dst, index) \
     abort()
-#define putbits24(src, x, w, pdst, planemask, index) \
+#define putbits24(src, w, pdst, planemask, index) \
     abort()
 #define putbitsrop24(src, x, pdst, planemask, rop) \
     abort()

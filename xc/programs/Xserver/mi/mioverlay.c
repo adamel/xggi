@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/mi/mioverlay.c,v 3.14 2002/10/18 00:07:13 mvojkovi Exp $ */
+/* $XFree86: xc/programs/Xserver/mi/mioverlay.c,v 3.15 2003/10/29 22:57:48 tsi Exp $ */
 
 #include "X.h"
 #include "scrnintstr.h"
@@ -1667,7 +1667,6 @@ miOverlayChangeBorderWidth(
     WindowPtr pWin,
     unsigned int width
 ){
-    WindowPtr pParent;
     int oldwidth;
     register ScreenPtr pScreen;
     Bool WasViewable = (Bool)(pWin->viewable);
@@ -1681,7 +1680,6 @@ miOverlayChangeBorderWidth(
 	return;
     HadBorder = HasBorder(pWin);
     pScreen = pWin->drawable.pScreen;
-    pParent = pWin->parent;
     if (WasViewable && (width < oldwidth))
 	(*pScreen->MarkOverlappedWindows)(pWin, pWin, NULL);
 
