@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.6 2003/10/31 06:32:15 cegger Exp $
+/* $Id: mode.c,v 1.1 2003/11/10 23:47:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Mode handling
@@ -51,7 +51,7 @@
 
 
 
-Bool xggiSwitchMode(int scr, ggi_mode *mode)
+int xggiSwitchMode(int scr, ggi_mode *mode)
 {
 	int j, size;
 	ggi_graphtype gt;
@@ -78,7 +78,8 @@ Bool xggiSwitchMode(int scr, ggi_mode *mode)
 			   GT_SIZE(mode->graphtype));
 	}	/* if */
 	if (mode->graphtype != gt) {
-		FatalError("All GGI visuals must be of the same depth.\n");
+		/* All GGI visuals must be of the same depth. */
+		return -30;
 	}	/* if */
 
 	MASTER_VISUAL_WIDTH(scr) = mode->visible.x;
@@ -87,9 +88,10 @@ Bool xggiSwitchMode(int scr, ggi_mode *mode)
 	MASTER_VISUAL_BPP(scr) = GT_SIZE(mode->graphtype);
 
 	if (ggiSetMode(MASTER_VISUAL_VIS(scr), mode) < 0) {
-		FatalError("LibGGI can not set any modes at all!\n");
+		/* LibGGI can not set any modes at all! */
+		return -31;
 	}	/* if */
-	
+
 	size = GT_SIZE(mode->graphtype);
 	for (j = 0;
 	    (dbuf = ggiDBGetBuffer(MASTER_VISUAL_VIS(scr), j)) != NULL;
@@ -107,7 +109,9 @@ Bool xggiSwitchMode(int scr, ggi_mode *mode)
 	}	/* for */
 
 	if (!MASTER_VISUAL(scr).dbuf) {
+		/* This mode and target has no suitable DirectBuffer */
 		FatalError("This mode and target has no suitable DirectBuffer\n");
+		return -32;
 	}	/* if */
 
 	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
@@ -115,6 +119,7 @@ Bool xggiSwitchMode(int scr, ggi_mode *mode)
 	    != 0)
 	{
 		FatalError("Unable to acquire DirectBuffer\n");
+		return -33;
 	}	/* if */
 
 	MASTER_VISUAL(scr).pfbMemory = dbuf->write;

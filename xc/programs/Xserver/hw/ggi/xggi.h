@@ -39,7 +39,7 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC);
 
 
 /* mode */
-Bool xggiSwitchMode(int scr, ggi_mode *mode);
+int xggiSwitchMode(int scr, ggi_mode *mode);
 
 
 /* screen */

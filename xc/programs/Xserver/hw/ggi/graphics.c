@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.6 2003/10/31 06:32:15 cegger Exp $
+/* $Id: graphics.c,v 1.7 2003/11/10 23:47:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -679,6 +679,7 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 	for (i = 0; i < xggiInfo.numscreens; i++) {
 		char tgttemp[2048];
 		char *currtarget = NULL;
+		int ret;
 
 		if (targets) {
 			targets = ggParseTarget(targets, tgttemp, 2048);
@@ -727,7 +728,19 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 			MASTER_VISUAL_MODE(i).graphtype = bpp2gt(defaultbpp);
 		}	/* if */
 
-		xggiSwitchMode(i, &MASTER_VISUAL_MODE(i));
+		ret = xggiSwitchMode(i, &MASTER_VISUAL_MODE(i));
+		if (ret < 0) {
+			switch (ret) {
+			case -30:
+				FatalError("All GGI visuals must be of the same depth.\n");
+			case -31:
+				FatalError("LibGGI can not set any modes at all!\n");
+			case -32:
+				FatalError("This mode and target has no suitable DirectBuffer\n");
+			case -33:
+				FatalError("Unable to acquire DirectBuffer\n");
+			}	/* switch */
+		}	/* if */
 	}
 }
 
