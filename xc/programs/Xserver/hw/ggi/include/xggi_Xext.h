@@ -1,4 +1,4 @@
-/* $Id: xggi_misc.h,v 1.1 2003/09/07 21:58:33 cegger Exp $
+/* $Id: xggi_Xext.h,v 1.1 2003/11/11 17:39:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - X Extensions

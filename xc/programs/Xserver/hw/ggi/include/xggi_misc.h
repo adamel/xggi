@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
+/* $Id: xggi_misc.h,v 1.1 2003/09/07 21:58:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - helper functions

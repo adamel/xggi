@@ -914,7 +914,7 @@ GLX_DEFINES =
 SRCS = 	graphics.c misc.c mode.c screen.c visual.c
 OBJS = 	graphics.o misc.o mode.o screen.o visual.o
 
-INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os 	-I../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 	-I$(SERVERSRC)/mfb -I../../../../include/fonts -I$(EXTINCSRC) 	-I$(SERVERSRC)/fb
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os 	-I../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 	-I$(SERVERSRC)/mfb -I../../../../include/fonts -I$(EXTINCSRC) 	-I$(SERVERSRC)/fb -I$(XGGISRC)/include
 
 INCLUDES += -I//Users/christop/devel/ggiroot/include
 

@@ -10,7 +10,7 @@ OBJS = init.o
 INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 	-I../../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
 	-I$(SERVERSRC)/mfb -I../../../../../include/fonts -I$(EXTINCSRC) \
-	-I$(SERVERSRC)/fb -I$(XGGISRC)/
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/include
 
 #if GGI_NON_DEFAULT_INSTALLDIR
 INCLUDES += -I/GGI_ROOT/include
