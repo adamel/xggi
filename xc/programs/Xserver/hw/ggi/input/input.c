@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.3 2003/09/07 21:58:32 cegger Exp $
+/* $Id: input.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -148,15 +148,15 @@ static int xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 					miPointerGetMotionBufferSize());
 		free(map);
 		break;
-	
+
 	case DEVICE_ON:
 		pDev->on = TRUE;
 		break;
-	
+
 	case DEVICE_OFF:
 		pDev->on = FALSE;
 		break;
-	
+
 	case DEVICE_CLOSE:
 		break;
 	}
@@ -277,7 +277,7 @@ static void xggiDispatchEvents(void)
 			break;
 
 		case evExpose:
-			if (!xggiScreens[screen].ismapped) {
+			if (!MASTER_VISUAL_ISMAPPED(screen)) {
 				xggiMapDisplay();
 				/* Enable pointer events */
 				ggiSetEventMask(MASTER_VISUAL_VIS(MASTER_SCREEN_NR),
@@ -326,7 +326,7 @@ void InitInput(int argc, char *argv[])
 	RegisterKeyboardDevice(k);
 	miRegisterPointerDevice(screenInfo.screens[0], p);
 	mieqInit((DevicePtr) k, (DevicePtr) p);
-	
+
 	xggiInputTimer();
 
 	/* Don't halt the application on unmap */
