@@ -314,7 +314,7 @@
  * where compilers automatically find headers and libs
  * without specifying them explicitely.
  */
-#define GGI_NON_DEFAULT_INSTALLDIR	YES
+#define GGI_NON_DEFAULT_INSTALLDIR	NO
 
 
 /*
