@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/Xext/xf86vmode.c,v 3.57 2003/10/28 23:08:43 tsi Exp $ */
+/* $XFree86: xc/programs/Xserver/Xext/xf86vmode.c,v 3.58 2003/11/06 18:37:57 tsi Exp $ */
 
 /*
 
@@ -848,7 +848,7 @@ ProcXF86VidModeDeleteModeLine(ClientPtr client)
 	    ErrorF("req_len = %ld, sizeof(Req) = %d, privsize = %ld, "
 		   "len = %d, length = %d\n",
 		    (unsigned long)client->req_len,
-		    sizeof(xXF86VidModeDeleteModeLineReq)>>2,
+		    (int)sizeof(xXF86VidModeDeleteModeLineReq)>>2,
 		    (unsigned long)stuff->privsize, len, stuff->length);
 	}
 	return BadLength;
