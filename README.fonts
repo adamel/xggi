@@ -1,0 +1,59 @@
+
+XGGI requires at least to 'fixed' fonts, where 'fixed' is not
+a certain font. 'fixed' means a family of bitmap fonts placed
+in FONTDIR/misc/, where FONTDIR is the toplevel font directory.
+XGGI needs one as default font and one for the default cursor.
+
+Unfortunately, the FONTDIR toplevel directory differs from
+platform to platform.
+
+Under Darwin, FONTDIR is /usr/X11R6/lib/X11/fonts/,
+under Debian Linux, FONTDIR is /usr/lib/X11/fonts/, for example.
+
+
+
+
+
+How to set up fonts for XGGI
+
+1. Install the minimum set of font packages in your distribution
+and go to step 3b. If you belong to the unlikely person, who
+don't have fonts or wanna build their fonts themself, then
+download
+
+ftp://ftp.xfree86.org/pub/XFree86/4.3.0/source/X430src-4.tgz
+
+Optionally you may also download this one:
+ftp://ftp.xfree86.org/pub/XFree86/4.3.0/source/X430src-5.tgz
+
+
+2. Unpack the downloaded font packages in the XGGI toplevel
+dir, NOT anywhere within xc!
+Edit xc/config/cf/xggi.cf and set BuildFonts to YES.
+
+
+3a. If you wanna have gzip compressed fonts, edit
+xc/config/cf/xggi.cf and set GzipFontCompress to YES,
+otherwise to NO.
+
+Then enter the xc toplevel directory
+and (re)build XGGI with 'make World'.
+
+
+3b. You have installed the font packages from your
+distribution successfully. Figure out if your
+fonts are gzip'd or not.
+Edit xc/config/cf/xggi.cf and set
+GzipFontCompression to YES in former case and
+to NO otherwise.
+Then enter the xc toplevel directory
+and (re)build XGGI with 'make World'.
+
+If you did something wrong, XGGI will NOT
+start up!
+Check out README.help for helping
+information.
+
+
+4. Continue reading README.quickguide, if
+not finished.

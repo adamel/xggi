@@ -24,6 +24,12 @@ correctly for your system. On most systems imake will figure these out
 automatically; but you may override them in your xc/config/cf/site.def
 if you want.
 
+<ATTENTION>
+Make sure you have set up the fonts correctly, _before_ compiling.
+Otherwise XGGI will NOT start up. See README.fonts for font setting
+details.
+</ATTENTION>
+
 See if there is a BootstrapCFlags mentioned in the comments in the ven-
 dor-specific .cf file. (Most systems don't have or need one. The Boot-
 strapCFlags in sun.cf is for SunOS 4.0.x, so if you're building on SunOS
@@ -32,11 +38,11 @@ isn't one, cd to the xc directory and type (in csh):
 
 	% make World >& world.log
 
-
 If there is an applicable BootstrapCFlags, take its value and type:
 
 	% make World BOOTSTRAPCFLAGS="value" >& world.log
 
+Note, this step must be done the first time you compile XGGI anyway.
 
 After a successful build you find the binary in programs/Xserver/.
 It's called XGGI.
