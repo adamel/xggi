@@ -27,7 +27,7 @@ other dealings in this Software without prior written authorization
 from The Open Group.
 
 */
-/* $XFree86: xc/programs/xprop/xprop.c,v 1.12 2002/12/02 22:10:23 tsi Exp $ */
+/* $XFree86: xc/programs/xprop/xprop.c,v 1.14 2003/04/05 18:18:57 dawes Exp $ */
 
 
 #include <X11/Xlib.h>
@@ -406,7 +406,7 @@ static propertyRec windowPropTable[] = {
     {"RECTANGLE",	XA_RECTANGLE,	 "16iicc",    RECTANGLE_DFORMAT },
     {"RGB_COLOR_MAP",	XA_RGB_COLOR_MAP,"32xcccccccxx",RGB_COLOR_MAP_DFORMAT},
     {"STRING",		XA_STRING,	 "8s",	      0 },
-    {"WINDOW",		XA_WINDOW,	 "32x",	      ": window id # $0\n" },
+    {"WINDOW",		XA_WINDOW,	 "32x",	      ": window id # $0+\n" },
     {"VISUALID",	XA_VISUALID,	 "32x",	      ": visual id # $0\n" },
     {"WM_COLORMAP_WINDOWS",	0,	 "32x",       ": window id # $0+\n"},
     {"WM_COMMAND",	XA_WM_COMMAND,	 "8s",	      " = { $0+ }\n" },
@@ -1384,8 +1384,8 @@ Set_Property (Display *dpy, Window w, const char *propname, const char *value)
 	static unsigned short data16[MAXELEMENTS];
 	static unsigned long data32[MAXELEMENTS];
 	unsigned long intvalue;
-	unsigned char * value2 = strdup(value);
-	unsigned char * tmp = strtok(value2,",");
+	char * value2 = strdup(value);
+	char * tmp = strtok(value2,",");
 	nelements = 1;
 	intvalue = strtoul(tmp, NULL, 0);
 	switch(size) {
@@ -1424,8 +1424,8 @@ Set_Property (Display *dpy, Window w, const char *propname, const char *value)
 	static unsigned short data16[MAXELEMENTS];
 	static unsigned long data32[MAXELEMENTS];
 	unsigned long intvalue;
-	unsigned char * value2 = strdup(value);
-	unsigned char * tmp = strtok(value2,",");
+	char * value2 = strdup(value);
+	char * tmp = strtok(value2,",");
 	nelements = 1;
 	intvalue = strtoul(tmp, NULL, 0);
 	switch(size) {
