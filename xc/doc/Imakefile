@@ -16,11 +16,7 @@ MISCDIR = misc
 SPECSDIR = specs
 #endif
 
-#if InstallHardcopyDocs
-HARDCOPYDIR = hardcopy
-#endif
-
-SUBDIRS = man $(MISCDIR) $(SPECSDIR) $(HARDCOPYDIR)
+SUBDIRS = man $(MISCDIR) $(SPECSDIR)
 
 all::
 
