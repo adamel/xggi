@@ -1,4 +1,4 @@
-/* $XFree86: xc/lib/Xi/XIint.h,v 3.1 2001/08/01 00:44:39 tsi Exp $ */
+/* $XFree86: xc/lib/Xi/XIint.h,v 3.2 2003/07/07 15:34:22 eich Exp $ */
 
 /*
  *	XIint.h - Header definition and support file for the internal
@@ -18,6 +18,13 @@ extern int _XiCheckExtInit(
 #if NeedFunctionPrototypes
 	Display*,
 	int
+#endif
+);
+
+extern XExtensionVersion * _XiGetExtensionVersion(
+#if NeedFunctionPrototypes
+	Display*,
+	_Xconst char*
 #endif
 );
 
