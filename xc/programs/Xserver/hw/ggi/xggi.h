@@ -147,6 +147,9 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC);
 
 
 /* gc */
+GCPtr xggiAllocateGC(int scr);
+GCPtr xggiCloneGC(int scr, GCPtr pGC);
+
 Bool xggiCreateGC(GCPtr pGC);
 
 
