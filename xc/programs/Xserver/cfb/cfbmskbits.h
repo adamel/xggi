@@ -38,8 +38,6 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 	|| (defined(__bsdi__))
 #include	"xf86_ansic.h"
 #include	"compiler.h"
-#else
-#define ldq_u(p) (*((unsigned long  *)(p)))
 #endif
 
 /*
