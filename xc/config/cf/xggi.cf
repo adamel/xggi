@@ -68,7 +68,6 @@
 #define MakeDllModules		NO
 #endif
 
-
 /* Since DoLoadableServer is too experimental
  * we enforce a static builded server
  */
@@ -105,7 +104,7 @@
 #endif
 
 #ifndef GzipFontCompression
-#define GzipFontCompression	YES
+# define GzipFontCompression	YES
 #endif
 
 
@@ -115,15 +114,9 @@
 #define BuildServer		YES
 
 /*
- * You'll probably want BuildDebug to be YES if you are debugging :)
+ * Yes, we build the libraries
  */
-#define BuildDebug		YES
-
-/*
- * This enables some settings for developers.
- */
-#define XGGIDevel		YES
-
+#define BuildLibraries		YES
 
 #ifndef XGGIDevel
 # if !defined(PatheticCpp) || !PatheticCpp
@@ -246,6 +239,7 @@
  * Don't build the fonts
  */
 #define BuildFonts		NO
+
 
 /*
  * Try to avoid building anything related to graphics cards

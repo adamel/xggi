@@ -86,7 +86,6 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
  * To disable support for TrueType fonts, uncomment these.
  *
 #define BuildFreeType		NO
-#define BuildXTrueType		NO
  */
 
 /*
@@ -178,6 +177,8 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
 #define BuildServersOnly	YES
  */
 
+
+
 /*
  * By default, the sample config files for xinit, xdm and xfs are installed
  * only when there is no pre-existing version installed.  Uncommenting the
@@ -247,6 +248,12 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
 #define CCompilerMajorVersion           5
 #define CCompilerMinorVersion           0
  */
+
+/*
+ * You'll probably want BuildDebug to be YES if you are debugging :)
+ */
+#define BuildDebug              YES
+
 
 /*
  * Optimized Sun Compiler Build.
@@ -327,6 +334,13 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
 #define MakeDllModules		YES
  */
 
+/*
+ * Build XAA.  This can be disabled with:
+ *
+#define XF86XAA			NO
+ */
+
+
 
 /*
  * To link the X server with a dynamic version of the Xfont library,
@@ -339,8 +353,8 @@ XCOMM $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
  * To enable binary compatibility with previous versions of the font
  * encoding support, uncomment this.
  *
-#define FontencCompatibility    YES
  */
+#define FontencCompatibility    YES
 
 /*
  * To disable the ScreenSaver Extension, uncomment this line.
