@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.2 2003/11/20 19:32:17 cegger Exp $
+/* $Id: init.c,v 1.3 2003/11/20 23:19:23 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -157,7 +157,6 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = mfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
 
-//		pScreen->CloseScreen = mfbCloseScreen;
 		pBackup->CloseScreen = mfbCloseScreen;
 		break;
 	case 8:
@@ -181,7 +180,6 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = cfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfbCopyPlane);
 
-//		pScreen->CloseScreen = cfbCloseScreen;
 		pBackup->CloseScreen = cfbCloseScreen;
 		break;
 	case 15:
@@ -206,7 +204,6 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = cfb16DestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfb16CopyPlane);
 
-//		pScreen->CloseScreen = cfb16CloseScreen;
 		pBackup->CloseScreen = cfb16CloseScreen;
 #if 0
 		pScreen->CreateScreenResources = cfb16CreateScreenResources;
@@ -236,7 +233,6 @@ Bool xggiAccelInit(int scr)
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 
-//			pScreen->CloseScreen = cfb24CloseScreen;
 			pBackup->CloseScreen = cfb24CloseScreen;
 #if 0
 			pScreen->CreateScreenResources
@@ -264,7 +260,6 @@ Bool xggiAccelInit(int scr)
 			pScreen->DestroyPixmap = cfb32DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb32CopyPlane);
 
-//			pScreen->CloseScreen = cfb32CloseScreen;
 			pBackup->CloseScreen = cfb32CloseScreen;
 #if 0
 			pScreen->CreateScreenResources
