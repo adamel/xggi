@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.19 2003/10/29 13:03:13 cegger Exp $
+/* $Id: copywindow.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -131,7 +131,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 
 	dummyGC.subWindowMode = ~(unsigned)IncludeInferiors;
     
-	REGION_INIT(pWin->drawable.pScreen, &rgnDst, NullBox, 0);
+	REGION_NULL(pWin->drawable.pScreen, &rgnDst);
 
 	dx = ptOldOrg.x - pWin->drawable.x;
 	dy = ptOldOrg.y - pWin->drawable.y;
