@@ -67,6 +67,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 #define HasUsableFileMmap	YES
 #define HasShadowPasswd		NO
+#define IPv6SocketsAlsoIPv4	NO
 
 #define HasArc4Random		YES
 

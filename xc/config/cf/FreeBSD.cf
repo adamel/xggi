@@ -87,6 +87,8 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 #endif
 
+#define IPv6SocketsAlsoIPv4	NO
+
 #if (OSMajorVersion > 1)
 #define InstallXloadSetGID	NO
 #else

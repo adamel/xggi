@@ -97,6 +97,8 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 
 #define InstallXloadSetGID	NO
 
+#define IPv6SocketsAlsoIPv4	NO
+
 /*
  * NetBSD 1.6M and newer supports POSIX Threads.
  */
