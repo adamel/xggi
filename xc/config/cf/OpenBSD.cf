@@ -833,6 +833,8 @@ install:: fonts.alias							@@\
 #  define SharedX11Reqs			$(LDPRELIBS) $(XTHRSTUBLIB)
 #  define SharedXtReqs			$(LDPRELIB) $(XONLYLIB) $(SMLIB) \
 					$(ICELIB) $(XTHRSTUBLIB)
+#else
+#  define ThreadedX			NO
 #endif
 
 
