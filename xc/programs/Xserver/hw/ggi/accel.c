@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.5 2003/10/09 20:35:39 cegger Exp $
+/* $Id: accel.c,v 1.6 2003/10/09 21:40:11 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -191,13 +191,33 @@ static void xggiGetImage(DrawablePtr pDrawable,
 			char *pdstLine)
 {
 	int scr;
+	PixmapPtr pPixmap;
+
+	if (!cfbDrawableEnabled(pDrawable)) return;
+
 	scr = xggiGetScreenIdx(pDrawable->pScreen);
 
-#if 0
-	/* Acceleration is disabled, because it breaks font rendering.
-	 * Reproducable with OpenOffice.
+	/* We can only accelerate GXcopy until
+	 * libggiblt is available. *sigh*
 	 */
-	if (format == ZPixmap) {
+	if ((planeMask == GXcopy) && (format == ZPixmap)) {
+		BoxRec box;
+		DDXPointRec ptSrc;
+		RegionRec rgnDst;
+
+		pPixmap = GetScratchPixmapHeader(pDrawable->pScreen, w, h,
+			pDrawable->depth, pDrawable->bitsPerPixel,
+			PixmapBytePad(w,pDrawable->depth), (pointer)pdstLine);
+		if (!pPixmap)
+			return;
+
+		ptSrc.x = sx + pDrawable->x;
+		ptSrc.y = sy + pDrawable->y;
+		box.x1 = 0;
+		box.y1 = 0;
+		box.x2 = w;
+		box.y2 = h;
+		REGION_INIT(pScreen, &rgnDst, &box, 1);
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 		ggiGetBox(MASTER_VISUAL(scr).vis, sx, sy, w, h, (void *)pdstLine);
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
@@ -206,9 +226,13 @@ static void xggiGetImage(DrawablePtr pDrawable,
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}
 
+		REGION_UNINIT(pScreen, &rgnDst);
+		FreeScratchPixmapHeader(pPixmap);
 		return;
 	}
-#endif
+
+	/* Do XYPixmap and planeMask != GXcopy unaccelerated
+	 */
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
 		mfbGetImage(pDrawable, sx, sy, w, h,
