@@ -89,7 +89,7 @@ SOFTWARE.
 
 ******************************************************************/
 
-/* $XFree86: xc/programs/xterm/main.c,v 3.168 2003/05/27 22:27:11 tsi Exp $ */
+/* $XFree86: xc/programs/xterm/main.c,v 3.169 2003/09/21 17:12:47 dickey Exp $ */
 
 /* main.c */
 
@@ -2820,7 +2820,6 @@ spawn(void)
 #else /* !USE_ANY_SYSV_TERMIO && !USE_POSIX_TERMIOS */
 		initial_erase = sg.sg_erase;
 #endif /* USE_ANY_SYSV_TERMIO */
-		(void)rc;
 		TRACE(("%s initial_erase:%d (from /dev/tty)\n",
 		       rc == 0 ? "OK" : "FAIL",
 		       initial_erase));
@@ -3525,7 +3524,6 @@ spawn(void)
 		sg.sg_erase = initial_erase;
 		rc = ioctl(tty, TIOCSETP, (char *) &sg);
 #endif /* USE_ANY_SYSV_TERMIO */
-		(void)old_erase;
 		TRACE(("%s setting erase to %d (was %d)\n",
 		       rc ? "FAIL" : "OK", initial_erase, old_erase));
 	    }
@@ -3681,7 +3679,6 @@ spawn(void)
 		    (void) setutent();
 		}
 	    }
-	    (void)utret;
 #if OPT_TRACE
 	    if (!utret)
 		TRACE(("getutid: NULL\n"));

@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.219 2003/09/09 03:20:27 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.222 2003/09/21 10:54:13 herrb Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -380,7 +380,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -898,12 +898,14 @@ CXXPROJECT_DEFINES =
 # bcopy (or memcpy) cannot, write a routine called bcopy and link it in
 # or add -Dbcopy=mybcopy to the DEFINES list below.
 #
-# $XFree86: xc/programs/xterm/Imakefile,v 3.49 2002/11/22 22:56:06 tsi Exp $
+# $XFree86: xc/programs/xterm/Imakefile,v 3.50 2003/09/17 01:22:50 torrey Exp $
 #
 
 SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
 
    TTYGROUPDEF = -DUSE_TTY_GROUP
+
+  LOCAL_LDFLAGS = -Wl,-bind_at_load
 
  OSMAJORVERSION = 6
  OSMINORVERSION = 6
