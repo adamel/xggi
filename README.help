@@ -157,4 +157,27 @@ Use another display number. Example: XGGI :2  and use DISPLAY=":2" then.
 --------------------------------------------------------------------
 
 
+XGGI starts up and I get a message similar to this one:
+
+AUDIT: Sat Sep 13 17:21:05 2003: 283 XGGI: client 1 rejected from local host
+Xlib: connection to ":1.0" refused by server
+Xlib: No protocol specified
+
+./xc/programs/xmodmap/xmodmap:  unable to open display ':1'
+AUDIT: Sat Sep 13 17:21:49 2003: 283 XGGI: client 1 rejected from local host
+
+Further XGGI is unuseable, because it refuses every connection.
+
+
+Cause:
+
+Your Xauthority settings are too strong.
+
+
+Solution:
+
+Make your Xauthority settings less strong. Check the xauth
+manual page for the details.
+
+--------------------------------------------------------------------
 
