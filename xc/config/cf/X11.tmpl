@@ -1135,6 +1135,10 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 #define HasDevRandom NO
 #endif
 
+#ifndef HasArc4Random
+#define HasArc4Random NO
+#endif
+
 #ifndef RandomDefines
 # if HasDevRandom
 #  ifndef RandomDeviceFile
@@ -1148,6 +1152,8 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 #   endif
 #  endif
 #  define RandomDefines -DDEV_RANDOM=\"RandomDeviceFile\" ExtraRandomDefines
+# elif HasArc4Random
+#  define RandomDefines -DARC4_RANDOM
 # else
 #  define RandomDefines /**/
 # endif
