@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.9 2003/11/11 17:39:24 cegger Exp $
+/* $Id: graphics.c,v 1.10 2003/11/19 15:24:01 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -46,7 +46,27 @@
 #include "xggi_misc.h"
 #include "xggi_Xext.h"
 
+
 #define MAX_COLORS 256 /* For the PseudoColor modes.. */
+
+
+/* Common pixmap formats */
+
+static PixmapFormatRec pixmap_formats[MAXFORMATS] = {
+	{ 1,	1,	BITMAP_SCANLINE_PAD },
+	{ 2,	8,	BITMAP_SCANLINE_PAD },
+	{ 4,	8,	BITMAP_SCANLINE_PAD },
+	{ 8,	8,	BITMAP_SCANLINE_PAD },
+	{ 15,	16,	BITMAP_SCANLINE_PAD },
+	{ 16,	16,	BITMAP_SCANLINE_PAD },
+	{ 24,	32,	BITMAP_SCANLINE_PAD },
+#ifdef RENDER
+	{ 32,	32,	BITMAP_SCANLINE_PAD },
+#endif
+};
+
+#define pixmap_numFormats	(sizeof(pixmap_formats)/sizeof(PixmapFormatRec))
+
 
 
 struct xggiGlobalInfo xggiInfo = {
@@ -294,7 +314,7 @@ static void xggiStoreColors(ColormapPtr pmap, int ndef, xColorItem  *pdefs)
 
 	scr = xggiGetScreenIdx(pmap->pScreen);
 
-	ggiGetPalette(MASTER_VISUAL(scr).vis, 0, MAX_COLORS, cmap);
+	ggiGetPalette(MASTER_VISUAL_VIS(scr), 0, MAX_COLORS, cmap);
 
 	for (i = 0; i < ndef; i++) {
 		if (pdefs[i].pixel >= MAX_COLORS) continue;
@@ -310,7 +330,7 @@ static void xggiStoreColors(ColormapPtr pmap, int ndef, xColorItem  *pdefs)
 		}
 	}
 
-	ggiSetPalette(MASTER_VISUAL(scr).vis, 0, MAX_COLORS, cmap);
+	ggiSetPalette(MASTER_VISUAL_VIS(scr), 0, MAX_COLORS, cmap);
 }
 
 static Bool xggiSaveScreen(ScreenPtr pScreen, int on)
@@ -581,7 +601,7 @@ xggiFBInitProc(int idx, ScreenPtr pScreen,
 	if (!ret) ErrorF("[c|m]fbCreateDefColormap failed\n");
 
 	return ret;
-} 
+}
 
 
 static int count_targets(char *targets)
@@ -614,7 +634,7 @@ static int count_targets(char *targets)
 
 static ggi_graphtype bpp2gt(int bpp)
 {
-	switch (bpp) {   
+	switch (bpp) {
 	case 1:		return GT_1BIT;
 	case 2:		return GT_2BIT;
 	case 4:		return GT_4BIT;
@@ -748,14 +768,11 @@ void InitOutput(ScreenInfo *_screenInfo, int argc, char *argv[])
 		InitGGI(_screenInfo, argc, argv);
 	}
 
-	_screenInfo->formats[0].depth = 1;
-	_screenInfo->formats[0].bitsPerPixel = 1;
-	_screenInfo->formats[0].scanlinePad = BITMAP_SCANLINE_PAD;
-	_screenInfo->formats[1].depth = MASTER_VISUAL_DEPTH(MASTER_SCREEN_NR);
-	_screenInfo->formats[1].bitsPerPixel = MASTER_VISUAL_BPP(MASTER_SCREEN_NR);
-	_screenInfo->formats[1].scanlinePad = BITMAP_SCANLINE_PAD;
+	/* Set up pixmap formats */
+	memcpy(_screenInfo->formats, pixmap_formats,
+		sizeof(pixmap_formats));
+	_screenInfo->numPixmapFormats = pixmap_numFormats;
 
-	_screenInfo->numPixmapFormats = 2;
 
 	_screenInfo->imageByteOrder = IMAGE_BYTE_ORDER;
 	_screenInfo->bitmapScanlineUnit = BITMAP_SCANLINE_UNIT;
