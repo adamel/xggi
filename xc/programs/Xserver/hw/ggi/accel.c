@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.8 2003/10/15 22:41:55 cegger Exp $
+/* $Id: accel.c,v 1.9 2003/10/16 08:40:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -369,10 +369,32 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}
 		return;
-#if 0
-	} else if (pPix->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)) {
 
-#warning This is not 100% correct. The bug is reproduceable with the windowmaker WM. Look at the ballon help text.
+	} else if (pPix->drawable.type != DRAWABLE_WINDOW) {
+
+		switch (SCREEN_ROOTDEPTH(scr)) {
+		case 1:
+			mfbPaintWindow(pWin, prgn, what);
+			break;
+		case 8:
+			cfbPaintWindow(pWin, prgn, what);
+			break;
+		case 15:
+		case 16:
+			cfb16PaintWindow(pWin, prgn, what);
+			break;
+		case 24:
+		case 32:
+			if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+				cfb24PaintWindow(pWin, prgn, what);
+			} else {
+				cfb32PaintWindow(pWin, prgn, what);
+			}
+			break;
+		}
+		return;
+
+	} else if (pPix->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)) {
 
 		int x, y, phaseY, phaseX, phaseXB, height, width, blit_w;
 		int xorg, yorg;
@@ -450,31 +472,11 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}
 		return;
-#endif
 	}	/* if */
 
-
-	switch (SCREEN_ROOTDEPTH(scr)) {
-	case 1:
-		mfbPaintWindow(pWin, prgn, what);
-		break;
-	case 8:
-		cfbPaintWindow(pWin, prgn, what);
-		break;
-	case 15:
-	case 16:
-		cfb16PaintWindow(pWin, prgn, what);
-		break;
-	case 24:
-	case 32:
-		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
-			cfb24PaintWindow(pWin, prgn, what);
-		} else {
-			cfb32PaintWindow(pWin, prgn, what);
-		}
-		break;
-	}
-
+#ifdef XGGI_DEBUG
+	fprintf(stderr, "xggiPaintWindow: unhandled case found!\n");
+#endif
 	return;
 
 }	/* xggiPaintWindow */
