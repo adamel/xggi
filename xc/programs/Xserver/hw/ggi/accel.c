@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.13 2003/10/16 19:48:24 cegger Exp $
+/* $Id: accel.c,v 1.14 2003/10/16 23:03:25 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -378,7 +378,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		}	/* if */
 		return;
 
-	} else if (pPix->drawable.type != DRAWABLE_WINDOW) {
+	} else if (pPix->drawable.type == DRAWABLE_PIXMAP) {
 
 		switch (SCREEN_ROOTDEPTH(scr)) {
 		case 1:
