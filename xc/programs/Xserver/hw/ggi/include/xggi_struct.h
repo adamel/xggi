@@ -223,6 +223,9 @@ extern struct xggiScreenInfo *xggiScreens;
 #define MASTER_VISUAL_BACKBUFFER(scr)	VISUAL_BACKBUFFER(scr, MASTER_VISUAL_NR)
 #define MASTER_VISUAL_ISMAPPED(scr)	VISUAL_ISMAPPED(scr, MASTER_VISUAL_NR)
 
+#define PIXMAP_HAS_MASTER_VISUAL_BPP(pixmap, scr)	(pixmap)->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)
+#define WINDOW_HAS_MASTER_VISUAL_BPP(window, scr)	(window)->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)
+#define DRAWABLE_HAS_MASTER_VISUAL_BPP(drawable, scr)	(drawable)->bitsPerPixel == MASTER_VISUAL_BPP(scr)
 
 
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
