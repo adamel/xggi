@@ -283,13 +283,10 @@ GGIDIRS = $(STDDIRS) $(MFBDIR) $(FBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 
-GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_bs.o \
-		$(GGIDDXDIR)/accel_gc.o \
-		$(GGIDDXDIR)/gc.o $(GGIDDXDIR)/graphics.o \
-		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o \
-		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o \
-		$(GGIDDXDIR)/visual.o
-GGILIBS = CFBLibs FBLibs
+FBOBJS = $(SERVERSRC)/fb/fballpriv.o
+GGIOBJS = $(GGIDDXDIR)/graphics.o \
+	$(GGIDDXDIR)/input.o
+GGILIBS = $(GGIDDXDIR)/libxggi.a CFBLibs FBLibs
 
 GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary GzipLibrary
 #if GGI_NON_DEFAULT_INSTALLDIR
@@ -297,7 +294,7 @@ GGI_DEPLIBS += -L/GGI_ROOT/lib
 #endif
 GGI_DEPLIBS += -lggi -lgii -lgg
 
-ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), $(GGILIBS),$(GGI_DEPLIBS))
+ServerTarget(XGGI,$(GGIDIRS), $(FBOBJS) $(GGIOBJS), $(GGILIBS),$(GGI_DEPLIBS))
 
 #ifndef ServerToInstall
 #define ServerToInstall XGGI
