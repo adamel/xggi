@@ -1,0 +1,38 @@
+!==========================================================================
+!
+! xggimap.it_it -	Italian override keymap for XGGI
+!
+! This keymap gives you an Italian keymap on targets that have Italian
+! keymaping.
+!
+!==========================================================================
+
+keycode 119	= Mode_switch
+
+keycode 137	= 0	equal
+keycode 138	= 1	exclam
+keycode 139	= 2	quotedbl
+keycode 140	= 3	sterling
+keycode 141	= 4	dollar
+keycode 142	= 5	percent
+keycode 143	= 6	ampersand
+keycode 144	= 7	slash
+keycode 145	= 8	parenleft
+keycode 146	= 9	parenright
+
+! Euro symbol requires a recent XFree version
+!keycode 151	= e	E	EuroSign
+
+keycode 173	= agrave	degree		numbersign
+keycode 181	= egrave	eacute		bracketleft	braceleft
+keycode 185	= igrave	asciicircum
+keycode 191	= ograve	ccedilla	at
+keycode 198	= ugrave	section
+
+keycode 211	= apostrophe	question
+keycode 214	= comma		semicolon
+keycode 215	= period	colon
+
+! Misc international mappings which don't interfer with the above
+! ===============================================================
+keycode 218	= plus		asterisk	bracketright	braceright
