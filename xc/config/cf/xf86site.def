@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes Exp $
+XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.36 1999/12/28 12:13:34 hohndel Exp $
 /******************************************************************************/
 /*
  * This file is to provide a quick method for most people to change the
@@ -276,11 +276,11 @@ XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes
 /*
  * SVGA server:
  *
-#define XF86SvgaDrivers		nv et4000 et3000 pvga1 gvga ati sis tvga8900 \
+#define XF86SvgaDrivers		nv et4000 et3000 pvga1 gvga r128 ati sis tvga8900 \
 				cirrus ncr77c22 compaq mga oak al2101 ali \
-				cl64xx video7 ark mx realtek apm \
+				cl64xx video7 ark mx realtek apm s3_savage \
 				s3v s3_svga neo chips cyrix rendition p9x00 \
-				generic
+				spc8110 i740 tdfx i810 smi generic
  */
 
 /*
@@ -411,9 +411,11 @@ XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes
 #define WacomSupport		YES
 #define MicroTouchSupport	YES 
 #define ElographicsSupport	YES 
+#define DynaproSupport		YES 
 #define SummaSketchSupport	YES
 #define AceCadSupport		YES
 #define DialBoxSupport		YES
+#define CalcompSupport		YES
  */
 
 /*
@@ -599,8 +601,6 @@ XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes
 
 /*
  * To install Japanese versions of the documentation uncomment this.
- * Note: The Japanese documentation consists of a subset of the
- * XFree86 3.1 docs.
  *
 #define InstallJapaneseDocs	YES
  */
@@ -613,3 +613,9 @@ XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes
 #define DontDefineXF86Contrib
  */
 
+/*
+ * By default, gccmakedep uses mktemp for security reasons.
+ * Uncomment this, if your system lacks mktemp.
+ *
+#define HasMktemp		NO
+ */
