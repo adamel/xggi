@@ -275,13 +275,15 @@ GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/graphics.o \
 		$(GGIDDXDIR)/visual.o
 GGILIBS = CFBLibs
 
+GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary GzipLibrary
 #if GGI_NON_DEFAULT_INSTALLDIR
-ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype MathLibrary -lz -L/GGI_ROOT/lib -lggi -lgii -lgg)
+GGI_DEPLIBS += -L/GGI_ROOT/lib -lggi -lgii -lgg
 #else
-ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype MathLibrary -lz -lggi -lgii -lgg)
+GGI_DEPLIBS += -lggi -lgii -lgg
 #endif
+
+ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), $(GGILIBS),$(GGI_DEPLIBS))
+
 #ifndef ServerToInstall
 #define ServerToInstall XGGI
 #endif
