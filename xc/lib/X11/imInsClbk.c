@@ -26,7 +26,7 @@ PERFORMANCE OF THIS SOFTWARE.
                                makoto@sm.sony.co.jp
 
 ******************************************************************/
-/* $XFree86: xc/lib/X11/imInsClbk.c,v 3.1 2001/01/17 19:41:51 dawes Exp $ */
+/* $XFree86: xc/lib/X11/imInsClbk.c,v 3.3 2003/05/27 22:26:26 tsi Exp $ */
 
 #include	<X11/Xatom.h>
 #define NEED_EVENTS
@@ -100,7 +100,6 @@ _XimFilterPropertyNotify( display, window, event, client_data )
     Atom		ims, actual_type, *atoms;
     int			actual_format;
     unsigned long	nitems, bytes_after;
-    Window		ims_window;
     int			ii;
     XIM			xim;
     Bool		flag = False;
@@ -124,7 +123,7 @@ _XimFilterPropertyNotify( display, window, event, client_data )
 
     lock = True;
     for( ii = 0; ii < nitems; ii++, atoms ) {
-	if((ims_window = XGetSelectionOwner (display, atoms[ii]))) {
+	if(XGetSelectionOwner (display, atoms[ii])) {
 	    for( icb = callback_list; icb; icb = icb->next ) {
 		if( !icb->call  &&  !icb->destroy ) {
 		    xim = (*icb->lcd->methods->open_im)( icb->lcd, display,
@@ -280,8 +279,8 @@ _XimUnRegisterIMInstantiateCallback( lcd, display, rdb, res_name, res_class,
 	    ((res_class == NULL  &&  icb->res_class == NULL)  ||
 	     (res_class != NULL  &&  icb->res_class != NULL  &&
 	      !strcmp( res_class, icb->res_class )))  &&
-	    callback == icb->callback  &&
-	    client_data  ==  icb->client_data  &&		/* XXXXX */
+	    (callback == icb->callback)  &&
+	    (client_data  ==  icb->client_data)  &&		/* XXXXX */
 	    !icb->destroy ) {
 	    if( lock )
 		icb->destroy = True;

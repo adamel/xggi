@@ -25,7 +25,7 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ********************************************************/
 
-/* $XFree86: xc/lib/X11/XKBGetMap.c,v 1.7 2003/02/04 03:49:33 dawes Exp $ */
+/* $XFree86: xc/lib/X11/XKBGetMap.c,v 1.9 2003/04/17 02:06:31 dawes Exp $ */
 
 #define NEED_REPLIES
 #define NEED_EVENTS
@@ -897,15 +897,7 @@ XkbGetKeyModifierMap(dpy,first,num,xkb)
 }
 
 Status
-#if NeedFunctionPrototypes
 XkbGetKeyVirtualModMap(Display *dpy,unsigned first,unsigned num,XkbDescPtr xkb)
-#else
-XkbGetKeyVirtualModMap(dpy,first,num,xkb)
-    Display *dpy;
-    unsigned first;
-    unsigned num;
-    XkbDescPtr xkb;
-#endif
 {
     register xkbGetMapReq *req;
     Status status;

@@ -24,7 +24,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION  WITH
 THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ********************************************************/
-/* $XFree86: xc/lib/X11/XKB.c,v 1.7 2002/12/10 04:30:39 dawes Exp $ */
+/* $XFree86: xc/lib/X11/XKB.c,v 1.9 2003/04/17 02:06:31 dawes Exp $ */
 
 #include <stdio.h>
 #define NEED_REPLIES
@@ -443,11 +443,7 @@ XkbGetXlibControls(dpy)
 }
 
 unsigned int
-#if NeedFunctionPrototypes
 XkbXlibControlsImplemented(void)
-#else
-XkbXlibControlsImplemented()
-#endif
 {
 #ifdef __sgi
     return XkbLC_AllControls;

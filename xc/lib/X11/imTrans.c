@@ -28,6 +28,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                                fujiwara@a80.tech.yk.fujitsu.co.jp
 
 ******************************************************************/
+/* $XFree86: xc/lib/X11/imTrans.c,v 1.3 2003/04/17 02:06:32 dawes Exp $ */
 
 #include <stdio.h>
 #include <X11/Xatom.h>
@@ -38,6 +39,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #include "Xlcint.h"
 #include "Ximint.h"
 #include "XimTrans.h"
+#include "XimTrInt.h"
 
 
 #ifndef XIM_CONNECTION_RETRIES
@@ -46,8 +48,8 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 Private Bool
-_XimTransConnect(im)
-    Xim			 im;
+_XimTransConnect(
+    Xim			 im)
 {
     TransSpecRec	*spec = (TransSpecRec *)im->private.proto.spec;
     int			connect_stat, retry;
@@ -99,8 +101,8 @@ _XimTransConnect(im)
 
 
 Private Bool
-_XimTransShutdown(im)
-    Xim im;
+_XimTransShutdown(
+    Xim im)
 {
     TransSpecRec *spec = (TransSpecRec *)im->private.proto.spec;
 
@@ -150,8 +152,8 @@ _XimTransRegisterDispatcher(im, callback, call_data)
 
 
 Public void
-_XimFreeTransIntrCallback(im)
-    Xim				 im;
+_XimFreeTransIntrCallback(
+    Xim				 im)
 {
     TransSpecRec		*spec = (TransSpecRec *)im->private.proto.spec;
     register TransIntrCallbackPtr	 rec, next;
@@ -187,11 +189,11 @@ _XimTransCallDispatcher(im, len, data)
 
 
 Public Bool
-_XimTransFilterWaitEvent(d, w, ev, arg)
-    Display		*d;
-    Window		 w;
-    XEvent		*ev;
-    XPointer		 arg;
+_XimTransFilterWaitEvent(
+    Display		*d,
+    Window		 w,
+    XEvent		*ev,
+    XPointer		 arg)
 {
     Xim			 im = (Xim)arg;
     TransSpecRec	*spec = (TransSpecRec *)im->private.proto.spec;
@@ -202,10 +204,10 @@ _XimTransFilterWaitEvent(d, w, ev, arg)
 
 
 Public void
-_XimTransInternalConnection(d, fd, arg)
-    Display		*d;
-    int			 fd;
-    XPointer		 arg;
+_XimTransInternalConnection(
+    Display		*d,
+    int			 fd,
+    XPointer		 arg)
 {
     Xim			 im = (Xim)arg;
     XEvent		 ev;
@@ -252,11 +254,11 @@ _XimTransWrite(im, len, data)
 
 
 Public Bool
-_XimTransRead(im, recv_buf, buf_len, ret_len)
-    Xim			 im;
-    XPointer		 recv_buf;
-    int			 buf_len;
-    int			*ret_len;
+_XimTransRead(
+    Xim			 im,
+    XPointer		 recv_buf,
+    int			 buf_len,
+    int			*ret_len)
 {
     TransSpecRec	*spec = (TransSpecRec *)im->private.proto.spec;
     int			 len;
@@ -273,8 +275,8 @@ _XimTransRead(im, recv_buf, buf_len, ret_len)
 
 
 Public void
-_XimTransFlush(im)
-    Xim		 im;
+_XimTransFlush(
+    Xim		 im)
 {
     return;
 }
@@ -282,9 +284,9 @@ _XimTransFlush(im)
 
 
 Public Bool
-_XimTransConf(im, address)
-    Xim		   	 im;
-    char	 	*address;
+_XimTransConf(
+    Xim		   	 im,
+    char	 	*address)
 {
     char		*paddr;
     TransSpecRec	*spec;

@@ -58,6 +58,15 @@ typedef struct {
  * Prototypes
  */
 
+extern Bool _XimTransRegisterDispatcher(
+    Xim		 im,
+    Bool	 (*callback)(
+			     Xim, INT16, XPointer, XPointer
+			     ),
+    XPointer	 call_data
+);
+
+
 extern Bool _XimTransIntrCallback(
 #if NeedFunctionPrototypes
     Xim		 im,
@@ -68,6 +77,12 @@ extern Bool _XimTransIntrCallback(
 			     ),
     XPointer	 call_data
 #endif
+);
+
+extern Bool _XimTransCallDispatcher(
+    Xim		 im,
+    INT16	 len,
+    XPointer	 data
 );
 
 extern void _XimFreeTransIntrCallback(

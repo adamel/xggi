@@ -24,6 +24,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION  WITH
 THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ********************************************************/
+/* $XFree86: xc/lib/X11/XKBSetGeom.c,v 3.5 2003/05/27 22:26:25 tsi Exp $ */
 
 #ifdef DEBUG
 #include <stdio.h>
@@ -474,7 +475,6 @@ _SendSetGeometry(dpy,geom,req)
     xkbSetGeometryReq *	req;
 #endif
 {
-xkbSetGeometryReq	tmp;
 int			sz;
 char *			wire,*tbuf;
 
@@ -487,7 +487,6 @@ char *			wire,*tbuf;
     sz+= _SizeGeomDoodads(geom->num_doodads,geom->doodads);
     sz+= _SizeGeomKeyAliases(geom);
     req->length+= (sz/4);
-    tmp= *req;
     if (sz<BUFSIZE) {
 	BufAlloc(char *,wire,sz);
 	tbuf= NULL;
