@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -36,15 +36,15 @@ all::
 
 # platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
 
-# operating system:  Darwin (6.6.0)
+# operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -58,7 +58,7 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.120 2003/07/07 15:34:20 eich Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -195,8 +195,6 @@ CXXEXTRA_INCLUDES =
             TROFF = groff -Tps
             NROFF = nroff
 
-         HTMLROFF = groff -Thtml
-
          MSMACROS = -ms
         MANMACROS = -man
               TBL = tbl
@@ -309,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.213 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -380,7 +378,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -422,7 +420,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -589,7 +587,8 @@ LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +722,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +753,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -781,7 +782,7 @@ FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -806,8 +807,6 @@ XFTLIB =  -lXft
 
 LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
 SOFONTCONFIGREV = 1.0
@@ -824,6 +823,8 @@ FCCACHE = set -x; $(CLIENTENVSETUP) $(PRELOADXFTSETUP) FONTCONFIG_PATH=$(FONTCON
 
 FONTCONFIGDEFINES = -DFONTCONFIG
 
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
+
 LIBPNGINCDIR = /usr/include
 
 LIBPNGINC=
@@ -836,10 +837,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +849,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -924,34 +927,103 @@ LIBNAME = FS
 all::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 includes::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 .c.o:
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(_NOOP_) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(_NOOP_) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(_NOOP_) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 cleandir::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	-@if [ -d unshared ]; then \
+		set -x; $(RM) -r unshared; else exit 0; fi
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+
+all:: lib$(LIBNAME).$(SOFSREV).dylib
+
+lib$(LIBNAME).$(SOFSREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
+	$(RM) $@~
+	@MAJREV=`echo $(SOFSREV) | sed 's/\.[^\.]*$$//'`; \
+	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
+	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOFSREV) -compatibility_version $(SOFSREV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
+	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
+	  if [ -d $(BUILDLIBDIR) ]; then \
+		:; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi;\
+	(set -x; $(RM) $(BUILDLIBDIR)/$$INSTALLNAME;\
+	(cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$$INSTALLNAME .))
+	$(RM) $@
+	$(MV) $@~ $@
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) lib$(LIBNAME).dylib; \
+	  $(LN) $@ lib$(LIBNAME).dylib); fi
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	$(RM) $(BUILDLIBDIR)/$@
+	cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$@ .
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(BUILDLIBDIR)/lib$(LIBNAME).dylib; \
+	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
+
+cleandir::
+	@MAJREV=`echo $(SOFSREV) | sed 's/\.[^\.]*$$//'`; \
+	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
+	$(RM) lib$(LIBNAME).$(SOFSREV).dylib lib$(LIBNAME).dylib
+
+install:: lib$(LIBNAME).$(SOFSREV).dylib
+	@if [ -d $(DESTDIR)$(SHLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(SHLIBDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(SHLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
+	fi
+	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOFSREV).dylib $(DESTDIR)$(SHLIBDIR)
+	@MAJREV=`echo $(SOFSREV) | sed 's/\.[^\.]*$$//'`; \
+	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
+	  $(LN) lib$(LIBNAME).$(SOFSREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib; \
+	  $(LN) lib$(LIBNAME).$(SOFSREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib); fi
 
 all:: lib$(LIBNAME).a
 
 lib$(LIBNAME).a: $(OBJS) $(EXTRAUNSHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@
-	$(AR) $@ $(OBJS) $(EXTRAUNSHAREDOBJS)
+	(cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS))
 	$(RANLIB) $@
 	@if [ -d $(BUILDLIBDIR) ]; then \
 		set +x; \
@@ -1032,10 +1104,11 @@ SOSYMLINK = true
 FSlibInt.o: FSlibInt.c $(ICONFIGFILES)
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(CONN_DEFINES) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 FSlibInt.i: FSlibInt.c $(ICONFIGFILES)
 	$(RM) $@
@@ -1044,10 +1117,11 @@ FSlibInt.i: FSlibInt.c $(ICONFIGFILES)
 FSOpenServ.o: FSOpenServ.c $(ICONFIGFILES)
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(CONN_DEFINES) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 FSOpenServ.i: FSOpenServ.c $(ICONFIGFILES)
 	$(RM) $@
@@ -1056,10 +1130,11 @@ FSOpenServ.i: FSOpenServ.c $(ICONFIGFILES)
 FSConnServ.o: FSConnServ.c $(ICONFIGFILES)
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(CONN_DEFINES) $(SOCK_DEFINES) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $(SOCK_DEFINES) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(CONN_DEFINES) $(SOCK_DEFINES) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 FSConnServ.i: FSConnServ.c $(ICONFIGFILES)
 	$(RM) $@
@@ -1068,10 +1143,11 @@ FSConnServ.i: FSConnServ.c $(ICONFIGFILES)
 transport.o: transport.c $(ICONFIGFILES)
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(TRANS_INCLUDES) $(CONN_DEFINES) $(SOCK_DEFINES) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(TRANS_INCLUDES) $(CONN_DEFINES) $(SOCK_DEFINES) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(TRANS_INCLUDES) $(CONN_DEFINES) $(SOCK_DEFINES) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 transport.i: transport.c $(ICONFIGFILES)
 	$(RM) $@
@@ -1114,7 +1190,7 @@ depend::
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 

@@ -1,5 +1,7 @@
 #! /bin/sh
 
+# $XFree86: xc/extras/freetype2/builds/unix/freetype-config.in,v 1.4 2003/10/22 18:51:24 tsi Exp $
+
 prefix=@prefix@
 exec_prefix=@exec_prefix@
 

@@ -1,4 +1,3 @@
-/* $XFree86: xc/extras/freetype2/include/freetype/config/ftoption.h,v 1.6 2003/05/29 02:13:03 dawes Exp $ */
 /***************************************************************************/
 /*                                                                         */
 /*  ftoption.h                                                             */

@@ -14,7 +14,7 @@
 /*  understand and accept it fully.                                        */
 /*                                                                         */
 /***************************************************************************/
-
+/* $XFree86: xc/extras/freetype2/src/pfr/pfrobjs.c,v 1.2 2003/10/22 17:26:30 tsi Exp $ */
 
 #include "pfrobjs.h"
 #include "pfrload.h"
@@ -46,7 +46,7 @@
     /* we don't want dangling pointers */
     face->root.family_name = NULL;
     face->root.style_name  = NULL;
-    
+
     /* finalize the physical font record */
     pfr_phy_font_done( &face->phy_font, FT_FACE_MEMORY( face ) );
 
@@ -173,11 +173,10 @@
          FT_Bitmap_Size*  size;
          PFR_Strike       strike;
          FT_Memory        memory = root->stream->memory;
-         
-         
+
          if ( FT_NEW_ARRAY( root->available_sizes, count ) )
            goto Exit;
-         
+
          size   = root->available_sizes;
          strike = phy_font->strikes;
          for ( n = 0; n < count; n++, size++, strike++ )
@@ -401,7 +400,7 @@
                         FT_UInt     glyph2,
                         FT_Vector*  kerning )
   {
-    FT_Error      error;
+    FT_Error      error    = 0;
     PFR_PhyFont   phy_font = &face->phy_font;
     PFR_KernItem  item     = phy_font->kern_items;
     FT_UInt32     idx      = PFR_KERN_INDEX( glyph1, glyph2 );
@@ -475,7 +474,7 @@
     }
 
   Exit:
-    return 0;
+    return error;
   }
 
 /* END */

@@ -13,7 +13,7 @@
 /*  understand and accept it fully.                                        */
 /*                                                                         */
 /***************************************************************************/
-/* $XFree86: xc/extras/freetype2/src/type42/t42parse.c,v 1.3 2003/05/29 02:13:07 dawes Exp $ */
+
 
 #include "t42parse.h"
 #include "t42error.h"

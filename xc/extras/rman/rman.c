@@ -18,7 +18,7 @@ static char rcsid[] = "Header: /home/cs/phelps/spine/rman/RCS/rman.c,v 1.144 199
      source interpretation added September 24, 1996
 	renamed PolyglotMan due to lawsuit by Rosetta, Inc. August 8, 1997
 */
-/* $XFree86: xc/extras/rman/rman.c,v 1.15 2001/11/16 16:47:51 dawes Exp $ */
+/* $XFree86: xc/extras/rman/rman.c,v 1.18 2003/10/22 19:50:36 tsi Exp $ */
 
 
 /* TO DO ****
@@ -94,6 +94,7 @@ char *manrefname;
 char *manrefsect;
 
 enum command {
+	NOCOMMAND=-1,
 
 	/*BEGINCHARTAGS,*/
 	CHARTAB='\t',
@@ -143,14 +144,14 @@ const unsigned char trouble[]= { CHARTAB, CHARPERIOD, CHARLSQUOTE, CHARRSQUOTE,
 
 
 enum command tagbeginend[][2] = {	/* parallel to enum tagtype */
-	{ -1,-1 },
-	{ -1,-1 },
+	{ NOCOMMAND, NOCOMMAND },
+	{ NOCOMMAND, NOCOMMAND },
 	{ BEGINITALICS, ENDITALICS },
 	{ BEGINBOLD, ENDBOLD },
 	{ BEGINY, ENDY },
 	{ BEGINSC, ENDSC },
 	{ BEGINBOLDITALICS, ENDBOLDITALICS },
-	{ -1,-1 },
+	{ NOCOMMAND, NOCOMMAND },
 	{ BEGINMANREF, ENDMANREF }
 };
 
@@ -432,7 +433,7 @@ tagadd(int /*enum tagtype--abused in source parsing*/ type, int first, int last)
 	assert(type!=NOTAG);
 
 	if (tagc<MAXTAGS) {
-		tags[tagc].type = type;
+		tags[tagc].type = (enum tagtype)type;
 		tags[tagc].first = first;
 		tags[tagc].last = last;
 		tagc++;
@@ -3305,7 +3306,7 @@ preformatted_filter(void)
 	int sect=0,subsect=0,bulpair=0,osubsect=0;
 	int title=1;
 	int oscnt=-1;
-	int empty=0,oempty;
+	int empty=0;
 	int fcont=0;
 	int Pnew=0,I0;
 	float s_avg=0.0;
@@ -3403,7 +3404,7 @@ preformatted_filter(void)
 		/**** for each ordinary line... *****/
 
 		/*** skip over global indentation */
-		oempty=empty; empty=(linelen==0);
+		empty=(linelen==0);
 		if (empty) {ncnt++; continue;}
 
 		/*** strip out per-page titles ***/
@@ -3608,7 +3609,7 @@ preformatted_filter(void)
 				if (strchr(escchars,c)!=NULL) {
 					putchar('\\'); putchar(c); I++;
 				} else if (strchr((char *)trouble,c)!=NULL) {
-					(*fn)(c); fcont=1;
+					(*fn)((enum command)c); fcont=1;
 				} else {
 					putchar(c); I++;
 				}
@@ -3940,7 +3941,7 @@ source_flush(void)
 	 xputchar('\\'); xputchar(c);
 	 if (fcharout) linelen++;
     } else if (strchr((char *)trouble,c)!=NULL) {
-	 (*fn)(c);
+	 (*fn)((enum command)c);
     } else if (linelen>=LINEBREAK && c==' ') { (*fn)(ENDLINE); linelen=0;
     } else {		/* normal character */
 	 xputchar(c);
@@ -3974,7 +3975,6 @@ source_out0(const char *pin, char end)
   while (*p && *p!=end) {
     if (*p=='\\') {	/* escape character */
 	 switch (*++p) {
- 
  	 case '&':	/* no space.  used as a no-op sometimes */
  	 case '^':	/* 1/12 em space */
  	 case '|':      /* 1/6 em space */
@@ -4104,6 +4104,9 @@ source_out0(const char *pin, char end)
 	     }
 	   }
 	   break;
+	 case 0:
+	     /* ignore */
+	     break;
 	 default:		/* unknown escaped character */
 	   sputchar(*p++);
 	 }
@@ -4133,7 +4136,7 @@ source_out0(const char *pin, char end)
     /* postpone check until after following character so catch closing tags */
     if ((sI>=4+1 && plain[sI-1-1]==')') ||
 	   /*  (plain[sI-1]==' ' && (q=strchr(plain,' '))!=NULL && q<&plain[sI-1])) */
-	 (plain[sI-1]==' ' && !isalnum(plain[sI-1-1]))) {
+	 (sI>=2 && plain[sI-1]==' ' && !isalnum(plain[sI-1-1]))) {
 	 /* regardless, flush buffer */
 	 source_flush();
     }
@@ -5232,8 +5235,6 @@ main(int argc, char *argv[])
 	int helplen=0;
 	int desclen;
 	char **argvch;	/* remapped argv */
-	char *argvbuf;
-	char *processing = "stdin";
 /*	FILE *macros; -- interpret -man macros? */
 
 	char strgetopt[80];
@@ -5306,7 +5307,7 @@ main(int argc, char *argv[])
 	/* (GNU probably has a reusable function to do this...) */
 	/* deep six getopt in favor of integrated long names + letters? */
 	argvch = malloc(argc * sizeof(char*));
-	p = argvbuf = malloc(argc*3 * sizeof(char));	/* either -<char>'\0' or no space used */
+	p = malloc(argc*3 * sizeof(char));	/* either -<char>'\0' or no space used */
 	for (i=0; i<argc; i++) argvch[i]=argv[i];	/* need argvch[0] for getopt? */
 	argv0 = mystrdup(argv[0]);
 	for (i=1; i<argc; i++) {
@@ -5420,8 +5421,6 @@ main(int argc, char *argv[])
 
 	/* read from given file name(s) */
 	if (optind<argc) {
-		processing = argvch[optind];
-
 		if (!fname) {	/* if no name given, create from file name */
 			/* take name from tail of path */
 			if ((p=strrchr(argvch[optind],'/'))!=NULL) p++; else p=argvch[optind];
