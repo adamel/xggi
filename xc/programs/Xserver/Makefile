@@ -1017,7 +1017,7 @@ CFB32SUBDIR = cfb32
 GGIDDXDIR = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) 	  $(DEPDIRS) $(GGIDDXDIR)
 
-GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/gc.o 		$(GGIDDXDIR)/graphics.o 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o 		$(GGIDDXDIR)/visual.o
+GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_gc.o 		$(GGIDDXDIR)/gc.o $(GGIDDXDIR)/graphics.o 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o 		$(GGIDDXDIR)/visual.o
 
 GGILIBS = $(DIX) $(OS) $(XPDDX) $(CFB) $(MFB) $(XPFBLIBS) $(MI) $(EXTENSIONS)
 
