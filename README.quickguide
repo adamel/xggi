@@ -30,6 +30,13 @@ Otherwise XGGI will NOT start up. See README.fonts for font setting
 details.
 </ATTENTION>
 
+If you have GGI installed in a non-default install directory,
+edit xc/config/cf/xggi.cf and set GGI_ROOT to the right
+_absolute_ path.
+If GGI is installed in a default install directory
+(i.e. /usr/local/), then make sure, GGI_ROOT is undefined.
+
+
 See if there is a BootstrapCFlags mentioned in the comments in the ven-
 dor-specific .cf file. (Most systems don't have or need one. The Boot-
 strapCFlags in sun.cf is for SunOS 4.0.x, so if you're building on SunOS
