@@ -80,6 +80,12 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 
 #define MkdirHierCmd            mkdir -p
 
+/* Use flex -l for compatibility with various versions of flex. */
+#ifndef LexCmd
+# define LexCmd                 flex -l
+#endif
+#define HasFlex                 YES
+
 /*
  * Our cpp isn't in /lib/cpp and early versions don't like -undef.
  * The default cpp-3.3 that ships with Panther inserts spurious #pragmas,
@@ -116,6 +122,12 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 /* flags to pass to cc when building libraries */
 #ifndef LibraryCCOptions
 # define LibraryCCOptions       DefaultCCOptions -fno-common
+#endif
+
+/* The cr implementation does not build with NEED_SCREEN_REGIONS,
+   so play it safe. */
+#ifndef ServerCCOptions
+# define ServerCCOptions	DefaultCCOptions -UNEED_SCREEN_REGIONS
 #endif
 
 #ifdef PpcDarwinArchitecture

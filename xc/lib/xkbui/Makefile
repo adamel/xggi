@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.85 2003/11/07 23:57:43 dawes Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.124 2003/10/11 09:40:01 herrb Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,7 +134,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +159,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -194,8 +196,6 @@ CXXEXTRA_INCLUDES =
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -300,7 +300,7 @@ MODLDCOMBINEFLAGS = -X -r
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.235 2003/11/21 04:58:54 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -346,9 +346,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+        ETCX11DIR = /usr/X11R6/etc
 
-          CONFDIR = $(ETCX11DIR)
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -422,7 +422,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -492,7 +492,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -589,7 +590,8 @@ LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +725,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +756,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -774,9 +778,9 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -836,10 +840,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +852,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +879,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -890,7 +904,9 @@ CXXPROJECT_DEFINES =
 # start of Imakefile
 
 # $XConsortium: Imakefile /main/1 1995/11/30 19:00:42 kaleb $
-# $XFree86: xc/lib/xkbui/Imakefile,v 3.3 1999/03/14 03:21:21 dawes Exp $
+# $XFree86: xc/lib/xkbui/Imakefile,v 3.5 2003/10/15 22:47:48 herrb Exp $
+
+REQUIREDLIBS = $(LDPRELIB) $(XKBFILELIB) $(XONLYLIB)
 
             SRCS = XKBui.c
             OBJS = XKBui.o
@@ -899,7 +915,7 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.23 2003/05/25 03:12:21 dawes Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.24 2003/10/21 17:41:43 tsi Exp $
 
          CC = /usr/bin/cc
 
@@ -914,34 +930,103 @@ LIBNAME = xkbui
 all::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 includes::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 .c.o:
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(_NOOP_) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(_NOOP_) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(_NOOP_) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 cleandir::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	-@if [ -d unshared ]; then \
+		set -x; $(RM) -r unshared; else exit 0; fi
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+
+all:: lib$(LIBNAME).$(SOXKBFILEREV).dylib
+
+lib$(LIBNAME).$(SOXKBFILEREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
+	$(RM) $@~
+	@MAJREV=`echo $(SOXKBFILEREV) | sed 's/\.[^\.]*$$//'`; \
+	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
+	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOXKBFILEREV) -compatibility_version $(SOXKBFILEREV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
+	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
+	  if [ -d $(BUILDLIBDIR) ]; then \
+		:; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi;\
+	(set -x; $(RM) $(BUILDLIBDIR)/$$INSTALLNAME;\
+	(cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$$INSTALLNAME .))
+	$(RM) $@
+	$(MV) $@~ $@
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) lib$(LIBNAME).dylib; \
+	  $(LN) $@ lib$(LIBNAME).dylib); fi
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	$(RM) $(BUILDLIBDIR)/$@
+	cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$@ .
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(BUILDLIBDIR)/lib$(LIBNAME).dylib; \
+	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
+
+cleandir::
+	@MAJREV=`echo $(SOXKBFILEREV) | sed 's/\.[^\.]*$$//'`; \
+	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
+	$(RM) lib$(LIBNAME).$(SOXKBFILEREV).dylib lib$(LIBNAME).dylib
+
+install:: lib$(LIBNAME).$(SOXKBFILEREV).dylib
+	@if [ -d $(DESTDIR)$(SHLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(SHLIBDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(SHLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
+	fi
+	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOXKBFILEREV).dylib $(DESTDIR)$(SHLIBDIR)
+	@MAJREV=`echo $(SOXKBFILEREV) | sed 's/\.[^\.]*$$//'`; \
+	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
+	  $(LN) lib$(LIBNAME).$(SOXKBFILEREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib; \
+	  $(LN) lib$(LIBNAME).$(SOXKBFILEREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib); fi
 
 all:: lib$(LIBNAME).a
 
 lib$(LIBNAME).a: $(OBJS) $(EXTRAUNSHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@
-	$(AR) $@ $(OBJS) $(EXTRAUNSHAREDOBJS)
+	@(set -x; cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS)) || exit 1;
 	$(RANLIB) $@
 	@if [ -d $(BUILDLIBDIR) ]; then \
 		set +x; \
@@ -1023,7 +1108,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1036,22 +1121,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1064,7 +1159,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1104,28 +1199,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-XKBui.o: ../../exports/include/X11/Xos.h ../../exports/include/X11/Xosdefs.h
-XKBui.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-XKBui.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-XKBui.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-XKBui.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-XKBui.o: /usr/include/ppc/endian.h /usr/include/string.h /usr/include/fcntl.h
-XKBui.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-XKBui.o: /usr/include/sys/unistd.h /usr/include/signal.h
-XKBui.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-XKBui.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-XKBui.o: /usr/include/time.h /usr/include/machine/limits.h
-XKBui.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-XKBui.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/math.h
-XKBui.o: /usr/include/architecture/ppc/math.h
-XKBui.o: ../../exports/include/X11/Xfuncs.h XKBuiPriv.h XKBui.h
-XKBui.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-XKBui.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
-XKBui.o: ../../exports/include/X11/XKBlib.h
-XKBui.o: ../../exports/include/X11/extensions/XKBstr.h
-XKBui.o: ../../exports/include/X11/extensions/XKB.h
-XKBui.o: ../../exports/include/X11/extensions/XKBgeom.h
-XKBui.o: ../xkbfile/XKBfileInt.h ../xkbfile/XKBfile.h
-XKBui.o: ../../exports/include/X11/extensions/XKBfile.h

@@ -538,6 +538,7 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # endif
 #endif
 
+
 #if LinuxElfDefault
 # if UseElfFormat
 #  ifdef MipsArchitecture
@@ -704,9 +705,21 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #  endif
 # endif
 #endif
+
+/*
+ * Some older distros still need /lib/cpp.  There's probably a better
+ * test, but this handles the older Red Hat releases at least.
+ */
 #ifndef CppCmd
-# define CppCmd			cpp
+# if (LinuxDistribution == LinuxRedHat) && \
+     ((LinuxCLibMajorVersion < 6) || \
+      (LinuxCLibMajorVersion == 6 && LinuxCLibMinorVersion < 1))
+#  define CppCmd		/lib/cpp
+# else
+#  define CppCmd		cpp
+# endif
 #endif
+
 /* Some Linux distributions have yacc, some don't. All have bison. */
 #define YaccCmd			bison -y
 #define LexCmd			flex -l

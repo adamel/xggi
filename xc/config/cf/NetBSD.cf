@@ -34,7 +34,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 #define HasNdbm         	YES
 #define HasPutenv       	YES
-#if OSMajorVersion == 1 && OSMinorVersion >= 4 || OSMajorVersion > 1
+#if OSMajorVersion == 1 && OSMinorVersion > 4 || OSMajorVersion > 1
 # define HasStrlcat		YES
 #endif
 #define HasSnprintf		YES
@@ -96,6 +96,10 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #define HasShadowPasswd		NO
 
 #define InstallXloadSetGID	NO
+
+#if OSMajorVersion < 1 || (OSMajorVersion == 1 && OSMinorVersion < 5)
+#define BuildIPv6		NO
+#endif
 
 #define IPv6SocketsAlsoIPv4	NO
 
@@ -566,6 +570,14 @@ InstallManPageAliasesBase(file,destdir,aliases)
 #else
 #define OSBinaryType	/**/
 #endif
+#endif
+
+/*
+ * Unresolved references are fatal on NetBSD 1.5 for libGL, which is
+ * built with -Bsymbolic.
+ */
+#if UseElfFormat && OSMajorVersion == 1 && OSMinorVersion == 5
+#define SharedGLReqs		$(LDPRELIBS) $(XLIB) -lc
 #endif
 
 #ifndef HasSharedLibraries

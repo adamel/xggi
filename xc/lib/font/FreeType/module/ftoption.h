@@ -1,4 +1,4 @@
-/* $XFree86: xc/lib/font/FreeType/ftoption.h,v 1.7 2003/06/10 15:48:45 dawes Exp $ */
+/* $XFree86: xc/lib/font/FreeType/module/ftoption.h,v 1.1 2003/11/20 02:35:40 dawes Exp $ */
 /***************************************************************************/
 /*                                                                         */
 /*  ftoption.h                                                             */

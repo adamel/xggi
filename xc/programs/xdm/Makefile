@@ -4,13 +4,13 @@
 #pragma GCC set_debug_pwd "/Users/christop/devel/ggi/xggi/xc/programs/xdm"
 
 # ----------------------------------------------------------------------
-# Makefile generated from "Imake.tmpl" and </tmp/IIf.tAaUj9>
+# Makefile generated from "Imake.tmpl" and </tmp/IIf.Z0rOxG>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.150 2003/10/26 12:17:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.85 2003/11/07 23:57:43 dawes Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +103,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +134,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +159,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -250,7 +252,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -298,7 +300,7 @@ MODLDCOMBINEFLAGS = -X -r
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
@@ -307,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.235 2003/11/21 04:58:54 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -323,7 +325,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -339,14 +341,14 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
 
-          CONFDIR = $(ETCX11DIR)
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -420,7 +422,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -490,7 +492,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -775,9 +778,9 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -876,6 +879,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -894,7 +905,7 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:54:14 cpqbld Exp $
 
-# $XFree86: xc/programs/xdm/Imakefile,v 3.60 2003/10/25 01:33:12 dawes Exp $
+# $XFree86: xc/programs/xdm/Imakefile,v 3.63 2003/11/19 04:44:00 dawes Exp $
 
 XPM_DEFINES = -DXPM
 GREETLIBS = $(XPMLIB)
@@ -941,7 +952,7 @@ LOCAL_LIBRARIES = $(GREETLIBS) $(XMULIB) $(XTOOLLIB) $(XLIB) $(XAUTHLIB) 	$(XDMC
  OSMAJORVERSION = 6
  OSMINORVERSION = 8
    CONN_DEFINES = $(CONNECTION_FLAGS)
-        DEFINES = -DBINDIR=\"$(BINDIR)\" -DXDMDIR=\"$(XDMDIR)\" 		$(SIGNAL_DEFINES) $(CRYPT_DEFINES) $(BSDAUTH_DEFINES) 		$(XDMAUTH_DEFINES) $(RPC_DEFINES) $(KRB5_DEFINES) 		$(PWD_DEFINES) $(PAM_DEFINES) $(CONN_DEFINES) 		$(GREET_DEFINES) $(FRAGILE_DEFINES) $(RANDOM_DEFINES) 		-DOSMAJORVERSION=$(OSMAJORVERSION) 		-DOSMINORVERSION=$(OSMINORVERSION) 		$(XKB_CLIENT_DEFINES) $(USER_CONTEXT_DEFINES) 		$(XPM_DEFINES) $(XINERAMA_DEFINES) $(PROCTITLE_DEFINES)
+        DEFINES = -DBINDIR=\"$(BINDIR)\" -DXDMDIR=\"$(XDMDIR)\" 		$(SIGNAL_DEFINES) $(CRYPT_DEFINES) $(BSDAUTH_DEFINES) 		$(XDMAUTH_DEFINES) $(RPC_DEFINES) $(KRB5_DEFINES) 		$(PWD_DEFINES) $(PAM_DEFINES) $(CONN_DEFINES) 		$(GREET_DEFINES) $(FRAGILE_DEFINES) $(RANDOM_DEFINES) 		-DOSMAJORVERSION=$(OSMAJORVERSION) 		-DOSMINORVERSION=$(OSMINORVERSION) 		$(XKB_CLIENT_DEFINES) $(USER_CONTEXT_DEFINES) 		$(XPM_DEFINES) $(XINERAMA_DEFINES) $(PROCTITLE_DEFINES) 		$(IFADDRS_DEFINES) $(IPV6_DEFINES)
 
    EXTRAMANDEFS = $(RANDOM_DEFINES)
 
@@ -1008,7 +1019,7 @@ all:: xdm.$(MANNEWSUFFIX)
 
 xdm.$(MANNEWSUFFIX)::  xdm.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xdm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xdm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
 
 cleandir::
 	$(RM) xdm.$(MANNEWSUFFIX)
@@ -1041,43 +1052,6 @@ lint1:
 
 cleandir::
 	$(RM) $(PROGRAMS)
-
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/xdm ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/xdm; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/xdm ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/xdm ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/xdm); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/xdm); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d xdm -a ! -h xdm ]; then \
-	    (cd xdm; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/xdm; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r xdm; \
-	  $(LN) $${RELPATH}$(CONFDIR)/xdm .; \
-	fi
 
 xdmshell: $(OBJS2)
 	$(RM) $@
@@ -1131,7 +1105,7 @@ all:: sessreg.$(MANNEWSUFFIX)
 
 sessreg.$(MANNEWSUFFIX)::  sessreg.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <sessreg.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <sessreg.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
 
 cleandir::
 	$(RM) sessreg.$(MANNEWSUFFIX)
@@ -1176,43 +1150,6 @@ install:: chooser
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(XDMDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTPGMFLAGS)  chooser $(DESTDIR)$(XDMDIR)/chooser
-
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/app-defaults; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/app-defaults); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/app-defaults); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d app-defaults -a ! -h app-defaults ]; then \
-	    (cd app-defaults; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/app-defaults; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r app-defaults; \
-	  $(LN) $${RELPATH}$(CONFDIR)/app-defaults .; \
-	fi
 
 install:: Chooser.ad
 	@if [ -d $(DESTDIR)$(XAPPLOADDIR) ]; then \
@@ -2215,6 +2152,7 @@ access.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
 access.o: /usr/include/ctype.h /usr/include/runetype.h dm_socket.h
 access.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
 access.o: /usr/include/netinet6/in6.h /usr/include/netdb.h
+access.o: /usr/include/arpa/inet.h
 choose.o: dm.h ../../exports/include/X11/Xos.h
 choose.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 choose.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h

@@ -1,4 +1,4 @@
-/* $XFree86: xc/lib/X11/imKStoUCS.c,v 1.4 2003/04/29 11:29:18 pascal Exp $ */
+/* $XFree86: xc/lib/X11/imKStoUCS.c,v 1.5 2003/11/17 22:20:11 dawes Exp $ */
 
 #include "Xlibint.h"
 #include "Ximint.h"
@@ -267,12 +267,7 @@ static unsigned short const keysym_to_unicode_20a0_20ac[] = {
 };
 
 unsigned int
-#if NeedFunctionPrototypes
 KeySymToUcs4(KeySym keysym)
-#else
-KeySymToUcs4(keysym)
-    KeySym keysym;
-#endif
 {
     /* 'Unicode keysym' */
     if ((keysym & 0xff000000) == 0x01000000)

@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.151 2003/10/29 05:51:37 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.85 2003/11/07 23:57:43 dawes Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +103,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +134,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +159,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -250,7 +252,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -298,7 +300,7 @@ MODLDCOMBINEFLAGS = -X -r
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
@@ -307,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.235 2003/11/21 04:58:54 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -323,7 +325,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -339,14 +341,14 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
 
-          CONFDIR = $(ETCX11DIR)
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -420,7 +422,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -490,7 +492,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -775,9 +778,9 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -876,6 +879,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -902,11 +913,11 @@ CXXPROJECT_DEFINES =
 
          CC = /usr/bin/cc
 
-  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow -UNEED_SCREEN_REGIONS
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                   -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                  -DXvMCExtension                                 -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
 CDEBUGFLAGS = -g
-EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
+EXT_DEFINES = -DMULTIBUFFER -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
 OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
 
 GLX_DEFINES =
@@ -916,6 +927,9 @@ GLX_DEFINES =
 
   SHMSRCS = shm.c
   SHMOBJS = shm.o
+
+  MULTIBUFSRC = mbuf.c
+  MULTIBUFOBJ = mbuf.o
 
 XF86BIGFSRCS = xf86bigfont.c
 XF86BIGFOBJS = xf86bigfont.o
@@ -994,43 +1008,6 @@ security.i: security.c $(ICONFIGFILES)
 security.s: security.c $(ICONFIGFILES)
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(POLICYFILEDEF) $*.c
-
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/xserver ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/xserver; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/xserver ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/xserver ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/xserver); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/xserver); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d xserver -a ! -h xserver ]; then \
-	    (cd xserver; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/xserver; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r xserver; \
-	  $(LN) $${RELPATH}$(CONFDIR)/xserver .; \
-	fi
 
 modinit.h:  extmod/modinit.h
 	$(RM) $@
@@ -1184,6 +1161,8 @@ shape.o: ../include/extension.h ../include/dixstruct.h
 shape.o: ../../../include/extensions/shapestr.h
 shape.o: ../../../include/extensions/shape.h ../include/gcstruct.h
 shape.o: ../../../exports/include/X11/Xprotostr.h modinit.h
+shape.o: ../../../include/extensions/multibufst.h
+shape.o: ../../../include/extensions/multibuf.h ../include/inputstr.h
 shape.o: ../../../include/extensions/mitmiscstr.h
 shape.o: ../../../include/extensions/MITMisc.h
 shape.o: ../../../include/extensions/XTest.h
@@ -1239,6 +1218,8 @@ shm.o: ../../../include/extensions/XShm.h
 shm.o: ../../../exports/include/X11/Xfuncproto.h modinit.h
 shm.o: ../../../include/extensions/shapestr.h
 shm.o: ../../../include/extensions/shape.h
+shm.o: ../../../include/extensions/multibufst.h
+shm.o: ../../../include/extensions/multibuf.h ../include/inputstr.h
 shm.o: ../../../include/extensions/mitmiscstr.h
 shm.o: ../../../include/extensions/MITMisc.h
 shm.o: ../../../include/extensions/XTest.h
@@ -1254,6 +1235,38 @@ shm.o: ../../../include/extensions/Xcupstr.h
 shm.o: ../../../exports/include/X11/extensions/Xcup.h
 shm.o: ../../../include/extensions/XEVIstr.h
 shm.o: ../../../exports/include/X11/extensions/XEVI.h
+mbuf.o: ../../../exports/include/X11/X.h
+mbuf.o: ../../../exports/include/X11/Xproto.h
+mbuf.o: ../../../exports/include/X11/Xmd.h
+mbuf.o: ../../../exports/include/X11/Xprotostr.h ../include/window.h
+mbuf.o: ../include/misc.h ../../../exports/include/X11/Xosdefs.h
+mbuf.o: ../../../exports/include/X11/Xfuncproto.h
+mbuf.o: ../../../exports/include/X11/X.h ../../../exports/include/X11/Xdefs.h
+mbuf.o: /usr/include/stddef.h /usr/include/machine/types.h
+mbuf.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+mbuf.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h ../include/os.h
+mbuf.o: ../../../exports/include/X11/Xalloca.h /usr/include/stdarg.h
+mbuf.o: /usr/include/string.h ../../../exports/include/X11/Xfuncs.h
+mbuf.o: /usr/include/stdlib.h /usr/include/limits.h
+mbuf.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+mbuf.o: /usr/include/sys/syslimits.h /usr/include/math.h
+mbuf.o: /usr/include/architecture/ppc/math.h /usr/include/assert.h
+mbuf.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdio.h
+mbuf.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+mbuf.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+mbuf.o: ../include/region.h ../include/regionstr.h ../include/miscstruct.h
+mbuf.o: ../include/gc.h ../../../exports/include/X11/Xdefs.h
+mbuf.o: ../../../exports/include/X11/Xproto.h ../include/screenint.h
+mbuf.o: ../include/pixmap.h ../include/windowstr.h ../include/pixmapstr.h
+mbuf.o: ../include/cursor.h ../include/property.h ../include/resource.h
+mbuf.o: ../include/dix.h ../include/input.h ../include/opaque.h
+mbuf.o: ../include/globals.h ../include/scrnintstr.h ../include/bstore.h
+mbuf.o: ../include/bstorestr.h ../include/colormap.h ../include/validate.h
+mbuf.o: ../include/gcstruct.h ../../../exports/include/X11/Xprotostr.h
+mbuf.o: ../include/extnsionst.h ../include/extension.h ../include/dixstruct.h
+mbuf.o: sleepuntil.h ../../../include/extensions/multibufst.h
+mbuf.o: ../../../include/extensions/multibuf.h ../include/inputstr.h
+mbuf.o: /usr/include/sys/time.h /usr/include/time.h
 mitmisc.o: ../../../exports/include/X11/X.h
 mitmisc.o: ../../../exports/include/X11/Xproto.h
 mitmisc.o: ../../../exports/include/X11/Xmd.h
@@ -1284,6 +1297,10 @@ mitmisc.o: ../include/extension.h ../../../include/extensions/mitmiscstr.h
 mitmisc.o: ../../../include/extensions/MITMisc.h modinit.h
 mitmisc.o: ../../../include/extensions/shapestr.h
 mitmisc.o: ../../../include/extensions/shape.h
+mitmisc.o: ../../../include/extensions/multibufst.h
+mitmisc.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+mitmisc.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+mitmisc.o: ../include/validate.h ../include/inputstr.h
 mitmisc.o: ../../../include/extensions/XTest.h
 mitmisc.o: ../../../include/extensions/xteststr.h
 mitmisc.o: ../../../include/extensions/bigreqstr.h
@@ -1332,6 +1349,8 @@ xtest.o: ../../../include/extensions/XTest.h
 xtest.o: ../../../include/extensions/xteststr.h modinit.h
 xtest.o: ../../../include/extensions/shapestr.h
 xtest.o: ../../../include/extensions/shape.h
+xtest.o: ../../../include/extensions/multibufst.h
+xtest.o: ../../../include/extensions/multibuf.h
 xtest.o: ../../../include/extensions/mitmiscstr.h
 xtest.o: ../../../include/extensions/MITMisc.h
 xtest.o: ../../../include/extensions/bigreqstr.h
@@ -1377,6 +1396,10 @@ xtest1di.o: ../include/cursor.h ../include/opaque.h ../include/globals.h
 xtest1di.o: ../../../include/extensions/xtestext1.h modinit.h
 xtest1di.o: ../../../include/extensions/shapestr.h
 xtest1di.o: ../../../include/extensions/shape.h
+xtest1di.o: ../../../include/extensions/multibufst.h
+xtest1di.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+xtest1di.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+xtest1di.o: ../include/validate.h ../include/inputstr.h
 xtest1di.o: ../../../include/extensions/mitmiscstr.h
 xtest1di.o: ../../../include/extensions/MITMisc.h
 xtest1di.o: ../../../include/extensions/XTest.h
@@ -1489,6 +1512,10 @@ bigreq.o: ../include/extension.h ../../../include/extensions/bigreqstr.h
 bigreq.o: ../include/opaque.h ../include/globals.h modinit.h
 bigreq.o: ../../../include/extensions/shapestr.h
 bigreq.o: ../../../include/extensions/shape.h
+bigreq.o: ../../../include/extensions/multibufst.h
+bigreq.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+bigreq.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+bigreq.o: ../include/validate.h ../include/inputstr.h
 bigreq.o: ../../../include/extensions/mitmiscstr.h
 bigreq.o: ../../../include/extensions/MITMisc.h
 bigreq.o: ../../../include/extensions/XTest.h
@@ -1534,6 +1561,10 @@ sync.o: ../../../include/extensions/sync.h
 sync.o: ../../../include/extensions/syncstr.h /usr/include/sys/time.h
 sync.o: /usr/include/time.h modinit.h ../../../include/extensions/shapestr.h
 sync.o: ../../../include/extensions/shape.h
+sync.o: ../../../include/extensions/multibufst.h
+sync.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+sync.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+sync.o: ../include/validate.h ../include/inputstr.h
 sync.o: ../../../include/extensions/mitmiscstr.h
 sync.o: ../../../include/extensions/MITMisc.h
 sync.o: ../../../include/extensions/XTest.h
@@ -1577,6 +1608,10 @@ xcmisc.o: ../include/extension.h ../include/swaprep.h
 xcmisc.o: ../../../include/extensions/xcmiscstr.h modinit.h
 xcmisc.o: ../../../include/extensions/shapestr.h
 xcmisc.o: ../../../include/extensions/shape.h
+xcmisc.o: ../../../include/extensions/multibufst.h
+xcmisc.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+xcmisc.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+xcmisc.o: ../include/validate.h ../include/inputstr.h
 xcmisc.o: ../../../include/extensions/mitmiscstr.h
 xcmisc.o: ../../../include/extensions/MITMisc.h
 xcmisc.o: ../../../include/extensions/XTest.h
@@ -1663,6 +1698,9 @@ security.o: ../../../include/extensions/Xagsrv.h
 security.o: ../../../exports/include/X11/Xatom.h modinit.h
 security.o: ../../../include/extensions/shapestr.h
 security.o: ../../../include/extensions/shape.h
+security.o: ../../../include/extensions/multibufst.h
+security.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+security.o: ../include/bstore.h ../include/bstorestr.h ../include/validate.h
 security.o: ../../../include/extensions/mitmiscstr.h
 security.o: ../../../include/extensions/MITMisc.h
 security.o: ../../../include/extensions/XTest.h
@@ -1728,6 +1766,8 @@ appgroup.o: ../../../exports/include/X11/Xdmcp.h
 appgroup.o: ../../../exports/include/X11/Xpoll.h /usr/include/sys/param.h
 appgroup.o: modinit.h ../../../include/extensions/shapestr.h
 appgroup.o: ../../../include/extensions/shape.h
+appgroup.o: ../../../include/extensions/multibufst.h
+appgroup.o: ../../../include/extensions/multibuf.h ../include/inputstr.h
 appgroup.o: ../../../include/extensions/mitmiscstr.h
 appgroup.o: ../../../include/extensions/MITMisc.h
 appgroup.o: ../../../include/extensions/XTest.h
@@ -1784,6 +1824,8 @@ cup.o: ../../../exports/include/X11/Xarch.h /usr/include/sys/param.h
 cup.o: /usr/include/machine/param.h /usr/include/ppc/param.h modinit.h
 cup.o: ../../../include/extensions/shapestr.h
 cup.o: ../../../include/extensions/shape.h
+cup.o: ../../../include/extensions/multibufst.h
+cup.o: ../../../include/extensions/multibuf.h ../include/inputstr.h
 cup.o: ../../../include/extensions/mitmiscstr.h
 cup.o: ../../../include/extensions/MITMisc.h
 cup.o: ../../../include/extensions/XTest.h
@@ -1825,6 +1867,10 @@ EVI.o: ../include/extension.h ../../../include/extensions/XEVIstr.h
 EVI.o: ../../../exports/include/X11/extensions/XEVI.h EVIstruct.h modinit.h
 EVI.o: ../../../include/extensions/shapestr.h
 EVI.o: ../../../include/extensions/shape.h
+EVI.o: ../../../include/extensions/multibufst.h
+EVI.o: ../../../include/extensions/multibuf.h ../include/scrnintstr.h
+EVI.o: ../include/bstore.h ../include/bstorestr.h ../include/colormap.h
+EVI.o: ../include/validate.h ../include/inputstr.h
 EVI.o: ../../../include/extensions/mitmiscstr.h
 EVI.o: ../../../include/extensions/MITMisc.h
 EVI.o: ../../../include/extensions/XTest.h
@@ -1907,6 +1953,8 @@ fontcache.o: ../../../include/extensions/fontcachstr.h
 fontcache.o: ../../../exports/include/X11/Xfuncproto.h ../include/swaprep.h
 fontcache.o: modinit.h ../../../include/extensions/shapestr.h
 fontcache.o: ../../../include/extensions/shape.h
+fontcache.o: ../../../include/extensions/multibufst.h
+fontcache.o: ../../../include/extensions/multibuf.h
 fontcache.o: ../../../include/extensions/mitmiscstr.h
 fontcache.o: ../../../include/extensions/MITMisc.h
 fontcache.o: ../../../include/extensions/XTest.h
