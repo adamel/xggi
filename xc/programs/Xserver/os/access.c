@@ -776,8 +776,10 @@ DefineSelf (int fd)
         if (family == -1 || family == FamilyLocal)
 	    continue;
 #if defined(IPv6) && defined(AF_INET6)
+#if !defined(HAS_GETIFADDRS) && defined(USE_SIOCGLIFCONF)
 	if (family == FamilyInternet6) 
 	    in6_fillscopeid((struct sockaddr_in6 *)ifr->ifa_addr);
+#endif
 #endif
 #ifdef DEF_SELF_DEBUG
 	if (family == FamilyInternet) 
