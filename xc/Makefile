@@ -11,7 +11,7 @@ RELEASE = "Release 6.6"
 SHELL = /bin/sh
 RM = rm -f
 MV = mv
-WORLDOPTS = -k
+WORLDOPTS =
 WIN32WORLDOPTS = -i
 TOP = .
 CURRENT_DIR = .
@@ -45,7 +45,7 @@ World:
 	@$(RM) $(VERSPROG)
 	@$(CC) $(VERSINC) -o $(VERSPROG) $(VERSSRC)
 	@echo ""
-	@echo Building XFree86`$(VERSPROG)`.
+	@echo Building XGGI`$(VERSPROG)`.
 	@echo ""
 	@$(RM) $(VERSPROG)
 	@case "x$(BOOTSTRAPCFLAGS)" in x) \
@@ -122,7 +122,7 @@ $(IMAKESRC)/Makefile.proto: depend.bootstrap
 imake.bootstrap: $(IMAKESRC)/Makefile.proto
 	cd $(IMAKESRC) && $(MAKE) -f Makefile.proto bootstrapdepend
 	cd $(IMAKESRC) && $(MAKE) $(FLAGS) bootstrap
-	cd $(IMAKESRC) && $(MAKE) -f Makefile.proto all
+	cd $(IMAKESRC) && $(MAKE) -f Makefile.proto imakeonly
 	-@if [ -f xmakefile ]; then set -x; \
 	  $(RM) xmakefile.bak; $(MV) xmakefile xmakefile.bak; \
 	  else exit 0; fi
@@ -137,7 +137,7 @@ xmakefile: Imakefile
 
 World.Win32:
 	@echo :
-	@echo Building XFree86.
+	@echo Building XGGI.
 	@echo :
 	@echo :
 	-@if not exist $(IRULESRC)\host.def echo > $(IRULESRC)\host.def
@@ -159,12 +159,12 @@ World.Win32:
 	$(MAKE_CMD) $(MFLAGS) $(WIN32WORLDOPTS)
 	@echo :
 	@echo :
-	@echo Full build of XFree86 complete.
+	@echo Full build of XGGI complete.
 	@echo :
 
 World.OS2:
 	@echo :
-	@echo Building XFree86 on OS/2.
+	@echo Building XGGI on OS/2.
 	@echo :
 	@echo :
 	-@if not exist $(IRULESRC)\host.def echo > $(IRULESRC)\host.def
@@ -181,7 +181,7 @@ World.OS2:
 	$(MAKE) $(MFLAGS)  
 	@echo :
 	@echo :
-	@echo Full build of XFree86 on OS/2 complete.
+	@echo Full build of XGGI on OS/2 complete.
 	@echo :
 
 # don't allow any default rules in this Makefile
