@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.8 2003/11/11 06:36:07 cegger Exp $
+/* $Id: graphics.c,v 1.9 2003/11/11 17:39:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -139,7 +139,7 @@ int ddxProcessArgument(int argc, char *argv[], int i)
 			ErrorF("Option `-modes' requires an argument\n");
 			return 1;
 		}
-	        modelist = safe_alloc(strlen(argv[i+1])+1);
+		modelist = safe_alloc(strlen(argv[i+1])+1);
 		strcpy(modelist, argv[i+1]);
 		return 2;
 	}
@@ -174,7 +174,7 @@ int ddxProcessArgument(int argc, char *argv[], int i)
 			ErrorF("Option `-buttons' requires an argument\n");
 			return 1;
 		}
-		xggiScreens[0].ptrbuttons = atoi(argv[i+1]);
+		MASTER_SCREEN.ptrbuttons = atoi(argv[i+1]);
 		return 2;
 	}
 	if (!strcmp(argv[i], "-dontzap")) {
@@ -184,14 +184,14 @@ int ddxProcessArgument(int argc, char *argv[], int i)
 	if (!strcmp(argv[i], "-ggivtswitch")) {
 		xggiInfo.ctrlalt_vtswitch = 0;
 		return 1;
-	}	
+	}
 	if (!strcmp(argv[i], "-newvt")) {
 		xggiInfo.newvt = 1;
 		return 1;
-	}	
+	}
 	if (!strcmp(argv[i], "-noxfreeemu")) {
 		return 1;
-	}	
+	}
 
 	return 0;
 }
