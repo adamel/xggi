@@ -77,36 +77,87 @@
 #define XVendorManNameString XGGI
 #endif
 
-
+/*
+ * GGI already has a portable module loading mechanism
+ */
 #ifndef MakeDllModules
 #define MakeDllModules		NO
 #endif
+
+
+/* Since DoLoadableServer is too experimental
+ * we enforce a static builded server
+ */
+#ifdef DoLoadableServer
+# if DoLoadableServer
+#  undef DoLoadableServer
+# endif
+#endif
+/*
+ * We make a static server
+ * dynamic is untested so far.
+ */
 #ifndef DoLoadableServer
 #define DoLoadableServer	NO
 #endif
 
+
+/*
+ * experimental IPv6 support
+ */
+#ifndef BuildIPv6
+#define BuildIPv6               YES
+#endif
+
+
+/*
+ * Debugging
+ */
 #ifndef DebuggableLibraries
 #define DebuggableLibraries	YES
 #endif
 #ifndef DoDebugLib
 #define DoDebugLib		YES
 #endif
+
+
+/*
+ * Profiling
+ */
 #ifndef DoProfileLib
 #define DoProfileLib		NO
 #endif
 
+/*
+ * This adds support for gzip'd fonts
+ * additionally, so we enable it by default.
+ */
+#ifdef GzipFontCompression
+# if !GzipFontCompression
+#  undef GzipFontCompression
+# endif
+#endif
 
+#ifndef GzipFontCompression
+#define GzipFontCompression	YES
+#endif
+
+
+/* 
+ * Yes, we build the X-server
+ */
 #define BuildServer		YES
 
 /*
  * You'll probably want BuildDebug to be YES if you are debugging :)
  */
 #define BuildDebug		YES
-#define XGGIDevel		YES
 
 /*
  * This enables some settings for developers.
  */
+#define XGGIDevel		YES
+
 
 #ifndef XGGIDevel
 # if !defined(PatheticCpp) || !PatheticCpp
@@ -248,18 +299,37 @@
 #define XWinServer			NO
 
 /* Yes, this is what it's all about */
-#define XGGIServer		YES
+#define XGGIServer			YES
+
+
 
 /*
- * Define this to the default installation directory.
- * (Must be an absolute path)
- * Makes possible to build XGGI against libggi installed
- * in non-default directory.
+ * Set this to NO, when libggi, libgii are installed in
+ * default install directory (i.e. /usr/local).
  *
- * Comment it out, when libggi is installed in
- * default directory.
+ * Set this to YES, when they are installed in a
+ * non-default directory.
+ *
+ * Default install directories are directories,
+ * where compilers automatically find headers and libs
+ * without specifying them explicitely.
  */
-#define GGI_ROOT		/Users/christop/devel/ggiroot
+#define GGI_NON_DEFAULT_INSTALLDIR	YES
+
+
+/*
+ * Makes possible to build XGGI against libggi and libgii
+ * installed in non-default directory.
+ * Set GGI_ROOT to the installation directory, where libggi
+ * and libgii has been installed (Must be an absolute path).
+ *
+ * libgii's and libggi's headers are expected to be found
+ * in GGI_ROOT/include and their libs in GGI_ROOT/lib.
+ *
+ * Note, this setting has no effect, when
+ * GGI_NON_DEFAULT_INSTALLDIR is set to NO
+ */
+#define GGI_ROOT		/home/chris/ggiroot
 
 #include <xggi_compiler.cf>
 #include <xggi.rules>
