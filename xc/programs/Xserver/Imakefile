@@ -270,7 +270,8 @@ GGIDIRS = $(STDDIRS) $(MFBDIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 GGIOBJS = hw/ggi/accel.o hw/ggi/graphics.o hw/ggi/input.o hw/ggi/keyboard.o
 GGILIBS = CFBLibs
-#ifdef GGI_ROOT
+
+#if GGI_NON_DEFAULT_INSTALLDIR
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
 	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -L/GGI_ROOT/lib -lggi -lgii -lgg -lm -lz)
 #else
