@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
+/* $Id: graphics.c,v 1.3 2003/09/07 21:58:32 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -100,7 +100,7 @@ void OsVendorInit(void)
 
 void OsVendorFatalError(void)
 {
-	_ggiexit();
+	/* don't call _ggiexit() here. */
 }
 
 
@@ -660,7 +660,7 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 	}
 
 
-	xggiScreenAlloc(1);
+	xggiScreenAlloc(1 /* numvisuals */);
 
 
 	if (xggiInfo.ctrlalt_vtswitch) {
@@ -691,7 +691,8 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 			targets++;  /* skip ':' */
 		}
 
-		if ((MASTER_VISUAL_VIS(i) = ggiOpen(currtarget)) == NULL) {
+		MASTER_VISUAL_VIS(i) = ggiOpen(currtarget);
+		if (MASTER_VISUAL_VIS(i) == NULL) {
 			FatalError("Unable to open LibGGI visual: \"%s\"\n",
 				   currtarget ? currtarget : "(NULL)");
 		}
@@ -704,7 +705,7 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 		    (modes = ggParseTarget(modes, tgttemp, 2048)) != NULL)
 		{
 			ggiParseMode(tgttemp, &MASTER_VISUAL_MODE(i));
-			
+
 			while (*modes && isspace((int)*modes)) modes++;
 			if (*modes == '\0') {
 				modes = NULL;
@@ -749,7 +750,7 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 		MASTER_VISUAL_DEPTH(i) = GT_DEPTH(MASTER_VISUAL_MODE(i).graphtype);
 		MASTER_VISUAL_BPP(i) = GT_SIZE(MASTER_VISUAL_MODE(i).graphtype);
 
-		if (ggiSetMode(MASTER_VISUAL_VIS(i), &MASTER_VISUAL_MODE(i))) {
+		if (ggiSetMode(MASTER_VISUAL_VIS(i), &MASTER_VISUAL_MODE(i)) < 0) {
 			FatalError("LibGGI can not set any modes at all!\n");
 		}
 	

@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.1 2003/09/04 21:35:16 cegger Exp $
+/* $Id: screen.c,v 1.2 2003/09/07 21:58:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -89,12 +89,17 @@ int xggiScreenFree(void)
 {
 	int i;
 
+	if (xggiScreens == NULL) {
+		ErrorF("BUG: xggiScreenFree() called multiple times!\n");
+	}
+
 	for (i = 0; i < xggiInfo.numscreens; i++) {
 		xggiVisualFree(&(SCREEN(i)));
 	}
 
 	xfree(xggiScreens);
 	xggiScreens = NULL;
+	xggiInfo.numscreens = xggiInfo.rows = xggiInfo.columns = 0;
 
 	return 0;
 }
