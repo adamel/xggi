@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.19 2003/10/29 13:03:13 cegger Exp $
+/* $Id: getimage.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -41,10 +41,12 @@ void xggiGetImage(DrawablePtr pDrawable,
 {
 	int scr;
 	PixmapPtr pPixmap;
+	ScreenPtr pScreen;
 
 	if (!cfbDrawableEnabled(pDrawable)) return;
 
-	scr = xggiGetScreenIdx(pDrawable->pScreen);
+	pScreen = pDrawable->pScreen;
+	scr = xggiGetScreenIdx(pScreen);
 
 	/* We can only accelerate GXcopy until
 	 * libggiblt is available. *sigh*
