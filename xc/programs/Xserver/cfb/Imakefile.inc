@@ -98,7 +98,8 @@ PLATFORMDEFS = -DXGGI
 
    INCLUDES = -I$(SERVERSRC)/cfb -I$(SERVERSRC)/mfb -I$(SERVERSRC)/mi \
 	      -I$(SERVERSRC)/cfb24 -I$(SERVERSRC)/include -I$(XINCLUDESRC) \
-	      -I$(FONTINCSRC) -I$(EXTINCSRC) -I$(SERVERSRC)/Xext
+	      -I$(FONTINCSRC) -I$(EXTINCSRC) -I$(SERVERSRC)/Xext \
+	      -I$(XGGISRC)/include
    LINTLIBS = $(SERVERSRC)/dix/llib-ldix.ln $(SERVERSRC)/os/llib-los.ln \
 	     $(SERVERSRC)/mfb/llib-lmfb.ln $(SERVERSRC)/mi/llib-lmi.ln
     DEFINES = $(LMDEFINES) -DPSZ=PixelSize $(PLATFORMDEFS)
