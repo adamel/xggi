@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.8.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,22 +85,17 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,12 +162,14 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -157,7 +187,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -181,14 +211,15 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
@@ -220,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -253,7 +284,7 @@ MODLDCOMBINEFLAGS = -X -r
       PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -294,7 +325,7 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
@@ -302,18 +333,13 @@ MODLDCOMBINEFLAGS = -X -r
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -332,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -343,6 +370,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
+
+       INSTSRCDIR = /usr/X11R6/src
 
         ETCX11DIR = /etc/X11
 
@@ -372,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -405,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -432,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -448,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -504,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -556,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -570,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -580,10 +671,18 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
+
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
@@ -661,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -769,15 +876,16 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -801,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -809,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -855,6 +963,12 @@ XKBUILIB =  -lxkbui
 
 LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
+
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
 SOXTRAPREV = 6.4
@@ -876,6 +990,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -886,6 +1008,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
@@ -894,30 +1017,31 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:53:54 cpqbld Exp $
 
-# $XFree86: xc/programs/lbxproxy/di/Imakefile,v 1.3 2003/07/09 15:27:36 tsi Exp $
+# $XFree86: xc/programs/lbxproxy/di/Imakefile,v 1.2tsi Exp $
 
-# $XFree86: xc/config/cf/Server.tmpl,v 3.21 2003/04/15 03:59:03 dawes Exp $
+# $XFree86: xc/config/cf/Server.tmpl,v 3.20 2002/11/20 04:32:55 dawes Exp $
 
 # $Xorg: Server.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
          CC = /usr/bin/cc
 
-  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+  CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp -UNEED_SCREEN_REGIONS
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                   -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
-CDEBUGFLAGS = -g
-EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
-OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR 	-DXFIXES -DDAMAGE -DCOMPOSITE -DXEVIE -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH 				  				 -DXFree86Server 				 				 				-DSMART_SCHEDULE 				-DBUILDDEBUG -DXResExtension 				-DX_BYTE_ORDER=$(X_BYTE_ORDER) 				-DXORG_VERSION_CURRENT="$(XORG_VERSION_CURRENT)" -DNDEBUG  $(SERVER_THREAD_DEFINES)
+CDEBUGFLAGS = -Os
+EXT_DEFINES = -DMULTIBUFFER -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	-DSCREENSAVER   	 -DFONTCACHE          -DRES
+OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR 				-DDDXOSVERRORF
 
 GLX_DEFINES =
 
 # $Xorg: xf86.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+# $XdotOrg$
 
-# $XFree86: xc/config/cf/xf86.tmpl,v 3.33 2002/12/16 23:01:43 herrb Exp $
+CONFIG_DEFINES = -D__XCONFIGFILE__='"$(XCONFIGFILE)"' 	-D__XCONFIGDIR__='"$(XCONFIGDIR)"' -D__XLOGFILE__='"$(XLOGFILE)"' 	-D__XSERVERNAME__='"$(XSERVERNAME)"'
 
-BUILDERADDR = "xfree86@xfree86.org"
+BUILDERADDR = "xorg@freedesktop.org"
 
-BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
+ BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
 
 MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
 
@@ -1003,7 +1127,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1016,11 +1140,21 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
+
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
 
 emptyrule::
 
@@ -1031,7 +1165,7 @@ Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1044,7 +1178,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1054,11 +1188,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1084,743 +1228,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-main.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-main.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-main.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h ../include/lbx.h
-main.o: ../include/misc.h ../../../exports/include/X11/X.h
-main.o: ../../../exports/include/X11/Xproto.h
-main.o: ../../../exports/include/X11/Xmd.h
-main.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-main.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-main.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-main.o: /usr/include/ppc/endian.h /usr/include/string.h /usr/include/fcntl.h
-main.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-main.o: /usr/include/sys/unistd.h /usr/include/signal.h
-main.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-main.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-main.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-main.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-main.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-main.o: ../../../include/extensions/lbxstr.h
-main.o: ../../../exports/include/X11/extensions/XLbx.h
-main.o: ../../../exports/include/X11/Xfuncproto.h
-main.o: ../../../exports/include/X11/Xdefs.h
-main.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-main.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-main.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-main.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-main.o: /usr/include/sys/uio.h ../include/util.h ../include/wire.h
-main.o: ../../../include/extensions/lbxdeltastr.h
-main.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-main.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-main.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-main.o: ../include/tags.h ../include/lbxext.h ../include/pm.h
-main.o: ../../../exports/include/X11/ICE/ICElib.h
-main.o: ../../../exports/include/X11/ICE/ICE.h
-dispatch.o: /usr/include/stdio.h /usr/include/sys/types.h
-dispatch.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-dispatch.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-dispatch.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-dispatch.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-dispatch.o: ../include/assert.h ../include/lbx.h ../include/misc.h
-dispatch.o: ../../../exports/include/X11/X.h
-dispatch.o: ../../../exports/include/X11/Xproto.h
-dispatch.o: ../../../exports/include/X11/Xmd.h
-dispatch.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-dispatch.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-dispatch.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-dispatch.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-dispatch.o: /usr/include/signal.h /usr/include/sys/signal.h
-dispatch.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-dispatch.o: /usr/include/sys/time.h /usr/include/time.h
-dispatch.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-dispatch.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-dispatch.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-dispatch.o: ../../../include/extensions/lbxstr.h
-dispatch.o: ../../../exports/include/X11/extensions/XLbx.h
-dispatch.o: ../../../exports/include/X11/Xfuncproto.h
-dispatch.o: ../../../exports/include/X11/Xdefs.h
-dispatch.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-dispatch.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-dispatch.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-dispatch.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-dispatch.o: /usr/include/sys/uio.h ../include/util.h ../include/wire.h
-dispatch.o: ../../../include/extensions/lbxdeltastr.h
-dispatch.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-dispatch.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-dispatch.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-dispatch.o: ../include/swap.h ../include/lbxext.h ../include/pm.h
-dispatch.o: ../../../exports/include/X11/ICE/ICElib.h
-dispatch.o: ../../../exports/include/X11/ICE/ICE.h
-wire.o: ../include/lbx.h ../include/misc.h ../../../exports/include/X11/X.h
-wire.o: ../../../exports/include/X11/Xproto.h
-wire.o: ../../../exports/include/X11/Xmd.h
-wire.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-wire.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-wire.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-wire.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-wire.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-wire.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-wire.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-wire.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
-wire.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-wire.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-wire.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-wire.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-wire.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-wire.o: ../../../include/extensions/lbxstr.h
-wire.o: ../../../exports/include/X11/extensions/XLbx.h
-wire.o: ../../../exports/include/X11/Xfuncproto.h
-wire.o: ../../../exports/include/X11/Xdefs.h
-wire.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-wire.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-wire.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-wire.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-wire.o: /usr/include/sys/uio.h ../include/util.h /usr/include/stdio.h
-wire.o: /usr/include/stdlib.h ../include/wire.h
-wire.o: ../../../include/extensions/lbxdeltastr.h
-wire.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-wire.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-wire.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-wire.o: ../include/tags.h ../include/init.h /usr/include/errno.h
-wire.o: /usr/include/sys/errno.h ../include/swap.h ../include/assert.h
-wire.o: ../include/lbxext.h ../include/pm.h
-wire.o: ../../../exports/include/X11/ICE/ICElib.h
-wire.o: ../../../exports/include/X11/ICE/ICE.h
-wire.o: ../../../include/extensions/bigreqstr.h
-globals.o: ../include/misc.h ../../../exports/include/X11/X.h
-globals.o: ../../../exports/include/X11/Xproto.h
-globals.o: ../../../exports/include/X11/Xmd.h
-globals.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-globals.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-globals.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-globals.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-globals.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-globals.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-globals.o: /usr/include/string.h /usr/include/fcntl.h
-globals.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-globals.o: /usr/include/sys/unistd.h /usr/include/signal.h
-globals.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-globals.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-globals.o: /usr/include/time.h /usr/include/machine/limits.h
-globals.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-globals.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-globals.o: ../../../include/Xfuncproto.h ../../../include/extensions/lbxstr.h
-globals.o: ../../../exports/include/X11/extensions/XLbx.h
-globals.o: ../../../exports/include/X11/Xfuncproto.h
-globals.o: ../../../exports/include/X11/Xdefs.h
-globals.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-globals.o: ../include/lbx.h ../include/os.h
-globals.o: ../../../exports/include/X11/Xtrans.h
-globals.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-globals.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-globals.o: /usr/include/sys/uio.h ../include/util.h
-utils.o: ../include/lbx.h ../include/misc.h ../../../exports/include/X11/X.h
-utils.o: ../../../exports/include/X11/Xproto.h
-utils.o: ../../../exports/include/X11/Xmd.h
-utils.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-utils.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-utils.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-utils.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-utils.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-utils.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-utils.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-utils.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-utils.o: /usr/include/signal.h /usr/include/sys/signal.h
-utils.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-utils.o: /usr/include/sys/time.h /usr/include/time.h
-utils.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-utils.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-utils.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-utils.o: ../../../include/extensions/lbxstr.h
-utils.o: ../../../exports/include/X11/extensions/XLbx.h
-utils.o: ../../../exports/include/X11/Xfuncproto.h
-utils.o: ../../../exports/include/X11/Xdefs.h
-utils.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-utils.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-utils.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-utils.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-utils.o: /usr/include/sys/uio.h ../include/util.h /usr/include/stdio.h
-utils.o: /usr/include/stdlib.h /usr/include/sys/resource.h
-utils.o: /usr/include/stdarg.h ../include/wire.h
-utils.o: ../../../include/extensions/lbxdeltastr.h
-utils.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-utils.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-utils.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-init.o: ../include/wire.h ../include/misc.h ../../../exports/include/X11/X.h
-init.o: ../../../exports/include/X11/Xproto.h
-init.o: ../../../exports/include/X11/Xmd.h
-init.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-init.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-init.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-init.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-init.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-init.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-init.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-init.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
-init.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-init.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-init.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-init.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-init.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-init.o: ../../../include/extensions/lbxstr.h
-init.o: ../../../exports/include/X11/extensions/XLbx.h
-init.o: ../../../exports/include/X11/Xfuncproto.h
-init.o: ../../../exports/include/X11/Xdefs.h
-init.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-init.o: ../include/lbx.h ../include/os.h
-init.o: ../../../exports/include/X11/Xtrans.h
-init.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-init.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-init.o: /usr/include/sys/uio.h ../include/util.h
-init.o: ../../../include/extensions/lbxdeltastr.h
-init.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-init.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-init.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-init.o: ../../../exports/include/X11/Xlibint.h /usr/include/errno.h
-init.o: /usr/include/sys/errno.h ../../../exports/include/X11/Xfuncs.h
-init.o: /usr/include/stdlib.h ../../../exports/include/X11/Xutil.h
-init.o: /usr/include/stdio.h ../../../include/extensions/XLbx.h
-cache.o: ../include/misc.h ../../../exports/include/X11/X.h
-cache.o: ../../../exports/include/X11/Xproto.h
-cache.o: ../../../exports/include/X11/Xmd.h
-cache.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-cache.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-cache.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-cache.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-cache.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-cache.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-cache.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-cache.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-cache.o: /usr/include/signal.h /usr/include/sys/signal.h
-cache.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-cache.o: /usr/include/sys/time.h /usr/include/time.h
-cache.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-cache.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-cache.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-cache.o: ../../../include/extensions/lbxstr.h
-cache.o: ../../../exports/include/X11/extensions/XLbx.h
-cache.o: ../../../exports/include/X11/Xfuncproto.h
-cache.o: ../../../exports/include/X11/Xdefs.h
-cache.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-cache.o: ../include/util.h ../include/cache.h ../include/wire.h
-cache.o: ../include/lbx.h ../include/os.h
-cache.o: ../../../exports/include/X11/Xtrans.h
-cache.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-cache.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-cache.o: /usr/include/sys/uio.h ../../../include/extensions/lbxdeltastr.h
-cache.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-cache.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-cache.o: ../include/atomcache.h ../include/resource.h
-cmap.o: /usr/include/stdio.h /usr/include/sys/types.h
-cmap.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-cmap.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-cmap.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-cmap.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-cmap.o: ../include/assert.h ../include/misc.h
-cmap.o: ../../../exports/include/X11/X.h
-cmap.o: ../../../exports/include/X11/Xproto.h
-cmap.o: ../../../exports/include/X11/Xmd.h
-cmap.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-cmap.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-cmap.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-cmap.o: /usr/include/sys/unistd.h /usr/include/signal.h
-cmap.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-cmap.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-cmap.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-cmap.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-cmap.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-cmap.o: ../../../include/extensions/lbxstr.h
-cmap.o: ../../../exports/include/X11/extensions/XLbx.h
-cmap.o: ../../../exports/include/X11/Xfuncproto.h
-cmap.o: ../../../exports/include/X11/Xdefs.h
-cmap.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-cmap.o: ../include/lbx.h ../include/os.h
-cmap.o: ../../../exports/include/X11/Xtrans.h
-cmap.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-cmap.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-cmap.o: /usr/include/sys/uio.h ../include/util.h ../include/atomcache.h
-cmap.o: ../include/tags.h ../include/cache.h ../include/colormap.h
-cmap.o: ../include/resource.h ../include/wire.h
-cmap.o: ../../../include/extensions/lbxdeltastr.h
-cmap.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-cmap.o: ../../../include/extensions/lbxopts.h ../include/swap.h
-cmap.o: ../include/reqtype.h ../include/lbxext.h
-cmaputil.o: /usr/include/stdio.h /usr/include/sys/types.h
-cmaputil.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-cmaputil.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-cmaputil.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-cmaputil.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-cmaputil.o: ../include/misc.h ../../../exports/include/X11/X.h
-cmaputil.o: ../../../exports/include/X11/Xproto.h
-cmaputil.o: ../../../exports/include/X11/Xmd.h
-cmaputil.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-cmaputil.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-cmaputil.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-cmaputil.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-cmaputil.o: /usr/include/signal.h /usr/include/sys/signal.h
-cmaputil.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-cmaputil.o: /usr/include/sys/time.h /usr/include/time.h
-cmaputil.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-cmaputil.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-cmaputil.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-cmaputil.o: ../../../include/extensions/lbxstr.h
-cmaputil.o: ../../../exports/include/X11/extensions/XLbx.h
-cmaputil.o: ../../../exports/include/X11/Xfuncproto.h
-cmaputil.o: ../../../exports/include/X11/Xdefs.h
-cmaputil.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-cmaputil.o: ../include/lbx.h ../include/os.h
-cmaputil.o: ../../../exports/include/X11/Xtrans.h
-cmaputil.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-cmaputil.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-cmaputil.o: /usr/include/sys/uio.h ../include/util.h ../include/assert.h
-cmaputil.o: ../include/colormap.h ../include/resource.h ../include/wire.h
-cmaputil.o: ../../../include/extensions/lbxdeltastr.h
-cmaputil.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-cmaputil.o: ../../../include/extensions/lbxopts.h ../include/atomcache.h
-cmaputil.o: ../include/cache.h ../../../include/keysymdef.h
-lbxfuncs.o: /usr/include/stdio.h /usr/include/sys/types.h
-lbxfuncs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-lbxfuncs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-lbxfuncs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-lbxfuncs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-lbxfuncs.o: ../include/assert.h ../include/lbx.h ../include/misc.h
-lbxfuncs.o: ../../../exports/include/X11/X.h
-lbxfuncs.o: ../../../exports/include/X11/Xproto.h
-lbxfuncs.o: ../../../exports/include/X11/Xmd.h
-lbxfuncs.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-lbxfuncs.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-lbxfuncs.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-lbxfuncs.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-lbxfuncs.o: /usr/include/signal.h /usr/include/sys/signal.h
-lbxfuncs.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-lbxfuncs.o: /usr/include/sys/time.h /usr/include/time.h
-lbxfuncs.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-lbxfuncs.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-lbxfuncs.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-lbxfuncs.o: ../../../include/extensions/lbxstr.h
-lbxfuncs.o: ../../../exports/include/X11/extensions/XLbx.h
-lbxfuncs.o: ../../../exports/include/X11/Xfuncproto.h
-lbxfuncs.o: ../../../exports/include/X11/Xdefs.h
-lbxfuncs.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-lbxfuncs.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-lbxfuncs.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-lbxfuncs.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-lbxfuncs.o: /usr/include/sys/uio.h ../include/util.h ../include/atomcache.h
-lbxfuncs.o: ../include/init.h ../include/tags.h ../include/cache.h
-lbxfuncs.o: ../include/resource.h ../include/wire.h
-lbxfuncs.o: ../../../include/extensions/lbxdeltastr.h
-lbxfuncs.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-lbxfuncs.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-lbxfuncs.o: ../include/swap.h ../include/reqtype.h ../include/lbxext.h
-reqtype.o: ../include/misc.h ../../../exports/include/X11/X.h
-reqtype.o: ../../../exports/include/X11/Xproto.h
-reqtype.o: ../../../exports/include/X11/Xmd.h
-reqtype.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-reqtype.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-reqtype.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-reqtype.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-reqtype.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-reqtype.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-reqtype.o: /usr/include/string.h /usr/include/fcntl.h
-reqtype.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-reqtype.o: /usr/include/sys/unistd.h /usr/include/signal.h
-reqtype.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-reqtype.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-reqtype.o: /usr/include/time.h /usr/include/machine/limits.h
-reqtype.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-reqtype.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-reqtype.o: ../../../include/Xfuncproto.h ../../../include/extensions/lbxstr.h
-reqtype.o: ../../../exports/include/X11/extensions/XLbx.h
-reqtype.o: ../../../exports/include/X11/Xfuncproto.h
-reqtype.o: ../../../exports/include/X11/Xdefs.h
-reqtype.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-reqtype.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-reqtype.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-reqtype.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-reqtype.o: /usr/include/sys/uio.h ../include/reqtype.h ../include/lbxext.h
-resource.o: /usr/include/stdio.h /usr/include/sys/types.h
-resource.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-resource.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-resource.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-resource.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-resource.o: ../include/misc.h ../../../exports/include/X11/X.h
-resource.o: ../../../exports/include/X11/Xproto.h
-resource.o: ../../../exports/include/X11/Xmd.h
-resource.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-resource.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-resource.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-resource.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-resource.o: /usr/include/signal.h /usr/include/sys/signal.h
-resource.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-resource.o: /usr/include/sys/time.h /usr/include/time.h
-resource.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-resource.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-resource.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-resource.o: ../../../include/extensions/lbxstr.h
-resource.o: ../../../exports/include/X11/extensions/XLbx.h
-resource.o: ../../../exports/include/X11/Xfuncproto.h
-resource.o: ../../../exports/include/X11/Xdefs.h
-resource.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-resource.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-resource.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-resource.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-resource.o: /usr/include/sys/uio.h ../include/resource.h ../include/lbx.h
-resource.o: ../include/util.h ../include/colormap.h ../include/wire.h
-resource.o: ../../../include/extensions/lbxdeltastr.h
-resource.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-resource.o: ../../../include/extensions/lbxopts.h ../include/atomcache.h
-resource.o: ../include/cache.h
-tags.o: ../include/misc.h ../../../exports/include/X11/X.h
-tags.o: ../../../exports/include/X11/Xproto.h
-tags.o: ../../../exports/include/X11/Xmd.h
-tags.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-tags.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-tags.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-tags.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-tags.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-tags.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-tags.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-tags.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
-tags.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-tags.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-tags.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-tags.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-tags.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-tags.o: ../../../include/extensions/lbxstr.h
-tags.o: ../../../exports/include/X11/extensions/XLbx.h
-tags.o: ../../../exports/include/X11/Xfuncproto.h
-tags.o: ../../../exports/include/X11/Xdefs.h
-tags.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-tags.o: ../include/util.h ../include/cache.h ../include/tags.h
-tags.o: ../include/assert.h ../include/wire.h ../include/lbx.h
-tags.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-tags.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-tags.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-tags.o: /usr/include/sys/uio.h ../../../include/extensions/lbxdeltastr.h
-tags.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-tags.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-tags.o: ../include/atomcache.h ../include/resource.h
-atomcache.o: ../include/misc.h ../../../exports/include/X11/X.h
-atomcache.o: ../../../exports/include/X11/Xproto.h
-atomcache.o: ../../../exports/include/X11/Xmd.h
-atomcache.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-atomcache.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-atomcache.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-atomcache.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-atomcache.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-atomcache.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-atomcache.o: /usr/include/string.h /usr/include/fcntl.h
-atomcache.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-atomcache.o: /usr/include/sys/unistd.h /usr/include/signal.h
-atomcache.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-atomcache.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-atomcache.o: /usr/include/time.h /usr/include/machine/limits.h
-atomcache.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-atomcache.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-atomcache.o: ../../../include/Xfuncproto.h
-atomcache.o: ../../../include/extensions/lbxstr.h
-atomcache.o: ../../../exports/include/X11/extensions/XLbx.h
-atomcache.o: ../../../exports/include/X11/Xfuncproto.h
-atomcache.o: ../../../exports/include/X11/Xdefs.h
-atomcache.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-atomcache.o: ../include/util.h ../include/wire.h ../include/lbx.h
-atomcache.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-atomcache.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-atomcache.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-atomcache.o: /usr/include/sys/uio.h ../../../include/extensions/lbxdeltastr.h
-atomcache.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-atomcache.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-atomcache.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-gfx.o: /usr/include/stdio.h /usr/include/sys/types.h
-gfx.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-gfx.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-gfx.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-gfx.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-gfx.o: ../include/assert.h ../include/misc.h ../../../exports/include/X11/X.h
-gfx.o: ../../../exports/include/X11/Xproto.h
-gfx.o: ../../../exports/include/X11/Xmd.h
-gfx.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-gfx.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-gfx.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-gfx.o: /usr/include/sys/unistd.h /usr/include/signal.h
-gfx.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-gfx.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-gfx.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-gfx.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-gfx.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-gfx.o: ../../../include/extensions/lbxstr.h
-gfx.o: ../../../exports/include/X11/extensions/XLbx.h
-gfx.o: ../../../exports/include/X11/Xfuncproto.h
-gfx.o: ../../../exports/include/X11/Xdefs.h
-gfx.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-gfx.o: ../include/lbx.h ../include/os.h ../../../exports/include/X11/Xtrans.h
-gfx.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-gfx.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-gfx.o: /usr/include/sys/uio.h ../include/util.h ../include/resource.h
-gfx.o: ../include/wire.h ../../../include/extensions/lbxdeltastr.h
-gfx.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-gfx.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-gfx.o: ../include/atomcache.h ../include/cache.h ../include/swap.h
-lbxutil.o: /usr/include/stdio.h /usr/include/sys/types.h
-lbxutil.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-lbxutil.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-lbxutil.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-lbxutil.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-lbxutil.o: ../include/misc.h ../../../exports/include/X11/X.h
-lbxutil.o: ../../../exports/include/X11/Xproto.h
-lbxutil.o: ../../../exports/include/X11/Xmd.h
-lbxutil.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-lbxutil.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-lbxutil.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-lbxutil.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-lbxutil.o: /usr/include/signal.h /usr/include/sys/signal.h
-lbxutil.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-lbxutil.o: /usr/include/sys/time.h /usr/include/time.h
-lbxutil.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-lbxutil.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-lbxutil.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-lbxutil.o: ../../../include/extensions/lbxstr.h
-lbxutil.o: ../../../exports/include/X11/extensions/XLbx.h
-lbxutil.o: ../../../exports/include/X11/Xfuncproto.h
-lbxutil.o: ../../../exports/include/X11/Xdefs.h
-lbxutil.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-lbxutil.o: ../include/assert.h ../include/lbx.h ../include/os.h
-lbxutil.o: ../../../exports/include/X11/Xtrans.h
-lbxutil.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-lbxutil.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-lbxutil.o: /usr/include/sys/uio.h ../include/util.h ../include/tags.h
-lbxutil.o: ../include/cache.h ../include/resource.h ../include/wire.h
-lbxutil.o: ../../../include/extensions/lbxdeltastr.h
-lbxutil.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-lbxutil.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-lbxutil.o: ../include/atomcache.h ../include/swap.h
-props.o: /usr/include/stdio.h /usr/include/sys/types.h
-props.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-props.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-props.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-props.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-props.o: ../include/misc.h ../../../exports/include/X11/X.h
-props.o: ../../../exports/include/X11/Xproto.h
-props.o: ../../../exports/include/X11/Xmd.h
-props.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-props.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-props.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-props.o: /usr/include/sys/unistd.h /usr/include/signal.h
-props.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-props.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-props.o: /usr/include/time.h /usr/include/machine/limits.h
-props.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-props.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-props.o: ../../../include/Xfuncproto.h ../../../include/extensions/lbxstr.h
-props.o: ../../../exports/include/X11/extensions/XLbx.h
-props.o: ../../../exports/include/X11/Xfuncproto.h
-props.o: ../../../exports/include/X11/Xdefs.h
-props.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-props.o: ../include/assert.h ../include/lbx.h ../include/os.h
-props.o: ../../../exports/include/X11/Xtrans.h
-props.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-props.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-props.o: /usr/include/sys/uio.h ../include/util.h ../include/tags.h
-props.o: ../include/cache.h ../include/resource.h ../include/wire.h
-props.o: ../../../include/extensions/lbxdeltastr.h
-props.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-props.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-props.o: ../include/atomcache.h ../include/swap.h
-swapreq.o: /usr/include/stdio.h /usr/include/sys/types.h
-swapreq.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-swapreq.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-swapreq.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-swapreq.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-swapreq.o: ../include/misc.h ../../../exports/include/X11/X.h
-swapreq.o: ../../../exports/include/X11/Xproto.h
-swapreq.o: ../../../exports/include/X11/Xmd.h
-swapreq.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-swapreq.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-swapreq.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-swapreq.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-swapreq.o: /usr/include/signal.h /usr/include/sys/signal.h
-swapreq.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-swapreq.o: /usr/include/sys/time.h /usr/include/time.h
-swapreq.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-swapreq.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-swapreq.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-swapreq.o: ../../../include/extensions/lbxstr.h
-swapreq.o: ../../../exports/include/X11/extensions/XLbx.h
-swapreq.o: ../../../exports/include/X11/Xfuncproto.h
-swapreq.o: ../../../exports/include/X11/Xdefs.h
-swapreq.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-swapreq.o: ../include/assert.h ../include/lbx.h ../include/os.h
-swapreq.o: ../../../exports/include/X11/Xtrans.h
-swapreq.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-swapreq.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-swapreq.o: /usr/include/sys/uio.h ../include/util.h ../include/swap.h
-swaprep.o: /usr/include/stdio.h /usr/include/sys/types.h
-swaprep.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-swaprep.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-swaprep.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-swaprep.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-swaprep.o: ../include/misc.h ../../../exports/include/X11/X.h
-swaprep.o: ../../../exports/include/X11/Xproto.h
-swaprep.o: ../../../exports/include/X11/Xmd.h
-swaprep.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-swaprep.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-swaprep.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-swaprep.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-swaprep.o: /usr/include/signal.h /usr/include/sys/signal.h
-swaprep.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-swaprep.o: /usr/include/sys/time.h /usr/include/time.h
-swaprep.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-swaprep.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-swaprep.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-swaprep.o: ../../../include/extensions/lbxstr.h
-swaprep.o: ../../../exports/include/X11/extensions/XLbx.h
-swaprep.o: ../../../exports/include/X11/Xfuncproto.h
-swaprep.o: ../../../exports/include/X11/Xdefs.h
-swaprep.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-swaprep.o: ../include/assert.h ../include/lbx.h ../include/os.h
-swaprep.o: ../../../exports/include/X11/Xtrans.h
-swaprep.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-swaprep.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-swaprep.o: /usr/include/sys/uio.h ../include/util.h ../include/swap.h
-unsquish.o: ../../../include/X.h ../../../include/Xproto.h
-unsquish.o: ../../../exports/include/X11/Xmd.h
-unsquish.o: ../../../exports/include/X11/Xprotostr.h ../include/misc.h
-unsquish.o: ../../../exports/include/X11/X.h
-unsquish.o: ../../../exports/include/X11/Xproto.h ../../../include/Xos.h
-unsquish.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-unsquish.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-unsquish.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-unsquish.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-unsquish.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-unsquish.o: /usr/include/string.h /usr/include/fcntl.h
-unsquish.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-unsquish.o: /usr/include/sys/unistd.h /usr/include/signal.h
-unsquish.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-unsquish.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-unsquish.o: /usr/include/time.h /usr/include/machine/limits.h
-unsquish.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-unsquish.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-unsquish.o: ../../../include/Xfuncproto.h
-unsquish.o: ../../../include/extensions/lbxstr.h
-unsquish.o: ../../../exports/include/X11/extensions/XLbx.h
-unsquish.o: ../../../exports/include/X11/Xfuncproto.h
-unsquish.o: ../../../exports/include/X11/Xdefs.h
-unsquish.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-unsquish.o: ../include/proxyopts.h ../../../include/extensions/lbximage.h
-unsquish.o: ../../../include/extensions/lbxopts.h /usr/include/sys/uio.h
-unsquish.o: /usr/include/stdio.h
-extensions.o: ../include/lbx.h ../include/misc.h
-extensions.o: ../../../exports/include/X11/X.h
-extensions.o: ../../../exports/include/X11/Xproto.h
-extensions.o: ../../../exports/include/X11/Xmd.h
-extensions.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-extensions.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-extensions.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-extensions.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-extensions.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-extensions.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-extensions.o: /usr/include/string.h /usr/include/fcntl.h
-extensions.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-extensions.o: /usr/include/sys/unistd.h /usr/include/signal.h
-extensions.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-extensions.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-extensions.o: /usr/include/time.h /usr/include/machine/limits.h
-extensions.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-extensions.o: ../../../include/Xalloca.h ../../../include/Xfuncs.h
-extensions.o: ../../../include/Xfuncproto.h
-extensions.o: ../../../include/extensions/lbxstr.h
-extensions.o: ../../../exports/include/X11/extensions/XLbx.h
-extensions.o: ../../../exports/include/X11/Xfuncproto.h
-extensions.o: ../../../exports/include/X11/Xdefs.h
-extensions.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-extensions.o: ../include/os.h ../../../exports/include/X11/Xtrans.h
-extensions.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-extensions.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-extensions.o: /usr/include/sys/uio.h ../include/util.h ../include/assert.h
-extensions.o: ../include/wire.h ../../../include/extensions/lbxdeltastr.h
-extensions.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-extensions.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-extensions.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-extensions.o: ../include/lbxext.h ../include/reqtype.h ../include/swap.h
-options.o: /usr/include/stdio.h /usr/include/sys/types.h
-options.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-options.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-options.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-options.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-options.o: ../../../include/X.h ../include/misc.h
-options.o: ../../../exports/include/X11/X.h
-options.o: ../../../exports/include/X11/Xproto.h
-options.o: ../../../exports/include/X11/Xmd.h
-options.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-options.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-options.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-options.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-options.o: /usr/include/signal.h /usr/include/sys/signal.h
-options.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-options.o: /usr/include/sys/time.h /usr/include/time.h
-options.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-options.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-options.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-options.o: ../../../include/extensions/lbxstr.h
-options.o: ../../../exports/include/X11/extensions/XLbx.h
-options.o: ../../../exports/include/X11/Xfuncproto.h
-options.o: ../../../exports/include/X11/Xdefs.h
-options.o: ../../../exports/include/X11/Xlib.h /usr/include/stddef.h
-options.o: ../../../include/extensions/XLbx.h
-options.o: ../../../include/extensions/lbxopts.h /usr/include/sys/uio.h
-options.o: ../include/proxyopts.h ../../../include/extensions/lbximage.h
-options.o: ../include/util.h ../include/colormap.h
-options.o: ../../../include/extensions/lbxzlib.h ../include/wire.h
-options.o: ../include/lbx.h ../include/os.h
-options.o: ../../../exports/include/X11/Xtrans.h
-options.o: ../../../exports/include/X11/Xos.h /usr/include/sys/socket.h
-options.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-options.o: ../../../include/extensions/lbxdeltastr.h ../include/atomcache.h
-options.o: ../include/cache.h ../include/resource.h
-zeropad.o: ../../../exports/include/X11/Xproto.h
-zeropad.o: ../../../exports/include/X11/Xmd.h
-zeropad.o: ../../../exports/include/X11/Xprotostr.h
-pm.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/sys/cdefs.h
-pm.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-pm.o: /usr/include/stdio.h /usr/include/sys/types.h
-pm.o: /usr/include/sys/appleapiopts.h /usr/include/machine/types.h
-pm.o: /usr/include/ppc/types.h /usr/include/machine/endian.h
-pm.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-pm.o: /usr/include/sys/socket.h /usr/include/machine/param.h
-pm.o: /usr/include/ppc/param.h /usr/include/netinet/in.h
-pm.o: /usr/include/netinet6/in6.h /usr/include/arpa/inet.h
-pm.o: /usr/include/sys/param.h /usr/include/sys/syslimits.h
-pm.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-pm.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-pm.o: /usr/include/ppc/signal.h /usr/include/netdb.h
-pm.o: ../../../exports/include/X11/Xmd.h ../../../exports/include/X11/Xlib.h
-pm.o: ../../../exports/include/X11/X.h
-pm.o: ../../../exports/include/X11/Xfuncproto.h
-pm.o: ../../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-pm.o: ../../../exports/include/X11/ICE/ICElib.h
-pm.o: ../../../exports/include/X11/ICE/ICE.h
-pm.o: ../../../exports/include/X11/ICE/ICEmsg.h
-pm.o: ../../../exports/include/X11/ICE/ICEconn.h
-pm.o: ../../../exports/include/X11/ICE/ICEproto.h
-pm.o: ../../../exports/include/X11/PM/PM.h
-pm.o: ../../../exports/include/X11/PM/PMproto.h ../include/wire.h
-pm.o: ../include/misc.h ../../../exports/include/X11/Xproto.h
-pm.o: ../../../exports/include/X11/Xprotostr.h ../../../include/Xos.h
-pm.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
-pm.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
-pm.o: /usr/include/sys/time.h /usr/include/time.h
-pm.o: ../../../exports/include/X11/Xarch.h ../../../include/Xalloca.h
-pm.o: ../../../include/Xfuncs.h ../../../include/Xfuncproto.h
-pm.o: ../../../include/extensions/lbxstr.h
-pm.o: ../../../exports/include/X11/extensions/XLbx.h
-pm.o: ../../../exports/include/X11/Xdefs.h ../include/lbx.h ../include/os.h
-pm.o: ../../../exports/include/X11/Xtrans.h
-pm.o: ../../../exports/include/X11/Xos.h /usr/include/sys/uio.h
-pm.o: ../include/util.h ../../../include/extensions/lbxdeltastr.h
-pm.o: ../../../include/extensions/lbximage.h ../include/proxyopts.h
-pm.o: ../../../include/extensions/lbxopts.h ../include/colormap.h
-pm.o: ../include/atomcache.h ../include/cache.h ../include/resource.h
-pm.o: ../include/pmP.h ../include/pm.h
