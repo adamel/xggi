@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.6 2003/10/09 21:40:11 cegger Exp $
+/* $Id: accel.c,v 1.7 2003/10/09 22:37:44 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -166,8 +166,8 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
-			ggiFlush(MASTER_VISUAL(scr).vis);
 		}
+		ggiFlush(MASTER_VISUAL(scr).vis);
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
 		    != 0)
@@ -202,7 +202,6 @@ static void xggiGetImage(DrawablePtr pDrawable,
 	 */
 	if ((planeMask == GXcopy) && (format == ZPixmap)) {
 		BoxRec box;
-		DDXPointRec ptSrc;
 		RegionRec rgnDst;
 
 		pPixmap = GetScratchPixmapHeader(pDrawable->pScreen, w, h,
@@ -211,15 +210,15 @@ static void xggiGetImage(DrawablePtr pDrawable,
 		if (!pPixmap)
 			return;
 
-		ptSrc.x = sx + pDrawable->x;
-		ptSrc.y = sy + pDrawable->y;
 		box.x1 = 0;
 		box.y1 = 0;
 		box.x2 = w;
 		box.y2 = h;
 		REGION_INIT(pScreen, &rgnDst, &box, 1);
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
-		ggiGetBox(MASTER_VISUAL(scr).vis, sx, sy, w, h, (void *)pdstLine);
+		ggiGetBox(MASTER_VISUAL(scr).vis,
+			sx + pDrawable->x, sy + pDrawable->y,
+			w, h, (void *)pdstLine);
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
 		{
@@ -262,6 +261,187 @@ static void xggiGetImage(DrawablePtr pDrawable,
 
 
 
+/*
+ * xggiPaintWindow - accelerated replacement for cfbPaintWindow
+ *
+ */
+static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
+{
+	int scr;
+	ScreenPtr pScreen = pWin->drawable.pScreen;
+	int nBox = REGION_NUM_RECTS(prgn);
+	BoxPtr pBox = REGION_RECTS(prgn);
+	int fg = -1;
+	PixmapPtr pPix = NULL;
+	cfbPrivWin *pPrivWin;
+             
+	pPrivWin = cfbGetWindowPrivate(pWin);
+
+	scr = xggiGetScreenIdx(pScreen);
+
+	switch (what) {
+	case PW_BACKGROUND:
+		switch(pWin->backgroundState) {
+		case None: return;
+		case ParentRelative:
+			do {
+				pWin = pWin->parent;
+			} while(pWin->backgroundState == ParentRelative);
+			(*pWin->drawable.pScreen->PaintWindowBackground)(pWin, prgn, what);
+			return;
+		case BackgroundPixel:
+			fg = pWin->background.pixel;
+			break;
+		case BackgroundPixmap:
+			pPix = pWin->background.pixmap;
+			break;
+		}
+		break;
+	case PW_BORDER:
+		if (pWin->borderIsPixel) {
+			fg = pWin->border.pixel;
+		} else {	/* pixmap */
+			pPix = pWin->border.pixmap;
+		}
+		break;
+	default:
+		return;
+	}
+
+	if (!pPix) {
+		ggi_pixel oldfg;
+
+		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		ggiGetGCForeground(MASTER_VISUAL(scr).vis, &oldfg);
+		ggiSetGCForeground(MASTER_VISUAL(scr).vis, (ggi_pixel)(fg));
+
+		while (nBox--) {
+			ggiDrawBox(MASTER_VISUAL(scr).vis,
+				pBox->x1, pBox->y1, pBox->x2 - pBox->x1,
+				pBox->y2 - pBox->y1);
+			pBox++;
+		}
+
+		ggiSetGCForeground(MASTER_VISUAL(scr).vis, oldfg);
+		ggiFlush(MASTER_VISUAL(scr).vis);
+
+		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
+				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
+		{
+			FatalError("Unable to re-acquire DirectBuffer\n");
+		}
+		return;
+#if 0
+	} else if (pPix->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)) {
+
+#warning This is not 100% correct. The bug is reproduceable with the windowmaker WM. Look at the ballon help text.
+
+		int x, y, phaseY, phaseX, phaseXB, height, width, blit_w;
+		int xorg, yorg;
+		int pHeight = pPix->drawable.height;
+		int pWidth = pPix->drawable.width;
+		unsigned char *pSrc;
+		int srcwidth = pPix->devKind;
+
+		WindowPtr pBgWin = pWin;
+
+		if (what == PW_BORDER) {
+			for (pBgWin = pWin;
+				pBgWin->backgroundState == ParentRelative;
+				pBgWin = pBgWin->parent);
+		}
+
+		xorg = pBgWin->drawable.x;
+		yorg = pBgWin->drawable.y;
+
+#ifdef PANORAMIX
+		if (!noPanoramiXExtension) {
+			int index = pScreen->myNum;
+			if (WindowTable[index] == pBgWin) {
+				xorg -= panoramiXdataPtr[index].x;
+				yorg -= panoramiXdataPtr[index].y;
+			}
+		}
+#endif
+
+		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+
+		while (nBox--) {
+			x = pBox->x1;
+			y = pBox->y1;
+			phaseY = (pBox->y1 - yorg) % pHeight;
+			if (phaseY < 0) phaseY += pHeight;
+			phaseX = (x - xorg) % pWidth;
+			pSrc = (unsigned char *)pPix->devPrivate.ptr +
+				phaseX * pPix->drawable.bitsPerPixel / 8;
+			if (phaseX < 0) phaseX += pWidth;
+			height = pBox->y2 - pBox->y1;
+			width = pBox->x2 - x;
+
+			while(1) {
+				int ch = height, cp = phaseY, cy = y;
+    
+				blit_w = pWidth - phaseX;
+				if (blit_w > width) blit_w = width;
+
+				while (ch > 0) {
+					int h = MIN(pHeight - cp, ch);
+        
+					ggiPutBox(MASTER_VISUAL(scr).vis,
+						x, cy, blit_w, h,
+						(void *)(pSrc + cp * srcwidth));
+
+					cy += h;
+					ch -= h;
+					cp = 0;
+				}
+        
+				width -= blit_w; 
+				if (!width) break;
+				x += blit_w;
+				phaseX = (phaseX + blit_w) % pWidth;
+				phaseXB = phaseX * pPix->drawable.bitsPerPixel / 8;
+			}
+			pBox++;
+		}
+		ggiFlush(MASTER_VISUAL(scr).vis);
+
+		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
+				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
+		{
+			FatalError("Unable to re-acquire DirectBuffer\n");
+		}
+		return;
+#endif
+	}	/* if */
+
+
+	switch (SCREEN_ROOTDEPTH(scr)) {
+	case 1:
+		mfbPaintWindow(pWin, prgn, what);
+		break;
+	case 8:
+		cfbPaintWindow(pWin, prgn, what);
+		break;
+	case 15:
+	case 16:
+		cfb16PaintWindow(pWin, prgn, what);
+		break;
+	case 24:
+	case 32:
+		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+			cfb24PaintWindow(pWin, prgn, what);
+		} else {
+			cfb32PaintWindow(pWin, prgn, what);
+		}
+		break;
+	}
+
+	return;
+
+}	/* xggiPaintWindow */
+
+
 
 
 
@@ -284,11 +464,13 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	pScreen->CopyWindow = xggiCopyWindow;
 	pScreen->GetImage = xggiGetImage;
 
+	pScreen->PaintWindowBackground = xggiPaintWindow;
+	pScreen->PaintWindowBorder = xggiPaintWindow;
+
+
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
 		pScreen->GetSpans = mfbGetSpans;
-		pScreen->PaintWindowBackground = mfbPaintWindow;
-		pScreen->PaintWindowBorder = mfbPaintWindow;
 		pScreen->CreateGC = mfbCreateGC;
 		if (!mfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("mfbAllocatePrivates failed\n");
@@ -306,8 +488,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		break;
 	case 8:
 		pScreen->GetSpans = cfbGetSpans;
-		pScreen->PaintWindowBackground = cfbPaintWindow;
-		pScreen->PaintWindowBorder = cfbPaintWindow;
 		pScreen->CreateGC = cfbCreateGC;
 		if (!cfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfbAllocatePrivates failed\n");
@@ -326,8 +506,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	case 15:
 	case 16:
 		pScreen->GetSpans = cfb16GetSpans;
-		pScreen->PaintWindowBackground = cfb16PaintWindow;
-		pScreen->PaintWindowBorder = cfb16PaintWindow;
 		pScreen->CreateGC = cfb16CreateGC;
 		if (!cfb16AllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfb16AllocatePrivates failed\n");
@@ -347,8 +525,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	case 32:
 		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
 			pScreen->GetSpans = cfb24GetSpans;
-			pScreen->PaintWindowBackground = cfb24PaintWindow;
-			pScreen->PaintWindowBorder = cfb24PaintWindow;
 			pScreen->CreateGC = cfb24CreateGC;
 			if (!cfb24AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb24AllocatePrivates failed\n");
@@ -366,8 +542,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 		} else {
 			pScreen->GetSpans = cfb32GetSpans;
-			pScreen->PaintWindowBackground = cfb32PaintWindow;
-			pScreen->PaintWindowBorder = cfb32PaintWindow;
 			pScreen->CreateGC = cfb32CreateGC;
 			if (!cfb32AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb32AllocatePrivates failed\n");
