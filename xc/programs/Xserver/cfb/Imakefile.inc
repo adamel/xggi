@@ -88,8 +88,8 @@ OBJS =   cfbgc.o cfbrrop.o cfbwindow.o \
 	 cfbply1rctC.o cfbply1rctG.o cfbcppl.o $(PSZOBJS) $(STIPPLEOBJ) \
 	 $(XFMODOBJ)
 
-#ifdef XFree86Version
-PLATFORMDEFS = -DXFREE86
+#ifdef XGGIVersion
+PLATFORMDEFS = -DXGGI
 #endif
 
 #if BuildLowMem
@@ -98,7 +98,8 @@ PLATFORMDEFS = -DXFREE86
 
    INCLUDES = -I$(SERVERSRC)/cfb -I$(SERVERSRC)/mfb -I$(SERVERSRC)/mi \
 	      -I$(SERVERSRC)/cfb24 -I$(SERVERSRC)/include -I$(XINCLUDESRC) \
-	      -I$(FONTINCSRC) -I$(EXTINCSRC) -I$(SERVERSRC)/Xext
+	      -I$(FONTINCSRC) -I$(EXTINCSRC) -I$(SERVERSRC)/Xext \
+	      -I$(XGGISRC)/include
    LINTLIBS = $(SERVERSRC)/dix/llib-ldix.ln $(SERVERSRC)/os/llib-los.ln \
 	     $(SERVERSRC)/mfb/llib-lmfb.ln $(SERVERSRC)/mi/llib-lmi.ln
     DEFINES = $(LMDEFINES) -DPSZ=PixelSize $(PLATFORMDEFS)
