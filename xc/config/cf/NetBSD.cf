@@ -568,7 +568,9 @@ InstallManPageAliasesBase(file,destdir,aliases)
 #endif /* HasSharedLibraries */
 
 /* Always build the XInput library, regardless of server support on this plattform */
-#define BuildXInputLib          YES
+#if !defined(BuildXInputLib) && !defined(BuildServersOnly)
+#define BuildXInputLib		YES
+#endif
 
 #if defined(i386Architecture) || defined(Arm32Architecture) || defined(AlphaArchitecture) || defined(PpcArchitecture)
 # include <xggi.cf>
