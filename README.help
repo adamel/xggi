@@ -44,15 +44,13 @@ could not open default font 'fixed'
 Cause:
 
 The font path couldn't be initialized because you probably have gzip compressed
-fonts and GzipFontCompressed is set to NO in xc/config/xggi.cf or the other
-way around.
+fonts and GzipFontCompressed is set to NO in xc/config/xggi.cf.
 
 
 Solution:
 
 If you have gzip compressed fonts set GzipFontCompressed to YES in
-xc/config/xggi.cf, otherwise to NO. Then cd into the xc toplevel dir
-and type:
+xc/config/xggi.cf. Then cd into the xc toplevel dir and type:
 
 	% make World
 

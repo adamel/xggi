@@ -32,9 +32,10 @@ dir, NOT anywhere within xc!
 Edit xc/config/cf/xggi.cf and set BuildFonts to YES.
 
 
-3a. If you wanna have gzip compressed fonts, edit
-xc/config/cf/xggi.cf and set GzipFontCompress to YES,
-otherwise to NO.
+3a. If you wanna have _additional_ support for gzip'd
+compressed fonts, edit xc/config/cf/xggi.cf and set
+GzipFontCompress to YES, otherwise to NO.
+Having support for GzipfontCompress never hurts.
 
 Then enter the xc toplevel directory
 and (re)build XGGI with 'make World'.
@@ -43,14 +44,17 @@ and (re)build XGGI with 'make World'.
 3b. You have installed the font packages from your
 distribution successfully. Figure out if your
 fonts are gzip'd or not.
-Edit xc/config/cf/xggi.cf and set
-GzipFontCompression to YES in former case and
-to NO otherwise.
+If yes, then edit xc/config/cf/xggi.cf and set
+GzipFontCompression to YES.
+If not, then this step is optional.
+
 Then enter the xc toplevel directory
 and (re)build XGGI with 'make World'.
 
-If you did something wrong, XGGI will NOT
-start up!
+
+Note, if your fonts in FONTDIR/misc are gzip'd,
+setting GzipFontCompression to YES is a must,
+otherwise XGGI will NOT start up!
 Check out README.help for helping
 information.
 
