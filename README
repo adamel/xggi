@@ -1,5 +1,5 @@
 			==========================		Updated:
-			XGGI - X server for LibGGI		990516
+			XGGI - X server for LibGGI		2000-10-15
 			==========================
 
 Introduction
@@ -104,11 +104,12 @@ ignored silently. (To be precise - it is not actually ignored, but the
 X server will normally reset itself after the last client terminates, and
 if xmodmap is the only client...)
 
-Currently there are three keymaps in this archive: xggimap.base which will
-more or less restore the default keymap in the server, xggimap.se_se and
-xggimap.de_de, which contains the necessary overrides to produce a Swedish
-and German keymapping respectively. More keymaps will be added as I recieve
-them from contributors.
+Currently there are six keymaps in this archive: xggimap.base which will
+more or less restore the default keymap in the server, xggimap.se_se,
+xggimap.de_de, xggimap.it_it, xggimap.no_no and xggimap.pl_pl which
+contains the necessary overrides to produce a Swedish, German, Italian.
+Norwegian and Polish keymapping respectively. More keymaps will be added
+as I recieve them from contributors.
 
 
 Font path

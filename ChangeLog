@@ -1,5 +1,8 @@
 001015	* Version 1.6.2 released
 
+001015
+	- Now uses XFree 3.3.6 as it's base.
+
 990913
 	- Added Italian keymap. (Who contributed this?)
 

@@ -1,18 +1,18 @@
 			==============================		Updated:
-			XGGI Installation Instructions		990516
+			XGGI Installation Instructions		2000-10-15
 			==============================
 
 Binary
 ======
 
-To install the precompiled binary, simply copy it to an apropriate directory
-in your path.
+To install the precompiled binary, simply copy it to an apropriate
+directory in your path.
 
 
 Source (fullsrc)
 ================
 
-The "fullsrc" package contains an XFree 3.3.3.1 source tree which is 
+The "fullsrc" package contains an XFree 3.3.6 source tree which is 
 heavily stripped down. Basicly the only thing you can build with this
 package is XGGI, but the tree is a whole lot smaller than the XFree86
 "ServerOnly" package.
@@ -24,7 +24,7 @@ binary in xc/programs/Xserver/
 Source (normal)
 ===============
 
-To compile XGGI yourself you need the XFree86 sources. XGGI 1.6.1 has been
+To compile XGGI yourself you need the XFree86 sources. XGGI 1.6.2 has been
 tested with XFree versions 3.3.2, 3.3.3 and 3.3.3.1. It may or may not
 build with other versions of XFree86. Both the "ServerOnly" and the full
 XFree sources can be used to build XGGI.
@@ -35,7 +35,7 @@ cp -r ggi path/to/xc/programs/Xserver/hw/
 
 Then you need to apply the patch XFree3.3.diff to the XFree sources.
 This is done with:
-patch -p1 < path/to/xggi-1.6.1/XFree3.3.diff
+patch -p1 < path/to/xggi-1.6.2/XFree3.3.diff
 from the xc directory.
 
 Now you should be able to simply 'make World' to build XGGI. After the
