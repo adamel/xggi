@@ -206,9 +206,9 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
        FONTBASE = $(FONTLIBSRC)/fontbase.o \
 		  $(FONTLIBSRC)/LibraryTargetName(fontbase)
 #if XserverStaticFontLib
-           FONT = $(FONTLIBSRC)/LibraryTargetName(Xfont)
+           FONT = $(FONTLIBSRC)/LibraryTargetName(Xfont) $(FREETYPE2LIB)
 #else
-           FONT = $(LDPRELIB) $(XFONTLIB)
+           FONT = $(LDPRELIB) $(XFONTLIB) $(FREETYPE2LIB)
 #endif
        FONTLIBS = $(FONT) $(XPFBLIBS)
 #if UsbMouseSupport 
@@ -229,7 +229,9 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
 #endif
         SYSLIBS = $(ZLIB) MathLibrary Krb5Libraries $(DBMLIBS) $(USB) \
 		  $(PAMLIBS) $(EXTRASYSLIBS)
+#if !HasCbrt
            CBRT = mi/LibraryTargetName(cbrt)
+#endif
         STDDIRS = include dix os mi $(XPDDXDIR) $(EXTDIRS)
 
 XCOMM
