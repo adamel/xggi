@@ -34,9 +34,12 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #include	"X.h"
 #include	"Xmd.h"
 #include	"servermd.h"
-#if defined(XFREE86) || ( defined(__OpenBSD__) && defined(__alpha__) ) \
+
+#if defined(XGGI) || ( defined(__OpenBSD__) && defined(__alpha__) ) \
 	|| (defined(__bsdi__))
+#if 0
 #include	"xf86_ansic.h"
+#endif
 #include	"compiler.h"
 #endif
 
