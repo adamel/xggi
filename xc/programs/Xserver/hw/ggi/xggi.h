@@ -62,6 +62,9 @@ extern struct xggiScreenInfo *xggiScreens;
 
 #define MASTER_VIS	(xggiScreens[0].vis)
 
+
+extern Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth);
+
 extern Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 			int xsize, int ysize, int dpix, int dpiy, int width);
 

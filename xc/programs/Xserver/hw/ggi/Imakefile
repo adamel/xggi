@@ -2,9 +2,9 @@ XCOMM Makefile for XGGI files
 
 #include <Server.tmpl>
 
-SRCS = 	input.c keyboard.c graphics.c accel.c
+SRCS = 	accel.c graphics.c input.c keyboard.c screen.c
 
-OBJS = 	input.o keyboard.o graphics.o accel.o
+OBJS = 	accel.o graphics.o input.o keyboard.o screen.o
 
 #if GGI_NON_DEFAULT_INSTALLDIR
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
@@ -16,8 +16,6 @@ INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
 #endif
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
-
-CCOPTIONS=
 
 all:: $(OBJS)
 
