@@ -4,22 +4,24 @@
 #pragma GCC set_debug_pwd "/Users/christop/devel/ggi/xggi/xc/programs/xdm"
 
 # ----------------------------------------------------------------------
-# Makefile generated from "Imake.tmpl" and </tmp/IIf.Z0rOxG>
+# Makefile generated from "Imake.tmpl" and </tmp/IIf.kSisMv>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.85 2003/11/07 23:57:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.8.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,17 +85,12 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
@@ -103,15 +131,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
-        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
+          INCROOT = /usr/X11R6/include
+        USRLIBDIR = /usr/X11R6/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
+         SHLIBDIR = /usr/X11R6/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
+          MANPATH = /usr/X11R6/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -141,7 +169,7 @@ TCLIBDIR =
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -183,14 +211,15 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
@@ -222,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -252,10 +281,10 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
+      PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -296,26 +325,21 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.235 2003/11/21 04:58:54 dawes Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -325,7 +349,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
+           BINDIR = /usr/X11R6/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -334,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -341,14 +366,17 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
-       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
+           LIBDIR = /usr/X11R6/lib/X11
+       LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
 
-        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+       INSTSRCDIR = /usr/X11R6/src
 
-          CONFDIR = $(VARDIR)
+        ETCX11DIR = /etc/X11
+
+          CONFDIR = $(ETCX11DIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -374,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -407,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -434,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -450,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -492,8 +541,7 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-SOXVMCREV = 1.0
-DEPXVMCLIB =
+DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -507,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -559,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -573,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -583,10 +671,18 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
+
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
@@ -664,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -772,7 +876,7 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
@@ -780,7 +884,8 @@ LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
 FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -804,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -812,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -858,6 +963,12 @@ XKBUILIB =  -lxkbui
 
 LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
+
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
 SOXTRAPREV = 6.4
@@ -897,6 +1008,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
@@ -905,7 +1017,7 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:54:14 cpqbld Exp $
 
-# $XFree86: xc/programs/xdm/Imakefile,v 3.63 2003/11/19 04:44:00 dawes Exp $
+# $XFree86: xc/programs/xdm/Imakefile,v 3.65 2003/12/22 17:48:12 tsi Exp $
 
 XPM_DEFINES = -DXPM
 GREETLIBS = $(XPMLIB)
@@ -919,6 +1031,8 @@ RANDOM_DEFINES = -DARC4_RANDOM
 
 VFORK_DEFINES = -DHAS_VFORK
 
+IFADDRS_DEFINES = -DHAS_GETIFADDRS
+
   SYS_LIBRARIES = $(SYS_LIBRARIES1) $(SYS_LIBRARIES2) $(SYS_LIBRARIES3)
 
    XDMCONFIGDIR = config
@@ -929,18 +1043,18 @@ DEPLIBS = $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXLIB) $(DEPXAUTHLIB) 	  $(DEPXDMCPLIB
 
 LOCAL_LIBRARIES = $(GREETLIBS) $(XMULIB) $(XTOOLLIB) $(XLIB) $(XAUTHLIB) 	$(XDMCPLIB) $(RPCLIB) $(PAM_LIBRARIES) $(DLLIBRARY) 	$(CRYPT_LIBRARIES) $(KRBIVLIB) $(XINLIBS)
 
-          SRCS1 = auth.c daemon.c server.c dpylist.c dm.c error.c file.c 		  netaddr.c reset.c resource.c protodpy.c policy.c 		  session.c socket.c streams.c util.c xdmcp.c 		  mitauth.c 		  genauth.c access.c choose.c $(PRNGCSRCS) 		  $(XDMAUTHSRCS) $(RPCSRCS) $(KRB5SRCS) $(GREETSRCS)
+          SRCS1 = auth.c daemon.c server.c dpylist.c dm.c error.c file.c 		  netaddr.c reset.c resource.c protodpy.c policy.c 		  session.c socket.c streams.c util.c xdmcp.c 		  mitauth.c 		  genauth.c access.c choose.c $(SNPRINTFSRCS) $(PRNGCSRCS) 		  $(XDMAUTHSRCS) $(RPCSRCS) $(KRB5SRCS) $(GREETSRCS)
 
-          OBJS1 = auth.o daemon.o server.o dpylist.o dm.o error.o file.o 		  netaddr.o reset.o resource.o protodpy.o policy.o 		  session.o socket.o streams.o util.o xdmcp.o 		  mitauth.o 		  genauth.o access.o choose.o $(PRNGCOBJS) 		  $(XDMAUTHOBJS) $(RPCOBJS) $(KRB5OBJS) $(GREETOBJS)
+          OBJS1 = auth.o daemon.o server.o dpylist.o dm.o error.o file.o 		  netaddr.o reset.o resource.o protodpy.o policy.o 		  session.o socket.o streams.o util.o xdmcp.o 		  mitauth.o 		  genauth.o access.o choose.o $(SNPRINTFOBJS) $(PRNGCOBJS) 		  $(XDMAUTHOBJS) $(RPCOBJS) $(KRB5OBJS) $(GREETOBJS)
 
           SRCS2 = xdmshell.c
           OBJS2 = xdmshell.o
 
           SRCS3 = chooser.c
           OBJS3 = chooser.o
-       DEPLIBS3 = $(XINDEPLIBS) $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(DEPXLIB)  		  $(DEPXDMCPLIB)
+       DEPLIBS3 = $(XINDEPLIBS) $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(EXTRAXAWCLIENTDEPLIBS) $(DEPXLIB)  		  $(DEPXDMCPLIB)
 
-          LIBS3 = $(XINLIBS) $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(XLIB)  $(XDMCPLIB)
+          LIBS3 = $(XINLIBS) $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(EXTRAXAWCLIENTLIBS) $(XLIB)  $(XDMCPLIB)
 
           SRCS4 = sessreg.c
           OBJS4 = sessreg.o
@@ -952,7 +1066,7 @@ LOCAL_LIBRARIES = $(GREETLIBS) $(XMULIB) $(XTOOLLIB) $(XLIB) $(XAUTHLIB) 	$(XDMC
  OSMAJORVERSION = 6
  OSMINORVERSION = 8
    CONN_DEFINES = $(CONNECTION_FLAGS)
-        DEFINES = -DBINDIR=\"$(BINDIR)\" -DXDMDIR=\"$(XDMDIR)\" 		$(SIGNAL_DEFINES) $(CRYPT_DEFINES) $(BSDAUTH_DEFINES) 		$(XDMAUTH_DEFINES) $(RPC_DEFINES) $(KRB5_DEFINES) 		$(PWD_DEFINES) $(PAM_DEFINES) $(CONN_DEFINES) 		$(GREET_DEFINES) $(FRAGILE_DEFINES) $(RANDOM_DEFINES) 		-DOSMAJORVERSION=$(OSMAJORVERSION) 		-DOSMINORVERSION=$(OSMINORVERSION) 		$(XKB_CLIENT_DEFINES) $(USER_CONTEXT_DEFINES) 		$(XPM_DEFINES) $(XINERAMA_DEFINES) $(PROCTITLE_DEFINES) 		$(IFADDRS_DEFINES) $(IPV6_DEFINES)
+        DEFINES = -DBINDIR=\"$(BINDIR)\" -DXDMDIR=\"$(XDMDIR)\" 		$(SIGNAL_DEFINES) $(CRYPT_DEFINES) $(BSDAUTH_DEFINES) 		$(XDMAUTH_DEFINES) $(RPC_DEFINES) $(KRB5_DEFINES) 		$(PWD_DEFINES) $(PAM_DEFINES) $(CONN_DEFINES) 		$(GREET_DEFINES) $(FRAGILE_DEFINES) $(RANDOM_DEFINES) 		-DOSMAJORVERSION=$(OSMAJORVERSION) 		-DOSMINORVERSION=$(OSMINORVERSION) 		$(XKB_CLIENT_DEFINES) $(USER_CONTEXT_DEFINES) 		$(XPM_DEFINES) $(XINERAMA_DEFINES) $(PROCTITLE_DEFINES) 		$(IFADDRS_DEFINES) $(IPV6_DEFINES) $(MKSTEMP_DEFINES)
 
    EXTRAMANDEFS = $(RANDOM_DEFINES)
 
@@ -1017,9 +1131,15 @@ cleandir::
 
 all:: xdm.$(MANNEWSUFFIX)
 
-xdm.$(MANNEWSUFFIX)::  xdm.$(MANSRCSUFFIX)
+xdm.$(MANNEWSUFFIX): xdm.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xdm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	if test -z "$(PREPROCESSMANPAGES)" ; then \
+	   cd `dirname xdm` && \
+	   $(LN) `basename xdm.$(MANSRCSUFFIX)` `basename $@`; \
+	else \
+	      	     $(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) \
+	     < xdm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@; \
+	fi
 
 cleandir::
 	$(RM) xdm.$(MANNEWSUFFIX)
@@ -1052,6 +1172,43 @@ lint1:
 
 cleandir::
 	$(RM) $(PROGRAMS)
+
+install::
+	@for flag in ${MAKEFLAGS} ''; do \
+	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
+	if [ -h $(DESTDIR)$(CONFDIR)/xdm ]; then \
+	  $(RM) $(DESTDIR)$(CONFDIR)/xdm; \
+	fi
+	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
+			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
+	fi
+	@if [ -d $(DESTDIR)$(CONFDIR)/xdm ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(CONFDIR)/xdm ]; then \
+			(set -x; rm -f $(DESTDIR)$(CONFDIR)/xdm); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/xdm); \
+	fi
+	@for flag in ${MAKEFLAGS} ''; do \
+	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
+	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
+	  RELPATH=`echo $(LIBDIR)/. | \
+		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
+	  cd $(DESTDIR)$(LIBDIR)/.; \
+	  if [ -d xdm -a ! -h xdm ]; then \
+	    (cd xdm; tar cf - . | \
+		(cd $(DESTDIR)$(CONFDIR)/xdm; \
+		 tar xf -; exit 0); exit 0); \
+	  fi; \
+	  $(RM) -r xdm; \
+	  $(LN) $${RELPATH}$(CONFDIR)/xdm .; \
+	fi
 
 xdmshell: $(OBJS2)
 	$(RM) $@
@@ -1103,9 +1260,15 @@ cleandir::
 
 all:: sessreg.$(MANNEWSUFFIX)
 
-sessreg.$(MANNEWSUFFIX)::  sessreg.$(MANSRCSUFFIX)
+sessreg.$(MANNEWSUFFIX): sessreg.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <sessreg.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	if test -z "$(PREPROCESSMANPAGES)" ; then \
+	   cd `dirname sessreg` && \
+	   $(LN) `basename sessreg.$(MANSRCSUFFIX)` `basename $@`; \
+	else \
+	      	     $(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) \
+	     < sessreg.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@; \
+	fi
 
 cleandir::
 	$(RM) sessreg.$(MANNEWSUFFIX)
@@ -1150,6 +1313,43 @@ install:: chooser
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(XDMDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTPGMFLAGS)  chooser $(DESTDIR)$(XDMDIR)/chooser
+
+install::
+	@for flag in ${MAKEFLAGS} ''; do \
+	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
+	if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
+	  $(RM) $(DESTDIR)$(CONFDIR)/app-defaults; \
+	fi
+	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
+			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
+	fi
+	@if [ -d $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
+			(set -x; rm -f $(DESTDIR)$(CONFDIR)/app-defaults); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/app-defaults); \
+	fi
+	@for flag in ${MAKEFLAGS} ''; do \
+	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
+	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
+	  RELPATH=`echo $(LIBDIR)/. | \
+		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
+	  cd $(DESTDIR)$(LIBDIR)/.; \
+	  if [ -d app-defaults -a ! -h app-defaults ]; then \
+	    (cd app-defaults; tar cf - . | \
+		(cd $(DESTDIR)$(CONFDIR)/app-defaults; \
+		 tar xf -; exit 0); exit 0); \
+	  fi; \
+	  $(RM) -r app-defaults; \
+	  $(LN) $${RELPATH}$(CONFDIR)/app-defaults .; \
+	fi
 
 install:: Chooser.ad
 	@if [ -d $(DESTDIR)$(XAPPLOADDIR) ]; then \
@@ -1364,6 +1564,14 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
@@ -1499,6 +1707,8 @@ distclean::
 			 distclean); \
 	done
 
+    PREPROCESSMANPAGES = true
+
 distclean::
 	$(RM) Makefile Makefile.dep
 
@@ -1535,14 +1745,13 @@ auth.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 auth.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 auth.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 auth.o: /usr/include/sys/param.h /usr/include/machine/param.h
-auth.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-auth.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h dm_error.h
+auth.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h dm_error.h
 auth.o: /usr/include/errno.h /usr/include/sys/errno.h
 auth.o: /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
 auth.o: /usr/include/sys/ioccom.h /usr/include/sys/filio.h
 auth.o: /usr/include/sys/sockio.h dm_socket.h /usr/include/sys/socket.h
 auth.o: /usr/include/netinet/in.h /usr/include/netinet6/in6.h
-auth.o: /usr/include/net/if.h
+auth.o: /usr/include/net/if.h /usr/include/ifaddrs.h
 daemon.o: ../../exports/include/X11/Xos.h ../../exports/include/X11/Xosdefs.h
 daemon.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
 daemon.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
@@ -1574,8 +1783,7 @@ daemon.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 daemon.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 daemon.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 daemon.o: /usr/include/sys/param.h /usr/include/machine/param.h
-daemon.o: /usr/include/ppc/param.h ../../exports/include/X11/Xmu/SysUtil.h
-daemon.o: dm_error.h
+daemon.o: /usr/include/ppc/param.h dm_error.h
 server.o: dm.h ../../exports/include/X11/Xos.h
 server.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 server.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1605,9 +1813,8 @@ server.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 server.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 server.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 server.o: /usr/include/sys/param.h /usr/include/machine/param.h
-server.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-server.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h dm_socket.h
-server.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
+server.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
+server.o: dm_socket.h /usr/include/sys/socket.h /usr/include/netinet/in.h
 server.o: /usr/include/netinet6/in6.h /usr/include/errno.h
 server.o: /usr/include/sys/errno.h
 dpylist.o: dm.h ../../exports/include/X11/Xos.h
@@ -1639,8 +1846,7 @@ dpylist.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 dpylist.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 dpylist.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 dpylist.o: /usr/include/sys/param.h /usr/include/machine/param.h
-dpylist.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-dpylist.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+dpylist.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 dm.o: dm.h ../../exports/include/X11/Xos.h
 dm.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 dm.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1666,9 +1872,8 @@ dm.o: /usr/include/ppc/setjmp.h /usr/include/limits.h
 dm.o: /usr/include/sys/syslimits.h ../../exports/include/X11/Xdmcp.h
 dm.o: /usr/include/sys/wait.h /usr/include/sys/param.h
 dm.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-dm.o: /usr/include/stdlib.h ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h
-dm.o: dm_error.h /usr/include/sys/stat.h /usr/include/errno.h
-dm.o: /usr/include/sys/errno.h /usr/include/stdarg.h
+dm.o: /usr/include/stdlib.h dm_auth.h dm_error.h /usr/include/sys/stat.h
+dm.o: /usr/include/errno.h /usr/include/sys/errno.h /usr/include/stdarg.h
 error.o: /usr/include/stdio.h /usr/include/sys/types.h
 error.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 error.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -1698,8 +1903,7 @@ error.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 error.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 error.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 error.o: /usr/include/sys/param.h /usr/include/machine/param.h
-error.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-error.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+error.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 file.o: dm.h ../../exports/include/X11/Xos.h
 file.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 file.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1727,8 +1931,7 @@ file.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 file.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 file.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 file.o: /usr/include/sys/param.h /usr/include/machine/param.h
-file.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-file.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+file.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 file.o: /usr/include/ctype.h /usr/include/runetype.h
 netaddr.o: dm.h ../../exports/include/X11/Xos.h
 netaddr.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
@@ -1759,9 +1962,8 @@ netaddr.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 netaddr.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 netaddr.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 netaddr.o: /usr/include/sys/param.h /usr/include/machine/param.h
-netaddr.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-netaddr.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h dm_socket.h
-netaddr.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
+netaddr.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
+netaddr.o: dm_socket.h /usr/include/sys/socket.h /usr/include/netinet/in.h
 netaddr.o: /usr/include/netinet6/in6.h /usr/include/sys/un.h
 reset.o: dm.h ../../exports/include/X11/Xos.h
 reset.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
@@ -1791,8 +1993,7 @@ reset.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 reset.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 reset.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 reset.o: /usr/include/sys/param.h /usr/include/machine/param.h
-reset.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-reset.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+reset.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 resource.o: dm.h ../../exports/include/X11/Xos.h
 resource.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 resource.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1822,8 +2023,7 @@ resource.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 resource.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 resource.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 resource.o: /usr/include/sys/param.h /usr/include/machine/param.h
-resource.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-resource.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+resource.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 resource.o: ../../exports/include/X11/Xmu/CharSet.h
 protodpy.o: dm.h ../../exports/include/X11/Xos.h
 protodpy.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
@@ -1854,8 +2054,7 @@ protodpy.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 protodpy.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 protodpy.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 protodpy.o: /usr/include/sys/param.h /usr/include/machine/param.h
-protodpy.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-protodpy.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+protodpy.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 policy.o: dm.h ../../exports/include/X11/Xos.h
 policy.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 policy.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1885,8 +2084,7 @@ policy.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 policy.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 policy.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 policy.o: /usr/include/sys/param.h /usr/include/machine/param.h
-policy.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-policy.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h
+policy.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h
 policy.o: /usr/include/errno.h /usr/include/sys/errno.h dm_socket.h
 policy.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
 policy.o: /usr/include/netinet6/in6.h
@@ -1919,9 +2117,8 @@ session.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 session.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 session.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 session.o: /usr/include/sys/param.h /usr/include/machine/param.h
-session.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-session.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h dm_error.h
-session.o: greet.h ../../exports/include/X11/Xatom.h
+session.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h
+session.o: dm_error.h greet.h ../../exports/include/X11/Xatom.h
 session.o: ../../exports/include/X11/Xmu/Error.h /usr/include/errno.h
 session.o: /usr/include/sys/errno.h /usr/include/ctype.h
 session.o: /usr/include/runetype.h /usr/include/grp.h /usr/include/pwd.h
@@ -1954,8 +2151,7 @@ socket.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 socket.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 socket.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 socket.o: /usr/include/sys/param.h /usr/include/machine/param.h
-socket.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-socket.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+socket.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 socket.o: /usr/include/errno.h /usr/include/sys/errno.h dm_socket.h
 socket.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
 socket.o: /usr/include/netinet6/in6.h /usr/include/sys/un.h
@@ -1989,8 +2185,7 @@ streams.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 streams.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 streams.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 streams.o: /usr/include/sys/param.h /usr/include/machine/param.h
-streams.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-streams.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+streams.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 util.o: dm.h ../../exports/include/X11/Xos.h
 util.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 util.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2018,8 +2213,8 @@ util.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 util.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 util.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 util.o: /usr/include/sys/param.h /usr/include/machine/param.h
-util.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-util.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+util.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
+util.o: ../../exports/include/X11/Xmu/SysUtil.h
 xdmcp.o: dm.h ../../exports/include/X11/Xos.h
 xdmcp.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 xdmcp.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2048,8 +2243,7 @@ xdmcp.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 xdmcp.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 xdmcp.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 xdmcp.o: /usr/include/sys/param.h /usr/include/machine/param.h
-xdmcp.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-xdmcp.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h dm_error.h
+xdmcp.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h dm_error.h
 xdmcp.o: /usr/include/ctype.h /usr/include/runetype.h dm_socket.h
 xdmcp.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
 xdmcp.o: /usr/include/netinet6/in6.h /usr/include/sys/un.h
@@ -2083,8 +2277,7 @@ mitauth.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 mitauth.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 mitauth.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 mitauth.o: /usr/include/sys/param.h /usr/include/machine/param.h
-mitauth.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-mitauth.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h
+mitauth.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h
 genauth.o: ../../exports/include/X11/Xauth.h
 genauth.o: ../../exports/include/X11/Xfuncproto.h
 genauth.o: ../../exports/include/X11/Xfuncs.h
@@ -2115,9 +2308,8 @@ genauth.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 genauth.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 genauth.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 genauth.o: /usr/include/sys/param.h /usr/include/machine/param.h
-genauth.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-genauth.o: ../../exports/include/X11/Xmu/SysUtil.h dm_auth.h dm_error.h
-genauth.o: /usr/include/errno.h /usr/include/sys/errno.h
+genauth.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_auth.h
+genauth.o: dm_error.h /usr/include/errno.h /usr/include/sys/errno.h
 access.o: dm.h ../../exports/include/X11/Xos.h
 access.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 access.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2147,8 +2339,7 @@ access.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 access.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 access.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 access.o: /usr/include/sys/param.h /usr/include/machine/param.h
-access.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-access.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+access.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 access.o: /usr/include/ctype.h /usr/include/runetype.h dm_socket.h
 access.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
 access.o: /usr/include/netinet6/in6.h /usr/include/netdb.h
@@ -2182,9 +2373,8 @@ choose.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 choose.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 choose.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 choose.o: /usr/include/sys/param.h /usr/include/machine/param.h
-choose.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-choose.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h dm_socket.h
-choose.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
+choose.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
+choose.o: dm_socket.h /usr/include/sys/socket.h /usr/include/netinet/in.h
 choose.o: /usr/include/netinet6/in6.h /usr/include/arpa/inet.h
 choose.o: /usr/include/sys/un.h /usr/include/ctype.h /usr/include/runetype.h
 choose.o: /usr/include/errno.h /usr/include/sys/errno.h
@@ -2226,8 +2416,7 @@ greet.o: /usr/include/ppc/setjmp.h /usr/include/limits.h
 greet.o: /usr/include/sys/syslimits.h ../../exports/include/X11/Xdmcp.h
 greet.o: /usr/include/sys/wait.h /usr/include/sys/param.h
 greet.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-greet.o: /usr/include/stdlib.h ../../exports/include/X11/Xmu/SysUtil.h
-greet.o: dm_error.h greet.h Login.h
+greet.o: /usr/include/stdlib.h dm_error.h greet.h Login.h
 verify.o: dm.h ../../exports/include/X11/Xos.h
 verify.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 verify.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2257,8 +2446,7 @@ verify.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 verify.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 verify.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 verify.o: /usr/include/sys/param.h /usr/include/machine/param.h
-verify.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-verify.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h
+verify.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h
 verify.o: /usr/include/pwd.h greet.h
 Login.o: ../../exports/include/X11/IntrinsicP.h
 Login.o: ../../exports/include/X11/Intrinsic.h
@@ -2298,9 +2486,9 @@ Login.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 Login.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 Login.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 Login.o: /usr/include/sys/param.h /usr/include/machine/param.h
-Login.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-Login.o: ../../exports/include/X11/Xmu/SysUtil.h dm_error.h greet.h LoginP.h
-Login.o: Login.h /usr/include/sys/stat.h ../../exports/include/X11/xpm.h
+Login.o: /usr/include/ppc/param.h /usr/include/stdlib.h dm_error.h greet.h
+Login.o: LoginP.h Login.h /usr/include/sys/stat.h
+Login.o: ../../exports/include/X11/xpm.h
 Login.o: ../../exports/include/X11/extensions/shape.h
 Login.o: ../../exports/include/X11/cursorfont.h
 xdmshell.o: /usr/include/stdio.h /usr/include/sys/types.h
@@ -2334,8 +2522,7 @@ xdmshell.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 xdmshell.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 xdmshell.o: /usr/include/sys/param.h /usr/include/machine/param.h
 xdmshell.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-xdmshell.o: ../../exports/include/X11/Xmu/SysUtil.h /usr/include/errno.h
-xdmshell.o: /usr/include/sys/errno.h
+xdmshell.o: /usr/include/errno.h /usr/include/sys/errno.h
 chooser.o: ../../exports/include/X11/Intrinsic.h
 chooser.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
 chooser.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2378,9 +2565,8 @@ chooser.o: /usr/include/ppc/setjmp.h /usr/include/limits.h
 chooser.o: /usr/include/sys/syslimits.h ../../exports/include/X11/Xdmcp.h
 chooser.o: /usr/include/sys/wait.h /usr/include/sys/param.h
 chooser.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-chooser.o: /usr/include/stdlib.h ../../exports/include/X11/Xmu/SysUtil.h
-chooser.o: /usr/include/ctype.h /usr/include/runetype.h dm_socket.h
-chooser.o: /usr/include/sys/socket.h /usr/include/netinet/in.h
+chooser.o: /usr/include/stdlib.h /usr/include/ctype.h /usr/include/runetype.h
+chooser.o: dm_socket.h /usr/include/sys/socket.h /usr/include/netinet/in.h
 chooser.o: /usr/include/netinet6/in6.h /usr/include/arpa/inet.h
 chooser.o: /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
 chooser.o: /usr/include/sys/ioccom.h /usr/include/sys/filio.h
@@ -2415,5 +2601,4 @@ sessreg.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 sessreg.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 sessreg.o: ../../exports/include/X11/Xdmcp.h /usr/include/sys/wait.h
 sessreg.o: /usr/include/sys/param.h /usr/include/machine/param.h
-sessreg.o: /usr/include/ppc/param.h /usr/include/stdlib.h
-sessreg.o: ../../exports/include/X11/Xmu/SysUtil.h /usr/include/utmp.h
+sessreg.o: /usr/include/ppc/param.h /usr/include/stdlib.h /usr/include/utmp.h

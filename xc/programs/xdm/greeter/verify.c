@@ -1,4 +1,5 @@
 /* $Xorg: verify.c,v 1.4 2001/02/09 02:05:41 xorgcvs Exp $ */
+/* $XdotOrg: $ */
 /*
 
 Copyright 1988, 1998  The Open Group
@@ -41,14 +42,17 @@ from The Open Group.
 #include	"dm_error.h"
 
 #include	<pwd.h>
-#ifdef USE_PAM
+
+#if defined(USE_PAM)
 # include	<security/pam_appl.h>
 # include	<stdlib.h>
-#else
-# ifdef USESHADOW
-#  include	<shadow.h>
-#  include	<errno.h>
-# endif
+#elif defined(USESHADOW)
+# include	<shadow.h>
+# include	<errno.h>
+#elif defined(USE_BSDAUTH)
+# include	<login_cap.h>
+# include	<varargs.h>
+# include	<bsd_auth.h>
 #endif
 
 # include	"greet.h"
@@ -340,7 +344,7 @@ Verify (struct display *d, struct greet_info *greet, struct verify_info *verify)
              		XFree(console); 
 	                return 0;
                 }
-		Xfree(console);	
+		XFree(console);	
 	    }
 	    else
 	    {
