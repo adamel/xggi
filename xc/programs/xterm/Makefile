@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.148 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.125 2003/10/18 17:21:40 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -307,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.227 2003/10/19 02:29:43 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -901,7 +901,7 @@ CXXPROJECT_DEFINES =
 # bcopy (or memcpy) cannot, write a routine called bcopy and link it in
 # or add -Dbcopy=mybcopy to the DEFINES list below.
 #
-# $XFree86: xc/programs/xterm/Imakefile,v 3.50 2003/09/17 01:22:50 torrey Exp $
+# $XFree86: xc/programs/xterm/Imakefile,v 3.51 2003/10/24 20:38:22 tsi Exp $
 #
 
 SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
@@ -920,9 +920,9 @@ SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
         UTF8OBJ = charclass.o precompose.o wcwidth.o xutf8.o
 
          XRFDEF = -DXRENDERFONT
-        XRFLIBS = $(XFTLIB) $(FONTCONFIGLIB) $(FREETYPE2LIB) $(EXPATLIB) $(XRENDERLIB) $(XRENDERLIB)
-     XRFDEPLIBS = $(DEPXFTLIB) $(DEPFONTCONFIGLIB) $(DEPFREETYPE2LIB) $(DEPEXPATLIB) $(DEPXRENDERLIB) $(DEPXRENDERLIB)
-    XRFINCLUDES = $(XFTINCLUDES)
+        XRFLIBS = $(XFTLIB) $(FONTCONFIGLIB) $(FREETYPE2LIB) $(EXPATLIB) $(XRENDERLIB)
+     XRFDEPLIBS = $(DEPXFTLIB) $(DEPFONTCONFIGLIB) $(DEPFREETYPE2LIB) $(DEPEXPATLIB) $(DEPXRENDERLIB)
+    XRFINCLUDES = $(XFTINCLUDES) -I$(XBUILDINCDIR)
 
    MAIN_DEFINES = $(UTMPDEF) $(TTYGROUPDEF) $(PUCCPTYDDEF) $(NOPOSIXTERMIOS) 		  -DOSMAJORVERSION=$(OSMAJORVERSION) 		  -DOSMINORVERSION=$(OSMINORVERSION)
 
@@ -1314,7 +1314,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1327,11 +1327,21 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
+
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
 
 emptyrule::
 
@@ -1342,7 +1352,7 @@ Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1355,7 +1365,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1450,6 +1460,7 @@ button.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 button.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 button.o: /usr/include/stdio.h /usr/include/setjmp.h
 button.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+button.o: ../../exports/include/X11/Xmd.h
 button.o: ../../exports/include/freetype2/freetype/fterrors.h
 button.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 button.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1519,7 +1530,7 @@ charproc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 charproc.o: /usr/include/limits.h /usr/include/ctype.h
 charproc.o: /usr/include/runetype.h /usr/include/stdio.h
 charproc.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-charproc.o: /usr/include/ppc/setjmp.h
+charproc.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 charproc.o: ../../exports/include/freetype2/freetype/fterrors.h
 charproc.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 charproc.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1599,7 +1610,7 @@ charsets.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 charsets.o: /usr/include/limits.h /usr/include/ctype.h
 charsets.o: /usr/include/runetype.h /usr/include/stdio.h
 charsets.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-charsets.o: /usr/include/ppc/setjmp.h
+charsets.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 charsets.o: ../../exports/include/freetype2/freetype/fterrors.h
 charsets.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 charsets.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1667,6 +1678,7 @@ cursor.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 cursor.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 cursor.o: /usr/include/stdio.h /usr/include/setjmp.h
 cursor.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+cursor.o: ../../exports/include/X11/Xmd.h
 cursor.o: ../../exports/include/freetype2/freetype/fterrors.h
 cursor.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 cursor.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1723,6 +1735,7 @@ data.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdio.h
 data.o: /usr/include/stdlib.h /usr/include/setjmp.h
 data.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 data.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+data.o: ../../exports/include/X11/Xmd.h
 data.o: ../../exports/include/freetype2/freetype/fterrors.h
 data.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 data.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1796,7 +1809,7 @@ doublechr.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 doublechr.o: /usr/include/limits.h /usr/include/ctype.h
 doublechr.o: /usr/include/runetype.h /usr/include/stdio.h
 doublechr.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-doublechr.o: /usr/include/ppc/setjmp.h
+doublechr.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 doublechr.o: ../../exports/include/freetype2/freetype/fterrors.h
 doublechr.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 doublechr.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1855,6 +1868,7 @@ fontutils.o: /usr/include/ctype.h /usr/include/runetype.h
 fontutils.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/setjmp.h
 fontutils.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 fontutils.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+fontutils.o: ../../exports/include/X11/Xmd.h
 fontutils.o: ../../exports/include/freetype2/freetype/fterrors.h
 fontutils.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 fontutils.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1929,6 +1943,7 @@ input.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 input.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 input.o: /usr/include/stdio.h /usr/include/setjmp.h
 input.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+input.o: ../../exports/include/X11/Xmd.h
 input.o: ../../exports/include/freetype2/freetype/fterrors.h
 input.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 input.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1996,6 +2011,7 @@ menu.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 menu.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 menu.o: /usr/include/stdio.h /usr/include/setjmp.h
 menu.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+menu.o: ../../exports/include/X11/Xmd.h
 menu.o: ../../exports/include/freetype2/freetype/fterrors.h
 menu.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 menu.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2065,6 +2081,7 @@ misc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 misc.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 misc.o: /usr/include/stdio.h /usr/include/setjmp.h
 misc.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+misc.o: ../../exports/include/X11/Xmd.h
 misc.o: ../../exports/include/freetype2/freetype/fterrors.h
 misc.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 misc.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2138,6 +2155,7 @@ print.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 print.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 print.o: /usr/include/stdio.h /usr/include/setjmp.h
 print.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+print.o: ../../exports/include/X11/Xmd.h
 print.o: ../../exports/include/freetype2/freetype/fterrors.h
 print.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 print.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2204,6 +2222,7 @@ ptydata.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 ptydata.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 ptydata.o: /usr/include/stdio.h /usr/include/setjmp.h
 ptydata.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+ptydata.o: ../../exports/include/X11/Xmd.h
 ptydata.o: ../../exports/include/freetype2/freetype/fterrors.h
 ptydata.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 ptydata.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2268,7 +2287,7 @@ screen.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 screen.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 screen.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 screen.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-screen.o: /usr/include/ppc/setjmp.h
+screen.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 screen.o: ../../exports/include/freetype2/freetype/fterrors.h
 screen.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 screen.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2340,7 +2359,7 @@ scrollbar.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 scrollbar.o: /usr/include/limits.h /usr/include/ctype.h
 scrollbar.o: /usr/include/runetype.h /usr/include/stdio.h
 scrollbar.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-scrollbar.o: /usr/include/ppc/setjmp.h
+scrollbar.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 scrollbar.o: ../../exports/include/freetype2/freetype/fterrors.h
 scrollbar.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 scrollbar.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2407,6 +2426,7 @@ tabs.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 tabs.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 tabs.o: /usr/include/stdio.h /usr/include/setjmp.h
 tabs.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+tabs.o: ../../exports/include/X11/Xmd.h
 tabs.o: ../../exports/include/freetype2/freetype/fterrors.h
 tabs.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 tabs.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2470,6 +2490,7 @@ util.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 util.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 util.o: /usr/include/stdio.h /usr/include/setjmp.h
 util.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+util.o: ../../exports/include/X11/Xmd.h
 util.o: ../../exports/include/freetype2/freetype/fterrors.h
 util.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 util.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2536,7 +2557,7 @@ xstrings.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 xstrings.o: /usr/include/limits.h /usr/include/ctype.h
 xstrings.o: /usr/include/runetype.h /usr/include/stdio.h
 xstrings.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xstrings.o: /usr/include/ppc/setjmp.h
+xstrings.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 xstrings.o: ../../exports/include/freetype2/freetype/fterrors.h
 xstrings.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 xstrings.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2604,6 +2625,7 @@ Tekproc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 Tekproc.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 Tekproc.o: /usr/include/stdio.h /usr/include/setjmp.h
 Tekproc.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+Tekproc.o: ../../exports/include/X11/Xmd.h
 Tekproc.o: ../../exports/include/freetype2/freetype/fterrors.h
 Tekproc.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 Tekproc.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2665,6 +2687,7 @@ VTPrsTbl.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdio.h
 VTPrsTbl.o: /usr/include/stdlib.h /usr/include/setjmp.h
 VTPrsTbl.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
 VTPrsTbl.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+VTPrsTbl.o: ../../exports/include/X11/Xmd.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/fterrors.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2726,6 +2749,7 @@ main.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 main.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 main.o: /usr/include/stdio.h /usr/include/setjmp.h
 main.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+main.o: ../../exports/include/X11/Xmd.h
 main.o: ../../exports/include/freetype2/freetype/fterrors.h
 main.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 main.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2800,7 +2824,7 @@ charclass.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 charclass.o: /usr/include/limits.h /usr/include/ctype.h
 charclass.o: /usr/include/runetype.h /usr/include/stdio.h
 charclass.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-charclass.o: /usr/include/ppc/setjmp.h
+charclass.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 charclass.o: ../../exports/include/freetype2/freetype/fterrors.h
 charclass.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 charclass.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2871,6 +2895,7 @@ xutf8.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 xutf8.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 xutf8.o: /usr/include/stdio.h /usr/include/setjmp.h
 xutf8.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+xutf8.o: ../../exports/include/X11/Xmd.h
 xutf8.o: ../../exports/include/freetype2/freetype/fterrors.h
 xutf8.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 xutf8.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2943,6 +2968,7 @@ resize.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 resize.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
 resize.o: /usr/include/stdio.h /usr/include/setjmp.h
 resize.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+resize.o: ../../exports/include/X11/Xmd.h
 resize.o: ../../exports/include/freetype2/freetype/fterrors.h
 resize.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 resize.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -3014,7 +3040,7 @@ xstrings.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
 xstrings.o: /usr/include/limits.h /usr/include/ctype.h
 xstrings.o: /usr/include/runetype.h /usr/include/stdio.h
 xstrings.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xstrings.o: /usr/include/ppc/setjmp.h
+xstrings.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 xstrings.o: ../../exports/include/freetype2/freetype/fterrors.h
 xstrings.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 xstrings.o: ../../exports/include/freetype2/freetype/fterrdef.h
