@@ -49,7 +49,7 @@ xkb_symbols "intl" {
     key <AE02>  { [   2,  dead_diaeresis,      twosuperior,     onehalf ] };
     key <AE03>  { [   3,        sterling,    threesuperior,    onethird ] };
     key <AE04>  { [   4,          dollar,         EuroSign,  onequarter ] };
-    key <AE06>  { [   6, dead_circumflex,      sixsuperior,    onesixth ] };
+    key <AE06>  { [   6, dead_circumflex,         NoSymbol,    onesixth ] };
 
     key <AC11>  { [ dead_acute,         at,     apostrophe,         bar ] };
     key <TLDE>  { [ dead_grave,    notsign,            bar,         bar ] };
