@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.2 2004/04/23 18:41:58 eich Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -36,15 +38,15 @@ all::
 
 # platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
 
-# operating system:  Darwin (6.6.0)
+# operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -58,16 +60,17 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.4 2004/06/13 04:50:20 alanc Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.120 2003/07/07 15:34:20 eich Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +106,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +137,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +162,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -186,16 +191,15 @@ CXXEXTRA_INCLUDES =
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -252,7 +256,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -309,7 +313,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.213 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.241 2003/12/31 19:30:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -325,7 +329,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -341,14 +345,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -376,11 +382,12 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
   MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
         MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -414,7 +421,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
- CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES)
+ CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
 
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
@@ -422,7 +429,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -450,7 +457,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -492,7 +500,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -587,9 +596,17 @@ APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
+
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +740,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +771,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -774,14 +793,15 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -806,8 +826,6 @@ XFTLIB =  -lXft
 
 LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
 SOFONTCONFIGREV = 1.0
@@ -824,6 +842,8 @@ FCCACHE = set -x; $(CLIENTENVSETUP) $(PRELOADXFTSETUP) FONTCONFIG_PATH=$(FONTCON
 
 FONTCONFIGDEFINES = -DFONTCONFIG
 
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
+
 LIBPNGINCDIR = /usr/include
 
 LIBPNGINC=
@@ -836,10 +856,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +868,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +895,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -883,17 +913,18 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = VendorDefines
 
 CXXPROJECT_DEFINES =
 
 # ----------------------------------------------------------------------
 # start of Imakefile
 
-# $XFree86: xc/lib/freetype2/Imakefile,v 1.14 2003/05/29 14:53:29 dawes Exp $
+# $XFree86: xc/lib/freetype2/Imakefile,v 1.20 2003/12/11 21:07:41 dawes Exp $
 
 # $Xorg: Threads.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Threads.tmpl,v 3.4 2002/11/14 21:01:14 tsi Exp $
+# $XFree86: xc/config/cf/Threads.tmpl,v 3.3tsi Exp $
 
     THREADS_CFLAGS =
    THREADS_DEFINES = -DXTHREADS  -D_REENTRANT -DXUSE_MTSAFE_API -DXNO_MTSAFE_UNISTDAPI  $(LIB_MT_DEFINES)
@@ -909,21 +940,19 @@ FREETYPETOP = $(TOP)/extras/freetype2
 FREETYPESRC = $(FREETYPETOP)/src
 FREETYPEINC = $(FREETYPETOP)/include/freetype
 
-DEFINES = -DTARGET_API_MAC_CARBON=TRUE
-REQUIREDLIBS = -framework CoreServices -framework ApplicationServices
+DARWINDEFINES = -DDARWIN_NO_CARBON
 
-INCLUDES = -I. $(FREETYPE2INCLUDES)	-I$(FREETYPESRC)	-I$(FREETYPESRC)/base	-I$(FREETYPESRC)/autohint	-I$(FREETYPESRC)/bdf	-I$(FREETYPESRC)/cff	-I$(FREETYPESRC)/cid	-I$(FREETYPESRC)/gzip	-I$(FREETYPESRC)/pcf	-I$(FREETYPESRC)/pfr	-I$(FREETYPESRC)/psaux	-I$(FREETYPESRC)/pshinter	-I$(FREETYPESRC)/psnames	-I$(FREETYPESRC)/raster	-I$(FREETYPESRC)/sfnt	-I$(FREETYPESRC)/smooth	-I$(FREETYPESRC)/truetype	-I$(FREETYPESRC)/type1	-I$(FREETYPESRC)/type42	-I$(FREETYPESRC)/winfonts
+DEFINES = $(DARWINDEFINES)  -DXFREE86_FT2
+
+INCLUDES = -I.	-I$(FREETYPESRC)	-I$(FREETYPESRC)/base	-I$(FREETYPESRC)/autohint	-I$(FREETYPESRC)/bdf	-I$(FREETYPESRC)/cff	-I$(FREETYPESRC)/cid	-I$(FREETYPESRC)/gzip	-I$(FREETYPESRC)/pcf	-I$(FREETYPESRC)/pfr	-I$(FREETYPESRC)/psaux	-I$(FREETYPESRC)/pshinter	-I$(FREETYPESRC)/psnames	-I$(FREETYPESRC)/raster	-I$(FREETYPESRC)/sfnt	-I$(FREETYPESRC)/smooth	-I$(FREETYPESRC)/truetype	-I$(FREETYPESRC)/type1	-I$(FREETYPESRC)/type42	-I$(FREETYPESRC)/winfonts	$(FREETYPE2INCLUDES)	-I$(XBUILDINCDIR)
 
 SUBDIRS=freetype
 
 HEADERS=ft2build.h
 
-SRCS_BASE = ftbase.c             ftbdf.c             ftbbox.c             ftdebug.c             ftglyph.c             ftinit.c             ftmm.c             ftpfr.c             ftstroker.c             ftsynth.c             ftsystem.c             fttype1.c             ftwinfnt.c             ftxf86.c
+SRCS_BASE = ftapi.c             ftbase.c             ftbbox.c             ftbdf.c             ftdebug.c             ftglyph.c             ftinit.c             ftmm.c             ftpfr.c             ftstroker.c             ftsynth.c             ftsystem.c             fttype1.c             ftwinfnt.c             ftxf86.c
 
-OBJS_BASE = ftbase.o             ftbdf.o             ftbbox.o             ftdebug.o             ftglyph.o             ftinit.o             ftmm.o             ftpfr.o             ftstroker.o             ftsynth.o             ftsystem.o             fttype1.o             ftwinfnt.o             ftxf86.o
-
-SRCS_MACBASE  = ftmac.c
-OBJS_MACBASE  = ftmac.o
+OBJS_BASE = ftapi.o             ftbase.o             ftbbox.o             ftbdf.o             ftdebug.o             ftglyph.o             ftinit.o             ftmm.o             ftpfr.o             ftstroker.o             ftsynth.o             ftsystem.o             fttype1.o             ftwinfnt.o             ftxf86.o
 
 SRCS_AUTOHINT = autohint.c
 OBJS_AUTOHINT = autohint.o
@@ -982,7 +1011,7 @@ OBJS = $(OBJS_BASE)       $(OBJS_MACBASE)       $(OBJS_AUTOHINT)       $(OBJS_BD
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.23 2003/05/25 03:12:21 dawes Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.23tsi Exp $
 
          CC = /usr/bin/cc
 
@@ -1028,11 +1057,20 @@ all:: lib$(LIBNAME).$(SOFREETYPE2REV).dylib
 
 lib$(LIBNAME).$(SOFREETYPE2REV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@~
-	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
 	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOFREETYPE2REV) -compatibility_version $(SOFREETYPE2REV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
 	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
-	  ($(RM) $(BUILDLIBDIR)/$$INSTALLNAME; 	cd $(BUILDLIBDIR); $(LN) $(BUILDINCTOP)/$(CURRENT_DIR)/$$INSTALLNAME .)
+	  if [ -d $(BUILDLIBDIR) ]; then \
+		:; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi;\
+	(set -x; $(RM) $(BUILDLIBDIR)/$$INSTALLNAME;\
+	(cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$$INSTALLNAME .))
 	$(RM) $@
 	$(MV) $@~ $@
 	@if $(SOSYMLINK); then (set -x; \
@@ -1061,7 +1099,7 @@ lib$(LIBNAME).$(SOFREETYPE2REV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRAR
 	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
 
 cleandir::
-	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
 	$(RM) lib$(LIBNAME).$(SOFREETYPE2REV).dylib lib$(LIBNAME).dylib
 
@@ -1075,7 +1113,7 @@ install:: lib$(LIBNAME).$(SOFREETYPE2REV).dylib
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOFREETYPE2REV).dylib $(DESTDIR)$(SHLIBDIR)
-	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOFREETYPE2REV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
 	  $(LN) lib$(LIBNAME).$(SOFREETYPE2REV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
 	@if $(SOSYMLINK); then (set -x; \
@@ -1086,7 +1124,7 @@ all:: lib$(LIBNAME).a
 
 lib$(LIBNAME).a: $(OBJS) $(EXTRAUNSHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@
-	(cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS))
+	@(set -x; cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS)) || exit 1;
 	$(RANLIB) $@
 	@if [ -d $(BUILDLIBDIR) ]; then \
 		set +x; \
@@ -1136,35 +1174,38 @@ lint1:
 SOSYMLINK = true
 
 includes:: $(HEADERS)
-	@if [ -d $(BUILDINCDIR)/freetype2 ]; then \
+	@if [ -d $(BUILDINCDIR)/. ]; then \
 		set +x; \
 	else \
-		if [ -h $(BUILDINCDIR)/freetype2 ]; then \
-			(set -x; rm -f $(BUILDINCDIR)/freetype2); \
+		if [ -h $(BUILDINCDIR)/. ]; then \
+			(set -x; rm -f $(BUILDINCDIR)/.); \
 		fi; \
-		(set -x; $(MKDIRHIER) $(BUILDINCDIR)/freetype2); \
+		(set -x; $(MKDIRHIER) $(BUILDINCDIR)/.); \
 	fi
-	@(set -x; cd $(BUILDINCDIR)/freetype2 && for i in $(HEADERS); do \
+	@(set -x; cd $(BUILDINCDIR)/. && for i in $(HEADERS); do \
 		$(RM) $$i; \
-		$(LN) $(BUILDINCTOP)/../$(CURRENT_DIR)/$$i .; \
+		$(LN) $(BUILDINCTOP)/./$(CURRENT_DIR)/$$i .; \
 	done)
 
 install:: $(HEADERS)
-	@if [ -d $(DESTDIR)$(INCDIR)/freetype2 ]; then \
+	@if [ -d $(DESTDIR)$(INCDIR) ]; then \
 		set +x; \
 	else \
-		if [ -h $(DESTDIR)$(INCDIR)/freetype2 ]; then \
-			(set -x; rm -f $(DESTDIR)$(INCDIR)/freetype2); \
+		if [ -h $(DESTDIR)$(INCDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(INCDIR)); \
 		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(INCDIR)/freetype2); \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(INCDIR)); \
 	fi
 	@for flag in ${MAKEFLAGS} ''; do \
 	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
 	for i in $(HEADERS); do \
-		(set -x; $(INSTALL) $(INSTALLFLAGS) $(INSTINCFLAGS) $$i $(DESTDIR)$(INCDIR)/freetype2); \
+		(set -x; $(INSTALL) $(INSTALLFLAGS) $(INSTINCFLAGS) $$i $(DESTDIR)$(INCDIR)); \
 	done
 
-ft2build.h:  $(FREETYPETOP)/include/ft2build.h
+install::
+	@if [ -f $(DESTDIR)$(INCDIR)/freetype2/ft2build.h ]; then 		(set -x; $(RM) -f $(DESTDIR)$(INCDIR)/freetype2/ft2build.h) 	fi
+
+ft2build.h:: $(FREETYPETOP)/builds/unix/ft2unix.h
 	$(RM) $@
 	$(LN) $? $@
 
@@ -1174,6 +1215,17 @@ depend:: ft2build.h
 
 cleandir::
 	$(RM) ft2build.h
+
+ftapi.c:  $(FREETYPESRC)/base/ftapi.c
+	$(RM) $@
+	$(LN) $? $@
+
+includes:: ftapi.c
+
+depend:: ftapi.c
+
+cleandir::
+	$(RM) ftapi.c
 
 ftbase.c:  $(FREETYPESRC)/base/ftbase.c
 	$(RM) $@
@@ -1328,17 +1380,6 @@ depend:: ftxf86.c
 
 cleandir::
 	$(RM) ftxf86.c
-
-ftmac.c:  $(FREETYPESRC)/base/ftmac.c
-	$(RM) $@
-	$(LN) $? $@
-
-includes:: ftmac.c
-
-depend:: ftmac.c
-
-cleandir::
-	$(RM) ftmac.c
 
 autohint.c:  $(FREETYPESRC)/autohint/autohint.c
 	$(RM) $@
@@ -1531,7 +1572,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1554,22 +1595,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1582,7 +1633,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1592,6 +1643,14 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
@@ -1727,6 +1786,8 @@ distclean::
 			 distclean); \
 	done
 
+    PREPROCESSMANPAGES = true
+
 distclean::
 	$(RM) Makefile Makefile.dep
 
@@ -1735,57 +1796,67 @@ distclean::
 
 # DO NOT DELETE
 
+ftapi.o: ./ft2build.h ./freetype/config/ftheader.h
+ftapi.o: ./freetype/internal/internal.h ./freetype/ftlist.h
+ftapi.o: ./freetype/freetype.h ./freetype/config/ftconfig.h
+ftapi.o: ./freetype/config/ftoption.h ./freetype/config/ftstdlib.h
+ftapi.o: /usr/include/limits.h /usr/include/machine/limits.h
+ftapi.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
+ftapi.o: /usr/include/ctype.h /usr/include/runetype.h
+ftapi.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
+ftapi.o: /usr/include/ppc/ansi.h /usr/include/string.h /usr/include/stdio.h
+ftapi.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+ftapi.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+ftapi.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+ftapi.o: /usr/include/stdlib.h /usr/include/setjmp.h
+ftapi.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
+ftapi.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+ftapi.o: /usr/include/stdarg.h ../../exports/include/X11/Xmd.h
+ftapi.o: ./freetype/fterrors.h ./freetype/ftmoderr.h ./freetype/fterrdef.h
+ftapi.o: ./freetype/fttypes.h ./freetype/config/ftconfig.h
+ftapi.o: ./freetype/ftsystem.h ./freetype/ftimage.h /usr/include/stddef.h
+ftapi.o: ./freetype/ftoutln.h ./freetype/freetype.h
+ftapi.o: ./freetype/internal/ftobjs.h ./freetype/ftrender.h
+ftapi.o: ./freetype/ftmodule.h ./freetype/ftglyph.h ./freetype/ftsizes.h
+ftapi.o: ./freetype/internal/ftmemory.h ./freetype/fttypes.h
+ftapi.o: ./freetype/internal/ftgloadr.h ./freetype/internal/ftdriver.h
+ftapi.o: ./freetype/ftmodule.h ./freetype/internal/autohint.h
+ftapi.o: ./freetype/internal/ftobject.h ./freetype/internal/fthash.h
+ftapi.o: ./freetype/internal/ftdebug.h ./freetype/internal/ftstream.h
+ftapi.o: ./freetype/internal/ftobjs.h ./freetype/tttables.h
+ftapi.o: ./freetype/ftoutln.h
 ftbase.o: ./ft2build.h ./freetype/config/ftheader.h
 ftbase.o: ./freetype/internal/internal.h
 ftbase.o: ../../extras/freetype2/src/base/ftutil.c
 ftbase.o: ./freetype/internal/ftdebug.h ./freetype/config/ftconfig.h
-ftbase.o: ./freetype/config/ftoption.h ./freetype/config/ftstdlib.h
-ftbase.o: /usr/include/limits.h /usr/include/machine/limits.h
-ftbase.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-ftbase.o: /usr/include/ctype.h /usr/include/runetype.h
-ftbase.o: /usr/include/sys/cdefs.h /usr/include/machine/ansi.h
-ftbase.o: /usr/include/ppc/ansi.h /usr/include/string.h /usr/include/stdio.h
-ftbase.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-ftbase.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-ftbase.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-ftbase.o: /usr/include/stdlib.h /usr/include/setjmp.h
-ftbase.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-ftbase.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-ftbase.o: /usr/include/stdarg.h ./freetype/internal/ftmemory.h
-ftbase.o: ./freetype/config/ftconfig.h ./freetype/fttypes.h
-ftbase.o: ./freetype/ftsystem.h ./freetype/ftimage.h /usr/include/stddef.h
-ftbase.o: ./freetype/ftlist.h ./freetype/freetype.h ./freetype/fterrors.h
-ftbase.o: ./freetype/ftmoderr.h ./freetype/fterrdef.h ./freetype/fttypes.h
+ftbase.o: ./freetype/internal/ftmemory.h ./freetype/fttypes.h
+ftbase.o: ./freetype/ftlist.h ./freetype/freetype.h
 ftbase.o: ../../extras/freetype2/src/base/ftdbgmem.c
 ftbase.o: ./freetype/internal/ftdebug.h ./freetype/internal/ftmemory.h
-ftbase.o: ./freetype/fterrors.h ../../extras/freetype2/src/base/ftstream.c
+ftbase.o: ./freetype/ftsystem.h ./freetype/fterrors.h ./freetype/ftmoderr.h
+ftbase.o: ./freetype/fterrdef.h ../../extras/freetype2/src/base/ftstream.c
 ftbase.o: ./freetype/internal/ftstream.h ./freetype/internal/ftobjs.h
-ftbase.o: ./freetype/ftrender.h ./freetype/ftmodule.h ./freetype/freetype.h
-ftbase.o: ./freetype/ftglyph.h ./freetype/ftsizes.h
-ftbase.o: ./freetype/internal/ftgloadr.h ./freetype/internal/ftdriver.h
-ftbase.o: ./freetype/ftmodule.h ./freetype/internal/autohint.h
-ftbase.o: ./freetype/internal/ftobject.h ./freetype/internal/fthash.h
 ftbase.o: ../../extras/freetype2/src/base/ftcalc.c
-ftbase.o: ./freetype/internal/ftcalc.h ./freetype/internal/ftobjs.h
+ftbase.o: ./freetype/internal/ftcalc.h
 ftbase.o: ../../extras/freetype2/src/base/fttrigon.c ./freetype/fttrigon.h
 ftbase.o: ../../extras/freetype2/src/base/ftoutln.c ./freetype/ftoutln.h
 ftbase.o: ../../extras/freetype2/src/base/ftgloadr.c
 ftbase.o: ./freetype/internal/ftgloadr.h
 ftbase.o: ../../extras/freetype2/src/base/ftobjs.c ./freetype/ftlist.h
-ftbase.o: ./freetype/ftoutln.h ./freetype/internal/ftstream.h
-ftbase.o: ./freetype/internal/sfnt.h ./freetype/internal/ftdriver.h
+ftbase.o: ./freetype/internal/ftstream.h ./freetype/internal/sfnt.h
+ftbase.o: ./freetype/internal/ftdriver.h ./freetype/ftmodule.h
 ftbase.o: ./freetype/internal/tttypes.h ./freetype/tttables.h
 ftbase.o: ./freetype/tttables.h ./freetype/ttnameid.h
 ftbase.o: ../../extras/freetype2/src/base/ftnames.c ./freetype/ftsnames.h
 ftbase.o: ./freetype/internal/tttypes.h
-ftbdf.o: ./ft2build.h ./freetype/config/ftheader.h
-ftbdf.o: ./freetype/internal/internal.h ./freetype/internal/bdftypes.h
-ftbdf.o: ./freetype/freetype.h ./freetype/ftbdf.h
-ftbdf.o: ./freetype/internal/ftobjs.h
 ftbbox.o: ./ft2build.h ./freetype/config/ftheader.h
 ftbbox.o: ./freetype/internal/internal.h ./freetype/ftbbox.h
 ftbbox.o: ./freetype/freetype.h ./freetype/ftimage.h ./freetype/ftoutln.h
 ftbbox.o: ./freetype/internal/ftcalc.h
+ftbdf.o: ./ft2build.h ./freetype/config/ftheader.h
+ftbdf.o: ./freetype/internal/internal.h ./freetype/internal/bdftypes.h
+ftbdf.o: ./freetype/freetype.h ./freetype/ftbdf.h
+ftbdf.o: ./freetype/internal/ftobjs.h
 ftdebug.o: ./ft2build.h ./freetype/config/ftheader.h
 ftdebug.o: ./freetype/internal/internal.h ./freetype/freetype.h
 ftdebug.o: ./freetype/internal/ftdebug.h
@@ -1815,7 +1886,8 @@ ftsynth.o: ./freetype/ftoutln.h ./freetype/fttrigon.h ./freetype/ftsynth.h
 ftsystem.o: ./ft2build.h ./freetype/config/ftheader.h
 ftsystem.o: ./freetype/internal/internal.h ./freetype/config/ftconfig.h
 ftsystem.o: ./freetype/internal/ftdebug.h ./freetype/ftsystem.h
-ftsystem.o: ./freetype/fterrors.h ./freetype/fttypes.h /usr/include/stdio.h
+ftsystem.o: ./freetype/fterrors.h ./freetype/ftmoderr.h ./freetype/fterrdef.h
+ftsystem.o: ./freetype/fttypes.h /usr/include/stdio.h
 ftsystem.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
 ftsystem.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
 ftsystem.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
@@ -1835,14 +1907,6 @@ ftwinfnt.o: ./freetype/ftwinfnt.h ./freetype/internal/ftobjs.h
 ftxf86.o: ./ft2build.h ./freetype/config/ftheader.h
 ftxf86.o: ./freetype/internal/internal.h ./freetype/ftxf86.h
 ftxf86.o: ./freetype/freetype.h ./freetype/internal/ftobjs.h
-ftmac.o: ./ft2build.h ./freetype/config/ftheader.h
-ftmac.o: ./freetype/internal/internal.h ./freetype/freetype.h
-ftmac.o: ./freetype/internal/ftstream.h
-ftmac.o: ../../extras/freetype2/src/truetype/ttobjs.h
-ftmac.o: ./freetype/internal/ftobjs.h ./freetype/internal/tttypes.h
-ftmac.o: ../../extras/freetype2/src/type1/t1objs.h
-ftmac.o: ./freetype/config/ftconfig.h ./freetype/internal/t1types.h
-ftmac.o: ./freetype/ftmac.h
 autohint.o: ./ft2build.h ./freetype/config/ftheader.h
 autohint.o: ./freetype/internal/internal.h
 autohint.o: ../../extras/freetype2/src/autohint/ahangles.c
@@ -1850,14 +1914,14 @@ autohint.o: ../../extras/freetype2/src/autohint/ahangles.h
 autohint.o: ./freetype/internal/ftobjs.h
 autohint.o: ../../extras/freetype2/src/autohint/ahtypes.h
 autohint.o: ../../extras/freetype2/src/autohint/ahloader.h
-autohint.o: ./freetype/internal/ftgloadr.h
+autohint.o: ./freetype/internal/ftgloadr.h ./freetype/freetype.h
 autohint.o: ../../extras/freetype2/src/autohint/ahglyph.c
 autohint.o: ../../extras/freetype2/src/autohint/ahglyph.h
 autohint.o: ../../extras/freetype2/src/autohint/ahtypes.h
 autohint.o: ../../extras/freetype2/src/autohint/ahangles.h
 autohint.o: ../../extras/freetype2/src/autohint/ahglobal.h
 autohint.o: ../../extras/freetype2/src/autohint/aherrors.h
-autohint.o: ./freetype/ftmoderr.h ./freetype/fterrors.h
+autohint.o: ./freetype/ftmoderr.h ./freetype/fterrors.h ./freetype/fterrdef.h
 autohint.o: ../../extras/freetype2/src/autohint/ahglobal.c
 autohint.o: ./freetype/internal/ftdebug.h
 autohint.o: ../../extras/freetype2/src/autohint/ahglobal.h
@@ -1873,26 +1937,29 @@ bdf.o: ./freetype/freetype.h ./freetype/internal/ftdebug.h
 bdf.o: ./freetype/internal/ftstream.h ./freetype/internal/ftobjs.h
 bdf.o: ../../extras/freetype2/src/bdf/bdf.h
 bdf.o: ../../extras/freetype2/src/bdf/bdferror.h ./freetype/ftmoderr.h
-bdf.o: ./freetype/fterrors.h ../../extras/freetype2/src/bdf/bdfdrivr.c
-bdf.o: ./freetype/ftbdf.h ../../extras/freetype2/src/bdf/bdf.h
+bdf.o: ./freetype/fterrors.h ./freetype/fterrdef.h
+bdf.o: ../../extras/freetype2/src/bdf/bdfdrivr.c ./freetype/ftbdf.h
+bdf.o: ../../extras/freetype2/src/bdf/bdf.h
 bdf.o: ../../extras/freetype2/src/bdf/bdfdrivr.h
-bdf.o: ./freetype/internal/ftdriver.h
+bdf.o: ./freetype/internal/ftdriver.h ./freetype/ftmodule.h
 bdf.o: ../../extras/freetype2/src/bdf/bdferror.h
 cff.o: ./ft2build.h ./freetype/config/ftheader.h
 cff.o: ./freetype/internal/internal.h
 cff.o: ../../extras/freetype2/src/cff/cffdrivr.c ./freetype/freetype.h
 cff.o: ./freetype/internal/ftdebug.h ./freetype/internal/ftstream.h
 cff.o: ./freetype/internal/sfnt.h ./freetype/internal/ftdriver.h
-cff.o: ./freetype/internal/tttypes.h ./freetype/ttnameid.h
-cff.o: ./freetype/internal/psnames.h
+cff.o: ./freetype/ftmodule.h ./freetype/internal/tttypes.h
+cff.o: ./freetype/ttnameid.h ./freetype/internal/psnames.h
 cff.o: ../../extras/freetype2/src/cff/cffdrivr.h
+cff.o: ./freetype/internal/ftdriver.h
 cff.o: ../../extras/freetype2/src/cff/cffgload.h
 cff.o: ../../extras/freetype2/src/cff/cffobjs.h ./freetype/internal/ftobjs.h
 cff.o: ./freetype/internal/cfftypes.h
 cff.o: ../../extras/freetype2/src/cff/cffload.h
 cff.o: ./freetype/internal/cfftypes.h
 cff.o: ../../extras/freetype2/src/cff/cfferrs.h ./freetype/ftmoderr.h
-cff.o: ./freetype/fterrors.h ../../extras/freetype2/src/cff/cffparse.c
+cff.o: ./freetype/fterrors.h ./freetype/fterrdef.h
+cff.o: ../../extras/freetype2/src/cff/cffparse.c
 cff.o: ../../extras/freetype2/src/cff/cffparse.h
 cff.o: ../../extras/freetype2/src/cff/cfferrs.h
 cff.o: ../../extras/freetype2/src/cff/cfftoken.h
@@ -1900,7 +1967,7 @@ cff.o: ../../extras/freetype2/src/cff/cffload.c ./freetype/tttags.h
 cff.o: ../../extras/freetype2/src/cff/cffload.h
 cff.o: ../../extras/freetype2/src/cff/cffparse.h
 cff.o: ../../extras/freetype2/src/cff/cffobjs.c ./freetype/internal/ftcalc.h
-cff.o: ./freetype/tttags.h ./freetype/internal/sfnt.h
+cff.o: ./freetype/fterrors.h ./freetype/tttags.h ./freetype/internal/sfnt.h
 cff.o: ./freetype/internal/pshints.h ../../extras/freetype2/src/cff/cffobjs.h
 cff.o: ../../extras/freetype2/src/cff/cffcmap.h
 cff.o: ../../extras/freetype2/src/cff/cffgload.c ./freetype/internal/ftcalc.h
