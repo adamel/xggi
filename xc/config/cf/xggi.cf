@@ -195,6 +195,8 @@
 #define BuildPexExt		NO
 #define BuildXIE		NO
 
+#define BuildXprint		NO
+
 #define BuildXTrap		YES
 
 /*
@@ -214,33 +216,34 @@
 #define BuildDPMSExt		NO
 #define DPMSDefines		/**/
 
+#define BuildAppgroup		YES
+#define BuildBigReqsExt		YES
+#define BuildCup		YES
+#define BuildDBE		YES
+#define BuildEVI		YES
+#define BuildFontCache		YES
 #define BuildGlxExt             NO
-#define BuildXInputExt		NO
-#define BuildXF86VidModeExt     NO
-#define BuildXF86DGA		NO	/* No direct access to hardware */
-#define BuildXvExt		NO
-#define BuildXvMCLibrary	NO
-#define BuildXF86MiscExt	NO
-#define BuildRender		YES
+#define BuildLBX		YES
+#define BuildMITMiscExt		YES
+#define BuildMultibuffer	YES	/* Multibuffer has been obseleted by DBE */
 #define BuildRandR		YES
+#define BuildRECORD		YES
+#define BuildRender		YES
+#define BuildShapeExt		YES
+#define BuildSyncExt		YES
+#define BuildTestExt		YES
+#define BuildXCMiscExt		YES
+#define BuildXCSecurity		YES
+#define BuildXInputExt		NO
+#define BuildXF86BigfontExt	YES
+#define BuildXF86DGA		NO	/* No direct access to hardware */
 #define BuildXF86DRI		NO	/* No direct access to hardware */
 #define BuildXF86DRM		NO	/* No direct access to hardware */
+#define BuildXF86MiscExt	NO
+#define BuildXF86VidModeExt     NO
+#define BuildXvExt		NO
+#define BuildXvMCExt		NO
 #define BuildXKB		YES
-#define BuildXCMiscExt		YES
-#define BuildTestExt		YES
-#define BuildMITMiscExt		YES
-#define BuildSyncExt		YES
-#define BuildBigReqsExt		YES
-#define BuildEVI		YES
-#define BuildXF86BigfontExt	YES
-#define BuildRECORD		YES
-#define BuildDBE		YES
-#define BuildFontCache		YES
-#define BuildLBX		YES
-#define BuildCup		YES
-#define BuildXCSecurity		YES
-#define BuildAppgroup		YES
-#define BuildShapeExt		YES
 #define BuildScanpci		NO	/* No direct access to hardware */
 
 #define BuildScreenSaverExt	NO
