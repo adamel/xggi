@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.222 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -781,7 +781,7 @@ FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -890,10 +890,10 @@ CXXPROJECT_DEFINES =
 # start of Imakefile
 
 #
-# $XFree86: xc/programs/xkbcomp/symbols/pc/Imakefile,v 1.12 2003/06/17 12:32:53 pascal Exp $
+# $XFree86: xc/programs/xkbcomp/symbols/pc/Imakefile,v 1.13 2003/10/04 10:25:14 pascal Exp $
 #
 
-     DATAFILES = al am ar 		be ben bg br by 		cz cz_qwerty 		de dev dk dvorak 		ee el en_US es 		fi fr fr-latin9 		gb ge_la ge_ru guj gur 		hr 		ie il il_phonetic ir is it iu 		kan 		la latin lo lt lv 		mk ml mm mt mt_us 		nl no 		ogham ori 		pc pl pl2 pt 		ro ru 		sapmi se si sk sk_qwerty sr syr syr_phonetic 		tel th th_tis th_pat tj tml tr 		ua us uz 		yu
+     DATAFILES = al am ar 		be ben bg br by 		cz cz_qwerty 		de dev dk dvorak 		ee el en_US es 		fi fr fr-latin9 		gb ge_la ge_ru guj gur 		hr 		ie il il_phonetic ir is it iu 		kan 		la latin lo lt lv 		mk ml mm mt mt_us 		nl no 		ogham ori 		pc pl pl2 pt 		ro ru 		sapmi se si sk sk_qwerty sr syr syr_phonetic 		tel th th_tis th_pat tj tml tr 		ua us us_intl uz 		yu
 
 all::
 
