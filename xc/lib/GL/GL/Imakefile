@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/GL/GL/Imakefile,v 1.16 2002/12/04 21:38:34 tsi Exp $
+XCOMM $XFree86: xc/lib/GL/GL/Imakefile,v 1.23 2003/11/17 03:10:41 dawes Exp $
 
 #include <Threads.tmpl>
 
@@ -21,32 +21,22 @@ XCOMM $XFree86: xc/lib/GL/GL/Imakefile,v 1.16 2002/12/04 21:38:34 tsi Exp $
 BASEREQUIREDLIBS = SharedGLReqs
 #endif
 
-#include "../mesa/src/array_cache/Imakefile.inc"
-#include "../mesa/src/math/Imakefile.inc"
-#include "../mesa/src/swrast/Imakefile.inc"
-#include "../mesa/src/swrast_setup/Imakefile.inc"
-#include "../mesa/src/tnl/Imakefile.inc"
-#include "../mesa/src/tnl_dd/Imakefile.inc"
-#include "../mesa/src/Imakefile.inc"
+#include "../mesa/array_cache/Imakefile.inc"
+#include "../mesa/math/Imakefile.inc"
+#include "../mesa/swrast/Imakefile.inc"
+#include "../mesa/swrast_setup/Imakefile.inc"
+#include "../mesa/tnl/Imakefile.inc"
+#include "../mesa/tnl_dd/Imakefile.inc"
+#include "../mesa/Imakefile.inc"
 #ifdef i386Architecture
-#include "../mesa/src/X86/Imakefile.inc"
+#include "../mesa/x86/Imakefile.inc"
 #endif
 #ifdef SparcArchitecture
-#include "../mesa/src/SPARC/Imakefile.inc"
+#include "../mesa/sparc/Imakefile.inc"
 #endif
 
-XCOMM
-XCOMM Not related to ProfileLibGlx - I dont know how that works.  KW.
-XCOMM
-#ifdef GlxSoProf
-      PROFSRC = lowpc.c highpc.c
-      PROFOBJ = lowpc.o highpc.o
 
-SubdirLibraryRule($(PROFOBJ))
-NormalLintTarget($(PROFSRC))
-#endif
-
-#if BuildXF86DRI && defined(i386Architecture)
+#if BuildXF86DRI && defined(i386Architecture) && MesaUseX86Asm
     GLAPI_OBJ = $(GLXLIBSRC)/glx/glapi_x86.o
 #endif
 
@@ -56,11 +46,6 @@ NormalLintTarget($(PROFSRC))
      GLXPOBJS = $(GLXLIBSRC)/glx/profiled/?*.o $(GLAPI_OBJ)
 
 #if BuildXF86DRI
-      DRIOBJS = $(GLXLIBSRC)/dri/XF86dri.o $(GLXLIBSRC)/dri/dri_glx.o
-     DRIUOBJS = $(GLXLIBSRC)/dri/unshared/XF86dri.o $(GLXLIBSRC)/dri/unshared/dri_glx.o
-     DRIDOBJS = $(GLXLIBSRC)/dri/debugger/XF86dri.o $(GLXLIBSRC)/dri/debugger/dri_glx.o
-     DRIPOBJS = $(GLXLIBSRC)/dri/profiled/XF86dri.o $(GLXLIBSRC)/dri/profiled/dri_glx.o
-
       DRMOBJS = $(GLXLIBSRC)/dri/drm/?*.o
      DRMUOBJS = $(GLXLIBSRC)/dri/drm/unshared/?*.o
      DRMDOBJS = $(GLXLIBSRC)/dri/drm/debugger/?*.o
@@ -71,13 +56,8 @@ NormalLintTarget($(PROFSRC))
    MESADOBJS = $(COREMESADOBJS) $(MESA_ASM_DOBJS)
    MESAPOBJS = $(COREMESAPOBJS) $(MESA_ASM_POBJS)
 
- DRIMESAOBJS = $(GLXLIBSRC)/mesa/dri/?*.o
-DRIMESAUOBJS = $(GLXLIBSRC)/mesa/dri/unshared/?*.o
-DRIMESADOBJS = $(GLXLIBSRC)/mesa/dri/debugger/?*.o
-DRIMESAPOBJS = $(GLXLIBSRC)/mesa/dri/profiled/?*.o
-
 #if GlxUseBuiltInDRIDriver
-#include "../mesa/src/drv/common/Imakefile.inc"
+#include "../mesa/drivers/dri/common/Imakefile.inc"
 #endif
 
 
@@ -87,118 +67,98 @@ XCOMM nothing
 
 #elif GlxBuiltInGamma
 
-#define MesaDrvGammaBuildDir $(GLXLIBSRC)/mesa/src/drv/gamma/
-#include "../mesa/src/drv/gamma/Imakefile.inc"
+#define MesaDrvGammaBuildDir $(GLXLIBSRC)/mesa/drivers/dri/gamma/
+#include "../mesa/drivers/dri/gamma/Imakefile.inc"
 
-     DRVOBJS = $(GAMMAOBJS)  $(MESAOBJS)  $(DRIMESAOBJS)  $(DRMOBJS)
-    DRVUOBJS = $(GAMMAUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) $(DRMUOBJS)
-    DRVDOBJS = $(GAMMADOBJS) $(MESADOBJS) $(DRIMESADOBJS) $(DRMDOBJS)
-    DRVPOBJS = $(GAMMAPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) $(DRMPOBJS)
+     DRVOBJS = $(GAMMAOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(GAMMAUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(GAMMADOBJS) $(MESADOBJS)
+    DRVPOBJS = $(GAMMAPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInTdfx
 
-#define MesaDrvTdfxBuildDir $(GLXLIBSRC)/mesa/src/drv/tdfx/
-#include "../mesa/src/drv/tdfx/Imakefile.inc"
+#define MesaDrvTdfxBuildDir $(GLXLIBSRC)/mesa/drivers/dri/tdfx/
+#include "../mesa/drivers/dri/tdfx/Imakefile.inc"
 
-     DRVOBJS = $(TDFXOBJS)  $(MESAOBJS)  $(DRIMESAOBJS)  $(DRMOBJS)
-    DRVUOBJS = $(TDFXUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) $(DRMUOBJS)
-    DRVDOBJS = $(TDFXDOBJS) $(MESADOBJS) $(DRIMESADOBJS) $(DRMDOBJS)
-    DRVPOBJS = $(TDFXPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) $(DRMPOBJS)
+     DRVOBJS = $(TDFXOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(TDFXUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(TDFXDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(TDFXPOBJS) $(MESAPOBJS)
 
 OTHERREQUIREDLIBS = -lglide3 -ldl
 
 #elif GlxBuiltInI810
 
-#define MesaDrvI810BuildDir $(GLXLIBSRC)/mesa/src/drv/i810/
-#include "../mesa/src/drv/i810/Imakefile.inc"
+#define MesaDrvI810BuildDir $(GLXLIBSRC)/mesa/drivers/dri/i810/
+#include "../mesa/drivers/dri/i810/Imakefile.inc"
 
-     DRVOBJS = $(I810OBJS)  $(COMMONOBJS)  $(MESAOBJS)  $(DRIMESAOBJS) \
-		$(DRMOBJS)
-    DRVUOBJS = $(I810UOBJS) $(COMMONUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) \
-		$(DRMUOBJS)
-    DRVDOBJS = $(I810DOBJS) $(COMMONDOBJS) $(MESADOBJS) $(DRIMESADOBJS) \
-		$(DRMDOBJS)
-    DRVPOBJS = $(I810POBJS) $(COMMONPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) \
-		$(DRMPOBJS)
+     DRVOBJS = $(I810OBJS)  $(COMMONOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(I810UOBJS) $(COMMONUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(I810DOBJS) $(COMMONDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(I810POBJS) $(COMMONPOBJS) $(MESAPOBJS)
 
-#elif GlxBuiltInI830
-#define MesaDrvI830BuildDir $(GLXLIBSRC)/mesa/src/drv/i830/
-#include "../mesa/src/drv/i830/Imakefile.inc"
+#elif GlxBuiltInI915
+#define MesaDrvI915BuildDir $(GLXLIBSRC)/mesa/drivers/dri/i915/
+#include "../mesa/drivers/dri/i915/Imakefile.inc"
 
-     DRVOBJS = $(I830OBJS)  $(COMMONOBJS)  $(MESAOBJS)  $(DRIMESAOBJS) \
-		$(DRMOBJS)
-    DRVUOBJS = $(I830UOBJS) $(COMMONUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) \
-		$(DRMUOBJS)
-    DRVDOBJS = $(I830DOBJS) $(COMMONDOBJS) $(MESADOBJS) $(DRIMESADOBJS) \
-		$(DRMDOBJS)
-    DRVPOBJS = $(I830POBJS) $(COMMONPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) \
-		$(DRMPOBJS)
+     DRVOBJS = $(I915OBJS)  $(COMMONOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(I915UOBJS) $(COMMONUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(I915DOBJS) $(COMMONDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(I915POBJS) $(COMMONPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInMga
 
-#define MesaDrvMgaBuildDir $(GLXLIBSRC)/mesa/src/drv/mga/
-#include "../mesa/src/drv/mga/Imakefile.inc"
+#define MesaDrvMgaBuildDir $(GLXLIBSRC)/mesa/drivers/dri/mga/
+#include "../mesa/drivers/dri/mga/Imakefile.inc"
 
-     DRVOBJS = $(MGAOBJS)  $(COMMONOBJS)  $(MESAOBJS)  $(DRIMESAOBJS) \
-		 $(DRMOBJS)
-    DRVUOBJS = $(MGAUOBJS) $(COMMONUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) \
-		$(DRMUOBJS)
-    DRVDOBJS = $(MGADOBJS) $(COMMONDOBJS) $(MESADOBJS) $(DRIMESADOBJS) \
-		$(DRMDOBJS)
-    DRVPOBJS = $(MGAPOBJS) $(COMMONPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) \
-		$(DRMPOBJS)
+     DRVOBJS = $(MGAOBJS)  $(COMMONOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(MGAUOBJS) $(COMMONUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(MGADOBJS) $(COMMONDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(MGAPOBJS) $(COMMONPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInR128
 
-#define MesaDrvR128BuildDir $(GLXLIBSRC)/mesa/src/drv/r128/
-#include "../mesa/src/drv/r128/Imakefile.inc"
+#define MesaDrvR128BuildDir $(GLXLIBSRC)/mesa/drivers/dri/r128/
+#include "../mesa/drivers/dri/r128/Imakefile.inc"
 
-     DRVOBJS = $(R128OBJS)  $(COMMONOBJS)  $(MESAOBJS)  $(DRIMESAOBJS) \
-		$(DRMOBJS)
-    DRVUOBJS = $(R128UOBJS) $(COMMONUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) \
-		$(DRMUOBJS)
-    DRVDOBJS = $(R128DOBJS) $(COMMONDOBJS) $(MESADOBJS) $(DRIMESADOBJS) \
-		$(DRMDOBJS)
-    DRVPOBJS = $(R128POBJS) $(COMMONPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) \
-		$(DRMPOBJS)
+     DRVOBJS = $(R128OBJS)  $(COMMONOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(R128UOBJS) $(COMMONUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(R128DOBJS) $(COMMONDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(R128POBJS) $(COMMONPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInRadeon
 
-#define MesaDrvRadeonBuildDir $(GLXLIBSRC)/mesa/src/drv/radeon/
-#include "../mesa/src/drv/radeon/Imakefile.inc"
+#define MesaDrvRadeonBuildDir $(GLXLIBSRC)/mesa/drivers/dri/radeon/
+#include "../mesa/drivers/dri/radeon/Imakefile.inc"
 
-     DRVOBJS = $(RADEONOBJS)  $(COMMONOBJS)  $(MESAOBJS)  $(DRIMESAOBJS) \
-		$(DRMOBJS)
-    DRVUOBJS = $(RADEONUOBJS) $(COMMONUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) \
-		$(DRMUOBJS)
-    DRVDOBJS = $(RADEONDOBJS) $(COMMONDOBJS) $(MESADOBJS) $(DRIMESADOBJS) \
-		$(DRMDOBJS)
-    DRVPOBJS = $(RADEONPOBJS) $(COMMONPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) \
-		$(DRMPOBJS)
+     DRVOBJS = $(RADEONOBJS)  $(COMMONOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(RADEONUOBJS) $(COMMONUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(RADEONDOBJS) $(COMMONDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(RADEONPOBJS) $(COMMONPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInFfb
 
-#define MesaDrvFfbBuildDir $(GLXLIBSRC)/mesa/src/drv/ffb/
-#include "../mesa/src/drv/ffb/Imakefile.inc"
+#define MesaDrvFfbBuildDir $(GLXLIBSRC)/mesa/drivers/dri/ffb/
+#include "../mesa/drivers/dri/ffb/Imakefile.inc"
 
-     DRVOBJS = $(FFBOBJS)  $(MESAOBJS)  $(DRIMESAOBJS)  $(DRMOBJS)
-    DRVUOBJS = $(FFBUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) $(DRMUOBJS)
-    DRVDOBJS = $(FFBDOBJS) $(MESADOBJS) $(DRIMESADOBJS) $(DRMDOBJS)
-    DRVPOBJS = $(FFBPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) $(DRMPOBJS)
+     DRVOBJS = $(FFBOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(FFBUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(FFBDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(FFBPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInSIS
 
-#define MesaDrvSisBuildDir $(GLXLIBSRC)/mesa/src/drv/sis/
-#include "../mesa/src/drv/sis/Imakefile.inc"
+#define MesaDrvSisBuildDir $(GLXLIBSRC)/mesa/drivers/dri/sis/
+#include "../mesa/drivers/dri/sis/Imakefile.inc"
 
-     DRVOBJS = $(SISOBJS)  $(MESAOBJS)  $(DRIMESAOBJS)  $(DRMOBJS)
-    DRVUOBJS = $(SISUOBJS) $(MESAUOBJS) $(DRIMESAUOBJS) $(DRMUOBJS)
-    DRVDOBJS = $(SISDOBJS) $(MESADOBJS) $(DRIMESADOBJS) $(DRMDOBJS)
-    DRVPOBJS = $(SISPOBJS) $(MESAPOBJS) $(DRIMESAPOBJS) $(DRMPOBJS)
+     DRVOBJS = $(SISOBJS)  $(MESAOBJS)
+    DRVUOBJS = $(SISUOBJS) $(MESAUOBJS)
+    DRVDOBJS = $(SISDOBJS) $(MESADOBJS)
+    DRVPOBJS = $(SISPOBJS) $(MESAPOBJS)
 
 #elif GlxBuiltInXMesa
 
-#include "../mesa/src/X/Imakefile.inc"
+#include "../mesa/drivers/x11/Imakefile.inc"
 
      DRVOBJS = $(MESAOBJS) $(XMESA_OBJS)
     DRVUOBJS = $(MESAUOBJS) $(XMESA_UOBJS)
@@ -213,28 +173,43 @@ XCOMM No built-in drivers. This is the usual case.
 
 #endif /* BuildXF86DRI */
 
+#if defined(DarwinArchitecture) && BuildAppleDRI
+   APPLEOBJS = appledri.o dri_dispatch.o dri_driver.o dri_glx.o x-list.o x-hash.o
+     DRIOBJS = $(APPLEOBJS:%.o=$(GLXLIBSRC)/apple/%.o)
+    DRIUOBJS = $(APPLEOBJS:%.o=$(GLXLIBSRC)/apple/unshared/%.o)
+    DRIDOBJS = $(APPLEOBJS:%.o=$(GLXLIBSRC)/apple/debugger/%.o)
+    DRIPOBJS = $(APPLEOBJS:%.o=$(GLXLIBSRC)/apple/profiled/%.o)
+
+NATIVE_GL = /System/Library/Frameworks/OpenGL.framework
+
+OTHERREQUIREDLIBS = \
+	XpluginLibrary $(NATIVE_GL)/Libraries/libGL.dylib -sub_library libGL \
+	-framework ApplicationServices -framework CoreFoundation \
+	-framework OpenGL
+#endif
+
+#if BuildXF86DRI && BuildXF86VidModeExt
+VMODEREQUIREDLIBS = $(LDPRELIBS) $(XXF86VMLIB)
+#endif
+
 /*
  * Note: DRIDIRS is empty for !BuildXF86DRI, and DRVSUBDIRS is empty
  * for no built-in drivers.
  */
 
-REQUIREDLIBS = $(BASEREQUIREDLIBS) $(OTHERREQUIREDLIBS)
+REQUIREDLIBS = $(OTHERREQUIREDLIBS) $(VMODEREQUIREDLIBS) $(BASEREQUIREDLIBS)
 
-        OBJS = $(GLXOBJS) $(DRIOBJS) $(DRVOBJS) 
+        OBJS = $(GLXOBJS) $(DRIOBJS) $(DRVOBJS) $(DRMOBJS)
 #if HasSharedLibraries && !SharedLibGlxWithoutPIC
-       UOBJS = $(GLXUOBJS) $(DRIUOBJS) $(DRVUOBJS)
+       UOBJS = $(GLXUOBJS) $(DRIUOBJS) $(DRVUOBJS) $(DRMUOBJS)
 #else
        UOBJS = $(OBJS)
 #endif
-       DOBJS = $(GLXDOBJS) $(DRIDOBJS) $(DRVDOBJS)
-       POBJS = $(GLXPOBJS) $(DRIPOBJS) $(DRVPOBJS)
+       DOBJS = $(GLXDOBJS) $(DRIDOBJS) $(DRVDOBJS) $(DRMDOBJS)
+       POBJS = $(GLXPOBJS) $(DRIPOBJS) $(DRVPOBJS) $(DRMPOBJS)
 
 #if LocalThreads
-#if NeedUIThrStubs
-  THREADOBJS = $(LDPRELIB) $(XTHRSTUBLIB)
-#else
   THREADOBJS = $(THREADS_LIBS)
-#endif
 #endif
 
 #include <Library.tmpl>

@@ -1,18 +1,11 @@
-XCOMM $XFree86: xc/lib/GL/dri/drm/Imakefile,v 1.20 2002/10/30 12:51:25 alanh Exp $
+XCOMM $XdotOrg: xc/lib/GL/dri/drm/Imakefile,v 1.3 2004/06/16 09:35:43 anholt Exp $
+XCOMM $XFree86: xc/lib/GL/dri/drm/Imakefile,v 1.22 2003/09/28 20:15:00 alanh Exp $
 
-#if GlxUseBuiltInDRIDriver
 #define DoNormalLib (NormalLibGlx || SharedLibGlxWithoutPIC)
 #define DoSharedLib (SharedLibGlx && !SharedLibGlxWithoutPIC)
 #define DoExtraLib SharedLibGlx
 #define DoDebugLib DebugLibGlx
 #define DoProfileLib ProfileLibGlx
-#else
-#define DoNormalLib SharedLibGlxWithoutPIC
-#define DoSharedLib !SharedLibGlxWithoutPIC
-#define DoExtraLib NO
-#define DoDebugLib NO
-#define DoProfileLib NO
-#endif
 
 #if Malloc0ReturnsNull
 ALLOC_DEFINES = -DMALLOC_0_RETURNS_NULL
@@ -21,19 +14,22 @@ ALLOC_DEFINES = -DMALLOC_0_RETURNS_NULL
       DEFINES = $(ALLOC_DEFINES)
      INCLUDES = -I$(XINCLUDESRC) -I$(EXTINCSRC) \
 		-I$(XF86OSSRC)/$(OS_SUBDIR)/drm \
-		-I$(XF86OSSRC)/$(OS_SUBDIR)/drm/kernel \
-		-I$(XF86OSSRC)/$(OS_SUBDIR2)/drm/kernel \
-		-I$(XF86OSSRC)
+		-I$(DRMSRCDIR)/$(OS_SUBDIR) \
+		-I$(DRMSRCDIR)/$(OS_SUBDIR2) \
+		-I$(XF86OSSRC) -I$(DRMSRCDIR)/shared
          SRCS = xf86drm.c xf86drmHash.c xf86drmRandom.c xf86drmSL.c
          OBJS = xf86drm.o xf86drmHash.o xf86drmRandom.o xf86drmSL.o
 
 #if defined(LinuxArchitecture)
 OS_SUBDIR = linux
 OS_SUBDIR2 = linux
+OS_SUBDIR3 = shared
 #endif
-#if defined(FreeBSDArchitecture) || defined(BSDOSArchitecture)
+#if defined(FreeBSDArchitecture) || defined(BSDOSArchitecture) || \
+    defined(NetBSDArchitecture) || defined(OpenBSDArchitecture)
 OS_SUBDIR = bsd
 OS_SUBDIR2 = linux
+OS_SUBDIR3 = shared
 #endif
 
 LinkSourceFile(xf86drm.c,$(XF86OSSRC)/$(OS_SUBDIR2)/drm)
@@ -42,7 +38,7 @@ LinkSourceFile(xf86drmHash.c,$(XF86OSSRC)/$(OS_SUBDIR2)/drm)
 LinkSourceFile(xf86drmRandom.c,$(XF86OSSRC)/$(OS_SUBDIR2)/drm)
 LinkSourceFile(xf86drmSL.c,$(XF86OSSRC)/$(OS_SUBDIR2)/drm)
 
-LinkSourceFile(drm.h,$(XF86OSSRC)/$(OS_SUBDIR2)/drm/kernel)
+LinkSourceFile(drm.h,$(DRMSRCDIR)/$(OS_SUBDIR3))
 
 #include <Library.tmpl>
 
@@ -52,3 +48,5 @@ SubdirLibraryRule($(OBJS))
 NormalLintTarget($(SRCS))
 
 DependTarget()
+
+InstallDriverSDKNonExecFile(drm.h,$(DRIVERSDKINCLUDEDIR))
