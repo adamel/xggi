@@ -474,6 +474,7 @@ main(int argc, char *argv[], char *envp[])
 #ifdef DPMSExtension
 	FreeDPMSTimers();
 #endif
+	FreeAuditTimer();
 
 	xfree(serverClient->devPrivates);
 	serverClient->devPrivates = NULL;
