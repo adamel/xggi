@@ -38,6 +38,10 @@ Bool xggiAccelInitBackingStore(int scr);
 Bool xggiAccelSetupGC(int scr, GCPtr pGC);
 
 
+/* mode */
+Bool xggiSwitchMode(int scr, ggi_mode *mode);
+
+
 /* screen */
 int xggiScreenAlloc(int numvisuals);
 int xggiScreenFree(void);

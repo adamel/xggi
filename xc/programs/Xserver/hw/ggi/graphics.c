@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.5 2003/10/26 23:12:47 cegger Exp $
+/* $Id: graphics.c,v 1.6 2003/10/31 06:32:15 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -617,10 +617,9 @@ static int count_targets(char *targets)
 }	
 
 
-
 static ggi_graphtype bpp2gt(int bpp)
 {
-	switch (bpp) {
+	switch (bpp) {   
 	case 1:		return GT_1BIT;
 	case 2:		return GT_2BIT;
 	case 4:		return GT_4BIT;
@@ -629,19 +628,16 @@ static ggi_graphtype bpp2gt(int bpp)
 	case 16:	return GT_16BIT;
 	case 24:	return GT_24BIT;
 	case 32:	return GT_32BIT;
-	}
-	
+	}	/* switch */
+        
 	return GT_AUTO;
-}
-
+}	/* bpp2gt */
 
 
 static void
 InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 {
-	int i, size;
-	ggi_graphtype gt;
-	const ggi_directbuffer *dbuf = NULL;
+	int i;
 	char *targets = targetlist;
 	char *modes = modelist;
 
@@ -683,7 +679,6 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 	for (i = 0; i < xggiInfo.numscreens; i++) {
 		char tgttemp[2048];
 		char *currtarget = NULL;
-		int j;
 
 		if (targets) {
 			targets = ggParseTarget(targets, tgttemp, 2048);
@@ -727,68 +722,12 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 	  end_of_modeparsing:
 
 		if (MASTER_VISUAL_MODE(i).graphtype == GT_AUTO
-		    && defaultbpp != 0)
+		   && defaultbpp != 0)
 		{
 			MASTER_VISUAL_MODE(i).graphtype = bpp2gt(defaultbpp);
-		}
-		ggiCheckMode(MASTER_VISUAL_VIS(i), &MASTER_VISUAL_MODE(i));
+		}	/* if */
 
-		if (i == 0) {
-			gt = MASTER_VISUAL_MODE(i).graphtype;
-		}
-
-		if (GT_SIZE(MASTER_VISUAL_MODE(i).graphtype) != 1 &&
-		    GT_SIZE(MASTER_VISUAL_MODE(i).graphtype) != 8 &&
-		    GT_SIZE(MASTER_VISUAL_MODE(i).graphtype) != 16 &&
-		    GT_SIZE(MASTER_VISUAL_MODE(i).graphtype) != 24 &&
-		    GT_SIZE(MASTER_VISUAL_MODE(i).graphtype) != 32)
-		{
-			FatalError("XGGI doesn't support %d bpp screens.\n",
-				   GT_SIZE(MASTER_VISUAL_MODE(i).graphtype));
-		}
-		if (MASTER_VISUAL_MODE(i).graphtype != gt) {
-			FatalError("All GGI visuals must be of the same depth.\n");
-		}
-
-		MASTER_VISUAL_WIDTH(i) = MASTER_VISUAL_MODE(i).visible.x;
-		MASTER_VISUAL_HEIGHT(i) = MASTER_VISUAL_MODE(i).visible.y;
-		MASTER_VISUAL_DEPTH(i) = GT_DEPTH(MASTER_VISUAL_MODE(i).graphtype);
-		MASTER_VISUAL_BPP(i) = GT_SIZE(MASTER_VISUAL_MODE(i).graphtype);
-
-		if (ggiSetMode(MASTER_VISUAL_VIS(i), &MASTER_VISUAL_MODE(i)) < 0) {
-			FatalError("LibGGI can not set any modes at all!\n");
-		}
-	
-		size = GT_SIZE(MASTER_VISUAL_MODE(i).graphtype);
-		for (j = 0;
-		     (dbuf = ggiDBGetBuffer(MASTER_VISUAL_VIS(i), j)) != NULL;
-		     j++)
-		{
-#ifdef XGGI_DEBUG
-			ErrorF("InitGGI: directbuffer type: %d\n", dbuf->type);
-#endif
-			if ((dbuf->type & GGI_DB_SIMPLE_PLB)
-			    && ((8*dbuf->buffer.plb.stride) % size) == 0)
-			{
-				MASTER_VISUAL(i).dbuf = dbuf;
-				break;
-			}
-		}
-
-		if (!MASTER_VISUAL(i).dbuf) {
-			FatalError("This mode and target has no suitable DirectBuffer\n");
-		}
-
-		if (ggiResourceAcquire(MASTER_VISUAL(i).dbuf->resource,
-				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
-		    != 0)
-		{
-			FatalError("Unable to acquire DirectBuffer\n");
-		}
-
-		MASTER_VISUAL(i).pfbMemory = dbuf->write;
-		MASTER_VISUAL_STRIDE(i) = 8 * dbuf->buffer.plb.stride / size;
-		MASTER_VISUAL(i).dbuf = dbuf;
+		xggiSwitchMode(i, &MASTER_VISUAL_MODE(i));
 	}
 }
 
