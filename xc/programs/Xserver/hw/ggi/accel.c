@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.15 2003/10/19 21:15:23 cegger Exp $
+/* $Id: accel.c,v 1.16 2003/10/20 18:01:54 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -131,7 +131,6 @@ xggiFindOrdering(DrawablePtr pSrcDrawable, DrawablePtr pDstDrawable, GC *pGC,
  * I don't really understand this, BTW ;)
  *
  */
-
 static void
 xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 {
@@ -185,6 +184,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 
 	REGION_UNINIT(pWin->drawable.pScreen, &rgnDst);
 }	/* xggiCopyWindow */
+
 
 
 /*
@@ -495,17 +495,18 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
  * xggiAccelInit
  *
  */
-#if 0
-extern int miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
-extern int miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
+Bool xggiAccelInit(int scr)
+{
+	ScreenPtr pScreen;
+
+
+#ifdef XGGI_DEBUG
+	ErrorF("scr: %d, depth: %d, bpp:%d\n",
+		scr, SCREEN_DEPTH(scr), SCREEN_BPP(scr));
 #endif
 
-Bool xggiAccelInit(ScreenPtr pScreen, int scr)
-{
-#ifdef XGGI_DEBUG
-	ErrorF("scr: %d, depth: %d, bpp:%d\n", scr, xggiScreens[scr].depth,
-	       xggiScreens[scr].bitsPerPixel);
-#endif
+	pScreen = SCREEN_SCR(scr);
+
 
 	pScreen->CopyWindow = xggiCopyWindow;
 	pScreen->GetImage = xggiGetImage;
@@ -514,7 +515,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 	pScreen->PaintWindowBackground = xggiPaintWindow;
 	pScreen->PaintWindowBorder = xggiPaintWindow;
 
-	xggiAccelInitBackingStore(pScreen);
+	xggiAccelInitBackingStore(scr);
 
 
 	switch (SCREEN_ROOTDEPTH(scr)) {

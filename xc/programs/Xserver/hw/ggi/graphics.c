@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.3 2003/09/07 21:58:32 cegger Exp $
+/* $Id: graphics.c,v 1.4 2003/10/02 16:42:41 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -465,14 +465,14 @@ static Bool xggiCursorOffScreen(ScreenPtr *ppScreen, int *x, int *y)
 	
 	if (maxscr < 1) return FALSE;
 
-	if (*x >= MASTER_VISUAL(scr).mode.visible.x) {
+	if (*x >= MASTER_VISUAL_MODE(scr).visible.x) {
 		ItoXY(xs, ys, scr);
 		xs++;
 		if (xs >= xggiInfo.columns) return FALSE;
 		newscr = XYtoI(xs, ys);
 		if (newscr > maxscr) return FALSE;
 
-		*ppScreen = SCREEN(newscr).screen;
+		*ppScreen = SCREEN_SCR(newscr);
 		*x = 0;
 		return TRUE;
 	} else if (*x < 0) {
@@ -482,17 +482,17 @@ static Bool xggiCursorOffScreen(ScreenPtr *ppScreen, int *x, int *y)
 		newscr = XYtoI(xs, ys);
 		if (newscr < 0) return FALSE;
 
-		*ppScreen = SCREEN(newscr).screen;
-		*x = MASTER_VISUAL(newscr).mode.visible.x - 1;
+		*ppScreen = SCREEN_SCR(newscr);
+		*x = MASTER_VISUAL_MODE(newscr).visible.x - 1;
 		return TRUE;
-	} else if (*y >= MASTER_VISUAL(scr).mode.visible.y) {
+	} else if (*y >= MASTER_VISUAL_MODE(scr).visible.y) {
 		ItoXY(xs, ys, scr);
 		ys++;
 		if (ys >= xggiInfo.rows) return FALSE;
 		newscr = XYtoI(xs, ys);
 		if (newscr > maxscr) return FALSE;
 
-		*ppScreen = SCREEN(newscr).screen;
+		*ppScreen = SCREEN_SCR(newscr);
 		*y = 0;
 		return TRUE;
 	} else if (*y < 0) {
@@ -502,8 +502,8 @@ static Bool xggiCursorOffScreen(ScreenPtr *ppScreen, int *x, int *y)
 		newscr = XYtoI(xs, ys);
 		if (newscr < 0) return FALSE;
 
-		*ppScreen = SCREEN(newscr).screen;
-		*y = MASTER_VISUAL(newscr).mode.visible.y - 1;
+		*ppScreen = SCREEN_SCR(newscr);
+		*y = MASTER_VISUAL_MODE(newscr).visible.y - 1;
 		return TRUE;
 	}
 

@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.124 2003/10/11 09:40:01 herrb Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -195,8 +195,6 @@ CXXEXTRA_INCLUDES =
             TROFF = groff -Tps
             NROFF = nroff
 
-         HTMLROFF = groff -Thtml
-
          MSMACROS = -ms
         MANMACROS = -man
               TBL = tbl
@@ -309,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -422,7 +420,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -589,7 +587,8 @@ LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +722,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +753,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -836,10 +837,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +849,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -906,21 +909,9 @@ OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                       
 
 GLX_DEFINES =
 
-# $Xorg: xf86.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+SRCS = 	accel.c accel_bs.c accel_gc.c gc.c graphics.c 	input.c keyboard.c misc.c screen.c visual.c
 
-# $XFree86: xc/config/cf/xf86.tmpl,v 3.33 2002/12/16 23:01:43 herrb Exp $
-
-BUILDERADDR = "xfree86@xfree86.org"
-
-BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
-
-MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
-
-MODULE_CFLAGS = $(MODULE_PIC_FLAGS) $(MODULE_GCC_FLAGS)
-
-SRCS = 	accel.c accel_gc.c gc.c graphics.c 	input.c keyboard.c misc.c screen.c visual.c
-
-OBJS = 	accel.o accel_gc.o gc.o graphics.o 	input.o keyboard.o misc.o screen.o visual.o
+OBJS = 	accel.o accel_bs.o accel_gc.o gc.o graphics.o 	input.o keyboard.o misc.o screen.o visual.o
 
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include 	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
 
@@ -952,7 +943,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -965,22 +956,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -993,7 +994,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1033,3 +1034,463 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
+# DO NOT DELETE
+
+accel.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+accel.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+accel.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+accel.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+accel.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+accel.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+accel.o: /usr/include/ppc/endian.h /usr/include/time.h
+accel.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+accel.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+accel.o: /usr/include/signal.h /usr/include/sys/signal.h
+accel.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+accel.o: /usr/include/stdio.h ../../mi/mi.h
+accel.o: ../../../../exports/include/X11/X.h ../../include/region.h
+accel.o: ../../include/regionstr.h ../../include/miscstruct.h
+accel.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+accel.o: ../../../../exports/include/X11/Xfuncproto.h
+accel.o: ../../../../exports/include/X11/Xmd.h
+accel.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+accel.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+accel.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+accel.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+accel.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+accel.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
+accel.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+accel.o: ../../../../include/Xdefs.h ../../../../exports/include/X11/Xproto.h
+accel.o: ../../include/screenint.h ../../include/pixmap.h
+accel.o: ../../include/validate.h ../../include/window.h
+accel.o: ../../../../include/fonts/font.h ../../../../include/fonts/fsmasks.h
+accel.o: ../../include/input.h ../../include/cursor.h ../../cfb/cfb.h
+accel.o: ../../../../include/X.h ../../include/globals.h
+accel.o: ../../include/colormap.h ../../include/servermd.h
+accel.o: ../../include/windowstr.h ../../include/pixmapstr.h
+accel.o: ../../include/property.h ../../include/resource.h
+accel.o: ../../include/dix.h ../../include/opaque.h ../../mfb/mfb.h
+accel.o: ../../mi/mibstore.h ../../cfb/cfbmap.h ../../mi/micoord.h
+accel.o: ../../cfb/cfb16.h ../../cfb/cfbunmap.h ../../cfb/cfb24.h
+accel.o: ../../cfb/cfb32.h ../../include/scrnintstr.h ../../include/bstore.h
+accel.o: ../../include/bstorestr.h ../../include/gcstruct.h
+accel.o: ../../../../include/Xprotostr.h xggi.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+accel.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+accel.o: ../../mi/mipointer.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+accel_bs.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+accel_bs.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+accel_bs.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+accel_bs.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+accel_bs.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+accel_bs.o: /usr/include/ppc/endian.h /usr/include/time.h
+accel_bs.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+accel_bs.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+accel_bs.o: /usr/include/signal.h /usr/include/sys/signal.h
+accel_bs.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+accel_bs.o: /usr/include/stdio.h ../../mi/mi.h
+accel_bs.o: ../../../../exports/include/X11/X.h ../../include/region.h
+accel_bs.o: ../../include/regionstr.h ../../include/miscstruct.h
+accel_bs.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+accel_bs.o: ../../../../exports/include/X11/Xfuncproto.h
+accel_bs.o: ../../../../exports/include/X11/Xmd.h
+accel_bs.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+accel_bs.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+accel_bs.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+accel_bs.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+accel_bs.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+accel_bs.o: /usr/include/assert.h /usr/include/ctype.h
+accel_bs.o: /usr/include/runetype.h
+accel_bs.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+accel_bs.o: ../../../../include/Xdefs.h
+accel_bs.o: ../../../../exports/include/X11/Xproto.h
+accel_bs.o: ../../include/screenint.h ../../include/pixmap.h
+accel_bs.o: ../../include/validate.h ../../include/window.h
+accel_bs.o: ../../../../include/fonts/font.h
+accel_bs.o: ../../../../include/fonts/fsmasks.h ../../include/input.h
+accel_bs.o: ../../include/cursor.h ../../cfb/cfb.h ../../../../include/X.h
+accel_bs.o: ../../include/globals.h ../../include/colormap.h
+accel_bs.o: ../../include/servermd.h ../../include/windowstr.h
+accel_bs.o: ../../include/pixmapstr.h ../../include/property.h
+accel_bs.o: ../../include/resource.h ../../include/dix.h
+accel_bs.o: ../../include/opaque.h ../../mfb/mfb.h ../../mi/mibstore.h
+accel_bs.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
+accel_bs.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
+accel_bs.o: ../../include/scrnintstr.h ../../include/bstore.h
+accel_bs.o: ../../include/bstorestr.h ../../include/gcstruct.h
+accel_bs.o: ../../../../include/Xprotostr.h xggi.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+accel_bs.o: ../../mi/mipointer.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+accel_gc.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+accel_gc.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+accel_gc.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+accel_gc.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+accel_gc.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+accel_gc.o: /usr/include/ppc/endian.h /usr/include/time.h
+accel_gc.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+accel_gc.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+accel_gc.o: /usr/include/signal.h /usr/include/sys/signal.h
+accel_gc.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+accel_gc.o: /usr/include/stdio.h ../../mi/mi.h
+accel_gc.o: ../../../../exports/include/X11/X.h ../../include/region.h
+accel_gc.o: ../../include/regionstr.h ../../include/miscstruct.h
+accel_gc.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+accel_gc.o: ../../../../exports/include/X11/Xfuncproto.h
+accel_gc.o: ../../../../exports/include/X11/Xmd.h
+accel_gc.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+accel_gc.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+accel_gc.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+accel_gc.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+accel_gc.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+accel_gc.o: /usr/include/assert.h /usr/include/ctype.h
+accel_gc.o: /usr/include/runetype.h
+accel_gc.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+accel_gc.o: ../../../../include/Xdefs.h
+accel_gc.o: ../../../../exports/include/X11/Xproto.h
+accel_gc.o: ../../include/screenint.h ../../include/pixmap.h
+accel_gc.o: ../../include/validate.h ../../include/window.h
+accel_gc.o: ../../../../include/fonts/font.h
+accel_gc.o: ../../../../include/fonts/fsmasks.h ../../include/input.h
+accel_gc.o: ../../include/cursor.h ../../cfb/cfb.h ../../../../include/X.h
+accel_gc.o: ../../include/globals.h ../../include/colormap.h
+accel_gc.o: ../../include/servermd.h ../../include/windowstr.h
+accel_gc.o: ../../include/pixmapstr.h ../../include/property.h
+accel_gc.o: ../../include/resource.h ../../include/dix.h
+accel_gc.o: ../../include/opaque.h ../../mfb/mfb.h ../../mi/mibstore.h
+accel_gc.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
+accel_gc.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
+accel_gc.o: ../../include/scrnintstr.h ../../include/bstore.h
+accel_gc.o: ../../include/bstorestr.h ../../include/gcstruct.h
+accel_gc.o: ../../../../include/Xprotostr.h xggi.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+accel_gc.o: ../../mi/mipointer.h xggi_misc.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+gc.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+gc.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+gc.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+gc.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+gc.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+gc.o: /usr/include/ppc/endian.h /usr/include/time.h
+gc.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+gc.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
+gc.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+gc.o: /usr/include/ppc/signal.h /usr/include/stdio.h ../../mi/mi.h
+gc.o: ../../../../exports/include/X11/X.h ../../include/region.h
+gc.o: ../../include/regionstr.h ../../include/miscstruct.h
+gc.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+gc.o: ../../../../exports/include/X11/Xfuncproto.h
+gc.o: ../../../../exports/include/X11/Xmd.h
+gc.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+gc.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+gc.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+gc.o: /usr/include/limits.h /usr/include/sys/syslimits.h /usr/include/math.h
+gc.o: /usr/include/architecture/ppc/math.h /usr/include/assert.h
+gc.o: /usr/include/ctype.h /usr/include/runetype.h
+gc.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+gc.o: ../../../../include/Xdefs.h ../../../../exports/include/X11/Xproto.h
+gc.o: ../../include/screenint.h ../../include/pixmap.h
+gc.o: ../../include/validate.h ../../include/window.h
+gc.o: ../../../../include/fonts/font.h ../../../../include/fonts/fsmasks.h
+gc.o: ../../include/input.h ../../include/cursor.h ../../cfb/cfb.h
+gc.o: ../../../../include/X.h ../../include/globals.h
+gc.o: ../../include/colormap.h ../../include/servermd.h
+gc.o: ../../include/windowstr.h ../../include/pixmapstr.h
+gc.o: ../../include/property.h ../../include/resource.h ../../include/dix.h
+gc.o: ../../include/opaque.h ../../mfb/mfb.h ../../mi/mibstore.h
+gc.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
+gc.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
+gc.o: ../../include/scrnintstr.h ../../include/bstore.h
+gc.o: ../../include/bstorestr.h ../../include/gcstruct.h
+gc.o: ../../../../include/Xprotostr.h xggi.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+gc.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+gc.o: ../../mi/mipointer.h
+graphics.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+graphics.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+graphics.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+graphics.o: /usr/include/string.h /usr/include/ctype.h
+graphics.o: /usr/include/runetype.h ../../../../exports/include/X11/Xos.h
+graphics.o: ../../../../exports/include/X11/Xosdefs.h
+graphics.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+graphics.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+graphics.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
+graphics.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+graphics.o: /usr/include/signal.h /usr/include/sys/signal.h
+graphics.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+graphics.o: /usr/include/sys/time.h /usr/include/time.h
+graphics.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+graphics.o: ../../../../exports/include/X11/Xarch.h ../../cfb/cfb.h
+graphics.o: ../../../../include/X.h ../../include/globals.h
+graphics.o: ../../include/window.h ../../include/misc.h
+graphics.o: ../../../../exports/include/X11/Xfuncproto.h
+graphics.o: ../../../../exports/include/X11/Xmd.h
+graphics.o: ../../../../exports/include/X11/X.h
+graphics.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+graphics.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+graphics.o: ../../../../exports/include/X11/Xfuncs.h /usr/include/limits.h
+graphics.o: /usr/include/sys/syslimits.h /usr/include/math.h
+graphics.o: /usr/include/architecture/ppc/math.h /usr/include/assert.h
+graphics.o: /usr/include/stdio.h ../../include/region.h
+graphics.o: ../../include/regionstr.h ../../include/miscstruct.h
+graphics.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+graphics.o: ../../../../include/Xdefs.h
+graphics.o: ../../../../exports/include/X11/Xproto.h
+graphics.o: ../../include/screenint.h ../../include/pixmap.h
+graphics.o: ../../include/colormap.h ../../include/servermd.h
+graphics.o: ../../include/windowstr.h ../../include/pixmapstr.h
+graphics.o: ../../include/cursor.h ../../include/property.h
+graphics.o: ../../include/resource.h ../../include/dix.h
+graphics.o: ../../include/input.h ../../include/opaque.h ../../mfb/mfb.h
+graphics.o: ../../mi/mibstore.h ../../cfb/cfbmap.h ../../mi/micoord.h
+graphics.o: ../../cfb/cfb16.h ../../cfb/cfbunmap.h ../../cfb/cfb24.h
+graphics.o: ../../cfb/cfb32.h ../../include/scrnintstr.h
+graphics.o: ../../include/bstore.h ../../include/bstorestr.h
+graphics.o: ../../include/validate.h ../../include/colormapst.h
+graphics.o: ../../mi/mipointer.h xggi.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h xggi_misc.h
+input.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+input.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+input.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+input.o: ../../../../exports/include/X11/X.h
+input.o: ../../../../exports/include/X11/Xproto.h
+input.o: ../../../../exports/include/X11/Xmd.h
+input.o: ../../../../exports/include/X11/Xprotostr.h
+input.o: ../../include/scrnintstr.h ../../include/screenint.h
+input.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+input.o: ../../../../exports/include/X11/Xfuncproto.h
+input.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+input.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+input.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+input.o: /usr/include/limits.h /usr/include/machine/limits.h
+input.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
+input.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+input.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
+input.o: /usr/include/stdio.h /usr/include/sys/types.h
+input.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
+input.o: /usr/include/ppc/endian.h ../../include/regionstr.h
+input.o: ../../include/miscstruct.h ../../include/gc.h
+input.o: ../../../../include/Xdefs.h ../../include/pixmap.h
+input.o: ../../include/bstore.h ../../include/bstorestr.h
+input.o: ../../include/region.h ../../include/window.h
+input.o: ../../include/colormap.h ../../include/cursor.h
+input.o: ../../include/validate.h ../../include/dix.h ../../include/input.h
+input.o: ../../include/inputstr.h ../../include/dixstruct.h
+input.o: ../../include/resource.h ../../mi/mipointer.h ../../mi/mi.h
+input.o: ../../../../include/fonts/font.h ../../../../include/fonts/fsmasks.h
+input.o: xggi.h /Users/christop/devel/ggiroot/include/ggi/gg.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+input.o: /usr/include/sys/time.h /usr/include/time.h /usr/include/unistd.h
+input.o: /usr/include/sys/unistd.h /usr/include/signal.h
+input.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+input.o: /usr/include/ppc/signal.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+input.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+keyboard.o: ../../../../include/X.h ../../include/inputstr.h
+keyboard.o: ../../include/input.h ../../include/misc.h
+keyboard.o: ../../../../exports/include/X11/Xosdefs.h
+keyboard.o: ../../../../exports/include/X11/Xfuncproto.h
+keyboard.o: ../../../../exports/include/X11/Xmd.h
+keyboard.o: ../../../../exports/include/X11/X.h
+keyboard.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+keyboard.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+keyboard.o: /usr/include/string.h /usr/include/machine/ansi.h
+keyboard.o: /usr/include/ppc/ansi.h /usr/include/sys/cdefs.h
+keyboard.o: ../../../../exports/include/X11/Xfuncs.h /usr/include/stdlib.h
+keyboard.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+keyboard.o: /usr/include/limits.h /usr/include/machine/limits.h
+keyboard.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
+keyboard.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+keyboard.o: /usr/include/assert.h /usr/include/ctype.h
+keyboard.o: /usr/include/runetype.h /usr/include/stdio.h
+keyboard.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+keyboard.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+keyboard.o: ../../include/screenint.h
+keyboard.o: ../../../../exports/include/X11/Xproto.h
+keyboard.o: ../../../../exports/include/X11/Xprotostr.h
+keyboard.o: ../../include/window.h ../../include/region.h
+keyboard.o: ../../include/regionstr.h ../../include/miscstruct.h
+keyboard.o: ../../include/gc.h ../../../../include/Xdefs.h
+keyboard.o: ../../include/pixmap.h ../../include/dixstruct.h
+keyboard.o: ../../include/dix.h ../../include/resource.h
+keyboard.o: ../../include/cursor.h ../../mi/mi.h ../../include/validate.h
+keyboard.o: ../../../../include/fonts/font.h
+keyboard.o: ../../../../include/fonts/fsmasks.h ../../../../include/keysym.h
+keyboard.o: ../../../../exports/include/X11/keysymdef.h
+keyboard.o: ../../../../include/keysymdef.h xggi.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+keyboard.o: /usr/include/sys/time.h /usr/include/time.h /usr/include/unistd.h
+keyboard.o: /usr/include/sys/unistd.h /usr/include/signal.h
+keyboard.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+keyboard.o: /usr/include/ppc/signal.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+keyboard.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+keyboard.o: ../../mi/mipointer.h keymap.h
+misc.o: xggi.h /Users/christop/devel/ggiroot/include/ggi/gg.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+misc.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+misc.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+misc.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+misc.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+misc.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+misc.o: /usr/include/ppc/endian.h /usr/include/time.h
+misc.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+misc.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
+misc.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+misc.o: /usr/include/ppc/signal.h /usr/include/stdio.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+misc.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+misc.o: ../../mi/mipointer.h ../../include/cursor.h ../../include/misc.h
+misc.o: ../../../../exports/include/X11/Xosdefs.h
+misc.o: ../../../../exports/include/X11/Xfuncproto.h
+misc.o: ../../../../exports/include/X11/Xmd.h
+misc.o: ../../../../exports/include/X11/X.h
+misc.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+misc.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+misc.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+misc.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+misc.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+misc.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
+misc.o: ../../include/screenint.h ../../include/window.h
+misc.o: ../../include/region.h ../../include/regionstr.h
+misc.o: ../../include/miscstruct.h
+misc.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+misc.o: ../../../../include/Xdefs.h ../../../../exports/include/X11/Xproto.h
+misc.o: ../../include/pixmap.h ../../include/input.h xggi_misc.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+screen.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+screen.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+screen.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+screen.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+screen.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+screen.o: /usr/include/ppc/endian.h /usr/include/time.h
+screen.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+screen.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+screen.o: /usr/include/signal.h /usr/include/sys/signal.h
+screen.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+screen.o: /usr/include/stdio.h ../../mi/mi.h
+screen.o: ../../../../exports/include/X11/X.h ../../include/region.h
+screen.o: ../../include/regionstr.h ../../include/miscstruct.h
+screen.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+screen.o: ../../../../exports/include/X11/Xfuncproto.h
+screen.o: ../../../../exports/include/X11/Xmd.h
+screen.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+screen.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+screen.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+screen.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+screen.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+screen.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
+screen.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+screen.o: ../../../../include/Xdefs.h
+screen.o: ../../../../exports/include/X11/Xproto.h ../../include/screenint.h
+screen.o: ../../include/pixmap.h ../../include/validate.h
+screen.o: ../../include/window.h ../../../../include/fonts/font.h
+screen.o: ../../../../include/fonts/fsmasks.h ../../include/input.h
+screen.o: ../../include/cursor.h ../../cfb/cfb.h ../../../../include/X.h
+screen.o: ../../include/globals.h ../../include/colormap.h
+screen.o: ../../include/servermd.h ../../include/windowstr.h
+screen.o: ../../include/pixmapstr.h ../../include/property.h
+screen.o: ../../include/resource.h ../../include/dix.h ../../include/opaque.h
+screen.o: ../../mfb/mfb.h ../../mi/mibstore.h ../../cfb/cfbmap.h
+screen.o: ../../mi/micoord.h ../../cfb/cfb16.h ../../cfb/cfbunmap.h
+screen.o: ../../cfb/cfb24.h ../../cfb/cfb32.h ../../include/scrnintstr.h
+screen.o: ../../include/bstore.h ../../include/bstorestr.h
+screen.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h xggi.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+screen.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+screen.o: ../../mi/mipointer.h xggi_misc.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/system.h
+visual.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
+visual.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
+visual.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
+visual.o: /usr/include/sys/time.h /usr/include/sys/appleapiopts.h
+visual.o: /usr/include/sys/types.h /usr/include/machine/endian.h
+visual.o: /usr/include/ppc/endian.h /usr/include/time.h
+visual.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+visual.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+visual.o: /usr/include/signal.h /usr/include/sys/signal.h
+visual.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+visual.o: /usr/include/stdio.h ../../mi/mi.h
+visual.o: ../../../../exports/include/X11/X.h ../../include/region.h
+visual.o: ../../include/regionstr.h ../../include/miscstruct.h
+visual.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
+visual.o: ../../../../exports/include/X11/Xfuncproto.h
+visual.o: ../../../../exports/include/X11/Xmd.h
+visual.o: ../../../../exports/include/X11/Xdefs.h ../../include/os.h
+visual.o: ../../../../include/Xalloca.h /usr/include/stdarg.h
+visual.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
+visual.o: /usr/include/limits.h /usr/include/sys/syslimits.h
+visual.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
+visual.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
+visual.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
+visual.o: ../../../../include/Xdefs.h
+visual.o: ../../../../exports/include/X11/Xproto.h ../../include/screenint.h
+visual.o: ../../include/pixmap.h ../../include/validate.h
+visual.o: ../../include/window.h ../../../../include/fonts/font.h
+visual.o: ../../../../include/fonts/fsmasks.h ../../include/input.h
+visual.o: ../../include/cursor.h ../../cfb/cfb.h ../../../../include/X.h
+visual.o: ../../include/globals.h ../../include/colormap.h
+visual.o: ../../include/servermd.h ../../include/windowstr.h
+visual.o: ../../include/pixmapstr.h ../../include/property.h
+visual.o: ../../include/resource.h ../../include/dix.h ../../include/opaque.h
+visual.o: ../../mfb/mfb.h ../../mi/mibstore.h ../../cfb/cfbmap.h
+visual.o: ../../mi/micoord.h ../../cfb/cfb16.h ../../cfb/cfbunmap.h
+visual.o: ../../cfb/cfb24.h ../../cfb/cfb32.h ../../include/scrnintstr.h
+visual.o: ../../include/bstore.h ../../include/bstorestr.h
+visual.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h xggi.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/types.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/events.h
+visual.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+visual.o: ../../mi/mipointer.h xggi_misc.h

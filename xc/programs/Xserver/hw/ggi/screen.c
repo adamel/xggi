@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.6 2003/10/16 19:49:14 cegger Exp $
+/* $Id: screen.c,v 1.7 2003/10/16 23:05:15 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -49,26 +49,27 @@ static unsigned long mask2offset(unsigned long mask)
 	
 	for (i = 0; (mask & 1) == 0; i++) {
 		mask >>= 1;
-	}
+	}	/* for */
 	
 	return i;
-}
+}	/* mask2offset */
 
 
-static void reset_xggiscreen(int i)
+static int xggiScreenReset(int scr)
 {
-	SCREEN(i).ptrbuttons = DEFAULT_PTRBUTTONS;
-	SCREEN(i).numvisuals = 0;
-	SCREEN(i).visuals = NULL;
+	SCREEN(scr).ptrbuttons = DEFAULT_PTRBUTTONS;
+	SCREEN(scr).numvisuals = 0;
+	SCREEN(scr).visuals = NULL;
 
-	SCREEN_SCR(i) = NULL;
-	SCREEN_BACKBUFFER(i) = NULL;
-	SCREEN_ISMAPPED(i) = 1;
+	SCREEN_SCR(scr) = NULL;
+	SCREEN_BACKBUFFER(scr) = NULL;
+	SCREEN_ISMAPPED(scr) = 1;
 
-	SCREEN_GC(i) = NULL;
+	SCREEN_SCRIDX(scr) = -1;
+	SCREEN_GCIDX(scr) = -1;
 
-	return;
-}
+	return 0;
+}	/* xggiScreenReset */
 
 
 int xggiScreenAlloc(int numvisuals)
@@ -79,12 +80,14 @@ int xggiScreenAlloc(int numvisuals)
 				* xggiInfo.numscreens);
 
 	for (i = 0; i < xggiInfo.numscreens; i++) {
-		reset_xggiscreen(i);
+		xggiScreenReset(i);
 		xggiVisualAlloc(&SCREEN(i), numvisuals);
-	}
+	}	/* for */
+
+	xggiInfo.XGGIGeneration = 0;
 
 	return 0;
-}
+}	/* xggiScreenAlloc */
 
 
 int xggiScreenFree(void)
@@ -93,29 +96,51 @@ int xggiScreenFree(void)
 
 	if (xggiScreens == NULL) {
 		ErrorF("BUG: xggiScreenFree() called multiple times!\n");
-	}
+	}	/* if */
 
 	for (i = 0; i < xggiInfo.numscreens; i++) {
 		xggiVisualFree(&(SCREEN(i)));
-	}
+	}	/* for */
 
 	xfree(xggiScreens);
 	xggiScreens = NULL;
 	xggiInfo.numscreens = xggiInfo.rows = xggiInfo.columns = 0;
 
 	return 0;
-}
+}	/* xggiScreenFree */
+
+
+
+static Bool xggiAllocatePrivates(int scr)
+{
+
+	SCREEN_SCRIDX(scr) = AllocateScreenPrivateIndex();
+	if (SCREEN_SCRIDX(scr) < 0) {
+		ErrorF("xggiScreenReset: AllocateScreenPrivateIndex() failed\n");
+		return FALSE;
+	}
+
+	SCREEN_GCIDX(scr) = AllocateGCPrivateIndex();
+	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(XGGIGCAccelRec))) {
+		ErrorF("xggiScreenReset: AllocateGCPrivateIndex() failed\n");
+		return FALSE;
+	}	/* if */
+
+	SCREEN_SCRACCEL(scr) = (pointer)xalloc(sizeof(XGGIScreenAccelRec));
+	if (!SCREEN_SCRACCEL(scr)) {
+		ErrorF("xggiScreenReset: screen private allocation failed\n");
+		return FALSE;
+	}	/* if */
+
+	return TRUE;
+}	/* xggiAllocatePrivates */
+
 
 
 /*
  * xggiScreenInit
  *
  */
-#if 0
-extern int miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
-extern int miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
-#endif
-
 Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		int xsize, int ysize, int dpix, int dpiy, int width)
 {
@@ -208,7 +233,7 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	pScreen->UnrealizeFont = mfbUnrealizeFont;
 
 
-	xggiAccelInit(pScreen, scr);
+	xggiAccelInit(scr);
 
 
 	if (SCREEN_ROOTDEPTH(scr) != 8) {
@@ -218,6 +243,8 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	Rstatus = miScreenInit(pScreen, pbits, xsize, ysize, dpix, dpiy, width,
 			       SCREEN_ROOTDEPTH(scr), ndepths, depths, defaultVisual,
 			       nvisuals, visuals);
+
+	xggiAllocatePrivates(scr);
 
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
@@ -231,9 +258,6 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		pScreen->CloseScreen = cfb16CloseScreen;
 #if 0
 		pScreen->CreateScreenResources = cfb16CreateScreenResources;
-		pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr
-			= pScreen->devPrivate;
-		pScreen->devPrivate = oldDevPrivate;
 #endif
 		break;
 	case 24:
@@ -243,18 +267,12 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 #if 0
 			pScreen->CreateScreenResources
 				= cfb24CreateScreenResources;
-			pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr
-				= pScreen->devPrivate;
-			pScreen->devPrivate = oldDevPrivate;
 #endif
 		} else {
 			pScreen->CloseScreen = cfb32CloseScreen;
 #if 0
 			pScreen->CreateScreenResources 
 				= cfb32CreateScreenResources;
-			pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr
-				= pScreen->devPrivate;
-			pScreen->devPrivate = oldDevPrivate;
 #endif
 		}
 		break;
@@ -268,10 +286,10 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 
 int xggiGetScreenIdx(ScreenPtr screen)
 {
-	int i;
+	int scr;
 
-	for (i = 0; i < xggiInfo.numscreens; i++) {
-		if (SCREEN_SCR(i) == screen) return i;
+	for (scr = 0; scr < xggiInfo.numscreens; scr++) {
+		if (SCREEN_SCR(scr) == screen) return scr;
 	}
 
 #if 0	/* What's this? */
@@ -280,6 +298,6 @@ int xggiGetScreenIdx(ScreenPtr screen)
 	FatalError("Tried to operate on invalid screen\n");
 
 	/* Never reached */
-	return -1; 
-}
+	return -1;
+}	/* xggiGetScreenIdx */
 

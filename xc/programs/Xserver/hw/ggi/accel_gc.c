@@ -1,4 +1,4 @@
-/* $Id: xggi_misc.h,v 1.1 2003/09/07 21:58:33 cegger Exp $
+/* $Id: accel_gc.c,v 1.1 2003/10/16 23:05:15 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - helper functions
@@ -71,10 +71,10 @@ static void xggiPutImage(DrawablePtr pDrawable,
 		return;
 	}	/* if */
 
-	SCREEN_GC_OPS(scr)->PutImage(pDrawable,
-				SCREEN_GC(scr), depth,
-				x,y, w,h,
-				leftPad, format, pBits);
+	GCACCEL_OP(scr, pGC)->PutImage(pDrawable,
+			pGC, depth, x,y, w,h,
+			leftPad, format, pBits);
+
 	return;
 }	/* xggiPutImage */
 
@@ -83,13 +83,7 @@ static void xggiPutImage(DrawablePtr pDrawable,
 
 Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 {
-	SCREEN_GC(scr) = safe_alloc(sizeof(*pGC));
-	SCREEN_GC_FUNCS(scr) = safe_alloc(sizeof(pGC->funcs));
-	SCREEN_GC_OPS(scr) = safe_alloc(sizeof(pGC->ops));
-
-	memcpy(SCREEN_GC(scr), pGC, sizeof(*pGC));
-	memcpy(SCREEN_GC_FUNCS(scr), pGC->funcs, sizeof(pGC->funcs));
-	memcpy(SCREEN_GC_OPS(scr), pGC->ops, sizeof(pGC->ops));
+	fprintf(stderr, "xggiAccelSetupGC called\n");
 
 #if 0
 	SCREEN_GC_OP(scr)->PutImage = pGC->ops->PutImage;

@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.15 2003/10/19 21:15:23 cegger Exp $
+/* $Id: accel_bs.c,v 1.1 2003/10/20 18:01:54 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -81,8 +81,10 @@ static void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 
 
 
-Bool xggiAccelInitBackingStore(ScreenPtr pScreen)
+Bool xggiAccelInitBackingStore(int scr)
 {
+	ScreenPtr pScreen = SCREEN_SCR(scr);
+
 	pScreen->BackingStoreFuncs.SaveAreas = xggiSaveRestoreAreas;
 	pScreen->BackingStoreFuncs.RestoreAreas = xggiSaveRestoreAreas;
 
