@@ -16,13 +16,9 @@ INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 INCLUDES += -I/GGI_ROOT/include
 #endif
 
-#if BuildRender
-INCLUDES += -I $(SERVERSRC)/render
-#endif
 
-
-SUBDIRS = input accel
-MODULES = input/input_drv.o accel/accel_drv.o
+SUBDIRS = accel input Xext
+MODULES = accel/accel_drv.o input/input_drv.o Xext/xext_drv.o
 
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)

@@ -1,0 +1,36 @@
+XCOMM Makefile for XGGI files
+
+#define IHaveModules
+#include <Server.tmpl>
+
+SRCS = 	randr.c
+OBJS =	randr.o
+
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
+	-I$(SERVERSRC)/mfb -I../../../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
+#endif
+
+#if BuildRandR
+INCLUDES += -I$(SERVERSRC)/randr
+#endif
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(randr, $(OBJS))
+
+DependTarget()
+
+XCOMM LintLibraryTarget(randr, $(SRCS))
+XCOMM NormalLintTarget($(SRCS))
+

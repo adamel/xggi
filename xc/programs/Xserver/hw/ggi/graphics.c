@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.7 2003/11/10 23:47:24 cegger Exp $
+/* $Id: graphics.c,v 1.8 2003/11/11 06:36:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -42,14 +42,9 @@
 #include "colormapst.h"
 #include "mipointer.h"
 
-#ifdef RENDER
-#include "fb.h"
-#include "picturestr.h"
-#endif
-
 #include "xggi.h"
 #include "xggi_misc.h"
-
+#include "xggi_Xext.h"
 
 #define MAX_COLORS 256 /* For the PseudoColor modes.. */
 
@@ -774,8 +769,10 @@ void InitOutput(ScreenInfo *_screenInfo, int argc, char *argv[])
 		}	/* if */
 
 #ifdef RENDER
-		fbPictureInit(SCREEN_SCR(i), NULL, 0);
-		PictureSetSubpixelOrder(SCREEN_SCR(i), SubPixelUnknown);
+		xggiXextRenderInit(i);
+#endif
+#ifdef RANDR
+		xggiXextRandRInit(i);
 #endif
 	}	/* for */
 
