@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.6.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,22 +85,17 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,12 +162,14 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -157,7 +187,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -181,21 +211,20 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -222,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -255,7 +284,7 @@ MODLDCOMBINEFLAGS = -X -r
       PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -296,7 +325,7 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
@@ -304,18 +333,13 @@ MODLDCOMBINEFLAGS = -X -r
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.219 2003/09/09 03:20:27 dawes Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -334,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -345,6 +370,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
+
+       INSTSRCDIR = /usr/X11R6/src
 
         ETCX11DIR = /etc/X11
 
@@ -374,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -407,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -434,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -450,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -506,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -558,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -572,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -582,14 +671,23 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
+
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -662,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -723,7 +829,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +860,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -768,20 +876,21 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -800,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -808,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -836,10 +945,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +957,17 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
+
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +990,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -883,6 +1008,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
@@ -890,31 +1016,33 @@ CXXPROJECT_DEFINES =
 # start of Imakefile
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:54:19 cpqbld Exp $
+# $XdotOrg:$
 
-# $XFree86: xc/programs/xfs/difs/Imakefile,v 1.6 2001/08/01 00:45:04 tsi Exp $
+# $XFree86: xc/programs/xfs/difs/Imakefile,v 1.5 2001/01/17 23:45:28 dawes Exp $
 
-# $XFree86: xc/config/cf/Server.tmpl,v 3.21 2003/04/15 03:59:03 dawes Exp $
+# $XFree86: xc/config/cf/Server.tmpl,v 3.20 2002/11/20 04:32:55 dawes Exp $
 
 # $Xorg: Server.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
          CC = /usr/bin/cc
 
-  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+  CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp -UNEED_SCREEN_REGIONS
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(SERVER_THREAD_DEFINES)
-CDEBUGFLAGS = -g
-EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
-OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(SERVER_THREAD_DEFINES)
+CDEBUGFLAGS = -Os
+EXT_DEFINES = -DMULTIBUFFER -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	-DSCREENSAVER   	 -DFONTCACHE          -DRES
+OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR 				-DDDXOSVERRORF
 
 GLX_DEFINES =
 
 # $Xorg: xf86.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+# $XdotOrg$
 
-# $XFree86: xc/config/cf/xf86.tmpl,v 3.33 2002/12/16 23:01:43 herrb Exp $
+CONFIG_DEFINES = -D__XCONFIGFILE__='"$(XCONFIGFILE)"' 	-D__XCONFIGDIR__='"$(XCONFIGDIR)"' -D__XLOGFILE__='"$(XLOGFILE)"' 	-D__XSERVERNAME__='"$(XSERVERNAME)"'
 
-BUILDERADDR = "xfree86@xfree86.org"
+BUILDERADDR = "xorg@freedesktop.org"
 
-BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
+ BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
 
 MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
 
@@ -924,8 +1052,12 @@ SRCS =	main.c dispatch.c extensions.c globals.c events.c tables.c 	fontinfo.c ch
 
 OBJS =  main.o dispatch.o extensions.o globals.o events.o tables.o 	fontinfo.o charinfo.o swapreq.o swaprep.o resource.o 	fonts.o difsutils.o cache.o initfonts.o atom.o
 
+VENDOR_RELEASE = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+
+VENDORDEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
+
 INCLUDES = -I../include -I$(FONTINCSRC) -I$(EXTINCSRC) -I$(FONTLIBSRC)/include
- DEFINES =
+ DEFINES =  -DVENDOR_RELEASE='$(VENDOR_RELEASE)' -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 LOWMEMDEFINES =
 
@@ -952,7 +1084,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -989,22 +1121,32 @@ initfonts.s: initfonts.c $(ICONFIGFILES)
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1017,7 +1159,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1027,11 +1169,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1057,355 +1209,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-main.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-main.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-main.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-main.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-main.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-main.o: /usr/include/sys/stat.h /usr/include/sys/time.h /usr/include/time.h
-main.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-main.o: ../../../include/fonts/FS.h ../../../exports/include/X11/Xdefs.h
-main.o: ../../../exports/include/X11/fonts/fsmasks.h
-main.o: ../../../exports/include/X11/Xmd.h ../../../include/fonts/FSproto.h
-main.o: ../../../exports/include/X11/fonts/FS.h ../include/clientstr.h
-main.o: ../include/client.h ../include/misc.h
-main.o: ../../../exports/include/X11/Xosdefs.h
-main.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-main.o: ../include/assert.h ../include/os.h
-main.o: ../../../exports/include/X11/Xalloca.h ../include/difsutils.h
-main.o: ../include/auth.h ../../../include/fonts/font.h ../include/accstr.h
-main.o: ../include/access.h ../../../include/fonts/fontstruct.h
-main.o: ../../../exports/include/X11/Xproto.h
-main.o: ../../../exports/include/X11/Xprotostr.h
-main.o: ../../../exports/include/X11/Xfuncproto.h
-main.o: ../../../include/fonts/fontproto.h ../include/fsresource.h
-main.o: ../include/globals.h ../include/servermd.h ../include/cache.h
-main.o: ../include/site.h ../include/dispatch.h ../include/extentst.h
-main.o: ../include/difs.h ../include/difsfn.h
-dispatch.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-dispatch.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-dispatch.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-dispatch.o: ../include/dispatch.h ../include/misc.h
-dispatch.o: ../../../exports/include/X11/Xosdefs.h
-dispatch.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-dispatch.o: ../../../exports/include/X11/Xdefs.h ../include/assert.h
-dispatch.o: ../include/os.h ../../../include/fonts/FSproto.h
-dispatch.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-dispatch.o: ../include/difsutils.h ../include/auth.h
-dispatch.o: ../../../include/fonts/font.h ../include/accstr.h
-dispatch.o: ../include/access.h ../../../include/fonts/fontstruct.h
-dispatch.o: ../../../exports/include/X11/Xproto.h
-dispatch.o: ../../../exports/include/X11/Xmd.h
-dispatch.o: ../../../exports/include/X11/Xprotostr.h
-dispatch.o: ../../../exports/include/X11/Xfuncproto.h
-dispatch.o: ../../../include/fonts/fontproto.h
-dispatch.o: ../../../exports/include/X11/Xalloca.h ../include/swapreq.h
-dispatch.o: ../include/swaprep.h ../../../include/fonts/FS.h
-dispatch.o: ../../../exports/include/X11/fonts/fsmasks.h
-dispatch.o: ../include/clientstr.h ../include/authstr.h ../include/osstruct.h
-dispatch.o: ../include/extentst.h ../include/globals.h
-dispatch.o: ../include/fsresource.h ../include/difsfnst.h ../include/difsfn.h
-dispatch.o: ../include/site.h ../include/fsevents.h ../include/cache.h
-dispatch.o: ../include/difs.h
-extensions.o: ../../../include/fonts/FSproto.h
-extensions.o: ../../../exports/include/X11/fonts/FS.h ../include/misc.h
-extensions.o: ../../../exports/include/X11/Xosdefs.h
-extensions.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-extensions.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-extensions.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-extensions.o: ../include/assert.h ../include/os.h ../include/client.h
-extensions.o: ../include/difsutils.h ../include/auth.h
-extensions.o: ../../../include/fonts/font.h ../include/accstr.h
-extensions.o: ../include/access.h ../../../include/fonts/fontstruct.h
-extensions.o: ../../../exports/include/X11/Xproto.h
-extensions.o: ../../../exports/include/X11/Xmd.h
-extensions.o: ../../../exports/include/X11/Xprotostr.h
-extensions.o: ../../../exports/include/X11/Xfuncproto.h
-extensions.o: ../../../include/fonts/fontproto.h
-extensions.o: ../../../exports/include/X11/Xalloca.h ../include/clientstr.h
-extensions.o: ../../../include/fonts/FS.h
-extensions.o: ../../../exports/include/X11/fonts/fsmasks.h
-extensions.o: ../include/extentst.h ../include/difs.h ../include/difsfn.h
-extensions.o: ../include/globals.h ../include/dispatch.h
-globals.o: ../../../include/fonts/FSproto.h
-globals.o: ../../../exports/include/X11/fonts/FS.h ../include/clientstr.h
-globals.o: ../../../include/fonts/FS.h ../../../exports/include/X11/Xdefs.h
-globals.o: ../../../exports/include/X11/fonts/fsmasks.h
-globals.o: ../../../exports/include/X11/Xmd.h ../include/client.h
-globals.o: ../include/misc.h ../../../exports/include/X11/Xosdefs.h
-globals.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-globals.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-globals.o: /usr/include/sys/cdefs.h ../include/assert.h ../include/os.h
-globals.o: ../../../exports/include/X11/Xalloca.h ../include/difsutils.h
-globals.o: ../include/auth.h ../../../include/fonts/font.h
-globals.o: ../include/accstr.h ../include/access.h
-globals.o: ../../../include/fonts/fontstruct.h
-globals.o: ../../../exports/include/X11/Xproto.h
-globals.o: ../../../exports/include/X11/Xprotostr.h
-globals.o: ../../../exports/include/X11/Xfuncproto.h
-globals.o: ../../../include/fonts/fontproto.h ../include/site.h
-events.o: ../include/swaprep.h ../include/misc.h
-events.o: ../../../exports/include/X11/Xosdefs.h
-events.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-events.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-events.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-events.o: ../include/assert.h ../include/os.h
-events.o: ../../../include/fonts/FSproto.h
-events.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-events.o: ../include/difsutils.h ../include/auth.h
-events.o: ../../../include/fonts/font.h ../include/accstr.h
-events.o: ../include/access.h ../../../include/fonts/fontstruct.h
-events.o: ../../../exports/include/X11/Xproto.h
-events.o: ../../../exports/include/X11/Xmd.h
-events.o: ../../../exports/include/X11/Xprotostr.h
-events.o: ../../../exports/include/X11/Xfuncproto.h
-events.o: ../../../include/fonts/fontproto.h
-events.o: ../../../exports/include/X11/Xalloca.h ../include/clientstr.h
-events.o: ../../../include/fonts/FS.h
-events.o: ../../../exports/include/X11/fonts/fsmasks.h ../include/globals.h
-events.o: ../include/fsevents.h ../include/dispatch.h ../include/difs.h
-events.o: ../include/difsfn.h
-tables.o: ../include/dispatch.h ../include/misc.h
-tables.o: ../../../exports/include/X11/Xosdefs.h
-tables.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-tables.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-tables.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-tables.o: ../include/assert.h ../include/os.h
-tables.o: ../../../include/fonts/FSproto.h
-tables.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-tables.o: ../include/difsutils.h ../include/auth.h
-tables.o: ../../../include/fonts/font.h ../include/accstr.h
-tables.o: ../include/access.h ../../../include/fonts/fontstruct.h
-tables.o: ../../../exports/include/X11/Xproto.h
-tables.o: ../../../exports/include/X11/Xmd.h
-tables.o: ../../../exports/include/X11/Xprotostr.h
-tables.o: ../../../exports/include/X11/Xfuncproto.h
-tables.o: ../../../include/fonts/fontproto.h
-tables.o: ../../../exports/include/X11/Xalloca.h ../include/swaprep.h
-tables.o: ../include/swapreq.h ../include/fsevents.h
-tables.o: ../../../include/fonts/FS.h
-tables.o: ../../../exports/include/X11/fonts/fsmasks.h ../include/globals.h
-tables.o: ../include/extentst.h ../include/difs.h ../include/difsfn.h
-fontinfo.o: ../../../include/fonts/FS.h ../../../exports/include/X11/Xdefs.h
-fontinfo.o: ../../../exports/include/X11/fonts/fsmasks.h
-fontinfo.o: ../../../exports/include/X11/Xmd.h
-fontinfo.o: ../../../include/fonts/FSproto.h
-fontinfo.o: ../../../exports/include/X11/fonts/FS.h /usr/include/stdio.h
-fontinfo.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-fontinfo.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-fontinfo.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-fontinfo.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-fontinfo.o: /usr/include/ppc/endian.h ../../../exports/include/X11/Xos.h
-fontinfo.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-fontinfo.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
-fontinfo.o: /usr/include/unistd.h /usr/include/sys/unistd.h
-fontinfo.o: /usr/include/signal.h /usr/include/sys/signal.h
-fontinfo.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-fontinfo.o: /usr/include/sys/time.h /usr/include/time.h
-fontinfo.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-fontinfo.o: ../../../exports/include/X11/Xarch.h ../include/clientstr.h
-fontinfo.o: ../include/client.h ../include/misc.h
-fontinfo.o: ../../../exports/include/X11/Xfuncs.h ../include/assert.h
-fontinfo.o: ../include/os.h ../../../exports/include/X11/Xalloca.h
-fontinfo.o: ../include/difsutils.h ../include/auth.h
-fontinfo.o: ../../../include/fonts/font.h ../include/accstr.h
-fontinfo.o: ../include/access.h ../../../include/fonts/fontstruct.h
-fontinfo.o: ../../../exports/include/X11/Xproto.h
-fontinfo.o: ../../../exports/include/X11/Xprotostr.h
-fontinfo.o: ../../../exports/include/X11/Xfuncproto.h
-fontinfo.o: ../../../include/fonts/fontproto.h ../include/difsfnst.h
-fontinfo.o: ../include/difsfn.h ../include/closestr.h ../include/closure.h
-fontinfo.o: ../include/globals.h ../include/difs.h ../include/dispatch.h
-fontinfo.o: ../include/swapreq.h ../include/swaprep.h
-charinfo.o: ../../../exports/include/X11/Xos.h
-charinfo.o: ../../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
-charinfo.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-charinfo.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-charinfo.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-charinfo.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-charinfo.o: /usr/include/string.h /usr/include/fcntl.h
-charinfo.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-charinfo.o: /usr/include/sys/unistd.h /usr/include/signal.h
-charinfo.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-charinfo.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-charinfo.o: /usr/include/time.h /usr/include/machine/limits.h
-charinfo.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-charinfo.o: ../include/misc.h ../../../exports/include/X11/Xfuncs.h
-charinfo.o: ../../../exports/include/X11/Xdefs.h ../include/assert.h
-charinfo.o: ../include/os.h ../../../include/fonts/FSproto.h
-charinfo.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-charinfo.o: ../include/difsutils.h ../include/auth.h
-charinfo.o: ../../../include/fonts/font.h ../include/accstr.h
-charinfo.o: ../include/access.h ../../../include/fonts/fontstruct.h
-charinfo.o: ../../../exports/include/X11/Xproto.h
-charinfo.o: ../../../exports/include/X11/Xmd.h
-charinfo.o: ../../../exports/include/X11/Xprotostr.h
-charinfo.o: ../../../exports/include/X11/Xfuncproto.h
-charinfo.o: ../../../include/fonts/fontproto.h
-charinfo.o: ../../../exports/include/X11/Xalloca.h
-charinfo.o: ../../../lib/font/include/fontutil.h ../include/clientstr.h
-charinfo.o: ../../../include/fonts/FS.h
-charinfo.o: ../../../exports/include/X11/fonts/fsmasks.h ../include/difs.h
-charinfo.o: ../include/difsfn.h ../include/globals.h
-swapreq.o: ../include/swapreq.h ../include/misc.h
-swapreq.o: ../../../exports/include/X11/Xosdefs.h
-swapreq.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-swapreq.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-swapreq.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-swapreq.o: ../include/assert.h ../include/os.h
-swapreq.o: ../../../include/fonts/FSproto.h
-swapreq.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-swapreq.o: ../include/difsutils.h ../include/auth.h
-swapreq.o: ../../../include/fonts/font.h ../include/accstr.h
-swapreq.o: ../include/access.h ../../../include/fonts/fontstruct.h
-swapreq.o: ../../../exports/include/X11/Xproto.h
-swapreq.o: ../../../exports/include/X11/Xmd.h
-swapreq.o: ../../../exports/include/X11/Xprotostr.h
-swapreq.o: ../../../exports/include/X11/Xfuncproto.h
-swapreq.o: ../../../include/fonts/fontproto.h
-swapreq.o: ../../../exports/include/X11/Xalloca.h ../include/clientstr.h
-swapreq.o: ../../../include/fonts/FS.h
-swapreq.o: ../../../exports/include/X11/fonts/fsmasks.h ../include/globals.h
-swapreq.o: ../include/dispatch.h
-swaprep.o: ../include/swaprep.h ../include/misc.h
-swaprep.o: ../../../exports/include/X11/Xosdefs.h
-swaprep.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-swaprep.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-swaprep.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-swaprep.o: ../include/assert.h ../include/os.h
-swaprep.o: ../../../include/fonts/FSproto.h
-swaprep.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-swaprep.o: ../include/difsutils.h ../include/auth.h
-swaprep.o: ../../../include/fonts/font.h ../include/accstr.h
-swaprep.o: ../include/access.h ../../../include/fonts/fontstruct.h
-swaprep.o: ../../../exports/include/X11/Xproto.h
-swaprep.o: ../../../exports/include/X11/Xmd.h
-swaprep.o: ../../../exports/include/X11/Xprotostr.h
-swaprep.o: ../../../exports/include/X11/Xfuncproto.h
-swaprep.o: ../../../include/fonts/fontproto.h
-swaprep.o: ../../../exports/include/X11/Xalloca.h ../include/swapreq.h
-swaprep.o: ../include/clientstr.h ../../../include/fonts/FS.h
-swaprep.o: ../../../exports/include/X11/fonts/fsmasks.h
-resource.o: ../../../include/fonts/FS.h ../../../exports/include/X11/Xdefs.h
-resource.o: ../../../exports/include/X11/fonts/fsmasks.h
-resource.o: ../../../exports/include/X11/Xmd.h ../include/misc.h
-resource.o: ../../../exports/include/X11/Xosdefs.h
-resource.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-resource.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-resource.o: /usr/include/sys/cdefs.h ../include/assert.h ../include/os.h
-resource.o: ../../../include/fonts/FSproto.h
-resource.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-resource.o: ../include/difsutils.h ../include/auth.h
-resource.o: ../../../include/fonts/font.h ../include/accstr.h
-resource.o: ../include/access.h ../../../include/fonts/fontstruct.h
-resource.o: ../../../exports/include/X11/Xproto.h
-resource.o: ../../../exports/include/X11/Xprotostr.h
-resource.o: ../../../exports/include/X11/Xfuncproto.h
-resource.o: ../../../include/fonts/fontproto.h
-resource.o: ../../../exports/include/X11/Xalloca.h ../include/fsresource.h
-resource.o: ../include/clientstr.h ../include/dispatch.h ../include/globals.h
-fonts.o: ../../../include/fonts/FS.h ../../../exports/include/X11/Xdefs.h
-fonts.o: ../../../exports/include/X11/fonts/fsmasks.h
-fonts.o: ../../../exports/include/X11/Xmd.h ../../../include/fonts/FSproto.h
-fonts.o: ../../../exports/include/X11/fonts/FS.h /usr/include/stdio.h
-fonts.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-fonts.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-fonts.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-fonts.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-fonts.o: /usr/include/ppc/endian.h /usr/include/stdlib.h
-fonts.o: ../../../exports/include/X11/Xos.h
-fonts.o: ../../../exports/include/X11/Xosdefs.h /usr/include/string.h
-fonts.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-fonts.o: /usr/include/sys/unistd.h /usr/include/signal.h
-fonts.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-fonts.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-fonts.o: /usr/include/time.h /usr/include/machine/limits.h
-fonts.o: /usr/include/ppc/limits.h ../../../exports/include/X11/Xarch.h
-fonts.o: ../include/clientstr.h ../include/client.h ../include/misc.h
-fonts.o: ../../../exports/include/X11/Xfuncs.h ../include/assert.h
-fonts.o: ../include/os.h ../../../exports/include/X11/Xalloca.h
-fonts.o: ../include/difsutils.h ../include/auth.h
-fonts.o: ../../../include/fonts/font.h ../include/accstr.h
-fonts.o: ../include/access.h ../../../include/fonts/fontstruct.h
-fonts.o: ../../../exports/include/X11/Xproto.h
-fonts.o: ../../../exports/include/X11/Xprotostr.h
-fonts.o: ../../../exports/include/X11/Xfuncproto.h
-fonts.o: ../../../include/fonts/fontproto.h ../include/fsresource.h
-fonts.o: ../include/difsfnst.h ../include/difsfn.h ../include/closestr.h
-fonts.o: ../include/closure.h ../include/globals.h ../include/difs.h
-fonts.o: ../include/dispatch.h ../include/swaprep.h
-difsutils.o: ../include/difsutils.h ../include/misc.h
-difsutils.o: ../../../exports/include/X11/Xosdefs.h
-difsutils.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-difsutils.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-difsutils.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-difsutils.o: ../include/assert.h ../include/os.h
-difsutils.o: ../../../include/fonts/FSproto.h
-difsutils.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-difsutils.o: ../../../exports/include/X11/Xalloca.h ../include/auth.h
-difsutils.o: ../../../include/fonts/font.h ../include/accstr.h
-difsutils.o: ../include/access.h ../../../include/fonts/fontstruct.h
-difsutils.o: ../../../exports/include/X11/Xproto.h
-difsutils.o: ../../../exports/include/X11/Xmd.h
-difsutils.o: ../../../exports/include/X11/Xprotostr.h
-difsutils.o: ../../../exports/include/X11/Xfuncproto.h
-difsutils.o: ../../../include/fonts/fontproto.h /usr/include/stdio.h
-difsutils.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-difsutils.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-difsutils.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-difsutils.o: /usr/include/ctype.h /usr/include/runetype.h
-difsutils.o: ../include/globals.h ../include/clientstr.h
-difsutils.o: ../../../include/fonts/FS.h
-difsutils.o: ../../../exports/include/X11/fonts/fsmasks.h
-difsutils.o: ../../../exports/include/X11/keysymdef.h ../include/authstr.h
-cache.o: ../include/cachestr.h ../include/cache.h ../include/misc.h
-cache.o: ../../../exports/include/X11/Xosdefs.h
-cache.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-cache.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-cache.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-cache.o: ../include/assert.h ../include/os.h ../../../include/fonts/FSproto.h
-cache.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-cache.o: ../include/difsutils.h ../include/auth.h
-cache.o: ../../../include/fonts/font.h ../include/accstr.h
-cache.o: ../include/access.h ../../../include/fonts/fontstruct.h
-cache.o: ../../../exports/include/X11/Xproto.h
-cache.o: ../../../exports/include/X11/Xmd.h
-cache.o: ../../../exports/include/X11/Xprotostr.h
-cache.o: ../../../exports/include/X11/Xfuncproto.h
-cache.o: ../../../include/fonts/fontproto.h
-cache.o: ../../../exports/include/X11/Xalloca.h
-initfonts.o: ../../../include/fonts/font.h ../include/difs.h
-initfonts.o: ../include/difsfn.h ../include/misc.h
-initfonts.o: ../../../exports/include/X11/Xosdefs.h
-initfonts.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-initfonts.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-initfonts.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-initfonts.o: ../include/assert.h ../include/os.h
-initfonts.o: ../../../include/fonts/FSproto.h
-initfonts.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-initfonts.o: ../include/difsutils.h ../include/auth.h ../include/accstr.h
-initfonts.o: ../include/access.h ../../../include/fonts/fontstruct.h
-initfonts.o: ../../../exports/include/X11/Xproto.h
-initfonts.o: ../../../exports/include/X11/Xmd.h
-initfonts.o: ../../../exports/include/X11/Xprotostr.h
-initfonts.o: ../../../exports/include/X11/Xfuncproto.h
-initfonts.o: ../../../include/fonts/fontproto.h
-initfonts.o: ../../../exports/include/X11/Xalloca.h ../include/globals.h
-atom.o: ../include/misc.h ../../../exports/include/X11/Xosdefs.h
-atom.o: ../../../exports/include/X11/Xfuncs.h /usr/include/string.h
-atom.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-atom.o: /usr/include/sys/cdefs.h ../../../exports/include/X11/Xdefs.h
-atom.o: ../include/assert.h ../include/os.h ../../../include/fonts/FSproto.h
-atom.o: ../../../exports/include/X11/fonts/FS.h ../include/client.h
-atom.o: ../include/difsutils.h ../include/auth.h
-atom.o: ../../../include/fonts/font.h ../include/accstr.h ../include/access.h
-atom.o: ../../../include/fonts/fontstruct.h
-atom.o: ../../../exports/include/X11/Xproto.h
-atom.o: ../../../exports/include/X11/Xmd.h
-atom.o: ../../../exports/include/X11/Xprotostr.h
-atom.o: ../../../exports/include/X11/Xfuncproto.h
-atom.o: ../../../include/fonts/fontproto.h
-atom.o: ../../../exports/include/X11/Xalloca.h ../include/fsresource.h
-atom.o: ../include/difs.h ../include/difsfn.h ../include/globals.h
