@@ -1,4 +1,4 @@
-/* $Id: putimage.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: putimage.c,v 1.2 2003/11/19 18:52:24 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -58,7 +58,7 @@ void xggiPutImage(DrawablePtr pDrawable,
 		return;
 	}	/* if */
 
-	GCBACKUP_OPS(scr, pGC)->PutImage(pDrawable,
+	GCBACKUP_OPS(scr, pGC).PutImage(pDrawable,
 		pGC, depth, x, y, w, h,
 		leftPad, format, pBits);
 

@@ -113,13 +113,12 @@ typedef struct _XGGIScreenBackup {
 	ListInstalledColormapsProcPtr ListInstalledColormaps;
 	StoreColorsProcPtr StoreColors;
 	ResolveColorProcPtr ResolveColor;
-
 } XGGIScreenBackupRec, *XGGIScreenBackupPtr;
 
 
 typedef struct _XGGIGCBackup {
-	GCFuncs *funcs;
-	GCOps *ops;
+	GCFuncs funcs;
+	GCOps ops;
 } XGGIGCBackupRec, *XGGIGCBackupPtr;
 
 
@@ -132,7 +131,7 @@ struct xggiGlobalInfo {
 	int             allowzap;
 	int             ctrlalt_vtswitch;
 	int             newvt;
-	int		XGGIGeneration;
+	unsigned long	XGGIGeneration;
 };
 
 
@@ -165,7 +164,7 @@ struct xggiScreenInfo {
 
 	int		ScreenIndex;
 	int		GCIndex;
-	Bool		gcinited;
+	int		gcinited;
 };
 
 

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: done.c,v 1.1 2003/11/20 19:32:17 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -60,20 +60,11 @@ Bool xggiAccelDestroyGC(int scr, GCPtr pGC)
 		return FALSE;
 	}	/* if */
 
-	fprintf(stderr, "DestroyGC: GCIdx: %i, gcinit: %i\n",
-		SCREEN_GCIDX(scr), SCREEN_GCINIT(scr));
-
 	/*
 	 * Copy the sw functions back to their old places
 	 */
-	memcpy(pGC->funcs, GCBACKUP_FUNCS(scr, pGC), sizeof(*pGC->funcs));
-	memcpy(pGC->ops, GCBACKUP_OPS(scr, pGC), sizeof(*pGC->ops));
-
-	/* Free memory */
-	xfree(GCBACKUP_FUNCS(scr, pGC));
-	xfree(GCBACKUP_OPS(scr, pGC));
-	GCBACKUP_FUNCS(scr, pGC) = NULL;
-	GCBACKUP_OPS(scr, pGC) = NULL;
+	memcpy(pGC->funcs, &GCBACKUP_FUNCS(scr, pGC), sizeof(*pGC->funcs));
+	memcpy(pGC->ops, &GCBACKUP_OPS(scr, pGC), sizeof(*pGC->ops));
 
 	SCREEN_GCINIT(scr) = 0;
 

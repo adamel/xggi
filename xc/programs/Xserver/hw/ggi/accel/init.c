@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 2003/11/20 23:19:23 cegger Exp $
+/* $Id: init.c,v 1.4 2003/12/22 08:01:01 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -48,6 +48,7 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 		SCREEN_GCINIT(scr)++;
 		return TRUE;
 	}	/* if */
+
 	if (SCREEN_GCIDX(scr) < 0) {
 #ifdef XGGI_DEBUG
 		fprintf(stderr, "xggiAccelSetupGC not ready\n");
@@ -56,24 +57,11 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 	}	/* if */
 
 
-	fprintf(stderr, "SetupGC: GCIdx: %i, gcinit: %i\n",
-		SCREEN_GCIDX(scr), SCREEN_GCINIT(scr));
-
-	/*
-	 * Allocate memory for the sw functions
-	 */
-	GCBACKUP_FUNCS(scr, pGC) = xalloc(sizeof(*pGC->funcs));
-	if (!GCBACKUP_FUNCS(scr, pGC))
-		goto err0;
-	GCBACKUP_OPS(scr, pGC) = xalloc(sizeof(*pGC->ops));
-	if (!GCBACKUP_OPS(scr, pGC))
-		goto err1;
-
 	/*
 	 * Copy the sw functions to their new place :)
 	 */
-	memcpy(GCBACKUP_FUNCS(scr, pGC), pGC->funcs, sizeof(*pGC->funcs));
-	memcpy(GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
+	memcpy(&GCBACKUP_FUNCS(scr, pGC), pGC->funcs, sizeof(*pGC->funcs));
+	memcpy(&GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
 
 
 	/* now overload our own functions */
@@ -85,12 +73,7 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 #endif
 
 	SCREEN_GCINIT(scr) = 1;
-
 	return TRUE;
-
-err1:
-err0:
-	return FALSE;
 }	/* xggiAccelSetupGC */
 
 
