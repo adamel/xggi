@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.4 2003/10/02 16:42:41 cegger Exp $
+/* $Id: graphics.c,v 1.5 2003/10/26 23:12:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -41,6 +41,11 @@
 #include "servermd.h"
 #include "colormapst.h"
 #include "mipointer.h"
+
+#ifdef RENDER
+#include "fb.h"
+#include "picturestr.h"
+#endif
 
 #include "xggi.h"
 #include "xggi_misc.h"
@@ -814,6 +819,13 @@ void InitOutput(ScreenInfo *_screenInfo, int argc, char *argv[])
 	for (i = 0; i < xggiInfo.numscreens; i++) {
 		if (AddScreen(xggiFBInitProc, argc, argv) == -1) {
 			FatalError("Couldn't add screen");
-		}
-	}
-}
+		}	/* if */
+
+#ifdef RENDER
+		fbPictureInit(SCREEN_SCR(i), NULL, 0);
+		PictureSetSubpixelOrder(SCREEN_SCR(i), SubPixelUnknown);
+#endif
+	}	/* for */
+
+
+}	/* InitOutput */
