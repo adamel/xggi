@@ -1,4 +1,4 @@
-/* $Id: accel_gc.c,v 1.5 2003/10/29 12:41:33 cegger Exp $
+/* $Id: putimage.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -41,7 +41,9 @@ void xggiPutImage(DrawablePtr pDrawable,
 
 	scr = xggiGetScreenIdx(pGC->pScreen);
 
-	if ((pGC->alu == GXcopy) && (format == ZPixmap)) {
+	if ((DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
+	   && (pGC->alu == GXcopy) && (format == ZPixmap))
+	{
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 
 		ggiPutBox(MASTER_VISUAL_VIS(scr),
@@ -49,11 +51,13 @@ void xggiPutImage(DrawablePtr pDrawable,
 			  w, h, (void *) (pBits));
 		ggiFlush(MASTER_VISUAL_VIS(scr));
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0) {
+				 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
+		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}	/* if */
 		return;
 	}	/* if */
+
 	GCBACKUP_OPS(scr, pGC)->PutImage(pDrawable,
 		pGC, depth, x, y, w, h,
 		leftPad, format, pBits);
