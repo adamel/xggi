@@ -76,10 +76,10 @@ RROP_NAME(cfbFillPoly1Rect) (pDrawable, pGC, shape, mode, count, ptsIn)
     int		    step1 = 0, step2 = 0;
     int		    sign1 = 0, sign2 = 0;
     int		    h;
-#if PSZ != 24 && PPW > 1
     int		    l;
-#endif
+#if PSZ != 24 && PPW > 1
     int		    r;
+#endif
     int		    nmiddle;
     RROP_DECLARE
 
