@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.150 2003/10/26 12:17:13 herrb Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -307,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11

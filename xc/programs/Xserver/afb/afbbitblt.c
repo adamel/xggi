@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/afb/afbbitblt.c,v 3.4 2003/07/16 01:38:35 dawes Exp $ */
+/* $XFree86: xc/programs/Xserver/afb/afbbitblt.c,v 3.5 2003/10/29 22:15:19 tsi Exp $ */
 /* Combined Purdue/PurduePlus patches, level 2.0, 1/17/89 */
 /***********************************************************
 
@@ -235,7 +235,7 @@ afbBitBlt(pSrcDrawable, pDstDrawable, pGC, srcx, srcy, width, height,
 		fastExpose = 1;
 		/*
 		 * clip the source; if regions extend beyond the source size,
- 		 * make sure exposure events get sent
+		 * make sure exposure events get sent
 		 */
 		if (fastBox.x1 < pSrcDrawable->x) {
 			fastBox.x1 = pSrcDrawable->x;

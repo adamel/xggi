@@ -24,7 +24,7 @@ used in advertising or otherwise to promote the sale, use or other dealings
 in this Software without prior written authorization from The Open Group.
 
 */
-/* $XFree86: xc/programs/Xserver/Xext/security.c,v 1.12 2003/07/16 01:38:29 dawes Exp $ */
+/* $XFree86: xc/programs/Xserver/Xext/security.c,v 1.13 2003/10/28 23:08:43 tsi Exp $ */
 
 #include "dixstruct.h"
 #include "extnsionst.h"
@@ -143,6 +143,7 @@ SecurityDeleteAuthorization(
     assert(status);
     status = RemoveAuthorization(name_len, name, data_len, data);
     assert(status);
+    (void)status;
 
     /* free the auth timer if there is one */
 

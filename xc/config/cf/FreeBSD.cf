@@ -81,6 +81,8 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #define InstallXloadSetGID	YES
 #endif
 
+#define HasWeakSymbols		UseElfFormat
+
 /*
  * Multi-thread safe libs 
  */	
@@ -308,7 +310,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion >= 2)
 #ifndef ExtraLoadFlags
 #if UseElfFormat
-#define ExtraLoadFlags		-Wl,-rpath,$(USRLIBDIRPATH)
+#define ExtraLoadFlags		-Wl,-rpath,$(USRLIBDIRPATH) -Wl,-rpath-link,$(BUILDLIBDIR)
 #else
 #define ExtraLoadFlags		-Wl,-R,$(USRLIBDIRPATH)
 #endif
