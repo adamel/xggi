@@ -1,4 +1,4 @@
-/* $Id: visual.c,v 1.1 2003/09/07 21:58:33 cegger Exp $
+/* $Id: visual.c,v 1.2 2003/10/16 19:40:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - visual implementation
@@ -57,9 +57,6 @@ static void reset_xggivisual(struct xggiVisualInfo *visual)
 	/* visual->mode = */
 	visual->dbuf = NULL;
 	visual->pfbMemory = NULL;
-
-	visual->GC = NULL;
-	visual->GC_orig = NULL;
 
 	return;
 }
