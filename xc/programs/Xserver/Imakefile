@@ -284,15 +284,9 @@ GGIDIRS = $(STDDIRS) $(MFBDIR) $(FBDIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 
 FBOBJS = $(SERVERSRC)/fb/fballpriv.o
-GGIOBJS = $(GGIDDXDIR)/graphics.o \
-	$(GGIDDXDIR)/input/input.o
+GGIOBJS = $(GGIDDXDIR)/xggi_drv.o
 
-GGILIBS = $(GGIDDXDIR)/libxggi.a \
-	$(GGIDDXDIR)/input/libinput.a \
-	$(GGIDDXDIR)/accel/libaccel.a \
-	$(GGIDDXDIR)/accel/gc/libgc.a \
-	$(GGIDDXDIR)/accel/screen/libscreen.a \
-	CFBLibs FBLibs
+GGILIBS = CFBLibs FBLibs
 
 GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary GzipLibrary
 #if GGI_NON_DEFAULT_INSTALLDIR

@@ -1,5 +1,6 @@
 XCOMM Makefile for XGGI files
 
+#define IHaveModules
 #include <Server.tmpl>
 
 SRCS = 	input.c keyboard.c
@@ -23,11 +24,16 @@ DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
 XCOMM SpecialCObjectRule(input,$(ICONFIGFILES),$(EXT_DEFINES))
 
-NormalLibraryObjectRule()
-NormalLibraryTarget(input,$(OBJS))
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(input, $(OBJS))
 
 DependTarget()
 
-LintLibraryTarget(input, $(SRCS))
-NormalLintTarget($(SRCS))
+XCOMM LintLibraryTarget(input, $(SRCS))
+XCOMM NormalLintTarget($(SRCS))
 

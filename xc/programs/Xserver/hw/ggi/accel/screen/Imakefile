@@ -1,5 +1,6 @@
 XCOMM Makefile for XGGI files
 
+#define IHaveModules
 #include <Server.tmpl>
 
 SRCS =	bs_area.c copywindow.c getimage.c getspans.c paintwindow.c
@@ -22,11 +23,12 @@ INCLUDES += -I$(SERVERSRC)/render
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
-NormalLibraryObjectRule()
-NormalLibraryTarget(screen,$(OBJS))
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(screen,$(OBJS))
 
 DependTarget()
-
-LintLibraryTarget(input, $(SRCS))
-NormalLintTarget($(SRCS))
-

@@ -1,5 +1,6 @@
 XCOMM Makefile for XGGI files
 
+#define IHaveModules
 #include <Server.tmpl>
 #define IHaveSubdirs
 
@@ -21,7 +22,7 @@ INCLUDES += -I $(SERVERSRC)/render
 
 
 SUBDIRS = gc screen
-LIBS = gc/libgc.a screen/libscreen.a
+MODULES = gc/gc_drv.o screen/screen_drv.o
 
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
@@ -29,7 +30,12 @@ DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 MakeSubdirs($(SUBDIRS))
 DependSubdirs($(SUBDIRS))
 
-NormalLibraryTarget(accel, $(OBJS) $(LIBS))
-NormalLibraryObjectRule()
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS) $(MODULES))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(accel,$(OBJS) $(MODULES))
 
 DependTarget()

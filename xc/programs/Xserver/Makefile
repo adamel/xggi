@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.152 2003/10/31 20:49:03 herrb Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.124 2003/10/11 09:40:01 herrb Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -195,8 +195,6 @@ CXXEXTRA_INCLUDES =
             TROFF = groff -Tps
             NROFF = nroff
 
-         HTMLROFF = groff -Thtml
-
          MSMACROS = -ms
         MANMACROS = -man
               TBL = tbl
@@ -309,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -422,7 +420,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -589,7 +587,8 @@ LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +722,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +753,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -836,10 +837,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +849,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -908,18 +911,6 @@ OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                       
 
 GLX_DEFINES =
 
-# $Xorg: xf86.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.tmpl,v 3.33 2002/12/16 23:01:43 herrb Exp $
-
-BUILDERADDR = "xfree86@xfree86.org"
-
-BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
-
-MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
-
-MODULE_CFLAGS = $(MODULE_PIC_FLAGS) $(MODULE_GCC_FLAGS)
-
 INSTPGMFLAGS =
 
          XKBEXT = xkb/libxkb.a
@@ -961,6 +952,7 @@ XPFBLIBS = dix/libxpstubs.a
         BSDEMUL = $(DEPXBSDLIB)
 
             MFB = mfb/libmfb.a
+	     FB = fb/libfb.a
             CFB = cfb16/libcfb16.a 		  cfb24/libcfb24.a 		  cfb32/libcfb32.a 		  cfb/libcfb.a
 
            CFB8 = cfb/libcfb.a
@@ -984,10 +976,10 @@ XPFBLIBS = dix/libxpstubs.a
 
        FONTLIBS = $(FONT) $(XPFBLIBS)
 
-        SYSLIBS = $(ZLIB) -lm  $(DBMLIBS) $(USB) 		  $(PAMLIBS) $(EXTRASYSLIBS)
+        SYSLIBS = $(ZLIB)   $(DBMLIBS) $(USB) 		  $(PAMLIBS) $(EXTRASYSLIBS)
 
         STDDIRS = include dix os mi $(XPDDXDIR) $(EXTDIRS)
-
+	  FBDIR = fb
          MFBDIR = mfb
         CFB4DIR = cfb4
         CFB8DIR = cfb
@@ -1008,6 +1000,7 @@ XPFBLIBS = dix/libxpstubs.a
 #
 # Generic Graphics Interface X server
 #
+FBSUBDIR = fb
 MFBSUBDIR  = mfb
 CFB4SUBDIR = cfb4
 CFB8SUBDIR = cfb
@@ -1015,26 +1008,29 @@ CFB16SUBDIR = cfb16
 CFB24SUBDIR = cfb24
 CFB32SUBDIR = cfb32
 GGIDDXDIR = hw/ggi
-GGIDIRS = $(STDDIRS) $(MFBDIR) 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) 	  $(DEPDIRS) $(GGIDDXDIR)
+GGIDIRS = $(STDDIRS) $(MFBDIR) $(FBDIR) 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) 	  $(DEPDIRS) $(GGIDDXDIR)
 
-GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_gc.o 		$(GGIDDXDIR)/gc.o $(GGIDDXDIR)/graphics.o 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o 		$(GGIDDXDIR)/visual.o
+FBOBJS = $(SERVERSRC)/fb/fballpriv.o
+GGIOBJS = $(GGIDDXDIR)/xggi_drv.o
 
-GGILIBS = $(DIX) $(OS) $(XPDDX) $(CFB) $(MFB) $(XPFBLIBS) $(MI) $(EXTENSIONS)
+GGILIBS = $(DIX) $(OS) $(XPDDX) $(CFB) $(MFB) $(XPFBLIBS) $(MI) $(EXTENSIONS) $(DIX) $(OS) $(XPDDX) $(FB) $(XPFBLIBS) $(MI) $(EXTENSIONS)
 
-GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) -lm -lz
+GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER)  -lz
 
-GGI_DEPLIBS += -L//Users/christop/devel/ggiroot/lib -lggi -lgii -lgg
+GGI_DEPLIBS += -L//Users/christop/devel/ggiroot/lib
+
+GGI_DEPLIBS += -lggi -lgii -lgg
 
 all:: XGGI
-XGGI: $(GGIDIRS) $(GGIOBJS)  $(GGILIBS)
+XGGI: $(GGIDIRS)  $(FBOBJS) $(GGIOBJS)  $(GGILIBS)
 	-@if [ -f $@ ]; then set -x; \
 	$(MV) $@ $@.bak; else exit 0; fi
-	$(CCLINK) -o $@ $(LDOPTIONS) $(GGIOBJS)  $(GGILIBS) $(LDLIBS) $(GGI_DEPLIBS) $(EXTRA_LOAD_FLAGS)
+	$(CCLINK) -o $@ $(LDOPTIONS)  $(FBOBJS) $(GGIOBJS)  $(GGILIBS) $(LDLIBS) $(GGI_DEPLIBS) $(EXTRA_LOAD_FLAGS)
 
 loadXGGI:
 	-@if [ -f XGGI ]; then set -x; \
 	$(MV) XGGI XGGI.bak; else exit 0; fi
-	$(CCLINK) -o XGGI $(LDOPTIONS) $(GGIOBJS)  $(GGILIBS) $(LDLIBS) $(GGI_DEPLIBS) $(EXTRA_LOAD_FLAGS)
+	$(CCLINK) -o XGGI $(LDOPTIONS)  $(FBOBJS) $(GGIOBJS)  $(GGILIBS) $(LDLIBS) $(GGI_DEPLIBS) $(EXTRA_LOAD_FLAGS)
 
 loadX:: loadXGGI
 
@@ -1150,22 +1146,32 @@ install.man:: Xserver.$(MANNEWSUFFIX)
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1178,7 +1184,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
