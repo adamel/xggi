@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -38,7 +38,7 @@ all::
 
 # operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.124 2003/10/11 09:40:01 herrb Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.222 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -781,7 +781,7 @@ FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -1609,7 +1609,7 @@ charsets.o: ../../exports/include/X11/extensions/Xrender.h
 charsets.o: ../../exports/include/X11/extensions/render.h
 charsets.o: ../../exports/include/X11/Xft/XftCompat.h
 charsets.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-charsets.o: ./data.h ../../exports/include/X11/keysym.h
+charsets.o: ./data.h ./fontutils.h ../../exports/include/X11/keysym.h
 charsets.o: ../../exports/include/X11/keysymdef.h
 cursor.o: ./xterm.h ../../exports/include/X11/Xos.h
 cursor.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h

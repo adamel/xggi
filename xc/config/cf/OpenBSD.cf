@@ -1,4 +1,4 @@
-XCOMM platform:  $XFree86: xc/config/cf/OpenBSD.cf,v 3.79 2003/01/12 17:03:23 herrb Exp $
+XCOMM platform:  $XFree86: xc/config/cf/OpenBSD.cf,v 3.93 2003/10/11 10:07:10 herrb Exp $
 XCOMM
 
 #ifndef OSName
@@ -501,12 +501,13 @@ install:: fonts.alias							@@\
  */
 #ifdef AmigaArchitecture
 
-# include <xggi.rules>
 # ifndef BuildServer
 #  define BuildServer		NO
 # endif
 
 # define ServerExtraDefines	-DXGGIServer
+
+#include <xggi.cf>
 
 #endif /* AmigaArchitecture */
 
@@ -523,6 +524,7 @@ install:: fonts.alias							@@\
 # define CompressAllFonts	NO
 # define InstallFontAliases	InstallFontAliasesNoComment
 # define UseRgbTxt		NO
+# define UseRgb			YES
 
 # define ServerExtraDefines	-DXGGIServer
 
@@ -569,13 +571,14 @@ install:: fonts.alias							@@\
  */
 #ifdef Sun3Architecture
 
-# include <xf86.rules>
+# include <xggi.rules>
 
 # define ServerOSDefines       -DDDXOSINIT
 # define BootstrapCFlags       -Dsun3
 # define UnalignedReferencesAllowed	YES /* changes _XtCopyArgs() */
 /* Note: -ansi turns off -Dmc68000 */
-# define ServerExtraDefines    GccGasOption -Dmc68000 -Dmc68020 -DXGGIServer
+# define ServerExtraDefines    GccGasOption -Dmc68000 -Dmc68020 \
+				-DXGGIServer -DINCLUDE_CG2_HEADER
 
 # ifndef Xsun24Server
 #  define Xsun24Server		NO
@@ -647,7 +650,7 @@ install:: fonts.alias							@@\
 #  define HasWeakSymbols	YES
 # endif
 # ifndef GccWarningOptions
-#  if XGGIDevel
+#  if defined(XGGIDevel) && XGGIDevel
 #   define GccWarningOptions -Wall -Wpointer-arith -Wstrict-prototypes \
 			  -Wmissing-prototypes -Wmissing-declarations \
 			  -Wnested-externs
@@ -684,14 +687,18 @@ install:: fonts.alias							@@\
  */
 #ifdef SparcArchitecture
 
-# define ServerOSDefines 	-DDDXOSINIT
-# define ServerExtraDefines	-DAVOID_GLYPHBLT -DPIXPRIV  -DXGGIServer \
-				DebugDefines \
-				-DX_BYTE_ORDER=$(X_BYTE_ORDER)
 # define BuildXF86MiscExt	NO
 # define BuildMITMiscExt	NO
 
+# if OSMajorVersion > 3 || OSMajorVersion == 3 && OSMinorVersion >= 2
+#  define HasWeakSymbols       YES
+# endif
+
 # if OSMajorVersion == 2 || OSMajorVersion == 3 && OSMinorVersion < 2
+#  define ServerOSDefines	-DDDXOSINIT
+#  define ServerExtraDefines	-DAVOID_GLYPHBLT -DPIXPRIV  -DXGGIServer \
+				DebugDefines -DINCLUDE_CG2_HEADER \
+				-DX_BYTE_ORDER=$(X_BYTE_ORDER)
 #  ifndef Xsun24Server
 #   define Xsun24Server		YES
 #  endif
@@ -711,7 +718,7 @@ install:: fonts.alias							@@\
 #  ifndef XsunMonoServer
 #   define XsunMonoServer	NO
 #  endif
-#endif
+# endif
 
 # define XkbServerDefines	-DXKB_ALWAYS_USES_SOFT_REPEAT
 
@@ -738,7 +745,7 @@ install:: fonts.alias							@@\
 
 # define ServerExtraDefines	GccGasOption -D_XSERVER64 XGGIServerDefines
 # define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
-# define XkbServerDefines  -DXKB_ALWAYS_USES_SOFT_REPEAT
+# define XkbServerDefines	-DXKB_ALWAYS_USES_SOFT_REPEAT
 
 # if XGGIServer
 #   ifndef DoLoadableServer
@@ -749,6 +756,33 @@ install:: fonts.alias							@@\
 # include <xggi.cf>
 
 #endif /* Sparc64Architecture */
+
+/*
+ * Definitions for the vax architecture
+ */
+#ifdef VaxArchitecture
+
+# ifndef BuildServer
+#  define BuildServer		NO
+# endif
+
+/* For the X11R5 server */
+# define CompressAllFonts	NO
+# define InstallFontAliases	InstallFontAliasesNoComment
+# define UseRgbTxt		NO
+# define UseRgb			YES
+
+# define ServerExtraDefines	-DXGGIServer
+# define UnalignedReferencesAllowed	YES
+# define HasSharedLibraries	NO
+# define HasDlopen		NO
+
+# define BuildGlxExt		NO
+# define BuildGLXLibrary	NO
+
+# include <xggi.cf>
+
+#endif /* VaxArchitecture */
 
 /* End or architecture specific section */
 
