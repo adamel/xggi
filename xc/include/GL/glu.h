@@ -256,7 +256,11 @@ typedef struct GLUtesselator GLUtriangulatorObj;
 #define GLU_TESS_MAX_COORD 1.0e150
 
 /* Internal convenience typedefs */
+#ifdef __cplusplus
+typedef GLvoid (*_GLUfuncptr)();
+#else
 typedef GLvoid (*_GLUfuncptr)(GLvoid);
+#endif
 
 extern void gluBeginCurve (GLUnurbs* nurb);
 extern void gluBeginPolygon (GLUtesselator* tess);
