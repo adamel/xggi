@@ -25,15 +25,11 @@ Source (normal)
 ===============
 
 To compile XGGI yourself you need the XFree86 sources. XGGI 1.6.2 has been
-tested with XFree versions 3.3.2, 3.3.3 and 3.3.3.1. It may or may not
-build with other versions of XFree86. Both the "ServerOnly" and the full
-XFree sources can be used to build XGGI.
+tested with XFree version 3.3.6, but will probably work with any XFree 3.3
+source tree >= 3.3.2. Both the "ServerOnly" and the full XFree sources can
+be used to build XGGI.
 
-First you need to copy the ggi directory into it's place in the XFree
-source tree: xc/programs/Xserver/hw/ggi, this is done with
-cp -r ggi path/to/xc/programs/Xserver/hw/
-
-Then you need to apply the patch XFree3.3.diff to the XFree sources.
+First you need to apply the patch XFree3.3.diff to the XFree sources.
 This is done with:
 patch -p1 < path/to/xggi-1.6.2/XFree3.3.diff
 from the xc directory.
