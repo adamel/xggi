@@ -206,6 +206,9 @@
 
 #if HasGcc2 && DebuggableLibraries
 # define LibraryDebugOpt DefaultGcc2DebugOpt
+# ifndef ServerCDebugFlags
+#  define ServerCDebugFlags DefaultGcc2DebugOpt
+# endif
 #endif
 
 

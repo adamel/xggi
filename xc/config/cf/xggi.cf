@@ -85,6 +85,10 @@
 #define DoLoadableServer	NO
 #endif
 
+#ifndef BuildIPv6
+#define BuildIPv6               NO
+#endif
+
 #ifndef DebuggableLibraries
 #define DebuggableLibraries	YES
 #endif
