@@ -1,6 +1,6 @@
 /*
 ** $XConsortium: tests.c,v 1.20 91/06/08 18:57:07 rws Exp $
-** $XFree86: xc/programs/xgc/tests.c,v 1.11 2003/05/07 21:02:07 herrb Exp $
+** $XFree86: xc/programs/xgc/tests.c,v 1.12 2003/10/24 20:38:18 tsi Exp $
 **
 */
 
@@ -89,7 +89,7 @@ timer(int flag)
       return((long) NULL);
     }
 #else
-  static long starttime;
+  static time_t starttime;
   
   switch (flag) {
     case StartTimer:
