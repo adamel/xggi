@@ -26,7 +26,7 @@ other dealings in this Software without prior written authorization from
 The Open Group.
 
 */
-/* $XFree86: xc/programs/xrx/plugin/PProcess.c,v 1.7 2003/12/22 17:48:13 tsi Exp $ */
+/* $XFree86: xc/programs/xrx/plugin/PProcess.c,v 1.6tsi Exp $ */
 
 #include "RxPlugin.h"
 #include "XUrls.h"
@@ -686,6 +686,7 @@ void
 RxpTeardown (PluginInstance* This)
 {
     if (This->toplevel_widget != NULL) {
+#if 0 /* this crashes mozilla/firefox  */
 	/* ConfigureNotify on top level */
 	XtRemoveRawEventHandler (This->toplevel_widget,
 				 StructureNotifyMask,
@@ -697,6 +698,7 @@ RxpTeardown (PluginInstance* This)
 				 True,
 				 RxpWmDelWinHandler,
 				 (XtPointer) This);
+#endif
 #if 0
 	XmRemoveWMProtocolCallback (This->toplevel_widget,
 				    RxGlobal.wm_delete_window,

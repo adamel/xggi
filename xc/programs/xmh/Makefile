@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.6.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,22 +85,17 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,12 +162,14 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -157,7 +187,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -181,21 +211,20 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -222,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -255,7 +284,7 @@ MODLDCOMBINEFLAGS = -X -r
       PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -296,7 +325,7 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
@@ -304,18 +333,13 @@ MODLDCOMBINEFLAGS = -X -r
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.219 2003/09/09 03:20:27 dawes Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -334,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -345,6 +370,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
+
+       INSTSRCDIR = /usr/X11R6/src
 
         ETCX11DIR = /etc/X11
 
@@ -374,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -407,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -434,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -450,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -506,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -558,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -572,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -582,14 +671,23 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
+
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -662,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -723,7 +829,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +860,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -768,20 +876,21 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -800,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -808,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -836,10 +945,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +957,17 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
+
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +990,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -883,6 +1008,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
@@ -891,11 +1017,15 @@ CXXPROJECT_DEFINES =
 
 # $XConsortium: Imakefile /main/31 1996/09/28 17:18:46 rws $
 
+         XORGREL = Release `echo 6 8 1 99 | sed 's/ /./g'`
+     XORGREL_DEF = -DXORG_RELEASE="\"$(XORGREL)\""
+
   VFORK_DEFINES = -DHAS_VFORK
 
-        DEFINES = $(VFORK_DEFINES)
-        DEPLIBS =  $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(DEPXLIB)
-LOCAL_LIBRARIES =  $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(XLIB)
+        DEFINES = $(VFORK_DEFINES)  $(XORGREL_DEF) 		  $(VENDOR_DEFINES)
+
+        DEPLIBS =  $(DEPXAWLIB) $(DEPXMULIB) $(DEPXTOOLLIB) $(DEPXPMLIB) $(EXTRAXAWCLIENTDEPLIBS) $(DEPXLIB)
+LOCAL_LIBRARIES =  $(XAWLIB) $(XMULIBONLY) $(XTOOLLIB) $(XPMLIB) $(EXTRAXAWCLIENTLIBS) $(XLIB)
 
     XMH_BITMAPS = black6 box6
            SRCS = bbox.c command.c compfuncs.c folder.c init.c main.c                   menu.c mlist.c msg.c pick.c popup.c screen.c toc.c                   tocfuncs.c tocutil.c tsource.c util.c viewfuncs.c                   miscfuncs.c
@@ -946,9 +1076,15 @@ cleandir::
 
 all:: xmh.$(MANNEWSUFFIX)
 
-xmh.$(MANNEWSUFFIX)::  xmh.$(MANSRCSUFFIX)
+xmh.$(MANNEWSUFFIX): xmh.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xmh.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	if test -z "$(PREPROCESSMANPAGES)" ; then \
+	   cd `dirname xmh` && \
+	   $(LN) `basename xmh.$(MANSRCSUFFIX)` `basename $@`; \
+	else \
+	      	     $(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) \
+	     < xmh.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@; \
+	fi
 
 cleandir::
 	$(RM) xmh.$(MANNEWSUFFIX)
@@ -968,7 +1104,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1066,22 +1202,32 @@ install:: $(XMH_BITMAPS)
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1094,7 +1240,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1104,11 +1250,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1134,1086 +1290,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-bbox.o: xmh.h ../../exports/include/X11/Intrinsic.h
-bbox.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-bbox.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-bbox.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-bbox.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-bbox.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-bbox.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-bbox.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-bbox.o: ../../exports/include/X11/Xutil.h
-bbox.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-bbox.o: ../../exports/include/X11/Core.h
-bbox.o: ../../exports/include/X11/Composite.h
-bbox.o: ../../exports/include/X11/Constraint.h
-bbox.o: ../../exports/include/X11/Object.h
-bbox.o: ../../exports/include/X11/RectObj.h
-bbox.o: ../../exports/include/X11/StringDefs.h
-bbox.o: ../../exports/include/X11/Shell.h
-bbox.o: ../../exports/include/X11/SM/SMlib.h
-bbox.o: ../../exports/include/X11/SM/SM.h
-bbox.o: ../../exports/include/X11/ICE/ICElib.h
-bbox.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-bbox.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-bbox.o: /usr/include/sys/unistd.h /usr/include/signal.h
-bbox.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-bbox.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-bbox.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-bbox.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-bbox.o: ../../exports/include/X11/cursorfont.h
-bbox.o: ../../exports/include/X11/Xaw/AsciiText.h
-bbox.o: ../../exports/include/X11/Xaw/Text.h
-bbox.o: ../../exports/include/X11/Xaw/Simple.h
-bbox.o: ../../exports/include/X11/Xmu/Converters.h
-bbox.o: ../../exports/include/X11/Xaw/TextSink.h
-bbox.o: ../../exports/include/X11/Xaw/TextSrc.h
-bbox.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-bbox.o: ../../exports/include/X11/Xaw/AsciiSink.h
-bbox.o: ../../exports/include/X11/Xaw/MultiSrc.h
-bbox.o: ../../exports/include/X11/Xaw/SmeBSB.h
-bbox.o: ../../exports/include/X11/Xaw/Sme.h
-bbox.o: ../../exports/include/X11/Xaw/Box.h
-bbox.o: ../../exports/include/X11/Xaw/Command.h
-bbox.o: ../../exports/include/X11/Xaw/Label.h
-bbox.o: ../../exports/include/X11/Xaw/Dialog.h
-bbox.o: ../../exports/include/X11/Xaw/Form.h
-bbox.o: ../../exports/include/X11/Xaw/SmeLine.h
-bbox.o: ../../exports/include/X11/Xaw/MenuButton.h
-bbox.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-bbox.o: ../../exports/include/X11/Xaw/Toggle.h
-bbox.o: ../../exports/include/X11/Xaw/Viewport.h
-bbox.o: ../../exports/include/X11/Xaw/Reports.h
-bbox.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-bbox.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-bbox.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h bboxint.h
-command.o: xmh.h ../../exports/include/X11/Intrinsic.h
-command.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-command.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-command.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-command.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-command.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-command.o: ../../exports/include/X11/X.h
-command.o: ../../exports/include/X11/Xfuncproto.h
-command.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-command.o: ../../exports/include/X11/Xutil.h
-command.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-command.o: ../../exports/include/X11/Core.h
-command.o: ../../exports/include/X11/Composite.h
-command.o: ../../exports/include/X11/Constraint.h
-command.o: ../../exports/include/X11/Object.h
-command.o: ../../exports/include/X11/RectObj.h
-command.o: ../../exports/include/X11/StringDefs.h
-command.o: ../../exports/include/X11/Shell.h
-command.o: ../../exports/include/X11/SM/SMlib.h
-command.o: ../../exports/include/X11/SM/SM.h
-command.o: ../../exports/include/X11/ICE/ICElib.h
-command.o: ../../exports/include/X11/ICE/ICE.h
-command.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-command.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-command.o: /usr/include/sys/unistd.h /usr/include/signal.h
-command.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-command.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-command.o: /usr/include/time.h /usr/include/machine/limits.h
-command.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-command.o: ../../exports/include/X11/Xfuncs.h
-command.o: ../../exports/include/X11/cursorfont.h
-command.o: ../../exports/include/X11/Xaw/AsciiText.h
-command.o: ../../exports/include/X11/Xaw/Text.h
-command.o: ../../exports/include/X11/Xaw/Simple.h
-command.o: ../../exports/include/X11/Xmu/Converters.h
-command.o: ../../exports/include/X11/Xaw/TextSink.h
-command.o: ../../exports/include/X11/Xaw/TextSrc.h
-command.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-command.o: ../../exports/include/X11/Xaw/AsciiSink.h
-command.o: ../../exports/include/X11/Xaw/MultiSrc.h
-command.o: ../../exports/include/X11/Xaw/SmeBSB.h
-command.o: ../../exports/include/X11/Xaw/Sme.h
-command.o: ../../exports/include/X11/Xaw/Box.h
-command.o: ../../exports/include/X11/Xaw/Command.h
-command.o: ../../exports/include/X11/Xaw/Label.h
-command.o: ../../exports/include/X11/Xaw/Dialog.h
-command.o: ../../exports/include/X11/Xaw/Form.h
-command.o: ../../exports/include/X11/Xaw/SmeLine.h
-command.o: ../../exports/include/X11/Xaw/MenuButton.h
-command.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-command.o: ../../exports/include/X11/Xaw/Toggle.h
-command.o: ../../exports/include/X11/Xaw/Viewport.h
-command.o: ../../exports/include/X11/Xaw/Reports.h
-command.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-command.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-command.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-command.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-command.o: /usr/include/sys/param.h /usr/include/sys/syslimits.h
-command.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-command.o: /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
-command.o: /usr/include/sys/ioccom.h /usr/include/sys/filio.h
-command.o: /usr/include/sys/sockio.h /usr/include/sys/wait.h
-compfuncs.o: xmh.h ../../exports/include/X11/Intrinsic.h
-compfuncs.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-compfuncs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-compfuncs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-compfuncs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-compfuncs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-compfuncs.o: ../../exports/include/X11/X.h
-compfuncs.o: ../../exports/include/X11/Xfuncproto.h
-compfuncs.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-compfuncs.o: ../../exports/include/X11/Xutil.h
-compfuncs.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-compfuncs.o: ../../exports/include/X11/Core.h
-compfuncs.o: ../../exports/include/X11/Composite.h
-compfuncs.o: ../../exports/include/X11/Constraint.h
-compfuncs.o: ../../exports/include/X11/Object.h
-compfuncs.o: ../../exports/include/X11/RectObj.h
-compfuncs.o: ../../exports/include/X11/StringDefs.h
-compfuncs.o: ../../exports/include/X11/Shell.h
-compfuncs.o: ../../exports/include/X11/SM/SMlib.h
-compfuncs.o: ../../exports/include/X11/SM/SM.h
-compfuncs.o: ../../exports/include/X11/ICE/ICElib.h
-compfuncs.o: ../../exports/include/X11/ICE/ICE.h
-compfuncs.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-compfuncs.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-compfuncs.o: /usr/include/sys/unistd.h /usr/include/signal.h
-compfuncs.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-compfuncs.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-compfuncs.o: /usr/include/time.h /usr/include/machine/limits.h
-compfuncs.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-compfuncs.o: ../../exports/include/X11/Xfuncs.h
-compfuncs.o: ../../exports/include/X11/cursorfont.h
-compfuncs.o: ../../exports/include/X11/Xaw/AsciiText.h
-compfuncs.o: ../../exports/include/X11/Xaw/Text.h
-compfuncs.o: ../../exports/include/X11/Xaw/Simple.h
-compfuncs.o: ../../exports/include/X11/Xmu/Converters.h
-compfuncs.o: ../../exports/include/X11/Xaw/TextSink.h
-compfuncs.o: ../../exports/include/X11/Xaw/TextSrc.h
-compfuncs.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-compfuncs.o: ../../exports/include/X11/Xaw/AsciiSink.h
-compfuncs.o: ../../exports/include/X11/Xaw/MultiSrc.h
-compfuncs.o: ../../exports/include/X11/Xaw/SmeBSB.h
-compfuncs.o: ../../exports/include/X11/Xaw/Sme.h
-compfuncs.o: ../../exports/include/X11/Xaw/Box.h
-compfuncs.o: ../../exports/include/X11/Xaw/Command.h
-compfuncs.o: ../../exports/include/X11/Xaw/Label.h
-compfuncs.o: ../../exports/include/X11/Xaw/Dialog.h
-compfuncs.o: ../../exports/include/X11/Xaw/Form.h
-compfuncs.o: ../../exports/include/X11/Xaw/SmeLine.h
-compfuncs.o: ../../exports/include/X11/Xaw/MenuButton.h
-compfuncs.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-compfuncs.o: ../../exports/include/X11/Xaw/Toggle.h
-compfuncs.o: ../../exports/include/X11/Xaw/Viewport.h
-compfuncs.o: ../../exports/include/X11/Xaw/Reports.h
-compfuncs.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-compfuncs.o: globals.h externs.h /usr/include/errno.h
-compfuncs.o: /usr/include/sys/errno.h /usr/include/stdlib.h mlist.h bbox.h
-compfuncs.o: msg.h toc.h actions.h
-folder.o: xmh.h ../../exports/include/X11/Intrinsic.h
-folder.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-folder.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-folder.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-folder.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-folder.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-folder.o: ../../exports/include/X11/X.h
-folder.o: ../../exports/include/X11/Xfuncproto.h
-folder.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-folder.o: ../../exports/include/X11/Xutil.h
-folder.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-folder.o: ../../exports/include/X11/Core.h
-folder.o: ../../exports/include/X11/Composite.h
-folder.o: ../../exports/include/X11/Constraint.h
-folder.o: ../../exports/include/X11/Object.h
-folder.o: ../../exports/include/X11/RectObj.h
-folder.o: ../../exports/include/X11/StringDefs.h
-folder.o: ../../exports/include/X11/Shell.h
-folder.o: ../../exports/include/X11/SM/SMlib.h
-folder.o: ../../exports/include/X11/SM/SM.h
-folder.o: ../../exports/include/X11/ICE/ICElib.h
-folder.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-folder.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-folder.o: /usr/include/sys/unistd.h /usr/include/signal.h
-folder.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-folder.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-folder.o: /usr/include/time.h /usr/include/machine/limits.h
-folder.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-folder.o: ../../exports/include/X11/Xfuncs.h
-folder.o: ../../exports/include/X11/cursorfont.h
-folder.o: ../../exports/include/X11/Xaw/AsciiText.h
-folder.o: ../../exports/include/X11/Xaw/Text.h
-folder.o: ../../exports/include/X11/Xaw/Simple.h
-folder.o: ../../exports/include/X11/Xmu/Converters.h
-folder.o: ../../exports/include/X11/Xaw/TextSink.h
-folder.o: ../../exports/include/X11/Xaw/TextSrc.h
-folder.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-folder.o: ../../exports/include/X11/Xaw/AsciiSink.h
-folder.o: ../../exports/include/X11/Xaw/MultiSrc.h
-folder.o: ../../exports/include/X11/Xaw/SmeBSB.h
-folder.o: ../../exports/include/X11/Xaw/Sme.h
-folder.o: ../../exports/include/X11/Xaw/Box.h
-folder.o: ../../exports/include/X11/Xaw/Command.h
-folder.o: ../../exports/include/X11/Xaw/Label.h
-folder.o: ../../exports/include/X11/Xaw/Dialog.h
-folder.o: ../../exports/include/X11/Xaw/Form.h
-folder.o: ../../exports/include/X11/Xaw/SmeLine.h
-folder.o: ../../exports/include/X11/Xaw/MenuButton.h
-folder.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-folder.o: ../../exports/include/X11/Xaw/Toggle.h
-folder.o: ../../exports/include/X11/Xaw/Viewport.h
-folder.o: ../../exports/include/X11/Xaw/Reports.h
-folder.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-folder.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-folder.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-folder.o: ../../exports/include/X11/Xmu/CharSet.h
-folder.o: ../../exports/include/X11/Xaw/Cardinals.h
-folder.o: ../../exports/include/X11/Xatom.h /usr/include/sys/stat.h
-folder.o: /usr/include/ctype.h /usr/include/runetype.h bboxint.h tocintrnl.h
-folder.o: ../../exports/include/X11/IntrinsicP.h
-folder.o: ../../exports/include/X11/CoreP.h
-folder.o: ../../exports/include/X11/CompositeP.h
-folder.o: ../../exports/include/X11/ConstrainP.h
-folder.o: ../../exports/include/X11/ObjectP.h
-folder.o: ../../exports/include/X11/RectObjP.h tsource.h actions.h
-init.o: xmh.h ../../exports/include/X11/Intrinsic.h
-init.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-init.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-init.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-init.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-init.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-init.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-init.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-init.o: ../../exports/include/X11/Xutil.h
-init.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-init.o: ../../exports/include/X11/Core.h
-init.o: ../../exports/include/X11/Composite.h
-init.o: ../../exports/include/X11/Constraint.h
-init.o: ../../exports/include/X11/Object.h
-init.o: ../../exports/include/X11/RectObj.h
-init.o: ../../exports/include/X11/StringDefs.h
-init.o: ../../exports/include/X11/Shell.h
-init.o: ../../exports/include/X11/SM/SMlib.h
-init.o: ../../exports/include/X11/SM/SM.h
-init.o: ../../exports/include/X11/ICE/ICElib.h
-init.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-init.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-init.o: /usr/include/sys/unistd.h /usr/include/signal.h
-init.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-init.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-init.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-init.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-init.o: ../../exports/include/X11/cursorfont.h
-init.o: ../../exports/include/X11/Xaw/AsciiText.h
-init.o: ../../exports/include/X11/Xaw/Text.h
-init.o: ../../exports/include/X11/Xaw/Simple.h
-init.o: ../../exports/include/X11/Xmu/Converters.h
-init.o: ../../exports/include/X11/Xaw/TextSink.h
-init.o: ../../exports/include/X11/Xaw/TextSrc.h
-init.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-init.o: ../../exports/include/X11/Xaw/AsciiSink.h
-init.o: ../../exports/include/X11/Xaw/MultiSrc.h
-init.o: ../../exports/include/X11/Xaw/SmeBSB.h
-init.o: ../../exports/include/X11/Xaw/Sme.h
-init.o: ../../exports/include/X11/Xaw/Box.h
-init.o: ../../exports/include/X11/Xaw/Command.h
-init.o: ../../exports/include/X11/Xaw/Label.h
-init.o: ../../exports/include/X11/Xaw/Dialog.h
-init.o: ../../exports/include/X11/Xaw/Form.h
-init.o: ../../exports/include/X11/Xaw/SmeLine.h
-init.o: ../../exports/include/X11/Xaw/MenuButton.h
-init.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-init.o: ../../exports/include/X11/Xaw/Toggle.h
-init.o: ../../exports/include/X11/Xaw/Viewport.h
-init.o: ../../exports/include/X11/Xaw/Reports.h
-init.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-init.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-init.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h actions.h version.h
-main.o: xmh.h ../../exports/include/X11/Intrinsic.h
-main.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-main.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-main.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-main.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-main.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-main.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-main.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-main.o: ../../exports/include/X11/Xutil.h
-main.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-main.o: ../../exports/include/X11/Core.h
-main.o: ../../exports/include/X11/Composite.h
-main.o: ../../exports/include/X11/Constraint.h
-main.o: ../../exports/include/X11/Object.h
-main.o: ../../exports/include/X11/RectObj.h
-main.o: ../../exports/include/X11/StringDefs.h
-main.o: ../../exports/include/X11/Shell.h
-main.o: ../../exports/include/X11/SM/SMlib.h
-main.o: ../../exports/include/X11/SM/SM.h
-main.o: ../../exports/include/X11/ICE/ICElib.h
-main.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-main.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-main.o: /usr/include/sys/unistd.h /usr/include/signal.h
-main.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-main.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-main.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-main.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-main.o: ../../exports/include/X11/cursorfont.h
-main.o: ../../exports/include/X11/Xaw/AsciiText.h
-main.o: ../../exports/include/X11/Xaw/Text.h
-main.o: ../../exports/include/X11/Xaw/Simple.h
-main.o: ../../exports/include/X11/Xmu/Converters.h
-main.o: ../../exports/include/X11/Xaw/TextSink.h
-main.o: ../../exports/include/X11/Xaw/TextSrc.h
-main.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-main.o: ../../exports/include/X11/Xaw/AsciiSink.h
-main.o: ../../exports/include/X11/Xaw/MultiSrc.h
-main.o: ../../exports/include/X11/Xaw/SmeBSB.h
-main.o: ../../exports/include/X11/Xaw/Sme.h
-main.o: ../../exports/include/X11/Xaw/Box.h
-main.o: ../../exports/include/X11/Xaw/Command.h
-main.o: ../../exports/include/X11/Xaw/Label.h
-main.o: ../../exports/include/X11/Xaw/Dialog.h
-main.o: ../../exports/include/X11/Xaw/Form.h
-main.o: ../../exports/include/X11/Xaw/SmeLine.h
-main.o: ../../exports/include/X11/Xaw/MenuButton.h
-main.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-main.o: ../../exports/include/X11/Xaw/Toggle.h
-main.o: ../../exports/include/X11/Xaw/Viewport.h
-main.o: ../../exports/include/X11/Xaw/Reports.h
-main.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-main.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-main.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h actions.h
-menu.o: xmh.h ../../exports/include/X11/Intrinsic.h
-menu.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-menu.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-menu.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-menu.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-menu.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-menu.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-menu.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-menu.o: ../../exports/include/X11/Xutil.h
-menu.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-menu.o: ../../exports/include/X11/Core.h
-menu.o: ../../exports/include/X11/Composite.h
-menu.o: ../../exports/include/X11/Constraint.h
-menu.o: ../../exports/include/X11/Object.h
-menu.o: ../../exports/include/X11/RectObj.h
-menu.o: ../../exports/include/X11/StringDefs.h
-menu.o: ../../exports/include/X11/Shell.h
-menu.o: ../../exports/include/X11/SM/SMlib.h
-menu.o: ../../exports/include/X11/SM/SM.h
-menu.o: ../../exports/include/X11/ICE/ICElib.h
-menu.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-menu.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-menu.o: /usr/include/sys/unistd.h /usr/include/signal.h
-menu.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-menu.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-menu.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-menu.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-menu.o: ../../exports/include/X11/cursorfont.h
-menu.o: ../../exports/include/X11/Xaw/AsciiText.h
-menu.o: ../../exports/include/X11/Xaw/Text.h
-menu.o: ../../exports/include/X11/Xaw/Simple.h
-menu.o: ../../exports/include/X11/Xmu/Converters.h
-menu.o: ../../exports/include/X11/Xaw/TextSink.h
-menu.o: ../../exports/include/X11/Xaw/TextSrc.h
-menu.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-menu.o: ../../exports/include/X11/Xaw/AsciiSink.h
-menu.o: ../../exports/include/X11/Xaw/MultiSrc.h
-menu.o: ../../exports/include/X11/Xaw/SmeBSB.h
-menu.o: ../../exports/include/X11/Xaw/Sme.h
-menu.o: ../../exports/include/X11/Xaw/Box.h
-menu.o: ../../exports/include/X11/Xaw/Command.h
-menu.o: ../../exports/include/X11/Xaw/Label.h
-menu.o: ../../exports/include/X11/Xaw/Dialog.h
-menu.o: ../../exports/include/X11/Xaw/Form.h
-menu.o: ../../exports/include/X11/Xaw/SmeLine.h
-menu.o: ../../exports/include/X11/Xaw/MenuButton.h
-menu.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-menu.o: ../../exports/include/X11/Xaw/Toggle.h
-menu.o: ../../exports/include/X11/Xaw/Viewport.h
-menu.o: ../../exports/include/X11/Xaw/Reports.h
-menu.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-menu.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-menu.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h bboxint.h
-mlist.o: xmh.h ../../exports/include/X11/Intrinsic.h
-mlist.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-mlist.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-mlist.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-mlist.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-mlist.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-mlist.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-mlist.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-mlist.o: ../../exports/include/X11/Xutil.h
-mlist.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-mlist.o: ../../exports/include/X11/Core.h
-mlist.o: ../../exports/include/X11/Composite.h
-mlist.o: ../../exports/include/X11/Constraint.h
-mlist.o: ../../exports/include/X11/Object.h
-mlist.o: ../../exports/include/X11/RectObj.h
-mlist.o: ../../exports/include/X11/StringDefs.h
-mlist.o: ../../exports/include/X11/Shell.h
-mlist.o: ../../exports/include/X11/SM/SMlib.h
-mlist.o: ../../exports/include/X11/SM/SM.h
-mlist.o: ../../exports/include/X11/ICE/ICElib.h
-mlist.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-mlist.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-mlist.o: /usr/include/sys/unistd.h /usr/include/signal.h
-mlist.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-mlist.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-mlist.o: /usr/include/time.h /usr/include/machine/limits.h
-mlist.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-mlist.o: ../../exports/include/X11/Xfuncs.h
-mlist.o: ../../exports/include/X11/cursorfont.h
-mlist.o: ../../exports/include/X11/Xaw/AsciiText.h
-mlist.o: ../../exports/include/X11/Xaw/Text.h
-mlist.o: ../../exports/include/X11/Xaw/Simple.h
-mlist.o: ../../exports/include/X11/Xmu/Converters.h
-mlist.o: ../../exports/include/X11/Xaw/TextSink.h
-mlist.o: ../../exports/include/X11/Xaw/TextSrc.h
-mlist.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-mlist.o: ../../exports/include/X11/Xaw/AsciiSink.h
-mlist.o: ../../exports/include/X11/Xaw/MultiSrc.h
-mlist.o: ../../exports/include/X11/Xaw/SmeBSB.h
-mlist.o: ../../exports/include/X11/Xaw/Sme.h
-mlist.o: ../../exports/include/X11/Xaw/Box.h
-mlist.o: ../../exports/include/X11/Xaw/Command.h
-mlist.o: ../../exports/include/X11/Xaw/Label.h
-mlist.o: ../../exports/include/X11/Xaw/Dialog.h
-mlist.o: ../../exports/include/X11/Xaw/Form.h
-mlist.o: ../../exports/include/X11/Xaw/SmeLine.h
-mlist.o: ../../exports/include/X11/Xaw/MenuButton.h
-mlist.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-mlist.o: ../../exports/include/X11/Xaw/Toggle.h
-mlist.o: ../../exports/include/X11/Xaw/Viewport.h
-mlist.o: ../../exports/include/X11/Xaw/Reports.h
-mlist.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-mlist.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-mlist.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-msg.o: ../../exports/include/X11/Xaw/Cardinals.h xmh.h
-msg.o: ../../exports/include/X11/Intrinsic.h ../../exports/include/X11/Xlib.h
-msg.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-msg.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-msg.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-msg.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-msg.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-msg.o: ../../exports/include/X11/Xfuncproto.h
-msg.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-msg.o: ../../exports/include/X11/Xutil.h
-msg.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-msg.o: ../../exports/include/X11/Core.h ../../exports/include/X11/Composite.h
-msg.o: ../../exports/include/X11/Constraint.h
-msg.o: ../../exports/include/X11/Object.h ../../exports/include/X11/RectObj.h
-msg.o: ../../exports/include/X11/StringDefs.h
-msg.o: ../../exports/include/X11/Shell.h ../../exports/include/X11/SM/SMlib.h
-msg.o: ../../exports/include/X11/SM/SM.h
-msg.o: ../../exports/include/X11/ICE/ICElib.h
-msg.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-msg.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-msg.o: /usr/include/sys/unistd.h /usr/include/signal.h
-msg.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-msg.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-msg.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-msg.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-msg.o: ../../exports/include/X11/cursorfont.h
-msg.o: ../../exports/include/X11/Xaw/AsciiText.h
-msg.o: ../../exports/include/X11/Xaw/Text.h
-msg.o: ../../exports/include/X11/Xaw/Simple.h
-msg.o: ../../exports/include/X11/Xmu/Converters.h
-msg.o: ../../exports/include/X11/Xaw/TextSink.h
-msg.o: ../../exports/include/X11/Xaw/TextSrc.h
-msg.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-msg.o: ../../exports/include/X11/Xaw/AsciiSink.h
-msg.o: ../../exports/include/X11/Xaw/MultiSrc.h
-msg.o: ../../exports/include/X11/Xaw/SmeBSB.h
-msg.o: ../../exports/include/X11/Xaw/Sme.h
-msg.o: ../../exports/include/X11/Xaw/Box.h
-msg.o: ../../exports/include/X11/Xaw/Command.h
-msg.o: ../../exports/include/X11/Xaw/Label.h
-msg.o: ../../exports/include/X11/Xaw/Dialog.h
-msg.o: ../../exports/include/X11/Xaw/Form.h
-msg.o: ../../exports/include/X11/Xaw/SmeLine.h
-msg.o: ../../exports/include/X11/Xaw/MenuButton.h
-msg.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-msg.o: ../../exports/include/X11/Xaw/Toggle.h
-msg.o: ../../exports/include/X11/Xaw/Viewport.h
-msg.o: ../../exports/include/X11/Xaw/Reports.h
-msg.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-msg.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-msg.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h tocintrnl.h
-msg.o: ../../exports/include/X11/IntrinsicP.h
-msg.o: ../../exports/include/X11/CoreP.h
-msg.o: ../../exports/include/X11/CompositeP.h
-msg.o: ../../exports/include/X11/ConstrainP.h
-msg.o: ../../exports/include/X11/ObjectP.h
-msg.o: ../../exports/include/X11/RectObjP.h tsource.h actions.h
-pick.o: xmh.h ../../exports/include/X11/Intrinsic.h
-pick.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-pick.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-pick.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-pick.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-pick.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-pick.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-pick.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-pick.o: ../../exports/include/X11/Xutil.h
-pick.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-pick.o: ../../exports/include/X11/Core.h
-pick.o: ../../exports/include/X11/Composite.h
-pick.o: ../../exports/include/X11/Constraint.h
-pick.o: ../../exports/include/X11/Object.h
-pick.o: ../../exports/include/X11/RectObj.h
-pick.o: ../../exports/include/X11/StringDefs.h
-pick.o: ../../exports/include/X11/Shell.h
-pick.o: ../../exports/include/X11/SM/SMlib.h
-pick.o: ../../exports/include/X11/SM/SM.h
-pick.o: ../../exports/include/X11/ICE/ICElib.h
-pick.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-pick.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-pick.o: /usr/include/sys/unistd.h /usr/include/signal.h
-pick.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-pick.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-pick.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-pick.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-pick.o: ../../exports/include/X11/cursorfont.h
-pick.o: ../../exports/include/X11/Xaw/AsciiText.h
-pick.o: ../../exports/include/X11/Xaw/Text.h
-pick.o: ../../exports/include/X11/Xaw/Simple.h
-pick.o: ../../exports/include/X11/Xmu/Converters.h
-pick.o: ../../exports/include/X11/Xaw/TextSink.h
-pick.o: ../../exports/include/X11/Xaw/TextSrc.h
-pick.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-pick.o: ../../exports/include/X11/Xaw/AsciiSink.h
-pick.o: ../../exports/include/X11/Xaw/MultiSrc.h
-pick.o: ../../exports/include/X11/Xaw/SmeBSB.h
-pick.o: ../../exports/include/X11/Xaw/Sme.h
-pick.o: ../../exports/include/X11/Xaw/Box.h
-pick.o: ../../exports/include/X11/Xaw/Command.h
-pick.o: ../../exports/include/X11/Xaw/Label.h
-pick.o: ../../exports/include/X11/Xaw/Dialog.h
-pick.o: ../../exports/include/X11/Xaw/Form.h
-pick.o: ../../exports/include/X11/Xaw/SmeLine.h
-pick.o: ../../exports/include/X11/Xaw/MenuButton.h
-pick.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-pick.o: ../../exports/include/X11/Xaw/Toggle.h
-pick.o: ../../exports/include/X11/Xaw/Viewport.h
-pick.o: ../../exports/include/X11/Xaw/Reports.h
-pick.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-pick.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-pick.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-popup.o: xmh.h ../../exports/include/X11/Intrinsic.h
-popup.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-popup.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-popup.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-popup.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-popup.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-popup.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-popup.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-popup.o: ../../exports/include/X11/Xutil.h
-popup.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-popup.o: ../../exports/include/X11/Core.h
-popup.o: ../../exports/include/X11/Composite.h
-popup.o: ../../exports/include/X11/Constraint.h
-popup.o: ../../exports/include/X11/Object.h
-popup.o: ../../exports/include/X11/RectObj.h
-popup.o: ../../exports/include/X11/StringDefs.h
-popup.o: ../../exports/include/X11/Shell.h
-popup.o: ../../exports/include/X11/SM/SMlib.h
-popup.o: ../../exports/include/X11/SM/SM.h
-popup.o: ../../exports/include/X11/ICE/ICElib.h
-popup.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-popup.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-popup.o: /usr/include/sys/unistd.h /usr/include/signal.h
-popup.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-popup.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-popup.o: /usr/include/time.h /usr/include/machine/limits.h
-popup.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-popup.o: ../../exports/include/X11/Xfuncs.h
-popup.o: ../../exports/include/X11/cursorfont.h
-popup.o: ../../exports/include/X11/Xaw/AsciiText.h
-popup.o: ../../exports/include/X11/Xaw/Text.h
-popup.o: ../../exports/include/X11/Xaw/Simple.h
-popup.o: ../../exports/include/X11/Xmu/Converters.h
-popup.o: ../../exports/include/X11/Xaw/TextSink.h
-popup.o: ../../exports/include/X11/Xaw/TextSrc.h
-popup.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-popup.o: ../../exports/include/X11/Xaw/AsciiSink.h
-popup.o: ../../exports/include/X11/Xaw/MultiSrc.h
-popup.o: ../../exports/include/X11/Xaw/SmeBSB.h
-popup.o: ../../exports/include/X11/Xaw/Sme.h
-popup.o: ../../exports/include/X11/Xaw/Box.h
-popup.o: ../../exports/include/X11/Xaw/Command.h
-popup.o: ../../exports/include/X11/Xaw/Label.h
-popup.o: ../../exports/include/X11/Xaw/Dialog.h
-popup.o: ../../exports/include/X11/Xaw/Form.h
-popup.o: ../../exports/include/X11/Xaw/SmeLine.h
-popup.o: ../../exports/include/X11/Xaw/MenuButton.h
-popup.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-popup.o: ../../exports/include/X11/Xaw/Toggle.h
-popup.o: ../../exports/include/X11/Xaw/Viewport.h
-popup.o: ../../exports/include/X11/Xaw/Reports.h
-popup.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-popup.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-popup.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h actions.h
-popup.o: ../../exports/include/X11/Xaw/Cardinals.h
-screen.o: xmh.h ../../exports/include/X11/Intrinsic.h
-screen.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-screen.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-screen.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-screen.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-screen.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-screen.o: ../../exports/include/X11/X.h
-screen.o: ../../exports/include/X11/Xfuncproto.h
-screen.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-screen.o: ../../exports/include/X11/Xutil.h
-screen.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-screen.o: ../../exports/include/X11/Core.h
-screen.o: ../../exports/include/X11/Composite.h
-screen.o: ../../exports/include/X11/Constraint.h
-screen.o: ../../exports/include/X11/Object.h
-screen.o: ../../exports/include/X11/RectObj.h
-screen.o: ../../exports/include/X11/StringDefs.h
-screen.o: ../../exports/include/X11/Shell.h
-screen.o: ../../exports/include/X11/SM/SMlib.h
-screen.o: ../../exports/include/X11/SM/SM.h
-screen.o: ../../exports/include/X11/ICE/ICElib.h
-screen.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-screen.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-screen.o: /usr/include/sys/unistd.h /usr/include/signal.h
-screen.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-screen.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-screen.o: /usr/include/time.h /usr/include/machine/limits.h
-screen.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-screen.o: ../../exports/include/X11/Xfuncs.h
-screen.o: ../../exports/include/X11/cursorfont.h
-screen.o: ../../exports/include/X11/Xaw/AsciiText.h
-screen.o: ../../exports/include/X11/Xaw/Text.h
-screen.o: ../../exports/include/X11/Xaw/Simple.h
-screen.o: ../../exports/include/X11/Xmu/Converters.h
-screen.o: ../../exports/include/X11/Xaw/TextSink.h
-screen.o: ../../exports/include/X11/Xaw/TextSrc.h
-screen.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-screen.o: ../../exports/include/X11/Xaw/AsciiSink.h
-screen.o: ../../exports/include/X11/Xaw/MultiSrc.h
-screen.o: ../../exports/include/X11/Xaw/SmeBSB.h
-screen.o: ../../exports/include/X11/Xaw/Sme.h
-screen.o: ../../exports/include/X11/Xaw/Box.h
-screen.o: ../../exports/include/X11/Xaw/Command.h
-screen.o: ../../exports/include/X11/Xaw/Label.h
-screen.o: ../../exports/include/X11/Xaw/Dialog.h
-screen.o: ../../exports/include/X11/Xaw/Form.h
-screen.o: ../../exports/include/X11/Xaw/SmeLine.h
-screen.o: ../../exports/include/X11/Xaw/MenuButton.h
-screen.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-screen.o: ../../exports/include/X11/Xaw/Toggle.h
-screen.o: ../../exports/include/X11/Xaw/Viewport.h
-screen.o: ../../exports/include/X11/Xaw/Reports.h
-screen.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-screen.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-screen.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-toc.o: xmh.h ../../exports/include/X11/Intrinsic.h
-toc.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-toc.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-toc.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-toc.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-toc.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-toc.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-toc.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-toc.o: ../../exports/include/X11/Xutil.h
-toc.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-toc.o: ../../exports/include/X11/Core.h ../../exports/include/X11/Composite.h
-toc.o: ../../exports/include/X11/Constraint.h
-toc.o: ../../exports/include/X11/Object.h ../../exports/include/X11/RectObj.h
-toc.o: ../../exports/include/X11/StringDefs.h
-toc.o: ../../exports/include/X11/Shell.h ../../exports/include/X11/SM/SMlib.h
-toc.o: ../../exports/include/X11/SM/SM.h
-toc.o: ../../exports/include/X11/ICE/ICElib.h
-toc.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-toc.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-toc.o: /usr/include/sys/unistd.h /usr/include/signal.h
-toc.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-toc.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-toc.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-toc.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-toc.o: ../../exports/include/X11/cursorfont.h
-toc.o: ../../exports/include/X11/Xaw/AsciiText.h
-toc.o: ../../exports/include/X11/Xaw/Text.h
-toc.o: ../../exports/include/X11/Xaw/Simple.h
-toc.o: ../../exports/include/X11/Xmu/Converters.h
-toc.o: ../../exports/include/X11/Xaw/TextSink.h
-toc.o: ../../exports/include/X11/Xaw/TextSrc.h
-toc.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-toc.o: ../../exports/include/X11/Xaw/AsciiSink.h
-toc.o: ../../exports/include/X11/Xaw/MultiSrc.h
-toc.o: ../../exports/include/X11/Xaw/SmeBSB.h
-toc.o: ../../exports/include/X11/Xaw/Sme.h
-toc.o: ../../exports/include/X11/Xaw/Box.h
-toc.o: ../../exports/include/X11/Xaw/Command.h
-toc.o: ../../exports/include/X11/Xaw/Label.h
-toc.o: ../../exports/include/X11/Xaw/Dialog.h
-toc.o: ../../exports/include/X11/Xaw/Form.h
-toc.o: ../../exports/include/X11/Xaw/SmeLine.h
-toc.o: ../../exports/include/X11/Xaw/MenuButton.h
-toc.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-toc.o: ../../exports/include/X11/Xaw/Toggle.h
-toc.o: ../../exports/include/X11/Xaw/Viewport.h
-toc.o: ../../exports/include/X11/Xaw/Reports.h
-toc.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-toc.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-toc.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h tocintrnl.h
-toc.o: ../../exports/include/X11/IntrinsicP.h
-toc.o: ../../exports/include/X11/CoreP.h
-toc.o: ../../exports/include/X11/CompositeP.h
-toc.o: ../../exports/include/X11/ConstrainP.h
-toc.o: ../../exports/include/X11/ObjectP.h
-toc.o: ../../exports/include/X11/RectObjP.h tsource.h tocutil.h actions.h
-toc.o: /usr/include/sys/stat.h
-tocfuncs.o: xmh.h ../../exports/include/X11/Intrinsic.h
-tocfuncs.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-tocfuncs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-tocfuncs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-tocfuncs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-tocfuncs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-tocfuncs.o: ../../exports/include/X11/X.h
-tocfuncs.o: ../../exports/include/X11/Xfuncproto.h
-tocfuncs.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-tocfuncs.o: ../../exports/include/X11/Xutil.h
-tocfuncs.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-tocfuncs.o: ../../exports/include/X11/Core.h
-tocfuncs.o: ../../exports/include/X11/Composite.h
-tocfuncs.o: ../../exports/include/X11/Constraint.h
-tocfuncs.o: ../../exports/include/X11/Object.h
-tocfuncs.o: ../../exports/include/X11/RectObj.h
-tocfuncs.o: ../../exports/include/X11/StringDefs.h
-tocfuncs.o: ../../exports/include/X11/Shell.h
-tocfuncs.o: ../../exports/include/X11/SM/SMlib.h
-tocfuncs.o: ../../exports/include/X11/SM/SM.h
-tocfuncs.o: ../../exports/include/X11/ICE/ICElib.h
-tocfuncs.o: ../../exports/include/X11/ICE/ICE.h
-tocfuncs.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-tocfuncs.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-tocfuncs.o: /usr/include/sys/unistd.h /usr/include/signal.h
-tocfuncs.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-tocfuncs.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-tocfuncs.o: /usr/include/time.h /usr/include/machine/limits.h
-tocfuncs.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-tocfuncs.o: ../../exports/include/X11/Xfuncs.h
-tocfuncs.o: ../../exports/include/X11/cursorfont.h
-tocfuncs.o: ../../exports/include/X11/Xaw/AsciiText.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Text.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Simple.h
-tocfuncs.o: ../../exports/include/X11/Xmu/Converters.h
-tocfuncs.o: ../../exports/include/X11/Xaw/TextSink.h
-tocfuncs.o: ../../exports/include/X11/Xaw/TextSrc.h
-tocfuncs.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-tocfuncs.o: ../../exports/include/X11/Xaw/AsciiSink.h
-tocfuncs.o: ../../exports/include/X11/Xaw/MultiSrc.h
-tocfuncs.o: ../../exports/include/X11/Xaw/SmeBSB.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Sme.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Box.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Command.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Label.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Dialog.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Form.h
-tocfuncs.o: ../../exports/include/X11/Xaw/SmeLine.h
-tocfuncs.o: ../../exports/include/X11/Xaw/MenuButton.h
-tocfuncs.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Toggle.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Viewport.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Reports.h
-tocfuncs.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-tocfuncs.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-tocfuncs.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h tocutil.h
-tocfuncs.o: actions.h
-tocutil.o: xmh.h ../../exports/include/X11/Intrinsic.h
-tocutil.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-tocutil.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-tocutil.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-tocutil.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-tocutil.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-tocutil.o: ../../exports/include/X11/X.h
-tocutil.o: ../../exports/include/X11/Xfuncproto.h
-tocutil.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-tocutil.o: ../../exports/include/X11/Xutil.h
-tocutil.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-tocutil.o: ../../exports/include/X11/Core.h
-tocutil.o: ../../exports/include/X11/Composite.h
-tocutil.o: ../../exports/include/X11/Constraint.h
-tocutil.o: ../../exports/include/X11/Object.h
-tocutil.o: ../../exports/include/X11/RectObj.h
-tocutil.o: ../../exports/include/X11/StringDefs.h
-tocutil.o: ../../exports/include/X11/Shell.h
-tocutil.o: ../../exports/include/X11/SM/SMlib.h
-tocutil.o: ../../exports/include/X11/SM/SM.h
-tocutil.o: ../../exports/include/X11/ICE/ICElib.h
-tocutil.o: ../../exports/include/X11/ICE/ICE.h
-tocutil.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-tocutil.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-tocutil.o: /usr/include/sys/unistd.h /usr/include/signal.h
-tocutil.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-tocutil.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-tocutil.o: /usr/include/time.h /usr/include/machine/limits.h
-tocutil.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-tocutil.o: ../../exports/include/X11/Xfuncs.h
-tocutil.o: ../../exports/include/X11/cursorfont.h
-tocutil.o: ../../exports/include/X11/Xaw/AsciiText.h
-tocutil.o: ../../exports/include/X11/Xaw/Text.h
-tocutil.o: ../../exports/include/X11/Xaw/Simple.h
-tocutil.o: ../../exports/include/X11/Xmu/Converters.h
-tocutil.o: ../../exports/include/X11/Xaw/TextSink.h
-tocutil.o: ../../exports/include/X11/Xaw/TextSrc.h
-tocutil.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-tocutil.o: ../../exports/include/X11/Xaw/AsciiSink.h
-tocutil.o: ../../exports/include/X11/Xaw/MultiSrc.h
-tocutil.o: ../../exports/include/X11/Xaw/SmeBSB.h
-tocutil.o: ../../exports/include/X11/Xaw/Sme.h
-tocutil.o: ../../exports/include/X11/Xaw/Box.h
-tocutil.o: ../../exports/include/X11/Xaw/Command.h
-tocutil.o: ../../exports/include/X11/Xaw/Label.h
-tocutil.o: ../../exports/include/X11/Xaw/Dialog.h
-tocutil.o: ../../exports/include/X11/Xaw/Form.h
-tocutil.o: ../../exports/include/X11/Xaw/SmeLine.h
-tocutil.o: ../../exports/include/X11/Xaw/MenuButton.h
-tocutil.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-tocutil.o: ../../exports/include/X11/Xaw/Toggle.h
-tocutil.o: ../../exports/include/X11/Xaw/Viewport.h
-tocutil.o: ../../exports/include/X11/Xaw/Reports.h
-tocutil.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-tocutil.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-tocutil.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h tocutil.h
-tocutil.o: tocintrnl.h ../../exports/include/X11/IntrinsicP.h
-tocutil.o: ../../exports/include/X11/CoreP.h
-tocutil.o: ../../exports/include/X11/CompositeP.h
-tocutil.o: ../../exports/include/X11/ConstrainP.h
-tocutil.o: ../../exports/include/X11/ObjectP.h
-tocutil.o: ../../exports/include/X11/RectObjP.h tsource.h
-tsource.o: xmh.h ../../exports/include/X11/Intrinsic.h
-tsource.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-tsource.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-tsource.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-tsource.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-tsource.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-tsource.o: ../../exports/include/X11/X.h
-tsource.o: ../../exports/include/X11/Xfuncproto.h
-tsource.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-tsource.o: ../../exports/include/X11/Xutil.h
-tsource.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-tsource.o: ../../exports/include/X11/Core.h
-tsource.o: ../../exports/include/X11/Composite.h
-tsource.o: ../../exports/include/X11/Constraint.h
-tsource.o: ../../exports/include/X11/Object.h
-tsource.o: ../../exports/include/X11/RectObj.h
-tsource.o: ../../exports/include/X11/StringDefs.h
-tsource.o: ../../exports/include/X11/Shell.h
-tsource.o: ../../exports/include/X11/SM/SMlib.h
-tsource.o: ../../exports/include/X11/SM/SM.h
-tsource.o: ../../exports/include/X11/ICE/ICElib.h
-tsource.o: ../../exports/include/X11/ICE/ICE.h
-tsource.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-tsource.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-tsource.o: /usr/include/sys/unistd.h /usr/include/signal.h
-tsource.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-tsource.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-tsource.o: /usr/include/time.h /usr/include/machine/limits.h
-tsource.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-tsource.o: ../../exports/include/X11/Xfuncs.h
-tsource.o: ../../exports/include/X11/cursorfont.h
-tsource.o: ../../exports/include/X11/Xaw/AsciiText.h
-tsource.o: ../../exports/include/X11/Xaw/Text.h
-tsource.o: ../../exports/include/X11/Xaw/Simple.h
-tsource.o: ../../exports/include/X11/Xmu/Converters.h
-tsource.o: ../../exports/include/X11/Xaw/TextSink.h
-tsource.o: ../../exports/include/X11/Xaw/TextSrc.h
-tsource.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-tsource.o: ../../exports/include/X11/Xaw/AsciiSink.h
-tsource.o: ../../exports/include/X11/Xaw/MultiSrc.h
-tsource.o: ../../exports/include/X11/Xaw/SmeBSB.h
-tsource.o: ../../exports/include/X11/Xaw/Sme.h
-tsource.o: ../../exports/include/X11/Xaw/Box.h
-tsource.o: ../../exports/include/X11/Xaw/Command.h
-tsource.o: ../../exports/include/X11/Xaw/Label.h
-tsource.o: ../../exports/include/X11/Xaw/Dialog.h
-tsource.o: ../../exports/include/X11/Xaw/Form.h
-tsource.o: ../../exports/include/X11/Xaw/SmeLine.h
-tsource.o: ../../exports/include/X11/Xaw/MenuButton.h
-tsource.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-tsource.o: ../../exports/include/X11/Xaw/Toggle.h
-tsource.o: ../../exports/include/X11/Xaw/Viewport.h
-tsource.o: ../../exports/include/X11/Xaw/Reports.h
-tsource.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-tsource.o: globals.h externs.h /usr/include/errno.h /usr/include/sys/errno.h
-tsource.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h tocintrnl.h
-tsource.o: ../../exports/include/X11/IntrinsicP.h
-tsource.o: ../../exports/include/X11/CoreP.h
-tsource.o: ../../exports/include/X11/CompositeP.h
-tsource.o: ../../exports/include/X11/ConstrainP.h
-tsource.o: ../../exports/include/X11/ObjectP.h
-tsource.o: ../../exports/include/X11/RectObjP.h tsource.h
-tsource.o: ../../exports/include/X11/Xatom.h tsourceP.h
-tsource.o: ../../exports/include/X11/Xaw/TextSrcP.h
-tsource.o: ../../exports/include/X11/Xaw/TextP.h
-tsource.o: ../../exports/include/X11/Xaw/SimpleP.h
-tsource.o: ../../exports/include/X11/Xaw/XawInit.h
-util.o: xmh.h ../../exports/include/X11/Intrinsic.h
-util.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-util.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-util.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-util.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-util.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-util.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-util.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-util.o: ../../exports/include/X11/Xutil.h
-util.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-util.o: ../../exports/include/X11/Core.h
-util.o: ../../exports/include/X11/Composite.h
-util.o: ../../exports/include/X11/Constraint.h
-util.o: ../../exports/include/X11/Object.h
-util.o: ../../exports/include/X11/RectObj.h
-util.o: ../../exports/include/X11/StringDefs.h
-util.o: ../../exports/include/X11/Shell.h
-util.o: ../../exports/include/X11/SM/SMlib.h
-util.o: ../../exports/include/X11/SM/SM.h
-util.o: ../../exports/include/X11/ICE/ICElib.h
-util.o: ../../exports/include/X11/ICE/ICE.h ../../exports/include/X11/Xos.h
-util.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
-util.o: /usr/include/sys/unistd.h /usr/include/signal.h
-util.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-util.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
-util.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
-util.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
-util.o: ../../exports/include/X11/cursorfont.h
-util.o: ../../exports/include/X11/Xaw/AsciiText.h
-util.o: ../../exports/include/X11/Xaw/Text.h
-util.o: ../../exports/include/X11/Xaw/Simple.h
-util.o: ../../exports/include/X11/Xmu/Converters.h
-util.o: ../../exports/include/X11/Xaw/TextSink.h
-util.o: ../../exports/include/X11/Xaw/TextSrc.h
-util.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-util.o: ../../exports/include/X11/Xaw/AsciiSink.h
-util.o: ../../exports/include/X11/Xaw/MultiSrc.h
-util.o: ../../exports/include/X11/Xaw/SmeBSB.h
-util.o: ../../exports/include/X11/Xaw/Sme.h
-util.o: ../../exports/include/X11/Xaw/Box.h
-util.o: ../../exports/include/X11/Xaw/Command.h
-util.o: ../../exports/include/X11/Xaw/Label.h
-util.o: ../../exports/include/X11/Xaw/Dialog.h
-util.o: ../../exports/include/X11/Xaw/Form.h
-util.o: ../../exports/include/X11/Xaw/SmeLine.h
-util.o: ../../exports/include/X11/Xaw/MenuButton.h
-util.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-util.o: ../../exports/include/X11/Xaw/Toggle.h
-util.o: ../../exports/include/X11/Xaw/Viewport.h
-util.o: ../../exports/include/X11/Xaw/Reports.h
-util.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h globals.h
-util.o: externs.h /usr/include/errno.h /usr/include/sys/errno.h
-util.o: /usr/include/stdlib.h mlist.h bbox.h msg.h toc.h
-util.o: /usr/include/sys/stat.h /usr/include/ctype.h /usr/include/runetype.h
-viewfuncs.o: xmh.h ../../exports/include/X11/Intrinsic.h
-viewfuncs.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-viewfuncs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-viewfuncs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-viewfuncs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-viewfuncs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-viewfuncs.o: ../../exports/include/X11/X.h
-viewfuncs.o: ../../exports/include/X11/Xfuncproto.h
-viewfuncs.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-viewfuncs.o: ../../exports/include/X11/Xutil.h
-viewfuncs.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-viewfuncs.o: ../../exports/include/X11/Core.h
-viewfuncs.o: ../../exports/include/X11/Composite.h
-viewfuncs.o: ../../exports/include/X11/Constraint.h
-viewfuncs.o: ../../exports/include/X11/Object.h
-viewfuncs.o: ../../exports/include/X11/RectObj.h
-viewfuncs.o: ../../exports/include/X11/StringDefs.h
-viewfuncs.o: ../../exports/include/X11/Shell.h
-viewfuncs.o: ../../exports/include/X11/SM/SMlib.h
-viewfuncs.o: ../../exports/include/X11/SM/SM.h
-viewfuncs.o: ../../exports/include/X11/ICE/ICElib.h
-viewfuncs.o: ../../exports/include/X11/ICE/ICE.h
-viewfuncs.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-viewfuncs.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-viewfuncs.o: /usr/include/sys/unistd.h /usr/include/signal.h
-viewfuncs.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-viewfuncs.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-viewfuncs.o: /usr/include/time.h /usr/include/machine/limits.h
-viewfuncs.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-viewfuncs.o: ../../exports/include/X11/Xfuncs.h
-viewfuncs.o: ../../exports/include/X11/cursorfont.h
-viewfuncs.o: ../../exports/include/X11/Xaw/AsciiText.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Text.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Simple.h
-viewfuncs.o: ../../exports/include/X11/Xmu/Converters.h
-viewfuncs.o: ../../exports/include/X11/Xaw/TextSink.h
-viewfuncs.o: ../../exports/include/X11/Xaw/TextSrc.h
-viewfuncs.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-viewfuncs.o: ../../exports/include/X11/Xaw/AsciiSink.h
-viewfuncs.o: ../../exports/include/X11/Xaw/MultiSrc.h
-viewfuncs.o: ../../exports/include/X11/Xaw/SmeBSB.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Sme.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Box.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Command.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Label.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Dialog.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Form.h
-viewfuncs.o: ../../exports/include/X11/Xaw/SmeLine.h
-viewfuncs.o: ../../exports/include/X11/Xaw/MenuButton.h
-viewfuncs.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Toggle.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Viewport.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Reports.h
-viewfuncs.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-viewfuncs.o: globals.h externs.h /usr/include/errno.h
-viewfuncs.o: /usr/include/sys/errno.h /usr/include/stdlib.h mlist.h bbox.h
-viewfuncs.o: msg.h toc.h actions.h
-miscfuncs.o: xmh.h ../../exports/include/X11/Intrinsic.h
-miscfuncs.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-miscfuncs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-miscfuncs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-miscfuncs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-miscfuncs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-miscfuncs.o: ../../exports/include/X11/X.h
-miscfuncs.o: ../../exports/include/X11/Xfuncproto.h
-miscfuncs.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-miscfuncs.o: ../../exports/include/X11/Xutil.h
-miscfuncs.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
-miscfuncs.o: ../../exports/include/X11/Core.h
-miscfuncs.o: ../../exports/include/X11/Composite.h
-miscfuncs.o: ../../exports/include/X11/Constraint.h
-miscfuncs.o: ../../exports/include/X11/Object.h
-miscfuncs.o: ../../exports/include/X11/RectObj.h
-miscfuncs.o: ../../exports/include/X11/StringDefs.h
-miscfuncs.o: ../../exports/include/X11/Shell.h
-miscfuncs.o: ../../exports/include/X11/SM/SMlib.h
-miscfuncs.o: ../../exports/include/X11/SM/SM.h
-miscfuncs.o: ../../exports/include/X11/ICE/ICElib.h
-miscfuncs.o: ../../exports/include/X11/ICE/ICE.h
-miscfuncs.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-miscfuncs.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-miscfuncs.o: /usr/include/sys/unistd.h /usr/include/signal.h
-miscfuncs.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
-miscfuncs.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
-miscfuncs.o: /usr/include/time.h /usr/include/machine/limits.h
-miscfuncs.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
-miscfuncs.o: ../../exports/include/X11/Xfuncs.h
-miscfuncs.o: ../../exports/include/X11/cursorfont.h
-miscfuncs.o: ../../exports/include/X11/Xaw/AsciiText.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Text.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Simple.h
-miscfuncs.o: ../../exports/include/X11/Xmu/Converters.h
-miscfuncs.o: ../../exports/include/X11/Xaw/TextSink.h
-miscfuncs.o: ../../exports/include/X11/Xaw/TextSrc.h
-miscfuncs.o: ../../exports/include/X11/Xaw/AsciiSrc.h
-miscfuncs.o: ../../exports/include/X11/Xaw/AsciiSink.h
-miscfuncs.o: ../../exports/include/X11/Xaw/MultiSrc.h
-miscfuncs.o: ../../exports/include/X11/Xaw/SmeBSB.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Sme.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Box.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Command.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Label.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Dialog.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Form.h
-miscfuncs.o: ../../exports/include/X11/Xaw/SmeLine.h
-miscfuncs.o: ../../exports/include/X11/Xaw/MenuButton.h
-miscfuncs.o: ../../exports/include/X11/Xaw/SimpleMenu.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Toggle.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Viewport.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Reports.h
-miscfuncs.o: ../../exports/include/X11/Xaw/Paned.h /usr/include/stdio.h
-miscfuncs.o: globals.h externs.h /usr/include/errno.h
-miscfuncs.o: /usr/include/sys/errno.h /usr/include/stdlib.h mlist.h bbox.h
-miscfuncs.o: msg.h toc.h /usr/include/dirent.h /usr/include/sys/dirent.h
