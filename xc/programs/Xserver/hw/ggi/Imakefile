@@ -2,10 +2,10 @@ XCOMM Makefile for XGGI files
 
 #include <Server.tmpl>
 
-SRCS = 	accel.c accel_gc.c gc.c graphics.c \
+SRCS = 	accel.c accel_bs.c accel_gc.c gc.c graphics.c \
 	input.c keyboard.c misc.c screen.c visual.c
 
-OBJS = 	accel.o accel_gc.o gc.o graphics.o \
+OBJS = 	accel.o accel_bs.o accel_gc.o gc.o graphics.o \
 	input.o keyboard.o misc.o screen.o visual.o
 
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \

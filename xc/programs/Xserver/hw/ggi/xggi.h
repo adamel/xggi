@@ -141,6 +141,8 @@ extern struct xggiScreenInfo *xggiScreens;
 /* accel */
 Bool xggiAccelInit(ScreenPtr pScreen, int scr);
 
+/* accel_bs */
+Bool xggiAccelInitBackingStore(ScreenPtr pScreen);
 
 /* accel_gc */
 Bool xggiAccelSetupGC(int scr, GCPtr pGC);
