@@ -79,7 +79,7 @@ in this Software without prior written authorization from The Open Group.
 
 #include	<limits.h>
 #ifndef SIZE_T_MAX
-#define SIZE_T_MAX UINT_MAX
+#define SIZE_T_MAX ULONG_MAX
 #endif
 
 typedef int (* FSIOErrorHandler)(FSServer *);
