@@ -1,0 +1,22 @@
+!==========================================================================
+!
+! xggimap.pl_pl -	Polish "programmers" override keymap for XGGI
+!
+! This keymap gives you a Polish keymap on targets that have Polish
+! keymapping.
+!
+! Contributed by Jacek Konieczny <jajcus@zeus.polsl.gliwice.pl>
+!
+!==========================================================================
+
+keycode 119	= Mode_switch Multi_key
+
+keycode 147	= a A aogonek Aogonek	
+keycode 149	= c C cacute Cacute	
+keycode 151	= e E eogonek Eogonek
+keycode 158	= l L lstroke Lstroke
+keycode 160	= n N nacute Nacute
+keycode 161	= o O oacute Oacute
+keycode 165	= s S sacute Sacute
+keycode 170	= x X zacute Zacute
+keycode 172	= z Z zabovedot Zabovedot
