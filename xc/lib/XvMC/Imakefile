@@ -27,9 +27,10 @@ ALLOC_DEFINES = -DMALLOC_0_RETURNS_NULL
 
 #define PassCDebugFlags
 
-#if defined(LinuxArchitecture)
+#if defined(LinuxArchitecture) && BuildXF86DRI
 #define IHaveSubdirs
-SUBDIRS = hw/i810
+
+SUBDIRS = hw/i810 wrapper
 
 MakeSubdirs($(SUBDIRS))
 DependSubdirs($(SUBDIRS))
