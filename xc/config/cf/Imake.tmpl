@@ -5,7 +5,7 @@ XCOMM
 XCOMM
 XCOMM
 XCOMM
-XCOMM $XFree86: xc/config/cf/Imake.tmpl,v 3.152 2003/10/31 20:49:03 herrb Exp $
+XCOMM $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 XCOMM ----------------------------------------------------------------------
 
 /*
@@ -1089,7 +1089,11 @@ TCLIBDIR = TclLibDir
 # define CplusplusFilt	c++filt
 #endif
 #ifndef CplusplusLibC
+#if HasGcc2ForCplusplus
+#define CplusplusLibC	-lstdc++
+#else
 #define CplusplusLibC /**/
+#endif
 #endif
 #ifndef CplusplusStandardDefines
 #define CplusplusStandardDefines StandardDefines
@@ -1729,7 +1733,13 @@ XCOMM from  top Makefile
               CXX = CplusplusCmd
 #endif
           CXXFILT = CplusplusFilt
+#ifdef CplusplusLibCDir
+        CXXLIBDIR = CplusplusLibCDir
+           CXXLIB = -L$(CXXLIBDIR) CplusplusLibC
+#else
            CXXLIB = CplusplusLibC
+#endif
+
     CXXDEBUGFLAGS = DefaultCplusplusDebugFlags
 CXXDEPENDINCLUDES = CplusplusDependIncludes
  CXXEXTRA_DEFINES = CplusplusExtraDefines
