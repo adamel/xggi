@@ -37,7 +37,8 @@ struct xggiGlobalInfo {
 	int numscreens;
 	int rows, columns;	/* Screen layout */
 	int allowzap;
-	int xfree86emu;
+	int ctrlalt_vtswitch;
+	int newvt;
 };	
 	
 struct xggiScreenInfo {

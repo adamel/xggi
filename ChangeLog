@@ -2,6 +2,13 @@
 
 001015
 	- Now uses XFree 3.3.6 as it's base.
+	- Set X vendor in host.def instead of using an ugly hack.
+	- Don't set GGI_NEWVT environment variable by default - too many
+	  users get confused when LibGGI can't open a new console because
+	  of lacking permissions in /dev.
+	- New option -newvt which will set GGI_NEWVT.
+	- New option -ggivtswitch which will disable automatic setting
+	  of GII_CTRLALT_VTSWITCH.
 
 990913
 	- Added Italian keymap. (Who contributed this?)

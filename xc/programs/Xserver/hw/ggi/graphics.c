@@ -1,11 +1,11 @@
-/* $Id: graphics.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
+/* $Id: graphics.c,v 1.6 2000/10/15 12:48:00 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
 
    Copyright (C) 1997	   Jason McMullan	[jmcc@cs.cmu.edu]
    Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1998-2000 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -51,7 +51,8 @@ struct xggiGlobalInfo xggiInfo = {
 	0,	/* Number of screens */
 	1, 1,	/* Screen rows and columns */
 	1,	/* Allow zapping ? */
-	1	/* Automaticly set GGI_NEWVT and GII_CTRLALT_VTSWITCH */
+	1,	/* Automaticly set GII_CTRLALT_VTSWITCH */
+	0	/* Don't open new VT by default. */
 };
 
 struct xggiScreenInfo *xggiScreens;
@@ -128,8 +129,9 @@ ddxUseMsg(void)
 #endif
 "-buttons nr-buttons    specify number of pointer buttons\n"
 "-dontzap               disable the <Crtl><Alt><BS> server abort sequence\n"
-"-noxfreeemu            don't set GGI_NEWVT and GII_CTRLALT_VTSWITCH\n"
-"                         automaticly\n");
+"-ggivtswitch           don't set GII_CTRLALT_VTSWITCH automaticly\n"
+"-newvt                 set GGI_NEWVT environment variable\n"
+"-noxfreeemu            provided only for backward compability\n");
 }
 
 int
@@ -191,8 +193,15 @@ ddxProcessArgument(int argc, char *argv[], int i)
 		xggiInfo.allowzap = 0;
 		return 1;
 	}
+	if (!strcmp(argv[i], "-ggivtswitch")) {
+		xggiInfo.ctrlalt_vtswitch = 0;
+		return 1;
+	}	
+	if (!strcmp(argv[i], "-newvt")) {
+		xggiInfo.newvt = 1;
+		return 1;
+	}	
 	if (!strcmp(argv[i], "-noxfreeemu")) {
-		xggiInfo.xfree86emu = 0;
 		return 1;
 	}	
 
@@ -709,9 +718,11 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 		reset_xggiscreen(i);
 	}
 
-	if (xggiInfo.xfree86emu) {
-		putenv("GGI_NEWVT=1");
+	if (xggiInfo.ctrlalt_vtswitch) {
 		putenv("GII_CTRLALT_VTSWITCH=1");
+	}
+	if (xggiInfo.newvt) {
+		putenv("GGI_NEWVT=1");
 	}
 
 	if (ggiInit() < 0) {

@@ -31,8 +31,10 @@ the following are supported by XGGI.
 -rows <numrows>        number of screen rows in multihead configurations
 -buttons <nr-buttons>  specify number of pointer buttons
 -dontzap               disable the <Crtl><Alt><BS> server abort sequence
--noxfreeemu            don't set GGI_NEWVT and GII_CTRLALT_VTSWITCH
-                         automaticly
+-ggivtswitch           don't set GII_CTRLALT_VTSWITCH automaticly
+-newvt                 set GGI_NEWVT environment variable
+-noxfreeemu            does nothing, provided only for backward compability
+                         with previous XGGI releases.
 
 <targetlist> may be either the name of a single LibGGI display target, or a
 list on the format "(target1):(target2):(target3)..." containing between one
