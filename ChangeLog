@@ -1,3 +1,9 @@
+990119	* Version 1.5.2 released
+	- Changed ggiSetGraphMode() to new function ggiSetSimpleMode(), and
+	  removed surplus argument.
+	- Now uses XFree 3.3.3.1 as it's base (the diff still works fine with
+	  3.3.2 and 3.3.3)
+
 981117	* Version 1.5.1 released
 	- Updated pointer button mapping for current LibGII
 	- Improved the pointer acceleration.
@@ -5,7 +11,7 @@
 	  better on X and Xlib targets without mouse grabbing.
 	- Added new commandline option "-buttons" to specify the number of
 	  pointer buttons. The default is 5 buttons.
-	- Added note in README about xmodmap requireing at least one running
+	- Added note in README about xmodmap requiring at least one running
 	  X client to work.
 	- Added German keymap.
 

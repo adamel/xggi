@@ -394,8 +394,8 @@ InitOutput(ScreenInfo *screenInfo, int argc, char *argv[])
 			   xggiScreen.depth);
 	}
 
-	ggiCheckGraphMode(MASTER_VIS, xggiScreen.width, xggiScreen.height,
-			  GGI_AUTO, GGI_AUTO, gt, &xggiScreen.mode, NULL);
+	ggiCheckSimpleMode(MASTER_VIS, xggiScreen.width, xggiScreen.height,
+			   GGI_AUTO, gt, &xggiScreen.mode);
 		
 	xggiScreen.width  = xggiScreen.mode.visible.x;
 	xggiScreen.height = xggiScreen.mode.visible.y;
