@@ -918,9 +918,9 @@ MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
 
 MODULE_CFLAGS = $(MODULE_PIC_FLAGS) $(MODULE_GCC_FLAGS)
 
-SRCS = 	accel.c gc.c graphics.c input.c keyboard.c misc.c screen.c visual.c
+SRCS = 	accel.c accel_gc.c gc.c graphics.c 	input.c keyboard.c misc.c screen.c visual.c
 
-OBJS = 	accel.o gc.o graphics.o input.o keyboard.o misc.o screen.o visual.o
+OBJS = 	accel.o accel_gc.o gc.o graphics.o 	input.o keyboard.o misc.o screen.o visual.o
 
 INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include 	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
 
