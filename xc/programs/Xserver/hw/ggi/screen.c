@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.8 2003/10/26 23:12:47 cegger Exp $
+/* $Id: screen.c,v 1.9 2003/10/27 22:30:12 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -67,6 +67,7 @@ static int xggiScreenReset(int scr)
 
 	SCREEN_SCRIDX(scr) = -1;
 	SCREEN_GCIDX(scr) = -1;
+	SCREEN_GCINIT(scr) = 0;
 
 	return 0;
 }	/* xggiScreenReset */
@@ -83,8 +84,6 @@ int xggiScreenAlloc(int numvisuals)
 		xggiScreenReset(i);
 		xggiVisualAlloc(&SCREEN(i), numvisuals);
 	}	/* for */
-
-	xggiInfo.XGGIGeneration = 0;
 
 	return 0;
 }	/* xggiScreenAlloc */

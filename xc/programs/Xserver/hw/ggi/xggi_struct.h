@@ -131,8 +131,6 @@ struct xggiGlobalInfo {
 	int             allowzap;
 	int             ctrlalt_vtswitch;
 	int             newvt;
-
-	unsigned long   XGGIGeneration;
 };
 
 
@@ -165,6 +163,7 @@ struct xggiScreenInfo {
 
 	int             ScreenIndex;
 	int             GCIndex;
+	Bool		gcinited;
 };
 
 
@@ -181,6 +180,7 @@ extern struct xggiScreenInfo *xggiScreens;
 #define SCREEN_ROOTDEPTH(scr)		(SCREEN(scr).rootdepth)
 #define SCREEN_SCRIDX(scr)		(SCREEN(scr).ScreenIndex)
 #define SCREEN_GCIDX(scr)		(SCREEN(scr).GCIndex)
+#define SCREEN_GCINIT(scr)		SCREEN(scr).gcinited
 
 #define SCREEN_SCRPRIV(scr)		SCREEN_SCR(scr)->devPrivates[SCREEN_SCRIDX(scr)]
 #define SCREEN_SCRBACKUP(scr)		((XGGIScreenBackupPtr)SCREEN_SCRPRIV(scr).ptr)

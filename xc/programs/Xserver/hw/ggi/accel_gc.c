@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.18 2003/10/27 22:30:07 cegger Exp $
+/* $Id: accel_gc.c,v 1.4 2003/10/28 22:06:07 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -339,7 +339,7 @@ static RegionPtr xggiCopyArea(
 
 Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 {
-	if (xggiInfo.XGGIGeneration != 0) {
+	if (SCREEN_GCINIT(scr) != 0) {
 #if XGGI_DEBUG
 		fprintf(stderr, "xggiAccelSetupGC already inited\n");
 #endif
@@ -374,8 +374,7 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 	pGC->ops->CopyArea = xggiCopyArea;
 #endif
 
-	/* This is wrong. pGC initialization must happen per pGC/pScreen */
-	xggiInfo.XGGIGeneration = 1;
+	SCREEN_GCINIT(scr) = 1;
 
 	return TRUE;
 
