@@ -1,8 +1,9 @@
 /* This is OS/2 REXX */
 /* $XFree86: xc/config/util/makedef.cmd,v 1.4 2003/11/12 00:10:24 dawes Exp $
  *
- * This file was taken from Odin32 project and modified to suit
- * XFree86 4.x build process
+ * This file was taken from Odin32 project, modified to suit
+ * XFree86 4.x build process and then modified to suit
+ * the X.org monolithic build process for X11R6.7
  *
  * Generate *os2.def linker definition files for OS/2
  */
@@ -22,13 +23,13 @@ sOrdinals       = 0;
 sASDFeatureId   = '';
 sCountryCode    = '';
 sDateTime       = left(' 'date()' 'time(), 26);
-sDescription    = 'XFree86 4.3';
+sDescription    = 'X.Org 6.7';
 sFixPakVer      = '';
 sHostname       = strip(substr(VALUE('HOSTNAME',,'OS2ENVIRONMENT'), 1, 11));
 sLanguageCode   = '';
 sMiniVer        = '';
-sVendor         = 'XFree86';
-sVersion        = '4.3.0';
+sVendor         = 'X.Org';
+sVersion        = '6.7';
 
 
 /*
@@ -580,7 +581,7 @@ UpdateDefFile: procedure expose ordHash.;
 	    iterate
 	end
         if firstsym = 'VERSION' then do
-          call lineout outfile, 'DESCRIPTION "'sDescription sRealName'"'
+          call lineout outfile, 'DESCRIPTION "'sDescription sLibrary'"'
           fDescription = 1;
           AddCodeDataSection(outfile);
 	end   
@@ -600,7 +601,7 @@ UpdateDefFile: procedure expose ordHash.;
      */
     if (\fDescription) then
     do
-        call lineout outfile,"DESCRIPTION '"||sDescription sRealName||"'";
+        call lineout outfile,"DESCRIPTION '"||sDescription sLibrary||"'";
         AddCodeDataSection(outfile);
     end
 
