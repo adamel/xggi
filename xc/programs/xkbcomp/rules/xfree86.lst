@@ -4,7 +4,7 @@
 //  Rules descriptions for XFree86
 //  Copyright 1996 by Joseph Moss
 //
-//  $XFree86: xc/programs/xkbcomp/rules/xfree86.lst,v 3.64 2003/02/27 05:07:39 dawes Exp $
+//  $XFree86: xc/programs/xkbcomp/rules/xfree86.lst,v 3.73 2003/09/11 10:08:38 eich Exp $
 
 ! model
   pc101		Generic 101-key PC
@@ -36,7 +36,7 @@
   compaqik7	Compaq Internet Keyboard (7 keys)
   compaqik13	Compaq Internet Keyboard (13 keys)
   compaqik18	Compaq Internet Keyboard (18 keys)
-  armada	Laptop/notebook Compaq (eg. Armada) Laptop Keyboard
+  armada	Laptop/notebook Compaq (eg. Armada, Evo) Laptop Keyboard
   presario	Laptop/notebook Compaq (eg. Presario) Internet Keyboard
   ipaq		Compaq iPaq Keyboard
   dell		Dell
@@ -56,10 +56,13 @@
   hpzt11xx	Hewlett-Packard Pavilion ZT11xx
   hp500fa	Hewlett-Packard Omnibook 500 FA
   hp5xx		Hewlett-Packard Omnibook 5xx
+  hp6000	Hewlett-Packard Omnibook 6000/6100
+  hp5185	Hewlett-Packard 5185 Internet Keyboard
   honeywell_euroboard Honeywell Euroboard
   rapidaccess	IBM Rapid Access
   rapidaccess2	IBM Rapid Access II
   rapidaccess2a	IBM Rapid Access II (alternate option)
+  thinkpad	IBM ThinkPad 560Z/600/600E/A22E
   ltcd		Logitech Cordless Desktop
   logicdit	Logitech Cordless Desktop iTouch
   logicdp	Logitech Cordless Desktop Pro
@@ -80,6 +83,7 @@
   mx2750	Memorex MX2750
   microsoftinet	Microsoft Internet Keyboard
   microsoftpro	Microsoft Natural Keyboard Pro / Microsoft Internet Keyboard Pro
+  microsoftprooem Microsoft Natural Keyboard Pro OEM
   microsoftprose Microsoft Internet Keyboard Pro, Swedish
   microsoftoffice Microsoft Office Keyboard
   oretec	Oretec MCK-800 MM/Internet keyboard
@@ -122,12 +126,14 @@
   ca		Canadian
   ca_enhanced	French Canadian
   hr		Croatian
+  hr_US		Croatian (US)
   cz		Czech
   cz_qwerty	Czech (qwerty)
   dk		Danish
   nl		Dutch
   dvorak	Dvorak
   ee		Estonian
+  fo		Faroese 
   fi		Finnish
   fr		French
   fr-latin9	French (alternative)
@@ -165,7 +171,6 @@
   pt		Portuguese
   ro		Romanian
   ru		Russian
-  ru_yawerty	Russian (cyrillic phonetic)
   se_FI		Northern Saami (Finland)
   se_NO		Northern Saami (Norway)
   se_SE		Northern Saami (Sweden)
@@ -181,11 +186,14 @@
   tj		Tajik
   tml		Tamil
   tel		Telugu
-  th		Thai
+  th		Thai (Kedmanee)
+  th_tis	Thai (TIS-820.2538)
+  th_pat	Thai (Pattachote)
   tr		Turkish 
   tr_f		Turkish (F)
   ua		Ukrainian 
   gb		United Kingdom
+  uz            Uzbek
   vn		Vietnamese
   yu		Yugoslavian
   nec/jp	PC-98xx Series
@@ -226,6 +234,7 @@
   ctrl:swapcaps		Swap Control and Caps Lock
   ctrl:ctrl_ac		Control key at left of 'A'
   ctrl:ctrl_aa		Control key at bottom left
+  ctrl:ctrl_ra		Right Control key works as Right Alt
   grp_led		Use keyboard LED to show alternative group
   grp_led:num		Num_Lock LED shows alternative group
   grp_led:caps		Caps_Lock LED shows alternative group
@@ -247,3 +256,7 @@
   compose:ralt		Right Alt is Compose
   compose:rwin		Right Win-key is Compose
   compose:menu		Menu is Compose
+
+  numpad:microsoft	Shift with numpad keys works as in MS Windows.
+
+  srvrkeys:none		Special keys (Ctrl+Alt+<key>) handled in a server.
