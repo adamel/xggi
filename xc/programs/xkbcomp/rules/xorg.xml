@@ -275,6 +275,18 @@
     </model>
     <model>
       <configItem>
+        <name>ibm_space_saver</name>
+        <description>IBM Space Saver</description>
+      </configItem>
+    </model>
+    <model>
+      <configItem>
+        <name>cherryblueb</name>
+        <description>Cherry CyMotion Master XPress</description>
+      </configItem>
+    </model>
+    <model>
+      <configItem>
         <name>cherrybluea</name>
         <description>Cherry Blue Line CyBo@rd (alternate option)</description>
         <description xml:lang="cs">Cherry Blue Line CyBo@rd (alternativní volba)</description>

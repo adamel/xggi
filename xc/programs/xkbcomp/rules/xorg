@@ -100,7 +100,7 @@
 ! $inetkbds = airkey acpi scorpius azonaRF2300 \
               brother \
               btc5113rf btc5126t btc9000 btc9000a btc9001ah btc5090\
-              cherryblue cherrybluea \
+              cherryblue cherrybluea cherryblueb \
               chicony chicony9885 \
               compaqeak8 compaqik7 compaqik13 compaqik18 armada presario ipaq \
               dell inspiron dtk2000 \
@@ -122,8 +122,11 @@
               sk1300 sk2500 sk6200 sk7100 \
               sven symplon toshiba_s3000 trust trustda yahoo
 
+! $specialkbds = ibm_space_saver
+
 ! model         =       symbols
   $inetkbds     =       +inet(%m)
+  $specialkbds  =       +us_group3(%m)
 
 ! model		layout	=	compat
   pc98		nec/jp	=	pc98(basic)

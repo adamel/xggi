@@ -1,4 +1,4 @@
-// $XdotOrg$
+// $XdotOrg: xc/programs/xkbcomp/rules/xorg.lst,v 1.2 2004/04/23 19:54:52 eich Exp $
 // $Xorg: xfree86.lst,v 1.3 2000/08/17 19:54:42 cpqbld Exp $
 
 //
@@ -31,6 +31,7 @@
   btc9000a	BTC 9000A
   cherryblue	Cherry Blue Line CyBo@rd
   cherrybluea	Cherry Blue Line CyBo@rd (alternate option)
+  cherryblueb   Cherry CyMotion Master XPress
   chicony	Chicony Internet Keyboard
   chicony9885	Chicony KB-9885
   compaqeak8	Compaq Easy Access Keyboard
@@ -100,6 +101,7 @@
   trust		Trust Wireless Keyboard Classic
   trustda	Trust Direct Access Keyboard
   yahoo		Yahoo! Internet Keyboard
+  ibm_space_saver IBM Space Saver
 
 
 // The entries here should be ordered as follows:
