@@ -5,7 +5,7 @@ XCOMM
 XCOMM
 XCOMM
 XCOMM
-XCOMM $XFree86: xc/config/cf/X11.tmpl,v 1.217 2003/09/06 23:38:03 dawes Exp $
+XCOMM $XFree86: xc/config/cf/X11.tmpl,v 1.218 2003/09/08 14:25:22 eich Exp $
 
 /***************************************************************************
  *                                                                         *
@@ -3171,8 +3171,6 @@ ProjectUnsharedLibReferences(XFT,Xft,$(XFTLIBSRC),XBuildLibDir)
 #define XftClientLibs $(XFTLIB) FontconfigClientLibs $(XRENDERLIB)
 #endif
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
 #if UseFontconfig
 
 #if BuildFontconfigLibrary
@@ -3299,6 +3297,8 @@ FONTCONFIGDEFINES = -DFONTCONFIG
 #endif
 
 #endif /* UseFontconfig */
+
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
 
 #ifdef HasLibpng
 

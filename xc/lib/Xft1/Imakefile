@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/Xft1/Imakefile,v 1.11 2002/11/14 21:01:18 tsi Exp $
+XCOMM $XFree86: xc/lib/Xft1/Imakefile,v 1.12 2003/09/08 14:25:26 eich Exp $
 
 XCOMM Allow for builds against old installed bits
 #ifdef UseInstalled
@@ -85,7 +85,7 @@ YFLAGS = -d
 
 XFTLIBDIR=XftLibDir
 
-INCLUDES=$(FREETYPE2INCLUDES)
+INCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
 DEFINES=$(FREETYPE2DEFINES) $(RENDERDEFINES)
 
 #if UseFreetype2
