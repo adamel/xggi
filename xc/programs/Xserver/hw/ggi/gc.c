@@ -1,4 +1,4 @@
-/* $Id: gc.c,v 1.1 2003/10/16 19:40:07 cegger Exp $
+/* $Id: gc.c,v 1.2 2003/10/20 16:23:41 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -43,6 +43,7 @@
 #include "xggi.h"
 
 
+#if 0
 GCPtr xggiAllocateGC(int scr)
 {
 	GCPtr pGC;
@@ -106,7 +107,7 @@ err1:
 err0:
 	return NULL;
 }	/* xggiCloneGC */
-
+#endif
 
 
 Bool xggiCreateGC(GCPtr pGC)
@@ -148,4 +149,4 @@ Bool xggiCreateGC(GCPtr pGC)
 	 */
 
 	return xggiAccelSetupGC(scr, pGC);
-}
+}	/* xggiCreateGC */

@@ -36,7 +36,7 @@
 #include "mipointer.h"
 
 
-typedef struct _XGGIScreenAccel {
+typedef struct _XGGIScreenBackup {
 
 	/* Random screen procedures */
 
@@ -113,13 +113,13 @@ typedef struct _XGGIScreenAccel {
 	ListInstalledColormapsProcPtr ListInstalledColormaps;
 	StoreColorsProcPtr StoreColors;
 	ResolveColorProcPtr ResolveColor;
-} XGGIScreenAccelRec, *XGGIScreenAccelPtr;
+} XGGIScreenBackupRec, *XGGIScreenBackupPtr;
 
 
-typedef struct _XGGIGCAccel {
+typedef struct _XGGIGCBackup {
 	GCFuncs *funcs;
 	GCOps *ops;
-} XGGIGCAccelRec, *XGGIGCAccelPtr;
+} XGGIGCBackupRec, *XGGIGCBackupPtr;
 
 
 
@@ -183,15 +183,13 @@ extern struct xggiScreenInfo *xggiScreens;
 #define SCREEN_GCIDX(scr)		(SCREEN(scr).GCIndex)
 
 #define SCREEN_SCRPRIV(scr)		SCREEN_SCR(scr)->devPrivates[SCREEN_SCRIDX(scr)]
-#define SCREEN_SCRACCEL(scr)		((XGGIScreenAccelPtr)SCREEN_SCRPRIV(scr).ptr)
+#define SCREEN_SCRBACKUP(scr)		((XGGIScreenBackupPtr)SCREEN_SCRPRIV(scr).ptr)
 
 #define GC_SCR(gc)			(gc->pScreen)
 #define GCPRIV(scr, gc)			(gc)->devPrivates[SCREEN_GCIDX(scr)]
-#define GCACCEL(scr, gc)		((XGGIGCAccelPtr)GCPRIV(scr, gc).ptr)
-#define GCACCEL_OPS(scr, gc)		GCACCEL(scr, gc)->ops
-#define GCACCEL_FUNCS(scr, gc)		GCACCEL(scr, gc)->funcs
-#define GCACCEL_OP			GCACCEL_OPS
-#define GCACCEL_FUNC			GCACCEL_FUNCS
+#define GCBACKUP(scr, gc)		((XGGIGCBackupPtr)GCPRIV(scr, gc).ptr)
+#define GCBACKUP_OPS(scr, gc)		GCBACKUP(scr, gc)->ops
+#define GCBACKUP_FUNCS(scr, gc)		GCBACKUP(scr, gc)->funcs
 
 
 

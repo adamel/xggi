@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.150 2003/10/26 12:17:13 herrb Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -307,7 +307,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -1076,7 +1076,7 @@ accel.o: ../../mi/mibstore.h ../../cfb/cfbmap.h ../../mi/micoord.h
 accel.o: ../../cfb/cfb16.h ../../cfb/cfbunmap.h ../../cfb/cfb24.h
 accel.o: ../../cfb/cfb32.h ../../include/scrnintstr.h ../../include/bstore.h
 accel.o: ../../include/bstorestr.h ../../include/gcstruct.h
-accel.o: ../../../../include/Xprotostr.h xggi.h
+accel.o: ../../../../include/Xprotostr.h xggi.h xggi_struct.h
 accel.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
 accel.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 accel.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
@@ -1126,7 +1126,7 @@ accel_bs.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
 accel_bs.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
 accel_bs.o: ../../include/scrnintstr.h ../../include/bstore.h
 accel_bs.o: ../../include/bstorestr.h ../../include/gcstruct.h
-accel_bs.o: ../../../../include/Xprotostr.h xggi.h
+accel_bs.o: ../../../../include/Xprotostr.h xggi.h xggi_struct.h
 accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
 accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 accel_bs.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
@@ -1176,7 +1176,7 @@ accel_gc.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
 accel_gc.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
 accel_gc.o: ../../include/scrnintstr.h ../../include/bstore.h
 accel_gc.o: ../../include/bstorestr.h ../../include/gcstruct.h
-accel_gc.o: ../../../../include/Xprotostr.h xggi.h
+accel_gc.o: ../../../../include/Xprotostr.h xggi.h xggi_struct.h
 accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
 accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 accel_gc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
@@ -1222,7 +1222,7 @@ gc.o: ../../cfb/cfbmap.h ../../mi/micoord.h ../../cfb/cfb16.h
 gc.o: ../../cfb/cfbunmap.h ../../cfb/cfb24.h ../../cfb/cfb32.h
 gc.o: ../../include/scrnintstr.h ../../include/bstore.h
 gc.o: ../../include/bstorestr.h ../../include/gcstruct.h
-gc.o: ../../../../include/Xprotostr.h xggi.h
+gc.o: ../../../../include/Xprotostr.h xggi.h xggi_struct.h
 gc.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
 gc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 gc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
@@ -1270,7 +1270,7 @@ graphics.o: ../../cfb/cfb16.h ../../cfb/cfbunmap.h ../../cfb/cfb24.h
 graphics.o: ../../cfb/cfb32.h ../../include/scrnintstr.h
 graphics.o: ../../include/bstore.h ../../include/bstorestr.h
 graphics.o: ../../include/validate.h ../../include/colormapst.h
-graphics.o: ../../mi/mipointer.h xggi.h
+graphics.o: ../../mi/mipointer.h xggi.h xggi_struct.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/system.h
@@ -1278,7 +1278,9 @@ graphics.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 graphics.o: /Users/christop/devel/ggiroot/include/ggi/events.h
-graphics.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h xggi_misc.h
+graphics.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+graphics.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h
+graphics.o: xggi_misc.h
 input.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
 input.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
 input.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
@@ -1308,7 +1310,7 @@ input.o: ../../include/validate.h ../../include/dix.h ../../include/input.h
 input.o: ../../include/inputstr.h ../../include/dixstruct.h
 input.o: ../../include/resource.h ../../mi/mipointer.h ../../mi/mi.h
 input.o: ../../../../include/fonts/font.h ../../../../include/fonts/fsmasks.h
-input.o: xggi.h /Users/christop/devel/ggiroot/include/ggi/gg.h
+input.o: xggi.h xggi_struct.h /Users/christop/devel/ggiroot/include/ggi/gg.h
 input.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
 input.o: /Users/christop/devel/ggiroot/include/ggi/system.h
 input.o: /usr/include/sys/time.h /usr/include/time.h /usr/include/unistd.h
@@ -1320,6 +1322,7 @@ input.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 input.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 input.o: /Users/christop/devel/ggiroot/include/ggi/events.h
 input.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+input.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h
 keyboard.o: ../../../../include/X.h ../../include/inputstr.h
 keyboard.o: ../../include/input.h ../../include/misc.h
 keyboard.o: ../../../../exports/include/X11/Xosdefs.h
@@ -1351,7 +1354,7 @@ keyboard.o: ../../include/cursor.h ../../mi/mi.h ../../include/validate.h
 keyboard.o: ../../../../include/fonts/font.h
 keyboard.o: ../../../../include/fonts/fsmasks.h ../../../../include/keysym.h
 keyboard.o: ../../../../exports/include/X11/keysymdef.h
-keyboard.o: ../../../../include/keysymdef.h xggi.h
+keyboard.o: ../../../../include/keysymdef.h xggi.h xggi_struct.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/system.h
@@ -1364,8 +1367,11 @@ keyboard.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/events.h
 keyboard.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
+keyboard.o: ../../include/scrnintstr.h ../../include/bstore.h
+keyboard.o: ../../include/bstorestr.h ../../include/colormap.h
+keyboard.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h
 keyboard.o: ../../mi/mipointer.h keymap.h
-misc.o: xggi.h /Users/christop/devel/ggiroot/include/ggi/gg.h
+misc.o: xggi.h xggi_struct.h /Users/christop/devel/ggiroot/include/ggi/gg.h
 misc.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
 misc.o: /Users/christop/devel/ggiroot/include/ggi/system.h
 misc.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
@@ -1383,8 +1389,8 @@ misc.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 misc.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 misc.o: /Users/christop/devel/ggiroot/include/ggi/events.h
 misc.o: /Users/christop/devel/ggiroot/include/ggi/keyboard.h
-misc.o: ../../mi/mipointer.h ../../include/cursor.h ../../include/misc.h
-misc.o: ../../../../exports/include/X11/Xosdefs.h
+misc.o: ../../include/scrnintstr.h ../../include/screenint.h
+misc.o: ../../include/misc.h ../../../../exports/include/X11/Xosdefs.h
 misc.o: ../../../../exports/include/X11/Xfuncproto.h
 misc.o: ../../../../exports/include/X11/Xmd.h
 misc.o: ../../../../exports/include/X11/X.h
@@ -1394,12 +1400,15 @@ misc.o: /usr/include/string.h ../../../../exports/include/X11/Xfuncs.h
 misc.o: /usr/include/limits.h /usr/include/sys/syslimits.h
 misc.o: /usr/include/math.h /usr/include/architecture/ppc/math.h
 misc.o: /usr/include/assert.h /usr/include/ctype.h /usr/include/runetype.h
-misc.o: ../../include/screenint.h ../../include/window.h
-misc.o: ../../include/region.h ../../include/regionstr.h
-misc.o: ../../include/miscstruct.h
+misc.o: ../../include/regionstr.h ../../include/miscstruct.h
 misc.o: ../../../../exports/include/X11/Xprotostr.h ../../include/gc.h
 misc.o: ../../../../include/Xdefs.h ../../../../exports/include/X11/Xproto.h
-misc.o: ../../include/pixmap.h ../../include/input.h xggi_misc.h
+misc.o: ../../include/pixmap.h ../../include/bstore.h
+misc.o: ../../include/bstorestr.h ../../include/region.h
+misc.o: ../../include/window.h ../../include/colormap.h
+misc.o: ../../include/cursor.h ../../include/validate.h ../../include/dix.h
+misc.o: ../../include/input.h ../../include/gcstruct.h
+misc.o: ../../../../include/Xprotostr.h ../../mi/mipointer.h xggi_misc.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/gg.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/errors.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/system.h
@@ -1441,7 +1450,7 @@ screen.o: ../../mi/micoord.h ../../cfb/cfb16.h ../../cfb/cfbunmap.h
 screen.o: ../../cfb/cfb24.h ../../cfb/cfb32.h ../../include/scrnintstr.h
 screen.o: ../../include/bstore.h ../../include/bstorestr.h
 screen.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h xggi.h
-screen.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+screen.o: xggi_struct.h /Users/christop/devel/ggiroot/include/ggi/ggi.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 screen.o: /Users/christop/devel/ggiroot/include/ggi/events.h
@@ -1488,7 +1497,7 @@ visual.o: ../../mi/micoord.h ../../cfb/cfb16.h ../../cfb/cfbunmap.h
 visual.o: ../../cfb/cfb24.h ../../cfb/cfb32.h ../../include/scrnintstr.h
 visual.o: ../../include/bstore.h ../../include/bstorestr.h
 visual.o: ../../include/gcstruct.h ../../../../include/Xprotostr.h xggi.h
-visual.o: /Users/christop/devel/ggiroot/include/ggi/ggi.h
+visual.o: xggi_struct.h /Users/christop/devel/ggiroot/include/ggi/ggi.h
 visual.o: /Users/christop/devel/ggiroot/include/ggi/types.h
 visual.o: /Users/christop/devel/ggiroot/include/ggi/gii.h
 visual.o: /Users/christop/devel/ggiroot/include/ggi/events.h

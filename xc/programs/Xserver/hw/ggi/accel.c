@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.16 2003/10/20 18:01:54 cegger Exp $
+/* $Id: accel.c,v 1.17 2003/10/26 23:12:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -240,31 +240,15 @@ static void xggiGetImage(DrawablePtr pDrawable,
 
 	/* Do XYPixmap and planeMask != GXcopy unaccelerated
 	 */
-	switch (SCREEN_ROOTDEPTH(scr)) {
-	case 1:
-		mfbGetImage(pDrawable, sx, sy, w, h,
-				format, planeMask, pdstLine);
-		break;
-	case 8:
-		cfbGetImage(pDrawable, sx, sy, w, h,
-				format, planeMask, pdstLine);
-		break;
-	case 15:
-	case 16:
-		cfb16GetImage(pDrawable, sx, sy, w, h,
-				format, planeMask, pdstLine);
-		break;
-	case 24:
-	case 32:
-		if (MASTER_VISUAL_BPP(scr) == 24) {
-			cfb24GetImage(pDrawable, sx, sy, w, h,
-				format, planeMask, pdstLine);
-		} else {
-			cfb32GetImage(pDrawable, sx, sy, w, h,
-				format, planeMask, pdstLine);
-		}	/* if */
-		break;
-	}	/* switch */
+
+	if (SCREEN_SCRIDX(scr) > 0) {
+		SCREEN_SCRBACKUP(scr)->GetImage(pDrawable, sx, sy, w, h,
+					format, planeMask, pdstLine);
+	} else {
+		SCREEN_SCR(scr)->GetImage(pDrawable, sx, sy, w, h,
+					format, planeMask, pdstLine);
+	}	/* if */
+
 }	/* xggiGetImage */
 
 
@@ -498,6 +482,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 Bool xggiAccelInit(int scr)
 {
 	ScreenPtr pScreen;
+	XGGIScreenBackupPtr pBackup;
 
 
 #ifdef XGGI_DEBUG
@@ -506,7 +491,7 @@ Bool xggiAccelInit(int scr)
 #endif
 
 	pScreen = SCREEN_SCR(scr);
-
+	pBackup = SCREEN_SCRBACKUP(scr);
 
 	pScreen->CopyWindow = xggiCopyWindow;
 	pScreen->GetImage = xggiGetImage;
@@ -520,6 +505,11 @@ Bool xggiAccelInit(int scr)
 
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
+		pBackup->GetImage = mfbGetImage;
+		pBackup->CreateGC = mfbCreateGC;
+		pBackup->PaintWindowBackground = mfbPaintWindow;
+		pBackup->PaintWindowBorder = mfbPaintWindow;
+
 		pScreen->GetSpans = mfbGetSpans;
 		if (!mfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("mfbAllocatePrivates failed\n");
@@ -534,8 +524,15 @@ Bool xggiAccelInit(int scr)
 		pScreen->CreatePixmap = mfbCreatePixmap;
 		pScreen->DestroyPixmap = mfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
+
+		pScreen->CloseScreen = mfbCloseScreen;
 		break;
 	case 8:
+		pBackup->GetImage = cfbGetImage;
+		pBackup->CreateGC = cfbCreateGC;
+		pBackup->PaintWindowBackground = cfbPaintWindow;
+		pBackup->PaintWindowBorder = cfbPaintWindow;
+
 		pScreen->GetSpans = cfbGetSpans;
 		if (!cfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfbAllocatePrivates failed\n");
@@ -550,9 +547,16 @@ Bool xggiAccelInit(int scr)
 		pScreen->CreatePixmap = cfbCreatePixmap;
 		pScreen->DestroyPixmap = cfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfbCopyPlane);
+
+		pScreen->CloseScreen = cfbCloseScreen;
 		break;
 	case 15:
 	case 16:
+		pBackup->GetImage = cfb16GetImage;
+		pBackup->CreateGC = cfb16CreateGC;
+		pBackup->PaintWindowBackground = cfb16PaintWindow;
+		pBackup->PaintWindowBorder = cfb16PaintWindow;
+
 		pScreen->GetSpans = cfb16GetSpans;
 		if (!cfb16AllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfb16AllocatePrivates failed\n");
@@ -567,10 +571,20 @@ Bool xggiAccelInit(int scr)
 		pScreen->CreatePixmap = cfb16CreatePixmap;
 		pScreen->DestroyPixmap = cfb16DestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfb16CopyPlane);
+
+		pScreen->CloseScreen = cfb16CloseScreen;
+#if 0
+		pScreen->CreateScreenResources = cfb16CreateScreenResources;
+#endif   
 		break;
 	case 24:
 	case 32:
 		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+			pBackup->GetImage = cfb24GetImage;
+			pBackup->CreateGC = cfb24CreateGC;
+			pBackup->PaintWindowBackground = cfb24PaintWindow;
+			pBackup->PaintWindowBorder = cfb24PaintWindow;
+
 			pScreen->GetSpans = cfb24GetSpans;
 			if (!cfb24AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb24AllocatePrivates failed\n");
@@ -586,7 +600,18 @@ Bool xggiAccelInit(int scr)
 			pScreen->CreatePixmap = cfb24CreatePixmap;
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
+
+			pScreen->CloseScreen = cfb24CloseScreen;
+#if 0
+			pScreen->CreateScreenResources
+				= cfb24CreateScreenResources;
+#endif
 		} else {
+			pBackup->GetImage = cfb32GetImage;
+			pBackup->CreateGC = cfb32CreateGC;
+			pBackup->PaintWindowBackground = cfb32PaintWindow;
+			pBackup->PaintWindowBorder = cfb32PaintWindow;
+
 			pScreen->GetSpans = cfb32GetSpans;
 			if (!cfb32AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb32AllocatePrivates failed\n");
@@ -602,6 +627,12 @@ Bool xggiAccelInit(int scr)
 			pScreen->CreatePixmap = cfb32CreatePixmap;
 			pScreen->DestroyPixmap = cfb32DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb32CopyPlane);
+
+			pScreen->CloseScreen = cfb32CloseScreen;
+#if 0
+			pScreen->CreateScreenResources
+				= cfb32CreateScreenResources;
+#endif
 		}	/* if */
 		break;
 
@@ -609,6 +640,7 @@ Bool xggiAccelInit(int scr)
 		FatalError("root depth %d not supported\n",
 			SCREEN_ROOTDEPTH(scr));
 	}	/* switch */
+
 
 	pScreen->CreateColormap = cfbInitializeColormap;
 	pScreen->DestroyColormap = (DestroyColormapProcPtr)NoopDDA;

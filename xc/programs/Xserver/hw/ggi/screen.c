@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.7 2003/10/16 23:05:15 cegger Exp $
+/* $Id: screen.c,v 1.8 2003/10/26 23:12:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -121,13 +121,18 @@ static Bool xggiAllocatePrivates(int scr)
 	}
 
 	SCREEN_GCIDX(scr) = AllocateGCPrivateIndex();
-	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(XGGIGCAccelRec))) {
+	if (SCREEN_GCIDX(scr) < 0) {
 		ErrorF("xggiScreenReset: AllocateGCPrivateIndex() failed\n");
 		return FALSE;
 	}	/* if */
 
-	SCREEN_SCRACCEL(scr) = (pointer)xalloc(sizeof(XGGIScreenAccelRec));
-	if (!SCREEN_SCRACCEL(scr)) {
+	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(XGGIGCBackupRec))) {
+		ErrorF("xggiScreenReset: AllocateGCPrivateIndex() failed\n");
+		return FALSE;
+	}	/* if */
+
+	SCREEN_SCRBACKUP(scr) = (pointer)xalloc(sizeof(XGGIScreenBackupRec));
+	if (!SCREEN_SCRBACKUP(scr)) {
 		ErrorF("xggiScreenReset: screen private allocation failed\n");
 		return FALSE;
 	}	/* if */
@@ -154,7 +159,6 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	int	i;
 	Bool Rstatus;
 	VisualPtr visual;
-	pointer oldDevPrivate = 0;
 	int scr;
 
 	scr = xggiGetScreenIdx(pScreen);
@@ -233,53 +237,15 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	pScreen->UnrealizeFont = mfbUnrealizeFont;
 
 
-	xggiAccelInit(scr);
-
-
-	if (SCREEN_ROOTDEPTH(scr) != 8) {
-		oldDevPrivate = pScreen->devPrivate;
-	}
-
 	Rstatus = miScreenInit(pScreen, pbits, xsize, ysize, dpix, dpiy, width,
 			       SCREEN_ROOTDEPTH(scr), ndepths, depths, defaultVisual,
 			       nvisuals, visuals);
 
 	xggiAllocatePrivates(scr);
+	xggiAccelInit(scr);
 
-	switch (SCREEN_ROOTDEPTH(scr)) {
-	case 1:
-		pScreen->CloseScreen = mfbCloseScreen;
-		break;
-	case 8:
-		pScreen->CloseScreen = cfbCloseScreen;
-		break;
-	case 15:
-	case 16:
-		pScreen->CloseScreen = cfb16CloseScreen;
-#if 0
-		pScreen->CreateScreenResources = cfb16CreateScreenResources;
-#endif
-		break;
-	case 24:
-	case 32:
-		if (MASTER_VISUAL_BPP(scr) == 24) {
-			pScreen->CloseScreen = cfb24CloseScreen;
-#if 0
-			pScreen->CreateScreenResources
-				= cfb24CreateScreenResources;
-#endif
-		} else {
-			pScreen->CloseScreen = cfb32CloseScreen;
-#if 0
-			pScreen->CreateScreenResources 
-				= cfb32CreateScreenResources;
-#endif
-		}
-		break;
-	}
-	
 	return Rstatus;
-}
+}	/* xggiScreenInit */
 
 
 

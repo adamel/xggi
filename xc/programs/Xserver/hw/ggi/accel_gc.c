@@ -1,4 +1,4 @@
-/* $Id: accel_gc.c,v 1.1 2003/10/16 23:05:15 cegger Exp $
+/* $Id: accel_gc.c,v 1.2 2003/10/26 23:12:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - helper functions
@@ -42,7 +42,7 @@
          
 #include "xggi.h"
 #include "xggi_misc.h"
-
+#include "xggi_struct.h"
 
 
 static void xggiPutImage(DrawablePtr pDrawable,
@@ -71,7 +71,7 @@ static void xggiPutImage(DrawablePtr pDrawable,
 		return;
 	}	/* if */
 
-	GCACCEL_OP(scr, pGC)->PutImage(pDrawable,
+	GCBACKUP_OPS(scr, pGC)->PutImage(pDrawable,
 			pGC, depth, x,y, w,h,
 			leftPad, format, pBits);
 
@@ -83,12 +83,35 @@ static void xggiPutImage(DrawablePtr pDrawable,
 
 Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 {
-	fprintf(stderr, "xggiAccelSetupGC called\n");
+	if (xggiInfo.XGGIGeneration != 0) {
+#if XGGI_DEBUG
+		fprintf(stderr, "xggiAccelSetupGC already inited\n");
+#endif
+		return TRUE;
+	}	/* if */
+
+	if (SCREEN_GCIDX(scr) < 0) {
+#if XGGI_DEBUG
+		fprintf(stderr, "xggiAccelSetupGC not ready\n");
+#endif
+		return TRUE;
+	}	/* if */
+
+#if XGGI_DEBUG
+	fprintf(stderr, "xggiAccelSetupGC init\n");
+
+	fprintf(stderr, "xggiAccelSetupGC: pGC = %p, ops = %p, putimage = %p\n",
+		pGC, pGC->ops, pGC->ops->PutImage);
+	fprintf(stderr, "xggiAccelSetupGC: pGC (Backup) = %p\n",
+		GCBACKUP_OPS(scr, pGC));
+#endif
 
 #if 0
-	SCREEN_GC_OP(scr)->PutImage = pGC->ops->PutImage;
+	GCBACKUP_OPS(scr, pGC)->PutImage = pGC->ops->PutImage;
 	pGC->ops->PutImage = xggiPutImage;
 #endif
+
+	xggiInfo.XGGIGeneration = 1;
 
 	return TRUE;
 }	/* xggiAccelSetupGC */
