@@ -1,4 +1,4 @@
-/* $Id: accel_gc.c,v 1.5 2003/10/29 12:41:33 cegger Exp $
+/* $Id: init.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -44,18 +44,21 @@
 
 Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 {
-	if (SCREEN_GCINIT(scr) != 0) {
-#ifdef XGGI_DEBUG
-		fprintf(stderr, "xggiAccelSetupGC already inited\n");
-#endif
+	if (SCREEN_GCINIT(scr) > 0) {
+		SCREEN_GCINIT(scr)++;
 		return TRUE;
 	}	/* if */
 	if (SCREEN_GCIDX(scr) < 0) {
 #ifdef XGGI_DEBUG
 		fprintf(stderr, "xggiAccelSetupGC not ready\n");
 #endif
-		return TRUE;
+		return FALSE;
 	}	/* if */
+
+
+	fprintf(stderr, "SetupGC: GCIdx: %i, gcinit: %i\n",
+		SCREEN_GCIDX(scr), SCREEN_GCINIT(scr));
+
 	/*
 	 * Allocate memory for the sw functions
 	 */
@@ -72,7 +75,9 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 	memcpy(GCBACKUP_FUNCS(scr, pGC), pGC->funcs, sizeof(*pGC->funcs));
 	memcpy(GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
 
+
 	/* now overload our own functions */
+	pGC->funcs->DestroyGC = xggiDestroyGC;
 	pGC->ops->PutImage = xggiPutImage;
 
 #if 0	/* Disable xggiCopyArea, until it works correctly */

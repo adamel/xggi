@@ -4,8 +4,8 @@ XCOMM Makefile for XGGI files
 #include <Server.tmpl>
 #define IHaveSubdirs
 
-SRCS = init.c
-OBJS = init.o
+SRCS = done.c init.c
+OBJS = done.o init.o
 
 INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 	-I../../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
