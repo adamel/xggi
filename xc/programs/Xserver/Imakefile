@@ -280,7 +280,8 @@ GGIDIRS = $(STDDIRS) $(MFBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 
-GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_gc.o \
+GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/accel_bs.o \
+		$(GGIDDXDIR)/accel_gc.o \
 		$(GGIDDXDIR)/gc.o $(GGIDDXDIR)/graphics.o \
 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o \
 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o \
