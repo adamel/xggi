@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.4 2003/09/07 21:58:32 cegger Exp $
+/* $Id: accel.c,v 1.5 2003/10/09 20:35:39 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -193,6 +193,10 @@ static void xggiGetImage(DrawablePtr pDrawable,
 	int scr;
 	scr = xggiGetScreenIdx(pDrawable->pScreen);
 
+#if 0
+	/* Acceleration is disabled, because it breaks font rendering.
+	 * Reproducable with OpenOffice.
+	 */
 	if (format == ZPixmap) {
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 		ggiGetBox(MASTER_VISUAL(scr).vis, sx, sy, w, h, (void *)pdstLine);
@@ -204,7 +208,7 @@ static void xggiGetImage(DrawablePtr pDrawable,
 
 		return;
 	}
-
+#endif
 	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
 		mfbGetImage(pDrawable, sx, sy, w, h,
@@ -231,6 +235,9 @@ static void xggiGetImage(DrawablePtr pDrawable,
 		break;
 	}
 }	/* xggiGetImage */
+
+
+
 
 
 
