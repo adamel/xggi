@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: init.c,v 1.2 2003/11/20 19:32:17 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -127,6 +127,7 @@ Bool xggiAccelInit(int scr)
 	pScreen->CopyWindow = xggiCopyWindow;
 	pScreen->GetImage = xggiGetImage;
 	pScreen->CreateGC = xggiCreateGC;
+	pScreen->CloseScreen = xggiCloseScreen;
 
 	pScreen->PaintWindowBackground = xggiPaintWindow;
 	pScreen->PaintWindowBorder = xggiPaintWindow;
@@ -156,7 +157,8 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = mfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
 
-		pScreen->CloseScreen = mfbCloseScreen;
+//		pScreen->CloseScreen = mfbCloseScreen;
+		pBackup->CloseScreen = mfbCloseScreen;
 		break;
 	case 8:
 		pBackup->GetImage = cfbGetImage;
@@ -179,7 +181,8 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = cfbDestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfbCopyPlane);
 
-		pScreen->CloseScreen = cfbCloseScreen;
+//		pScreen->CloseScreen = cfbCloseScreen;
+		pBackup->CloseScreen = cfbCloseScreen;
 		break;
 	case 15:
 	case 16:
@@ -203,7 +206,8 @@ Bool xggiAccelInit(int scr)
 		pScreen->DestroyPixmap = cfb16DestroyPixmap;
 		mfbRegisterCopyPlaneProc(pScreen, cfb16CopyPlane);
 
-		pScreen->CloseScreen = cfb16CloseScreen;
+//		pScreen->CloseScreen = cfb16CloseScreen;
+		pBackup->CloseScreen = cfb16CloseScreen;
 #if 0
 		pScreen->CreateScreenResources = cfb16CreateScreenResources;
 #endif   
@@ -232,7 +236,8 @@ Bool xggiAccelInit(int scr)
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 
-			pScreen->CloseScreen = cfb24CloseScreen;
+//			pScreen->CloseScreen = cfb24CloseScreen;
+			pBackup->CloseScreen = cfb24CloseScreen;
 #if 0
 			pScreen->CreateScreenResources
 				= cfb24CreateScreenResources;
@@ -259,7 +264,8 @@ Bool xggiAccelInit(int scr)
 			pScreen->DestroyPixmap = cfb32DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb32CopyPlane);
 
-			pScreen->CloseScreen = cfb32CloseScreen;
+//			pScreen->CloseScreen = cfb32CloseScreen;
+			pBackup->CloseScreen = cfb32CloseScreen;
 #if 0
 			pScreen->CreateScreenResources
 				= cfb32CreateScreenResources;
