@@ -269,9 +269,6 @@ XCOMM $XFree86: xc/config/cf/svr4.cf,v 3.49 2002/08/19 03:16:31 tsi Exp $
 #ifndef DoLoadableServer
 # define DoLoadableServer	NO
 #endif
-#ifndef GccWarningOptions
-# define GccWarningOptions	/* */
-#endif
 #ifndef XGGIServerDefines
 # define XGGIServerDefines	/* */
 #endif
