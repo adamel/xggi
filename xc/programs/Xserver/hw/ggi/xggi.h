@@ -73,7 +73,6 @@ struct xggiScreenInfo {
 	struct xggiVisualInfo *visuals;
 
 	GCPtr GC;
-	GCPtr GC_orig;
 };
 
 
