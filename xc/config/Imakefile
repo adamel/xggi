@@ -12,13 +12,13 @@ PSWRAPDIR = pswrap
 #endif
 SUBDIRS = cf $(BOOTSTRAPSUBDIRS) util $(PSWRAPDIR)
 
-#if defined(XFree86VersionString) && defined(ProjectRoot) && \
+#if defined(XGGIVersionString) && defined(ProjectRoot) && \
 	defined(BuildBindist)
 all:: version
 
 version: cf/version.def
 	RemoveFile(version)
-	echo XFree86VersionString > version
+	echo XGGIVersionString > version
 
 InstallNamedNonExec(version,.XFree86_Version,ProjectRoot)
 
