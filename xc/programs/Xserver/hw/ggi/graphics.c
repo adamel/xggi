@@ -1,4 +1,4 @@
-/* $Id:$
+/* $Id: graphics.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -387,18 +387,18 @@ do_blit(ScreenPtr pScreen, int bits_per_pixel,
 	}
 }
 
-	
-void
-xggiUnmapDisplay(void)
+
+static void
+dounmap(int idx)
 {
-	ScreenPtr pScreen = xggiScreens[0].screen;
-	int bits_per_pixel = xggiScreens[0].bitsPerPixel;
+	ScreenPtr pScreen = xggiScreens[idx].screen;
+	int bits_per_pixel = xggiScreens[idx].bitsPerPixel;
 	PixmapPtr frontbuf;
 
-        xggiScreens[0].backbuffer
+        xggiScreens[idx].backbuffer
 		= pScreen->CreatePixmap(pScreen, pScreen->width,
 					pScreen->height, pScreen->rootDepth);
-	if (!xggiScreens[0].backbuffer) {
+	if (!xggiScreens[idx].backbuffer) {
 		FatalError("Unable to allocate backbuffer!\n");
 	}
 
@@ -414,17 +414,18 @@ xggiUnmapDisplay(void)
 
 	do_blit(pScreen, bits_per_pixel,
 		&frontbuf->drawable,
-		&xggiScreens[0].backbuffer->drawable);
+		&xggiScreens[idx].backbuffer->drawable);
 
-	frontbuf->devPrivate.ptr = xggiScreens[0].backbuffer->devPrivate.ptr;
-	xggiScreens[0].ismapped = 0;
+	frontbuf->devPrivate.ptr = xggiScreens[idx].backbuffer->devPrivate.ptr;
+	xggiScreens[idx].ismapped = 0;
 }
 
-
-void
-xggiMapDisplay(void) {
-	ScreenPtr pScreen = xggiScreens[0].screen;
-	int bits_per_pixel = xggiScreens[0].bitsPerPixel;
+	
+static void
+domap(int idx)
+{
+	ScreenPtr pScreen = xggiScreens[idx].screen;
+	int bits_per_pixel = xggiScreens[idx].bitsPerPixel;
 	PixmapPtr frontbuf;
 
 	if (bits_per_pixel == 16) {
@@ -437,15 +438,37 @@ xggiMapDisplay(void) {
 		frontbuf = (PixmapPtr)pScreen->devPrivate;
 	}
 
-	frontbuf->devPrivate.ptr = xggiScreens[0].pfbMemory;
+	frontbuf->devPrivate.ptr = xggiScreens[idx].pfbMemory;
 
 	do_blit(pScreen, bits_per_pixel,
-		&xggiScreens[0].backbuffer->drawable,
+		&xggiScreens[idx].backbuffer->drawable,
 		&frontbuf->drawable);
 	
-	pScreen->DestroyPixmap(xggiScreens[0].backbuffer);
-	xggiScreens[0].backbuffer = NULL;
-	xggiScreens[0].ismapped = 1;
+	pScreen->DestroyPixmap(xggiScreens[idx].backbuffer);
+	xggiScreens[idx].backbuffer = NULL;
+	xggiScreens[idx].ismapped = 1;
+}
+
+
+void
+xggiUnmapDisplay(void)
+{
+	int i;
+
+	for (i = 0; i < xggiInfo.numscreens; i++) {
+		dounmap(i);
+	}
+}
+
+
+void
+xggiMapDisplay(void)
+{
+	int i;
+
+	for (i = 0; i < xggiInfo.numscreens; i++) {
+		domap(i);
+	}
 }
 
 
