@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
+/* $Id: accel.c,v 1.1.1.1 2003/08/26 19:49:46 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -168,17 +168,17 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 	dummyGC.subWindowMode = ~IncludeInferiors;
     
 	REGION_INIT(pWin->drawable.pScreen, &rgnDst, NullBox, 0);
-    
+
 	dx = ptOldOrg.x - pWin->drawable.x;
 	dy = ptOldOrg.y - pWin->drawable.y;
     
 	REGION_TRANSLATE(pWin->drawable.pScreen, prgnSrc, -dx, -dy);
 	REGION_INTERSECT(pWin->drawable.pScreen, &rgnDst,
 			 &pWin->borderClip, prgnSrc);
-    
+
 	pboxOrig = REGION_RECTS(&rgnDst);
 	nbox = REGION_NUM_RECTS(&rgnDst);
-    
+
 	ordering = (unsigned int *)ALLOCATE_LOCAL(nbox * sizeof(unsigned int));
 
 	if (ordering) {
@@ -199,12 +199,13 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 		}
 		if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
-		    != 0) {
+		    != 0)
+		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}
 		DEALLOCATE_LOCAL(ordering);
 	}
-	
+
 	REGION_UNINIT(pWin->drawable.pScreen, &rgnDst);
 }
 
@@ -257,7 +258,8 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 
 	if (xggiScreens[scr].bitsPerPixel > 8) {
 		if (!cfbSetVisualTypes(xggiScreens[scr].depth,
-				       1 << TrueColor, bitsPerRGB)) {
+				       1 << TrueColor, bitsPerRGB))
+		{
 			ErrorF("cfbSetVisualTypes failed\n");
 			return FALSE;
 		}
@@ -265,7 +267,8 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	if (!cfbInitVisuals(&visuals, &depths, &nvisuals, 
 			    &ndepths, &rootdepth, &defaultVisual,
 			    1 << (xggiScreens[scr].bitsPerPixel - 1),
-			    bitsPerRGB)) {
+			    bitsPerRGB))
+	{
 		ErrorF("cfbInitVisuals failed\n");
 		return FALSE;
 	}

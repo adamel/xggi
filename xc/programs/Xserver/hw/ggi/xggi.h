@@ -39,7 +39,7 @@ struct xggiGlobalInfo {
 	int allowzap;
 	int ctrlalt_vtswitch;
 	int newvt;
-};	
+};
 	
 struct xggiScreenInfo {
 	ggi_visual_t vis;

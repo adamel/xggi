@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.7 2000/10/15 18:18:28 marcus Exp $
+/* $Id: graphics.c,v 1.1.1.1 2003/08/26 19:49:46 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -129,8 +129,7 @@ void ddxUseMsg(void)
 "-noxfreeemu            provided only for backward compability\n");
 }
 
-int
-ddxProcessArgument(int argc, char *argv[], int i)
+int ddxProcessArgument(int argc, char *argv[], int i)
 {
 	if (!strcmp(argv[i], "-targets")) {
 		if (i + 1 >= argc) {
@@ -234,7 +233,8 @@ static ColormapPtr InstalledMaps[MAXSCREENS];
 static int xggiListInstalledColormaps(ScreenPtr pScreen, Colormap *pmaps)
 {
 	/* By the time we are processing requests, we can guarantee that there
-	 * is always a colormap installed */
+	 * is always a colormap installed
+	 */
 	*pmaps = InstalledMaps[pScreen->myNum]->mid;
 	return (1);
 }
@@ -372,7 +372,7 @@ static void do_blit(ScreenPtr pScreen, int bits_per_pixel,
 
 	if (bits_per_pixel == 1) {
 		mfbDoBitblt(src, dest, GXcopy, &pixReg, &pixPt);
-	} else if (bits_per_pixel == 8) { 
+	} else if (bits_per_pixel == 8) {
 		cfbDoBitblt(src, dest, GXcopy, &pixReg, &pixPt, 0xFF);
 	} else if (bits_per_pixel == 16) {
 		cfb16DoBitblt(src, dest, GXcopy, &pixReg, &pixPt, 0xFFFF);
@@ -391,7 +391,7 @@ static void dounmap(int idx)
 	int bits_per_pixel = xggiScreens[idx].bitsPerPixel;
 	PixmapPtr frontbuf;
 
-        xggiScreens[idx].backbuffer
+	xggiScreens[idx].backbuffer
 		= pScreen->CreatePixmap(pScreen, pScreen->width,
 					pScreen->height, pScreen->rootDepth);
 	if (!xggiScreens[idx].backbuffer) {
@@ -448,8 +448,7 @@ static void domap(int idx)
 }
 
 
-void
-xggiUnmapDisplay(void)
+void xggiUnmapDisplay(void)
 {
 	int i;
 
@@ -459,8 +458,7 @@ xggiUnmapDisplay(void)
 }
 
 
-void
-xggiMapDisplay(void)
+void xggiMapDisplay(void)
 {
 	int i;
 
@@ -477,8 +475,7 @@ do { \
 	(y) = (i) / xggiInfo.columns; \
 }while(0)
 
-static Bool
-xggiCursorOffScreen(ScreenPtr *ppScreen, int *x, int *y)
+static Bool xggiCursorOffScreen(ScreenPtr *ppScreen, int *x, int *y)
 {
 	int scr = xggiGetScreenIdx(*ppScreen);
 	int maxscr = xggiInfo.numscreens-1;
@@ -553,15 +550,16 @@ xggiFBInitProc(int index, ScreenPtr pScreen,
 	Bool ret;
 
 #ifdef XGGI_DEBUG
-	ErrorF("Index: %d, pScreen %p, depth: %d\n", index, pScreen,
+	ErrorF("xggiFBInitProc: Index: %d, pScreen %p, depth: %d\n", index, pScreen,
 	       xggiScreens[scr].depth);
 #endif
 
 	xggiScreens[scr].screen = pScreen;
-	
-	if (!xggiScreenInit(pScreen, xggiScreens[scr].pfbMemory,
-			    xggiScreens[scr].width, xggiScreens[scr].height,
-			    dpix, dpiy, xggiScreens[scr].stride)) {
+
+	ret = xggiScreenInit(pScreen, xggiScreens[scr].pfbMemory,
+			     xggiScreens[scr].width, xggiScreens[scr].height,
+			     dpix, dpiy, xggiScreens[scr].stride);
+	if (!ret) {
 		ErrorF("xggiScreenInit failed\n");
 		return FALSE;
 	}
@@ -605,8 +603,7 @@ xggiFBInitProc(int index, ScreenPtr pScreen,
 } 
 
 
-static int
-count_targets(char *targets)
+static int count_targets(char *targets)
 {
 	char tgttemp[2048];
 	int count = 0;
@@ -634,8 +631,7 @@ count_targets(char *targets)
 }	
 
 
-static void
-reset_xggiscreen(int i)
+static void reset_xggiscreen(int i)
 {
 	xggiScreens[i].vis		= NULL;
 	xggiScreens[i].ptrbuttons	= DEFAULT_PTRBUTTONS;
@@ -653,8 +649,7 @@ reset_xggiscreen(int i)
 }
 
 
-static ggi_graphtype
-bpp2gt(int bpp)
+static ggi_graphtype bpp2gt(int bpp)
 {
 	switch (bpp) {
 	case 1:		return GT_1BIT;
@@ -777,7 +772,8 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 8 &&
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 16 &&
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 24 &&
-		    GT_SIZE(xggiScreens[i].mode.graphtype) != 32) {
+		    GT_SIZE(xggiScreens[i].mode.graphtype) != 32)
+		{
 			FatalError("XGGI doesn't support %d bpp screens.\n",
 				   GT_SIZE(xggiScreens[i].mode.graphtype));
 		}
@@ -799,22 +795,27 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 		size = GT_SIZE(xggiScreens[i].mode.graphtype);
 		for (j = 0;
 		     (dbuf = ggiDBGetBuffer(xggiScreens[i].vis, j)) != NULL;
-		     j++) {
-		        fprintf(stderr, "db %d\n", dbuf->type);
+		     j++)
+		{
+#ifdef XGGI_DEBUG
+			ErrorF("InitGGI: directbuffer type: %d\n", dbuf->type);
+#endif
 			if ((dbuf->type & GGI_DB_SIMPLE_PLB)
-			    && ((8*dbuf->buffer.plb.stride) % size) == 0) {
+			    && ((8*dbuf->buffer.plb.stride) % size) == 0)
+			{
 				xggiScreens[i].dbuf = dbuf;
 				break;
 			}
 		}
-		    
+
 		if (!xggiScreens[i].dbuf) {
 			FatalError("This mode and target has no suitable DirectBuffer\n");
 		}
 
 		if (ggiResourceAcquire(xggiScreens[i].dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
-		    != 0) {
+		    != 0)
+		{
 			FatalError("Unable to acquire DirectBuffer\n");
 		}
 
@@ -825,8 +826,7 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 }
 
 
-void
-InitOutput(ScreenInfo *screenInfo, int argc, char *argv[])
+void InitOutput(ScreenInfo *screenInfo, int argc, char *argv[])
 {
 	int i;
 

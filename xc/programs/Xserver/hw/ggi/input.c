@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.6 2000/10/15 18:00:52 marcus Exp $
+/* $Id: input.c,v 1.1.1.1 2003/08/26 19:49:46 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -75,7 +75,7 @@ xggiQueueMouseEvent(ggi_event *ev)
 	DevicePtr pMouse;
 	xEvent xev;
 	static int oldx = 0, oldy = 0;
-    
+
 	pMouse = LookupPointerDevice();
 	if (!pMouse->on) return;
     
@@ -127,8 +127,7 @@ xggiQueueMouseEvent(ggi_event *ev)
 	return;
 }
   
-static int
-xggiMouseProc(DeviceIntPtr pDevice, int onoff)
+static int xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 {
 	BYTE *map;
 	int i;
@@ -165,16 +164,14 @@ xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 	return Success;
 }
 
-void
-ProcessInputEvents(void)
+void ProcessInputEvents(void)
 {
 	mieqProcessInputEvents();
 	miPointerUpdate();
 }
 
 
-static void
-hotkeys_reset(void)
+static void hotkeys_reset(void)
 {
 	int i, j;
 
@@ -187,8 +184,7 @@ hotkeys_reset(void)
 }
 
 
-static void
-handle_serverkill(void)
+static void handle_serverkill(void)
 {
 	if (xggiInfo.allowzap) {
 		FatalError("Server killed by Ctrl-Alt-Backspace\n");
@@ -196,8 +192,7 @@ handle_serverkill(void)
 }
 
 
-static void
-handle_hotkeys(ggi_event *ev)
+static void handle_hotkeys(ggi_event *ev)
 {
 	if (ev->any.type == evKeyPress) {
 		int i, j;
@@ -224,8 +219,7 @@ handle_hotkeys(ggi_event *ev)
 }
 
 
-static void
-xggiDispatchEvents(void)
+static void xggiDispatchEvents(void)
 {
 	struct timeval tv = {0,0};
 	int n;
@@ -318,8 +312,7 @@ xggiInputTimer(void)
 /*****************************
  * Initailize input handlers *
  *****************************/
-void
-InitInput(int argc, char *argv[])
+void InitInput(int argc, char *argv[])
 {
 	ggi_event ev;
 
