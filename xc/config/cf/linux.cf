@@ -267,6 +267,9 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # endif
 #endif
 
+#ifndef GlxUseBuiltInDRIDriver
+#define GlxUseBuiltInDRIDriver	NO
+#endif
 
 #if 0	/* XGGI never can directly access kernel side DRI */
 
