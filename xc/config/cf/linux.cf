@@ -109,6 +109,13 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # define NormalLibGlu		YES
 # define FSUseSyslog		YES
 
+# define DriverManSuffix	4x
+# define DriverManDir		$(MANSOURCEPATH)4
+
+# define MiscManSuffix		7x
+# define MiscManDir		$(MANSOURCEPATH)7
+
+
 /*
  *
  *
@@ -227,11 +234,11 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #  define HasLibCrypt		NO
 # endif
 # ifndef HasBasename
-#  define HasBasename          NO
+#  define HasBasename		NO
 # endif
   /* Proliferation of C99isms makes -ansi unpalatable... */
 # if !defined(DefaultCCOptions) && !defined(UseInstalled) && HasGcc
-#  define DefaultCCOptions     GccWarningOptions
+#  define DefaultCCOptions	GccWarningOptions
 # endif
 #endif
 
@@ -252,6 +259,8 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #ifndef HasLinuxInput
 # if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion >= 4)
 #  define HasLinuxInput YES
+# else
+#  define HasLinuxInput	NO
 # endif
 #endif
 
@@ -717,8 +726,12 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # define XF86OSCardDrivers	v4l
 #endif
 
-#ifndef OSXinputDrivers
-# define OSXinputDrivers	ur98 aiptek
+#ifndef OSXInputDrivers
+# if HasLinuxInput
+#  define OSXInputDrivers	ur98 aiptek
+# else
+#  define OSXInputDrivers	ur98
+# endif
 #endif
 
 #if UseElfFormat

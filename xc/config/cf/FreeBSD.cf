@@ -425,7 +425,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
 #endif
 
 #define HasGroff	YES
-#define NroffCmd	groff -Tascii
+#define NroffCmd	env GROFF_NO_SGR=y groff -Tascii
 #define SetTtyGroup	YES
 
 #ifndef ExtraFilesToClean
