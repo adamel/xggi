@@ -14,11 +14,6 @@
 #define XGGI_GET_PATCH_VERSION(vers)	(((vers) % 100000) / 1000)
 #define XGGI_GET_SNAP_VERSION(vers)	((vers) % 1000)
 
-/* Define these for compatibility.  They'll be removed at some point. */
-#define XGGI_VERSION_SUBMINOR	XGGI_VERSION_PATCH
-#define XGGI_VERSION_BETA	0
-#define XGGI_VERSION_ALPHA	XGGI_VERSION_SNAP
-
 #define XGGI_VERSION_CURRENT					\
    XGGI_VERSION_NUMERIC(XGGI_VERSION_MAJOR,			\
 			XGGI_VERSION_MINOR,			\

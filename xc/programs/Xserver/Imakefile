@@ -51,27 +51,32 @@ INSTPGMFLAGS =
 #define AllFBLibs PreFbLibs $(FB) $(CFB) PostFbLibs
 
 #if BuildGlxExt
-#if BuildXF86DRI
+# if BuildXF86DRI && ((defined(XF86Server) && XF86Server) \
+	|| (defined(XorgServer) && XorgServer))
       DRILIB = GL/dri/ModuleLibraryTargetName(dri)
-#else
+# else
       DRILIB = 
-#endif
-#if GlxUseSGISI
+# endif
+# if GlxUseSGISI
       GLXLIB = GL/glx/ModuleLibraryTargetName(glx) \
                GL/sgi-si/ModuleLibraryTargetName(GLcore) \
                $(DRILIB)
-#else
+# else
 #if DoLoadableServer
       GLXLIB = GL/glx/ModuleLibraryTargetName(glx) \
                GL/mesa/GLcore/ModuleLibraryTargetName(GLcore)
-#else
+#  else
       GLXLIB = GL/glx/ModuleLibraryTargetName(glx) \
                GL/mesa/GLcore/ModuleLibraryTargetName(GLcore) \
                $(DRILIB)
-#endif
-#endif
+#  endif
+# endif
       GLXDIR = GL
+# if defined(GlxUseWindows) && GlxUseWindows      
+      GLXEXT = $(if $($@.GLXLIB),$($@.GLXLIB), $(GLXLIB))
+# else
       GLXEXT = $(GLXLIB)
+# endif
 #endif
 
 #if BuildXInputExt
@@ -130,24 +135,41 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
       RANDRDIR = randr
       RANDRLIB = $(RANDRDIR)/librandr.a
 #endif
+#if BuildXfixes
+      FIXESDIR = xfixes
+      FIXESLIB = $(FIXESDIR)/libxfixes.a
+#endif
+#if BuildDamage
+      DAMAGEDIR = damageext
+      DAMAGELIB = $(DAMAGEDIR)/libdamage.a
+#endif
+#if BuildComposite
+          CWDIR = miext/cw
+   COMPOSITEDIR = composite
+   COMPOSITELIB = $(COMPOSITEDIR)/libcomposite.a
+#endif
 #if DoLoadableServer
-     EXTENSIONS = $(OTHEREXTS) $(RANDRLIB) $(RENDERLIB)
+     EXTENSIONS = $(COMPOSITELIB) $(DAMAGELIB) $(DAMAGE) $(FIXESLIB) $(CW) \
+		  $(OTHEREXTS) $(RANDRLIB) $(RENDERLIB)
    LOADABLEEXTS = $(MISCEXT) $(DBEEXT) $(RECORDEXT) $(GLXEXT) $(XTRAPEXT)
         MISCEXT = Xext/LibraryTargetName(ext)
       OTHEREXTS = Xext/LibraryTargetName(exts) $(XKBEXT) $(XINPUTEXT) \
                   $(LBXEXT) $(SITEEXTS)
 #else
-     EXTENSIONS = $(OTHEREXTS) $(GLXEXT) $(RANDRLIB) $(RENDERLIB)
+     EXTENSIONS = $(COMPOSITELIB) $(DAMAGELIB) $(DAMAGE) $(FIXESLIB) $(CW) \
+		  $(OTHEREXTS) $(GLXEXT) $(RANDRLIB) $(RENDERLIB)
       OTHEREXTS = Xext/LibraryTargetName(ext) $(XKBEXT) $(XINPUTEXT) \
                   $(LBXEXT) $(DBEEXT) $(RECORDEXT) $(SITEEXTS) $(XTRAPEXT)
 #endif
         EXTDIRS = Xext $(XKBDIR) $(XIDIR) $(GLXDIR) \
                   $(LBXDIRS) $(DBEDIR) $(RECORDDIR) $(SITEEXTDIRS) \
-                  $(RANDRDIR) $(RENDERDIR) $(XTRAPDIR)
+                  $(RANDRDIR) $(RENDERDIR) $(XTRAPDIR) \
+		  $(FIXESDIR) $(DAMAGEDIR) $(CWDIR) $(COMPOSITEDIR)
+
 #if BuildLBX || GzipFontCompression
            ZLIB = GzipLibrary
 #endif
-             OS = os/LibraryTargetName(os) $(DEPXAUTHLIB) $(DEPXDMCPLIB)
+             OS = os/LibraryTargetName(os)
         BSDEMUL = $(DEPXBSDLIB)
 #if DoLoadableServer
             MFB = mfb/ModuleLibraryTargetName(mfb)
@@ -165,6 +187,8 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
 		  cfb24/ModuleLibraryTargetName(cfb24)
           CFB32 = cfb/ModuleLibraryTargetName(cfb) \
 		  cfb32/ModuleLibraryTargetName(cfb32)
+             CW = miext/cw/ModuleLibraryTargetName(cw)
+         DAMAGE = miext/damage/ModuleLibraryTargetName(damage)
          SHADOW = miext/shadow/ModuleLibraryTargetName(shadow)
           LAYER = miext/layer/ModuleLibraryTargetName(layer) 
 #else 
@@ -183,6 +207,8 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
 		  cfb/LibraryTargetName(cfb)
           CFB32 = cfb32/LibraryTargetName(cfb32) \
 		  cfb/LibraryTargetName(cfb)
+             CW = miext/cw/LibraryTargetName(cw)
+         DAMAGE = miext/damage/LibraryTargetName(damage)
          SHADOW = miext/shadow/LibraryTargetName(shadow)
           LAYER = miext/layer/LibraryTargetName(layer) 
 #endif
@@ -217,7 +243,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
        DBMLIBS = DBMLibrary
 #endif
         SYSLIBS = $(ZLIB) MathLibrary Krb5Libraries $(DBMLIBS) $(USB) \
-		  $(PAMLIBS) $(EXTRASYSLIBS)
+		  $(PAMLIBS)  $(XAUTHLIB) $(XDMCPLIB) $(EXTRASYSLIBS)
 #if !HasCbrt
            CBRT = mi/LibraryTargetName(cbrt)
 #endif
@@ -278,17 +304,29 @@ CFB8SUBDIR = cfb
 CFB16SUBDIR = cfb16
 CFB24SUBDIR = cfb24
 CFB32SUBDIR = cfb32
+
+MIDAMAGEDIR = miext/damage
+SHADOWDIR = miext/shadow
+LAYERDIR = miext/layer
+
+MIEXTDIRS = $(SHADOWDIR) $(LAYERDIR) $(MIDAMAGEDIR)
+
+ROOTLESSDIR = miext/rootless
+ROOTLESSLIB = $(ROOTLESSDIR)/LibraryTargetName(rootless) \
+             $(ROOTLESSDIR)/safeAlpha/LibraryTargetName(safeAlpha) \
+             $(ROOTLESSDIR)/accel/LibraryTargetName(rlAccel)
+
 GGIDDXDIR = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) $(FBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
-	  $(DEPDIRS) $(GGIDDXDIR)
+	  $(DEPDIRS) $(GGIDDXDIR) $(MIEXTDIRS)
 
 FBOBJS = $(SERVERSRC)/fb/fballpriv.o
 GGIOBJS = $(GGIDDXDIR)/xggi_drv.o
 
 GGILIBS = CFBLibs FBLibs
 
-GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary GzipLibrary
+GGI_DEPLIBS = $(FONTLIBS) $(LIBCWRAPPER) MathLibrary $(ZLIB) $(XAUTHLIB) $(XDMCPLIB)
 #if GGI_NON_DEFAULT_INSTALLDIR
 GGI_DEPLIBS += -L/GGI_ROOT/lib
 #endif
@@ -312,7 +350,7 @@ VPATH = $(BUILDLIBDIR):$(USRLIBDIR)
 #endif
 
 CFBSUBDIRS = $(CFB8SUBDIR) $(CFB16SUBDIR) $(CFB24SUBDIR) $(CFB32SUBDIR)
-MIEXTDIRS = $(SHADOWDIR) $(LAYERDIR)
+MIEXTDIRS = $(SHADOWDIR) $(LAYERDIR) $(MIDAMAGEDIR)
 IPLANDIRS = $(IPLAN2P2DIR) $(IPLAN2P4DIR) $(IPLAN2P8DIR)
 DDXDIRS = $(GGIDDXDIR)
 SUBDIRS = $(STDDIRS) $(MFBSUBDIR) $(CFBSUBDIRS) \

@@ -1,5 +1,5 @@
 #ifndef XGGI_DATE
 
-#define XGGI_DATE	"11 November 2003"
+#define XGGI_DATE	"07 October 2004"
 
 #endif

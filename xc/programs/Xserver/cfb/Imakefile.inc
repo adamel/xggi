@@ -32,18 +32,31 @@ STIPPLEDEF = -DHAS_STIPPLE_CODE
 #endif
 #endif
 #ifdef SparcArchitecture
+#ifndef Sparc64Architecture
 STIPPLESRC = stipsparc.s stipsparcte.s
 STIPPLEOBJ = stipsparc.o stipsparcte.o
 STIPPLEDEF = -DHAS_STIPPLE_CODE
 #endif
 #endif
+#endif
 
 #if PixelSize == 32
 #ifdef SparcArchitecture
+#ifndef Sparc64Architecture
 STIPPLESRC = stipsprc32.s stipsprcte32.s
 STIPPLEOBJ = stipsprc32.o stipsprcte32.o
 STIPPLEDEF = -DHAS_STIPPLE_CODE
 #endif
+#endif
+#endif
+
+#ifdef SparcArchitecture
+# if DoLoadableServer && MakeDllModules
+#  define SharedAsmDefines -DSHAREDCODE
+# else
+#  define SharedAsmDefines /**/
+# endif
+ASMDEFINES = AsmDefines SharedAsmDefines
 #endif
 
 #if defined(IHaveModules)
@@ -247,10 +260,10 @@ clean::
 	$(RM) stipsparcte.s
 
 stipsparc.o: stipsparc.s
-	$(CPP) stipsparc.s AsmDefines | $(AS) -o $@ -
+	$(CPP) stipsparc.s $(ASMDEFINES) | $(AS) -o $@ -
 
 stipsparcte.o: stipsparcte.s
-	$(CPP) -DTETEXT stipsparcte.s AsmDefines | $(AS) -o $@ -
+	$(CPP) -DTETEXT stipsparcte.s $(ASMDEFINES) | $(AS) -o $@ -
 #endif
 #endif
 
@@ -263,10 +276,10 @@ clean::
 	$(RM) stipsprcte32.s
 
 stipsprc32.o: stipsprc32.s
-	$(CPP) stipsprc32.s AsmDefines | $(AS) -o $@ -
+	$(CPP) stipsprc32.s $(ASMDEFINES) | $(AS) -o $@ -
 
 stipsprcte32.o: stipsprcte32.s
-	$(CPP) -DTETEXT stipsprcte32.s AsmDefines | $(AS) -o $@ -
+	$(CPP) -DTETEXT stipsprcte32.s $(ASMDEFINES) | $(AS) -o $@ -
 #endif
 #endif
 

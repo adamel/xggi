@@ -1,4 +1,4 @@
-/* $Id: visual.c,v 1.3 2003/10/16 19:47:46 cegger Exp $
+/* $Id: render.c,v 1.1 2003/11/11 17:39:25 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - RENDER extension
@@ -38,7 +38,10 @@
 int xggiXextRenderInit(int scr)
 {
 	fbPictureInit(SCREEN_SCR(scr), NULL, 0);
+#if 0
 	PictureSetSubpixelOrder(SCREEN_SCR(scr), SubPixelUnknown);
-
+#else
+	PictureSetSubpixelOrder(SCREEN_SCR(scr), SubPixelHorizontalRGB);
+#endif
 	return 0;
 }	/* xggiXextRenderInit */

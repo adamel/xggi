@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.150 2003/10/26 12:17:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.3 2004/07/24 16:32:39 herrb Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -27,24 +29,55 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # $XGGI: xc/config/cf/xf86site.def,v 3.182 2002/10/11 01:40:22 dawes Exp $
-
-# ----------------------------------------------------------------------
-# platform-specific configuration parameters - edit darwin.cf to change
-
-# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
-
-# operating system:  Darwin (6.8.0)
-
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
+
+# ----------------------------------------------------------------------
+# platform-specific configuration parameters - edit darwin.cf to change
+
+# $XdotOrg: xc/config/cf/darwin.cf,v 1.3 2004/07/30 18:22:06 torrey Exp $
+# platform:  $XFree86: xc/config/cf/darwin.cf,v 1.50 2004/01/20 23:54:50 torrey Exp $
+
+# operating system:  Darwin (6.8.0)
+
+   PROJ_BUILD = pbxbuild
+
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
+
+# $XdotOrg: xc/config/cf/xorg.cf,v 1.28 2004/09/17 03:04:49 ajax Exp $
+
+# $Xorg: xfree86.cf,v 1.4 2000/08/17 19:41:49 cpqbld Exp $
+
+XORG_VERSION_CURRENT = (((6) * 10000000) + ((8) * 100000) + ((1) * 1000) + 99)
+RELEASE_VERSION = RELEASE-1
+
+DRIVERSDKDIR = $(USRLIBDIR)/Server
+DRIVERSDKMODULEDIR = $(USRLIBDIR)/Server/modules
+DRIVERSDKINCLUDEDIR = $(USRLIBDIR)/Server/include
+
+       XF86SRC = $(SERVERSRC)/hw/xfree86
+    XF86COMSRC = $(XF86SRC)/common
+ XF86PARSERSRC = $(XF86SRC)/parser
+     XF86OSSRC = $(XF86SRC)/os-support
+ XF86DRIVERSRC = $(XF86SRC)/drivers
+     DRIVERSRC = $(XF86DRIVERSRC)
+
+        XFREE86DOCDIR = $(DOCDIR)
+      XFREE86PSDOCDIR = $(DOCPSDIR)
+     XFREE86PDFDOCDIR = $(DOCPDFDIR)
+    XFREE86HTMLDOCDIR = $(DOCHTMLDIR)
+XFREE86JAPANESEDOCDIR = $(DOCDIR)/Japanese
+
+# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+
+# $XFree86: xc/config/cf/xf86.rules,v 3.34tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -52,22 +85,17 @@ all::
 
 # site:  $TOG: site.sample /main/r64_final/1 1998/02/05 16:28:49 kaleb $
 
-# site:  $XFree86: xc/config/cf/site.def,v 3.25 2002/02/27 00:51:12 dawes Exp $
-
-       XGGISRC = $(SERVERSRC)/hw/ggi
-
-# $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
-
-# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
+# site:  $XFree86: xc/config/cf/site.def,v 3.24 2000/06/25 20:17:29 dawes Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.5 2004/06/26 16:26:18 ago Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -134,12 +162,14 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
 CXXEXTRA_INCLUDES =
-   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(CXXPROJECT_DEFINES)
+   CXXSTD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(CXXPROJECT_DEFINES)
        CXXOPTIONS =
       CXXINCLUDES = $(INCLUDES) $(TOP_INCLUDES) $(CXXEXTRA_INCLUDES)
        CXXDEFINES = $(CXXINCLUDES) $(CXXSTD_DEFINES) $(THREADS_CXXDEFINES) $(DEFINES) $(CXXEXTRA_DEFINES)
@@ -157,7 +187,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -181,14 +211,15 @@ CXXEXTRA_INCLUDES =
              PERL = perl
          PERLOPTS =
      PERLENVSETUP = env LC_ALL=C
-        MANSUFFIX = n
+        MANSUFFIX = 1
      LIBMANSUFFIX = 3
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
@@ -220,8 +251,8 @@ MODLDCOMBINEFLAGS = -X -r
 
      STD_INCLUDES =
   STD_CPP_OPTIONS =
-  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
-      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED $(PROJECT_DEFINES)
+  STD_CPP_DEFINES =   -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
+      STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE $(PROJECT_DEFINES)
  EXTRA_LOAD_FLAGS =
   EXTRA_LDOPTIONS =
   EXTRA_LIBRARIES =
@@ -253,7 +284,7 @@ MODLDCOMBINEFLAGS = -X -r
       PROJECTROOT = /usr/X11R6
 
       CDEBUGFLAGS = -Os
-        CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+        CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp
 
       ALLINCLUDES = $(INCLUDES) $(EXTRA_INCLUDES) $(TOP_INCLUDES) $(INSTALLED_INCLUDES) $(STD_INCLUDES)
        ALLDEFINES = $(ALLINCLUDES) $(STD_DEFINES) $(PROTO_DEFINES) $(THREADS_DEFINES) $(MODULE_DEFINES) $(DEFINES) $(EXTRA_DEFINES)
@@ -294,7 +325,7 @@ MODLDCOMBINEFLAGS = -X -r
          IRULESRC = $(CONFIGSRC)/cf
         IMAKE_CMD = $(IMAKE) -I$(IRULESRC) $(IMAKE_DEFINES) $(IMAKE_WARNINGS)
 
-     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			 $(IRULESRC)/xggisite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
+     ICONFIGFILES = $(IRULESRC)/Imake.tmpl $(IRULESRC)/X11.tmpl 			$(IRULESRC)/site.def $(IRULESRC)/$(MACROFILE) 			$(IRULESRC)/xfree86.cf $(IRULESRC)/xf86.rules $(IRULESRC)/xorgsite.def $(IRULESRC)/host.def $(EXTRA_ICONFIGFILES)
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
@@ -302,18 +333,13 @@ MODLDCOMBINEFLAGS = -X -r
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
+# $XdotOrg: xc/config/cf/X11.tmpl,v 1.35 2004/09/03 16:18:18 kem Exp $
 # $Xorg: X11.tmpl,v 1.6 2000/08/17 19:41:46 cpqbld Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
-
-XORGRELSTRING = Release 6.6
-XORGMANNAME = X Version 11
-
-VENDORMANNAME = XGGI
-VENDORMANVERSION = `echo 1 7 0 | sed -e 's/ /./g' -e 's/^/Version\\\ /'`
+# $XFree86: xc/config/cf/X11.tmpl,v 1.248 2004/02/16 04:07:37 dawes Exp $
 
 STICKY_DEFINES = -DHAS_STICKY_DIR_BIT
 
@@ -332,6 +358,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
       BUILDBINDIR = $(TOP)/exports/bin
       BUILDBINTOP = ../..
    BUILDMODULEDIR = $(BUILDLIBDIR)/modules
+     BUILDI18NDIR = $(BUILDLIBDIR)/locale
    BUILDMODULETOP = $(BUILDLIBTOP)/..
     XBUILDINCROOT = $(XTOP)/exports
      XBUILDINCDIR = $(XBUILDINCROOT)/include/X11
@@ -343,6 +370,9 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        LIBEXECDIR = /usr/X11R6/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
+          XBINDIR = $(PROJECTROOT)/bin
+
+       INSTSRCDIR = /usr/X11R6/src
 
         ETCX11DIR = /etc/X11
 
@@ -372,13 +402,13 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
               RGB = $(CLIENTENVSETUP) $(XBUILDBINDIR)/rgb
 
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
-  MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
-        MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(CLIENTENVSETUP) $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
+        MKFONTDIR = $(MKFONTSCALE) -b -s -l
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -405,22 +435,39 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
     FONTSERVERSRC = $(PROGRAMSRC)/xfs
        FONTINCSRC = $(XTOP)/include/fonts
         EXTINCSRC = $(XTOP)/include/extensions
-      FTSOURCEDIR = $(TOP)/extras/FreeType
-     XTTSOURCEDIR = $(TOP)/extras/X-TrueType
+      FTSOURCEDIR = FreeTypeSrcDir
+        DRMSRCDIR = $(TOP)/extras/drm
        MESASRCDIR = $(TOP)/extras/Mesa
   OGLSAMPLESRCDIR = $(TOP)/extras/ogl-sample
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
  CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
+XTRANS_FAILDEFINES =
 
+    VENDORMANNAME = XGGI
+ VENDORMANVERSION = XGGIManVersionString
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
+       VENDORNAME = The X.Org Foundation
+  VENDORNAMESHORT = X.Org
+
+ VENDORWEBSUPPORT = http://wiki.X.Org
+
+VENDORSUPPORTDEFS = -D__VENDORDWEBSUPPORT__='"$(VENDORWEBSUPPORT)"'
+
+      XKBDEFRULES = xorg
+  XKBDEFRULESDEFS = -D__XKBDEFRULES__='"$(XKBDEFRULES)"'
+
+     XCONFIGFILE = xorg.conf
+      XCONFIGDIR = $(LIBDIR)
+        XLOGFILE = Xorg
+     XSERVERNAME = Xorg
 
        XENVLIBDIR = $(TOP)/exports/lib
-   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
+   CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR) XLOCALEDIR=$(BUILDLIBDIR)/locale
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -432,6 +479,7 @@ LINTXONLY = $(XLIBSRC)/llib-X11.ln
 
       DEPXLIBONLY = $(DEPXONLYLIB)
          XLIBONLY = $(XONLYLIB)
+     LINTXONLYLIB = $(LINTXONLY)
 
       XEXTLIBSRC = $(LIBSRC)/Xext
 
@@ -448,21 +496,24 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
 
     XXF86MISCLIBSRC = $(LIBSRC)/Xxf86misc
 
-DEPXXF86MISCLIB = $(TOP)/exports/lib/libXxf86misc.a
+SOXXF86MISCREV = 1.1
+DEPXXF86MISCLIB =
 XXF86MISCLIB =  -lXxf86misc
 
 LINTXXF86MISC = $(XXF86MISCLIBSRC)/llib-Xxf86misc.ln
 
     XXF86VMLIBSRC = $(LIBSRC)/Xxf86vm
 
-DEPXXF86VMLIB = $(TOP)/exports/lib/libXxf86vm.a
+SOXXF86VMREV = 1.0
+DEPXXF86VMLIB =
 XXF86VMLIB =  -lXxf86vm
 
 LINTXXF86VM = $(XXF86VMLIBSRC)/llib-Xxf86vm.ln
@@ -504,10 +555,18 @@ LINTXINERAMA = $(XINERAMALIBSRC)/llib-Xinerama.ln
 
     XRESLIBSRC = $(LIBSRC)/XRes
 
-DEPXRESLIB = $(TOP)/exports/lib/libXRes.a
+SOXRESREV = 1.0
+DEPXRESLIB =
 XRESLIB =  -lXRes
 
 LINTXRES = $(XRESLIBSRC)/llib-XRes.ln
+
+    DMXLIBSRC = $(LIBSRC)/dmx
+
+DEPDMXLIB = $(TOP)/exports/lib/libdmx.a
+DMXLIB =  -ldmx
+
+LINTDMX = $(DMXLIBSRC)/llib-dmx.ln
 
     DPSLIBSRC = $(LIBSRC)/dps
 
@@ -556,13 +615,13 @@ LINTGLW = $(GLWIDGETSRC)/llib-GLw.ln
 
     XRENDERLIBSRC = $(LIBSRC)/Xrender
 
-SOXRENDERREV = 1.2
+SOXRENDERREV = 1.2.2
 DEPXRENDERLIB =
 XRENDERLIB =  -lXrender
 
 LINTXRENDER = $(XRENDERLIBSRC)/llib-Xrender.ln
 
-    XRANDRRLIBSRC = $(LIBSRC)/Xrandr
+    XRANDRLIBSRC = $(LIBSRC)/Xrandr
 
 SOXRANDRREV = 2.0
 DEPXRANDRLIB =
@@ -570,9 +629,41 @@ XRANDRLIB =  -lXrandr
 
 LINTXRANDR = $(XRANDRLIBSRC)/llib-Xrandr.ln
 
-   XCURSORRLIBSRC = $(LIBSRC)/Xcursor
+    XFIXESLIBSRC = $(LIBSRC)/Xfixes
 
-SOXCURSORREV = 1.0
+SOXFIXESREV = 3.0
+DEPXFIXESLIB =
+XFIXESLIB =  -lXfixes
+
+LINTXFIXES = $(XFIXESLIBSRC)/llib-Xfixes.ln
+
+   XDAMAGELIBSRC = $(LIBSRC)/Xdamage
+
+SOXDAMAGEREV = 1.0
+DEPXDAMAGELIB =
+XDAMAGELIB =  -lXdamage
+
+LINTXDAMAGE = $(XDAMAGELIBSRC)/llib-Xdamage.ln
+
+XCOMPOSITELIBSRC = $(LIBSRC)/Xcomposite
+
+SOXCOMPOSITEREV = 1.0
+DEPXCOMPOSITELIB =
+XCOMPOSITELIB =  -lXcomposite
+
+LINTXCOMPOSITE = $(XCOMPOSITELIBSRC)/llib-Xcomposite.ln
+
+XEVIELIBSRC = $(LIBSRC)/Xevie
+
+SOXEVIEREV = 1.0
+DEPXEVIELIB =
+XEVIELIB =  -lXevie
+
+LINTXEVIE = $(XEVIELIBSRC)/llib-Xevie.ln
+
+   XCURSORLIBSRC = $(LIBSRC)/Xcursor
+
+SOXCURSORREV = 1.0.2
 DEPXCURSORLIB =
 XCURSORLIB =  -lXcursor
 
@@ -580,10 +671,18 @@ LINTXCURSOR = $(XCURSORLIBSRC)/llib-Xcursor.ln
 
    APPLEWMLIBSRC = $(LIBSRC)/apple
 
-DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
+SOAPPLEWMREV = 1.0
+DEPAPPLEWMLIB =
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
+
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
@@ -661,11 +760,19 @@ LINTXA = $(XALIBSRC)/llib-Xa.ln
 
        AWIDGETSRC = $(LIBSRC)/Xaw
 
-SOXAWREV = 7.0
+       AWIDGET7SRC = $(LIBSRC)/Xaw7
+
+SOXAW7REV = 7.0
+DEPXAW7LIB =
+XAW7LIB =  -lXaw
+
+LINTXAW7 = $(AWIDGET7SRC)/llib-Xaw.ln
+
+SOXAWREV = SharedXawRev
 DEPXAWLIB =
 XAWLIB =  -lXaw
 
-LINTXAW = $(AWIDGETSRC)/llib-Xaw.ln
+LINTXAW = $(AWIDGET7SRC)/llib-Xaw.ln
 
        AWIDGET6SRC = $(LIBSRC)/Xaw6
 
@@ -769,15 +876,16 @@ LINTXPM = $(XPMLIBSRC)/llib-Xpm.ln
 
           FREETYPE2LIBSRC = $(LIBSRC)/freetype2
 
-SOFREETYPE2REV = 6.3
+SOFREETYPE2REV = 6.3.5
 DEPFREETYPE2LIB =
 FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2 -I$(FREETYPE2INCDIR)/freetype2/config
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -801,7 +909,7 @@ LINTXFT1 = $(XFT1LIBSRC)/llib-Xft.ln
 
           XFTLIBSRC = $(LIBSRC)/Xft
 
-SOXFTREV = 2.1
+SOXFTREV = 2.1.2
 DEPXFTLIB =
 XFTLIB =  -lXft
 
@@ -809,7 +917,7 @@ LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
-SOFONTCONFIGREV = 1.0
+SOFONTCONFIGREV = 1.0.4
 DEPFONTCONFIGLIB =
 FONTCONFIGLIB =  -lfontconfig
 
@@ -855,6 +963,12 @@ XKBUILIB =  -lxkbui
 
 LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
+EXTRAXAWREQS =
+
+EXTRAXAWCLIENTDEPLIBS =
+
+EXTRAXAWCLIENTLIBS =
+
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
 SOXTRAPREV = 6.4
@@ -876,6 +990,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -886,6 +1008,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = -DXVENDORNAME='"$(VENDORNAME)"' -DXVENDORNAMESHORT='"$(VENDORNAMESHORT)"'
 
 CXXPROJECT_DEFINES =
 
@@ -898,20 +1021,33 @@ CXXPROJECT_DEFINES =
 
 # $XFree86: xc/programs/Xserver/cfb/Imakefile.inc,v 1.4 2002/11/22 22:56:02 tsi Exp $
 
-# $XFree86: xc/config/cf/Server.tmpl,v 3.21 2003/04/15 03:59:03 dawes Exp $
+# $XFree86: xc/config/cf/Server.tmpl,v 3.20 2002/11/20 04:32:55 dawes Exp $
 
 # $Xorg: Server.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
          CC = /usr/bin/cc
 
-  CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
+  CCOPTIONS = -Wall -Wpointer-arith -no-cpp-precomp -UNEED_SCREEN_REGIONS
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                   -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
-CDEBUGFLAGS = -g
-EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
-OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DCSRG_BASED -DX_LOCALE -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR 	-DXFIXES -DDAMAGE -DCOMPOSITE -DXEVIE -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH 				  				 -DXFree86Server 				 				 				-DSMART_SCHEDULE 				-DBUILDDEBUG -DXResExtension 				-DX_BYTE_ORDER=$(X_BYTE_ORDER) 				-DXORG_VERSION_CURRENT="$(XORG_VERSION_CURRENT)" -DNDEBUG  $(SERVER_THREAD_DEFINES)
+CDEBUGFLAGS = -Os
+EXT_DEFINES = -DMULTIBUFFER -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	-DSCREENSAVER   	 -DFONTCACHE          -DRES
+OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR 				-DDDXOSVERRORF
 
 GLX_DEFINES =
+
+# $Xorg: xf86.tmpl,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
+# $XdotOrg$
+
+CONFIG_DEFINES = -D__XCONFIGFILE__='"$(XCONFIGFILE)"' 	-D__XCONFIGDIR__='"$(XCONFIGDIR)"' -D__XLOGFILE__='"$(XLOGFILE)"' 	-D__XSERVERNAME__='"$(XSERVERNAME)"'
+
+BUILDERADDR = "xorg@freedesktop.org"
+
+ BUGMSG = -DBUILDERADDR='$(BUILDERADDR)'
+
+MODULE_GCC_FLAGS = $(MODULE_GCC_FLAGS1) $(MODULE_GCC_FLAGS2)
+
+MODULE_CFLAGS = $(MODULE_PIC_FLAGS) $(MODULE_GCC_FLAGS)
 
 PSZSRCS = cfb8bit.c cfbteblt8.c cfbglrop8.c cfbpush8.c cfbrctstp8.c
 PSZOBJS = cfb8bit.o cfbteblt8.o cfbglrop8.o cfbpush8.o cfbrctstp8.o
@@ -1700,11 +1836,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1790,7 +1936,7 @@ cfbgc.o: ../../../programs/Xserver/include/validate.h
 cfbgc.o: ../../../programs/Xserver/mi/mistruct.h
 cfbgc.o: ../../../programs/Xserver/mi/mi.h
 cfbgc.o: ../../../programs/Xserver/mi/migc.h cfbmskbits.h
-cfbgc.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbgc.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbrrop.o: ../../../exports/include/X11/X.h
 cfbrrop.o: ../../../exports/include/X11/Xmd.h
 cfbrrop.o: ../../../exports/include/X11/Xproto.h
@@ -1836,7 +1982,7 @@ cfbrrop.o: ../../../programs/Xserver/include/opaque.h
 cfbrrop.o: ../../../programs/Xserver/mfb/mfb.h
 cfbrrop.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbrrop.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbrrop.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbrrop.o: ../../../programs/Xserver/include/compiler.h
 cfbwindow.o: ../../../exports/include/X11/X.h
 cfbwindow.o: ../../../programs/Xserver/include/scrnintstr.h
 cfbwindow.o: ../../../programs/Xserver/include/screenint.h
@@ -1889,7 +2035,7 @@ cfbwindow.o: ../../../programs/Xserver/mi/mistruct.h
 cfbwindow.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbwindow.o: ../../../include/fonts/fsmasks.h cfbmskbits.h
 cfbwindow.o: ../../../exports/include/X11/Xmd.h
-cfbwindow.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbwindow.o: ../../../programs/Xserver/include/compiler.h
 cfbpntwin.o: ../../../exports/include/X11/X.h
 cfbpntwin.o: ../../../programs/Xserver/include/windowstr.h
 cfbpntwin.o: ../../../programs/Xserver/include/window.h
@@ -1939,7 +2085,7 @@ cfbpntwin.o: ../../../programs/Xserver/mfb/mfb.h
 cfbpntwin.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbpntwin.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbpntwin.o: ../../../exports/include/X11/Xmd.h
-cfbpntwin.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbpntwin.o: ../../../programs/Xserver/include/compiler.h
 cfbpntwin.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbpntwin.o: ../../../include/fonts/fsmasks.h cfbrrop.h
 cfbmskbits.o: ../../../exports/include/X11/X.h
@@ -1987,7 +2133,7 @@ cfbmskbits.o: ../../../programs/Xserver/include/opaque.h
 cfbmskbits.o: ../../../programs/Xserver/mfb/mfb.h
 cfbmskbits.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbmskbits.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbmskbits.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbmskbits.o: ../../../programs/Xserver/include/compiler.h
 cfbpixmap.o: ../../../exports/include/X11/Xmd.h
 cfbpixmap.o: ../../../programs/Xserver/include/servermd.h
 cfbpixmap.o: ../../../programs/Xserver/include/scrnintstr.h
@@ -2039,7 +2185,7 @@ cfbpixmap.o: ../../../programs/Xserver/include/opaque.h
 cfbpixmap.o: ../../../programs/Xserver/mfb/mfb.h
 cfbpixmap.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbpixmap.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbpixmap.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbpixmap.o: ../../../programs/Xserver/include/compiler.h
 cfbbitblt.o: ../../../exports/include/X11/X.h
 cfbbitblt.o: ../../../exports/include/X11/Xmd.h
 cfbbitblt.o: ../../../exports/include/X11/Xproto.h
@@ -2094,7 +2240,7 @@ cfbbitblt.o: ../../../programs/Xserver/include/servermd.h
 cfbbitblt.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbitblt.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbitblt.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbbitblt.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbbitblt.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbbitblt.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbbitblt.o: ../../../programs/Xserver/mfb/maskbits.h
 cfbfillsp.o: ../../../exports/include/X11/X.h
@@ -2148,7 +2294,7 @@ cfbfillsp.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbfillsp.o: ../../../programs/Xserver/mfb/mfb.h
 cfbfillsp.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbfillsp.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbfillsp.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbfillsp.o: ../../../programs/Xserver/include/compiler.h
 cfbfillsp.o: ../../../programs/Xserver/mfb/mergerop.h cfb8bit.h
 cfbfillsp.o: ../../../programs/Xserver/mfb/maskbits.h
 cfbfillsp.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
@@ -2204,7 +2350,7 @@ cfbsetsp.o: ../../../programs/Xserver/include/validate.h cfb.h
 cfbsetsp.o: ../../../programs/Xserver/mfb/mfb.h
 cfbsetsp.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbsetsp.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbsetsp.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbsetsp.o: ../../../programs/Xserver/include/compiler.h
 cfbsetsp.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbscrinit.o: ../../../exports/include/X11/X.h
 cfbscrinit.o: ../../../exports/include/X11/Xmd.h
@@ -2259,7 +2405,7 @@ cfbscrinit.o: ../../../programs/Xserver/mi/micoord.h
 cfbscrinit.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbscrinit.o: ../../../include/fonts/fsmasks.h
 cfbscrinit.o: ../../../programs/Xserver/mi/mistruct.h cfbmskbits.h
-cfbscrinit.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbscrinit.o: ../../../programs/Xserver/include/compiler.h
 cfballpriv.o: ../../../exports/include/X11/X.h
 cfballpriv.o: ../../../exports/include/X11/Xmd.h
 cfballpriv.o: ../../../programs/Xserver/include/servermd.h
@@ -2313,7 +2459,7 @@ cfballpriv.o: ../../../programs/Xserver/mi/micoord.h
 cfballpriv.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfballpriv.o: ../../../include/fonts/fsmasks.h
 cfballpriv.o: ../../../programs/Xserver/mi/mistruct.h cfbmskbits.h
-cfballpriv.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfballpriv.o: ../../../programs/Xserver/include/compiler.h
 cfbgetsp.o: ../../../exports/include/X11/X.h
 cfbgetsp.o: ../../../exports/include/X11/Xmd.h
 cfbgetsp.o: ../../../programs/Xserver/include/servermd.h
@@ -2362,7 +2508,7 @@ cfbgetsp.o: ../../../programs/Xserver/include/validate.h cfb.h
 cfbgetsp.o: ../../../programs/Xserver/mfb/mfb.h
 cfbgetsp.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbgetsp.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbgetsp.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbgetsp.o: ../../../programs/Xserver/include/compiler.h
 cfbfillrct.o: ../../../exports/include/X11/X.h
 cfbfillrct.o: ../../../exports/include/X11/Xmd.h
 cfbfillrct.o: ../../../programs/Xserver/include/servermd.h
@@ -2416,7 +2562,7 @@ cfbfillrct.o: ../../../include/fonts/fsmasks.h cfb.h
 cfbfillrct.o: ../../../programs/Xserver/mfb/mfb.h
 cfbfillrct.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbfillrct.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbfillrct.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbfillrct.o: ../../../programs/Xserver/include/compiler.h
 cfbfillrct.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbsolidC.o: ../../../exports/include/X11/X.h
 cfbsolidC.o: ../../../exports/include/X11/Xmd.h
@@ -2469,7 +2615,7 @@ cfbsolidC.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbsolidC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbsolidC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbsolidC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbsolidC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfbsolidC.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfbsolidC.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbsolidC.o: ../../../include/fonts/fsmasks.h
 cfbsolidC.o: ../../../programs/Xserver/mi/mispans.h
@@ -2524,7 +2670,7 @@ cfbsolidX.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbsolidX.o: ../../../programs/Xserver/mfb/mfb.h
 cfbsolidX.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbsolidX.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbsolidX.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfbsolidX.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfbsolidX.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbsolidX.o: ../../../include/fonts/fsmasks.h
 cfbsolidX.o: ../../../programs/Xserver/mi/mispans.h
@@ -2579,7 +2725,7 @@ cfbsolidG.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbsolidG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbsolidG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbsolidG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbsolidG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfbsolidG.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfbsolidG.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbsolidG.o: ../../../include/fonts/fsmasks.h
 cfbsolidG.o: ../../../programs/Xserver/mi/mispans.h
@@ -2634,7 +2780,7 @@ cfbtileoddC.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbtileoddC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbtileoddC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbtileoddC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbtileoddC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbtileoddC.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbtileoddC.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbtileoddC.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbtileoddG.o: ../../../exports/include/X11/X.h
@@ -2688,7 +2834,7 @@ cfbtileoddG.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbtileoddG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbtileoddG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbtileoddG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbtileoddG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbtileoddG.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbtileoddG.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbtileoddG.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbtile32C.o: ../../../exports/include/X11/X.h
@@ -2742,7 +2888,7 @@ cfbtile32C.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbtile32C.o: ../../../programs/Xserver/mfb/mfb.h
 cfbtile32C.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbtile32C.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbtile32C.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbtile32C.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbtile32C.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbtile32C.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbtile32C.o: ../../../include/fonts/fsmasks.h
@@ -2798,7 +2944,7 @@ cfbtile32G.o: ../../../programs/Xserver/include/globals.h cfb.h
 cfbtile32G.o: ../../../programs/Xserver/mfb/mfb.h
 cfbtile32G.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbtile32G.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbtile32G.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbtile32G.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbtile32G.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbtile32G.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbtile32G.o: ../../../include/fonts/fsmasks.h
@@ -2904,7 +3050,7 @@ cfbzerarcC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbzerarcC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbzerarcC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbzerarcC.o: ../../../exports/include/X11/Xmd.h
-cfbzerarcC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbzerarcC.o: ../../../programs/Xserver/include/compiler.h
 cfbzerarcC.o: ../../../programs/Xserver/mi/mizerarc.h cfbrrop.h
 cfbzerarcC.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbzerarcC.o: ../../../include/fonts/fsmasks.h
@@ -2959,7 +3105,7 @@ cfbzerarcX.o: ../../../programs/Xserver/mfb/mfb.h
 cfbzerarcX.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbzerarcX.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbzerarcX.o: ../../../exports/include/X11/Xmd.h
-cfbzerarcX.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbzerarcX.o: ../../../programs/Xserver/include/compiler.h
 cfbzerarcX.o: ../../../programs/Xserver/mi/mizerarc.h cfbrrop.h
 cfbzerarcX.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbzerarcX.o: ../../../include/fonts/fsmasks.h
@@ -3014,7 +3160,7 @@ cfbzerarcG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbzerarcG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbzerarcG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbzerarcG.o: ../../../exports/include/X11/Xmd.h
-cfbzerarcG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbzerarcG.o: ../../../programs/Xserver/include/compiler.h
 cfbzerarcG.o: ../../../programs/Xserver/mi/mizerarc.h cfbrrop.h
 cfbzerarcG.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbzerarcG.o: ../../../include/fonts/fsmasks.h
@@ -3069,7 +3215,7 @@ cfbfillarcC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbfillarcC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbfillarcC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbfillarcC.o: ../../../exports/include/X11/Xmd.h
-cfbfillarcC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbfillarcC.o: ../../../programs/Xserver/include/compiler.h
 cfbfillarcC.o: ../../../programs/Xserver/mi/mifillarc.h cfbrrop.h
 cfbfillarcC.o: ../../../programs/Xserver/mi/mi.h
 cfbfillarcC.o: ../../../include/fonts/font.h ../../../include/fonts/fsmasks.h
@@ -3124,7 +3270,7 @@ cfbfillarcG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbfillarcG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbfillarcG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbfillarcG.o: ../../../exports/include/X11/Xmd.h
-cfbfillarcG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbfillarcG.o: ../../../programs/Xserver/include/compiler.h
 cfbfillarcG.o: ../../../programs/Xserver/mi/mifillarc.h cfbrrop.h
 cfbfillarcG.o: ../../../programs/Xserver/mi/mi.h
 cfbfillarcG.o: ../../../include/fonts/font.h ../../../include/fonts/fsmasks.h
@@ -3186,7 +3332,7 @@ cfbigblt8.o: ../../../exports/include/X11/Xprotostr.h
 cfbigblt8.o: ../../../programs/Xserver/include/scrnintstr.h
 cfbigblt8.o: ../../../programs/Xserver/include/bstore.h
 cfbigblt8.o: ../../../programs/Xserver/include/bstorestr.h cfbmskbits.h
-cfbigblt8.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbigblt8.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbglblt8.o: ../../../exports/include/X11/X.h
 cfbglblt8.o: ../../../exports/include/X11/Xmd.h
 cfbglblt8.o: ../../../exports/include/X11/Xproto.h
@@ -3245,7 +3391,7 @@ cfbglblt8.o: ../../../programs/Xserver/include/scrnintstr.h
 cfbglblt8.o: ../../../programs/Xserver/include/bstore.h
 cfbglblt8.o: ../../../programs/Xserver/include/bstorestr.h
 cfbglblt8.o: ../../../programs/Xserver/include/validate.h cfbmskbits.h
-cfbglblt8.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbglblt8.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbtegblt.o: ../../../exports/include/X11/X.h
 cfbtegblt.o: ../../../exports/include/X11/Xmd.h
 cfbtegblt.o: ../../../exports/include/X11/Xproto.h
@@ -3304,7 +3450,7 @@ cfbtegblt.o: ../../../programs/Xserver/include/scrnintstr.h
 cfbtegblt.o: ../../../programs/Xserver/include/bstore.h
 cfbtegblt.o: ../../../programs/Xserver/include/bstorestr.h
 cfbtegblt.o: ../../../programs/Xserver/include/validate.h cfbmskbits.h
-cfbtegblt.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbtegblt.o: ../../../programs/Xserver/include/compiler.h
 cfbtegblt.o: ../../../programs/Xserver/mi/mi.h
 cfbtegblt.o: ../../../programs/Xserver/mfb/maskbits.h
 cfbbstore.o: cfb.h ../../../exports/include/X11/X.h
@@ -3406,7 +3552,7 @@ cfbbltC.o: ../../../programs/Xserver/include/servermd.h
 cfbbltC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbltC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbltC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbbltC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbbltC.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbbltC.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbbltC.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbbltX.o: ../../../exports/include/X11/X.h
@@ -3460,7 +3606,7 @@ cfbbltX.o: ../../../programs/Xserver/include/servermd.h
 cfbbltX.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbltX.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbltX.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbbltX.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbbltX.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbbltX.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbbltX.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbbltO.o: ../../../exports/include/X11/X.h
@@ -3514,7 +3660,7 @@ cfbbltO.o: ../../../programs/Xserver/include/servermd.h
 cfbbltO.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbltO.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbltO.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbbltO.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbbltO.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbbltO.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbbltO.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbbltG.o: ../../../exports/include/X11/X.h
@@ -3568,7 +3714,7 @@ cfbbltG.o: ../../../programs/Xserver/include/servermd.h
 cfbbltG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbltG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbltG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
-cfbbltG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbbltG.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h
 cfbbltG.o: ../../../programs/Xserver/mfb/fastblt.h
 cfbbltG.o: ../../../programs/Xserver/mfb/mergerop.h
 cfbpolypnt.o: ../../../exports/include/X11/X.h
@@ -3622,7 +3768,7 @@ cfbpolypnt.o: ../../../programs/Xserver/mfb/mfb.h
 cfbpolypnt.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbpolypnt.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbpolypnt.o: ../../../exports/include/X11/Xmd.h
-cfbpolypnt.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbpolypnt.o: ../../../programs/Xserver/include/compiler.h
 cfbbres.o: ../../../exports/include/X11/X.h
 cfbbres.o: ../../../programs/Xserver/include/misc.h
 cfbbres.o: ../../../exports/include/X11/Xosdefs.h
@@ -3667,7 +3813,7 @@ cfbbres.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbres.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbres.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbbres.o: ../../../exports/include/X11/Xmd.h
-cfbbres.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbbres.o: ../../../programs/Xserver/include/compiler.h
 cfbbres.o: ../../../programs/Xserver/mi/miline.h
 cfbline.o: ../../../exports/include/X11/X.h
 cfbline.o: ../../../programs/Xserver/include/gcstruct.h
@@ -3722,7 +3868,7 @@ cfbline.o: ../../../programs/Xserver/mfb/mfb.h
 cfbline.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbline.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbline.o: ../../../exports/include/X11/Xmd.h
-cfbline.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbline.o: ../../../programs/Xserver/include/compiler.h
 cfbline.o: ../../../programs/Xserver/mi/miline.h
 cfbhrzvert.o: ../../../exports/include/X11/X.h
 cfbhrzvert.o: ../../../programs/Xserver/include/gc.h
@@ -3769,7 +3915,7 @@ cfbhrzvert.o: ../../../programs/Xserver/mfb/mfb.h
 cfbhrzvert.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbhrzvert.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbhrzvert.o: ../../../exports/include/X11/Xmd.h
-cfbhrzvert.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbhrzvert.o: ../../../programs/Xserver/include/compiler.h
 cfbbresd.o: ../../../exports/include/X11/X.h
 cfbbresd.o: ../../../programs/Xserver/include/misc.h
 cfbbresd.o: ../../../exports/include/X11/Xosdefs.h
@@ -3814,7 +3960,7 @@ cfbbresd.o: ../../../programs/Xserver/mfb/mfb.h
 cfbbresd.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbbresd.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbbresd.o: ../../../exports/include/X11/Xmd.h
-cfbbresd.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbbresd.o: ../../../programs/Xserver/include/compiler.h
 cfbbresd.o: ../../../programs/Xserver/mi/miline.h
 cfbimage.o: ../../../exports/include/X11/X.h
 cfbimage.o: ../../../programs/Xserver/include/windowstr.h
@@ -3866,7 +4012,7 @@ cfbimage.o: ../../../programs/Xserver/mfb/mfb.h
 cfbimage.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbimage.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbimage.o: ../../../exports/include/X11/Xmd.h
-cfbimage.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbimage.o: ../../../programs/Xserver/include/compiler.h
 cfbimage.o: ../../../programs/Xserver/mi/mi.h ../../../include/fonts/font.h
 cfbimage.o: ../../../include/fonts/fsmasks.h
 cfbseg.o: ../../../exports/include/X11/X.h
@@ -3922,7 +4068,7 @@ cfbseg.o: ../../../programs/Xserver/mfb/mfb.h
 cfbseg.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbseg.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbseg.o: ../../../exports/include/X11/Xmd.h
-cfbseg.o: ../../../programs/Xserver/hw/ggi/include/compiler.h
+cfbseg.o: ../../../programs/Xserver/include/compiler.h
 cfbseg.o: ../../../programs/Xserver/mi/miline.h
 cfb8lineCO.o: ../../../exports/include/X11/X.h
 cfb8lineCO.o: ../../../programs/Xserver/include/gcstruct.h
@@ -3978,7 +4124,7 @@ cfb8lineCO.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8lineCO.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8lineCO.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8lineCO.o: ../../../exports/include/X11/Xmd.h
-cfb8lineCO.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8lineCO.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8lineCO.o: ../../../programs/Xserver/mi/miline.h
 cfb8lineX.o: ../../../exports/include/X11/X.h
 cfb8lineX.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4034,7 +4180,7 @@ cfb8lineX.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8lineX.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8lineX.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8lineX.o: ../../../exports/include/X11/Xmd.h
-cfb8lineX.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8lineX.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8lineX.o: ../../../programs/Xserver/mi/miline.h
 cfb8lineG.o: ../../../exports/include/X11/X.h
 cfb8lineG.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4090,7 +4236,7 @@ cfb8lineG.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8lineG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8lineG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8lineG.o: ../../../exports/include/X11/Xmd.h
-cfb8lineG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8lineG.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8lineG.o: ../../../programs/Xserver/mi/miline.h
 cfb8lineCP.o: ../../../exports/include/X11/X.h
 cfb8lineCP.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4146,7 +4292,7 @@ cfb8lineCP.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8lineCP.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8lineCP.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8lineCP.o: ../../../exports/include/X11/Xmd.h
-cfb8lineCP.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8lineCP.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8lineCP.o: ../../../programs/Xserver/mi/miline.h
 cfb8segC.o: ../../../exports/include/X11/X.h
 cfb8segC.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4201,7 +4347,7 @@ cfb8segC.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8segC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8segC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8segC.o: ../../../exports/include/X11/Xmd.h
-cfb8segC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8segC.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8segC.o: ../../../programs/Xserver/mi/miline.h
 cfb8segX.o: ../../../exports/include/X11/X.h
 cfb8segX.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4256,7 +4402,7 @@ cfb8segX.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8segX.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8segX.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8segX.o: ../../../exports/include/X11/Xmd.h
-cfb8segX.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8segX.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8segX.o: ../../../programs/Xserver/mi/miline.h
 cfb8segG.o: ../../../exports/include/X11/X.h
 cfb8segG.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4311,7 +4457,7 @@ cfb8segG.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8segG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8segG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8segG.o: ../../../exports/include/X11/Xmd.h
-cfb8segG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8segG.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8segG.o: ../../../programs/Xserver/mi/miline.h
 cfb8segCS.o: ../../../exports/include/X11/X.h
 cfb8segCS.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4367,7 +4513,7 @@ cfb8segCS.o: ../../../programs/Xserver/mfb/mfb.h
 cfb8segCS.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfb8segCS.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfb8segCS.o: ../../../exports/include/X11/Xmd.h
-cfb8segCS.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfb8segCS.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfb8segCS.o: ../../../programs/Xserver/mi/miline.h
 cfbply1rctC.o: ../../../exports/include/X11/X.h
 cfbply1rctC.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4423,7 +4569,7 @@ cfbply1rctC.o: ../../../programs/Xserver/mfb/mfb.h
 cfbply1rctC.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbply1rctC.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbply1rctC.o: ../../../exports/include/X11/Xmd.h
-cfbply1rctC.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfbply1rctC.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfbply1rctG.o: ../../../exports/include/X11/X.h
 cfbply1rctG.o: ../../../programs/Xserver/include/gcstruct.h
 cfbply1rctG.o: ../../../programs/Xserver/include/gc.h
@@ -4478,7 +4624,7 @@ cfbply1rctG.o: ../../../programs/Xserver/mfb/mfb.h
 cfbply1rctG.o: ../../../programs/Xserver/mi/mibstore.h cfbmap.h
 cfbply1rctG.o: ../../../programs/Xserver/mi/micoord.h cfbmskbits.h
 cfbply1rctG.o: ../../../exports/include/X11/Xmd.h
-cfbply1rctG.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfbrrop.h
+cfbply1rctG.o: ../../../programs/Xserver/include/compiler.h cfbrrop.h
 cfbcppl.o: ../../../exports/include/X11/X.h
 cfbcppl.o: ../../../exports/include/X11/Xmd.h
 cfbcppl.o: ../../../programs/Xserver/include/gcstruct.h
@@ -4589,4 +4735,4 @@ cfbglrop8.o: ../../../programs/Xserver/include/scrnintstr.h
 cfbglrop8.o: ../../../programs/Xserver/include/bstore.h
 cfbglrop8.o: ../../../programs/Xserver/include/bstorestr.h
 cfbglrop8.o: ../../../programs/Xserver/include/validate.h cfbmskbits.h
-cfbglrop8.o: ../../../programs/Xserver/hw/ggi/include/compiler.h cfb8bit.h
+cfbglrop8.o: ../../../programs/Xserver/include/compiler.h cfb8bit.h

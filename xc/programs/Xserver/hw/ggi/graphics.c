@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.13 2003/12/22 07:59:38 cegger Exp $
+/* $Id: graphics.c,v 1.14 2003/12/24 15:52:52 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -114,6 +114,12 @@ void AbortDDX(void)
 void ddxGiveUp(void)
 {
 	_ggiexit();
+}
+
+
+/* ddxInitGlobals - called by |InitGlobals| from os/util.c */
+void ddxInitGlobals(void)
+{
 }
 
 
