@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.9 2003/10/16 08:40:07 cegger Exp $
+/* $Id: accel.c,v 1.10 2003/10/16 08:48:48 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -69,8 +69,9 @@ xggiFindOrdering(DrawablePtr pSrcDrawable, DrawablePtr pDstDrawable, GC *pGC,
 					 * order OK */
 			if (dstx <= srcx) {	/* Scroll left or stationary horizontal.
 						 * Horizontal order OK as well */
-				for (i = 0; i < numRects; i++)
+				for (i = 0; i < numRects; i++) {
 					ordering[i] = i;
+				}	/* for */
 			} else {	/* scroll right. must reverse horizontal
 					 * banding of rects. */
 				for (i = 0, j = 1, xMax = 0; i < numRects; j = i + 1, xMax = i) {
@@ -81,8 +82,8 @@ xggiFindOrdering(DrawablePtr pSrcDrawable, DrawablePtr pDstDrawable, GC *pGC,
 					/* reverse the horizontal band in the output ordering */
 					for (j--; j >= xMax; j--, i++)
 						ordering[i] = j;
-				}
-			}
+				}	/* for */
+			}	/* if */
 		} else {			/* Scroll down. Must reverse vertical
 						 * banding. */
 			if (dstx < srcx) {	/* Scroll left. Horizontal order OK. */
@@ -97,22 +98,27 @@ xggiFindOrdering(DrawablePtr pSrcDrawable, DrawablePtr pDstDrawable, GC *pGC,
 						j--;
 					/* reverse the horizontal band in the
 					   output ordering */
-					for (j++; j <= yMin; j++, i--, yMax++)
+					for (j++; j <= yMin; j++, i--, yMax++) {
 						ordering[yMax] = j;
-				}
-			} else {/* Scroll right or horizontal stationary.
+					}	/* for */
+				}	/* for */
+			} else {
+				/* Scroll right or horizontal stationary.
 				 * Reverse horizontal order as well (if
 				 * stationary, horizontal order can be
 				 * swapped without penalty and this is faster
-				 * to compute). */
+				 * to compute).
+				 */
 				for (i = 0, j = numRects - 1; i < numRects;
-				     i++, j--) {
+				     i++, j--)
+				{
 					ordering[i] = j;
-				}
-			}
-		}
-	}
-}
+				}	/* for */
+			}	/* if */
+		}	/* if */
+	}	/* if */
+}	/* xggiFindOrdering */
+
 
 /*
  * xggiCopyWindow - accelerated replacement for cfbCopyWindow
@@ -135,14 +141,14 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 	int i, nbox;
 	unsigned int *ordering;
 	GC    dummyGC;
-    
+
 	dummyGC.subWindowMode = ~(unsigned)IncludeInferiors;
     
 	REGION_INIT(pWin->drawable.pScreen, &rgnDst, NullBox, 0);
 
 	dx = ptOldOrg.x - pWin->drawable.x;
 	dy = ptOldOrg.y - pWin->drawable.y;
-    
+
 	REGION_TRANSLATE(pWin->drawable.pScreen, prgnSrc, -dx, -dy);
 	REGION_INTERSECT(pWin->drawable.pScreen, &rgnDst,
 			 &pWin->borderClip, prgnSrc);
@@ -166,19 +172,20 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
-		}
+		}	/* for */
 		ggiFlush(MASTER_VISUAL(scr).vis);
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
 		    != 0)
 		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
-		}
+		}	/* if */
 		DEALLOCATE_LOCAL(ordering);
-	}
+	}	/* if */
 
 	REGION_UNINIT(pWin->drawable.pScreen, &rgnDst);
-}
+}	/* xggiCopyWindow */
+
 
 /*
  * xggiGetImage - accelerated replacement for cfbGetImage
@@ -223,12 +230,12 @@ static void xggiGetImage(DrawablePtr pDrawable,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
 		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
-		}
+		}	/* if */
 
 		REGION_UNINIT(pScreen, &rgnDst);
 		FreeScratchPixmapHeader(pPixmap);
 		return;
-	}
+	}	/* if */
 
 	/* Do XYPixmap and planeMask != GXcopy unaccelerated
 	 */
@@ -254,9 +261,9 @@ static void xggiGetImage(DrawablePtr pDrawable,
 		} else {
 			cfb32GetImage(pDrawable, sx, sy, w, h,
 				format, planeMask, pdstLine);
-		}
+		}	/* if */
 		break;
-	}
+	}	/* switch */
 }	/* xggiGetImage */
 
 
@@ -292,7 +299,7 @@ static void xggiGetSpans(
 		pchardstStart += w;
 		pwidth++;
 		ppt++;
-	}
+	}	/* while */
 
 	return;
 }	/* cfbGetSpans */
@@ -333,14 +340,14 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		case BackgroundPixmap:
 			pPix = pWin->background.pixmap;
 			break;
-		}
+		}	/* switch */
 		break;
 	case PW_BORDER:
 		if (pWin->borderIsPixel) {
 			fg = pWin->border.pixel;
 		} else {	/* pixmap */
 			pPix = pWin->border.pixmap;
-		}
+		}	/* if */
 		break;
 	default:
 		return;
@@ -358,7 +365,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 				pBox->x1, pBox->y1, pBox->x2 - pBox->x1,
 				pBox->y2 - pBox->y1);
 			pBox++;
-		}
+		}	/* while */
 
 		ggiSetGCForeground(MASTER_VISUAL(scr).vis, oldfg);
 		ggiFlush(MASTER_VISUAL(scr).vis);
@@ -367,7 +374,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
 		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
-		}
+		}	/* if */
 		return;
 
 	} else if (pPix->drawable.type != DRAWABLE_WINDOW) {
@@ -389,9 +396,9 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 				cfb24PaintWindow(pWin, prgn, what);
 			} else {
 				cfb32PaintWindow(pWin, prgn, what);
-			}
+			}	/* if */
 			break;
-		}
+		}	/* switch */
 		return;
 
 	} else if (pPix->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)) {
@@ -409,7 +416,7 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			for (pBgWin = pWin;
 				pBgWin->backgroundState == ParentRelative;
 				pBgWin = pBgWin->parent);
-		}
+		}	/* if */
 
 		xorg = pBgWin->drawable.x;
 		yorg = pBgWin->drawable.y;
@@ -420,8 +427,8 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			if (WindowTable[index] == pBgWin) {
 				xorg -= panoramiXdataPtr[index].x;
 				yorg -= panoramiXdataPtr[index].y;
-			}
-		}
+			}	/* if */
+		}	/* if */
 #endif
 
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
@@ -454,23 +461,23 @@ static void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 					cy += h;
 					ch -= h;
 					cp = 0;
-				}
+				}	/* while */
         
 				width -= blit_w; 
 				if (!width) break;
 				x += blit_w;
 				phaseX = (phaseX + blit_w) % pWidth;
 				phaseXB = phaseX * pPix->drawable.bitsPerPixel / 8;
-			}
+			}	/* while */
 			pBox++;
-		}
+		}	/* while */
 		ggiFlush(MASTER_VISUAL(scr).vis);
 
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
 		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
-		}
+		}	/* if */
 		return;
 	}	/* if */
 
@@ -515,7 +522,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		if (!mfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("mfbAllocatePrivates failed\n");
 			return FALSE;
-		}
+		}	/* if */
 		pScreen->CreateWindow = mfbCreateWindow;
 		pScreen->DestroyWindow = mfbDestroyWindow;
 		pScreen->PositionWindow = mfbPositionWindow;
@@ -532,7 +539,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		if (!cfbAllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfbAllocatePrivates failed\n");
 			return FALSE;
-		}
+		}	/* if */
 		pScreen->CreateWindow = cfbCreateWindow;
 		pScreen->DestroyWindow = cfbDestroyWindow;
 		pScreen->PositionWindow = cfbPositionWindow;
@@ -550,7 +557,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		if (!cfb16AllocatePrivates(pScreen, NULL, NULL)) {
 			ErrorF("cfb16AllocatePrivates failed\n");
 			return FALSE;
-		}
+		}	/* if */
 		pScreen->CreateWindow = cfb16CreateWindow;
 		pScreen->DestroyWindow = cfb16DestroyWindow;
 		pScreen->PositionWindow = cfb16PositionWindow;
@@ -569,7 +576,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 			if (!cfb24AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb24AllocatePrivates failed\n");
 				return FALSE;
-			}
+			}	/* if */
 			pScreen->CreateWindow = cfb24CreateWindow;
 			pScreen->DestroyWindow = cfb24DestroyWindow;
 			pScreen->PositionWindow = cfb24PositionWindow;
@@ -586,7 +593,7 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 			if (!cfb32AllocatePrivates(pScreen, NULL, NULL)) {
 				ErrorF("cfb32AllocatePrivates failed\n");
 				return FALSE;
-			}
+			}	/* if */
 			pScreen->CreateWindow = cfb32CreateWindow;
 			pScreen->DestroyWindow = cfb32DestroyWindow;
 			pScreen->PositionWindow = cfb32PositionWindow;
@@ -597,13 +604,13 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 			pScreen->CreatePixmap = cfb32CreatePixmap;
 			pScreen->DestroyPixmap = cfb32DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb32CopyPlane);
-		}
+		}	/* if */
 		break;
 
 	default:
 		FatalError("root depth %d not supported\n",
 			SCREEN_ROOTDEPTH(scr));
-	}
+	}	/* switch */
 
 	pScreen->CreateColormap = cfbInitializeColormap;
 	pScreen->DestroyColormap = (DestroyColormapProcPtr)NoopDDA;
@@ -611,9 +618,9 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 		pScreen->ResolveColor = mfbResolveColor;
 	} else {
 		pScreen->ResolveColor = cfbResolveColor;
-	}
+	}	/* if */
 	pScreen->BitmapToRegion = mfbPixmapToRegion;
 
 	return TRUE;
-}
+}	/* xggiAccelInit */
 
