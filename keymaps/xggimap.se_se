@@ -3,11 +3,12 @@
 ! xggimap.se_se -	Swedish override keymap for XGGI
 !
 ! This keymap gives you a Swedish keymap on targets that have Swedish
-! keymaping.
+! keymapping.
 !
 ! Be sure to load xggimap.base first!
 !
 !==========================================================================
+
 
 keycode 137	= 0	equal		braceright
 keycode 138	= 1	exclam

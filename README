@@ -1,5 +1,5 @@
 			==========================		Updated:
-			XGGI - X server for LibGGI		981029
+			XGGI - X server for LibGGI		981122
 			==========================
 
 Introduction
@@ -52,10 +52,21 @@ xmodmap path_to_file
 The required xmodmap commands should be put in your X server initscripts so
 they always get run when XGGI starts.
 
-Currently there are only two keymaps in this archive: xggimap.base which
+IMPORTANT:
+You need to have at least one X client (like an xterm or the window manager)
+running when you execute the xmodmap command(s), or else xmodmap will be
+ignored silently.
+
+The reason for this seemingly "strange" behaviour is simple: If xmodmap is
+the only client connected to the server, the server will reset when xmodmap
+disconnects, thus resetting the keymaps as well.
+You might want to run the server with "-terminate" anyway.
+
+Currently there are three keymaps in this archive: xggimap.base which
 should always be loaded first, and will give you an American keymapping,
-and xggimap.se_se, which contains the necessary overrides to produce a
-Swedish keymapping. More keymaps will be added as I recieve them.
+and xggimap.se_se and xggimap.de_de, which contains the necessary overrides
+to produce a Swedish and German keymapping respectively. More keymaps will
+be added as I recieve them.
 
 IMPORTANT FOR LINUX-CONSOLE BASED TARGETS:
 To make AltGr work properly in XGGI you should execute
@@ -87,8 +98,20 @@ http://www.stacken.kth.se/~mackan/ggi/xggi/
 or in /afs/stacken.kth.se/home/mackan/public_html/ggi/xggi
 
 
-GGI resources
-=============
+The GGI mailing list
+====================
+
+To subscribe to the GGI mailing list, send a message with the word
+"subscribe" in the Subject: field to ggi-develop-request@eskimo.com
+To unsubscribe from the GGI mailing list, send a message with the word
+"unsubscribe" in the Subject: field to ggi-develop-request@eskimo.com
+
+This is a very high volume mailing list with well over 1000 messages
+a month, so be prepared.
+
+
+Other GGI resources
+===================
 
 Web site: http://www.ggi-project.org/
 FTP site: ftp://ftp.ggi-project.org/pub/ggi

@@ -24,6 +24,7 @@
 ***************************************************************************
 */
 
+#include <stdlib.h>
 #include "X11/X.h"
 #define NEED_EVENTS
 #include "X11/Xproto.h"
@@ -36,25 +37,17 @@
 
 #include "xggi.h"
 
-#define MAXBUTTONS 32
-
-static int
-MouseAccelerate(DeviceIntPtr device, int delta)
+static void
+MouseQueueMovement(DeviceIntPtr device, int dx, int dy, Time tm)
 {
-	int  sgn = sign(delta);
-	PtrCtrl *pCtrl;
-	short ret;
+	PtrCtrl *pCtrl = &device->ptrfeed->ctrl;
 
-	delta = abs(delta);
-	pCtrl = &device->ptrfeed->ctrl;
-	if (delta > pCtrl->threshold) {
-		ret = (short) sgn *
-			(pCtrl->threshold + ((delta - pCtrl->threshold)
-					     * pCtrl->num) / pCtrl->den);
-	} else {
-		ret = (short) sgn * delta;
+	if ((abs(dx) + abs(dy)) >= pCtrl->threshold) {
+		dx = (dx * pCtrl->num) / pCtrl->den;
+		dy = (dy * pCtrl->num)/ pCtrl->den;
 	}
-	return ret;
+
+	miPointerDeltaCursor(dx, dy, tm);
 }
 
 static void
@@ -62,76 +55,55 @@ xggiQueueMouseEvent(ggi_event *ev)
 {
 	DevicePtr pMouse;
 	xEvent xev;
-	int dx, dy;
 	static int oldx = 0, oldy = 0;
     
 	pMouse = LookupPointerDevice();
-	if (!pMouse->on)
-		return;
-    
-	xev.u.keyButtonPointer.time = TVAL2TIME(ev->any.time);
+	if (!pMouse->on) return;
     
 	switch (ev->any.type) {
 	case evPtrAbsolute:
-		dx = MouseAccelerate((DeviceIntPtr)pMouse, ev->pmove.x - oldx);
-		dy = MouseAccelerate((DeviceIntPtr)pMouse, ev->pmove.y - oldy);
+		miPointerDeltaCursor(ev->pmove.x - oldx, ev->pmove.y - oldy,
+				     TVAL2TIME(ev->any.time));
 		oldx = ev->pmove.x;
 		oldy = ev->pmove.y;
-		miPointerDeltaCursor(dx, dy, xev.u.keyButtonPointer.time);
-		break;
+		return;
 
 	case evPtrRelative:
-		dx = MouseAccelerate((DeviceIntPtr)pMouse, ev->pmove.x);
-		dy = MouseAccelerate((DeviceIntPtr)pMouse, ev->pmove.y);
+		MouseQueueMovement((DeviceIntPtr)pMouse,
+				   ev->pmove.x, ev->pmove.y,
+				   TVAL2TIME(ev->any.time));
 		oldx += ev->pmove.x;
 		oldy += ev->pmove.y;
-		miPointerDeltaCursor(dx, dy, xev.u.keyButtonPointer.time);
-		break; 
+		return;
 
 	case evPtrButtonPress:
-		if (ev->pbutton.button & 2) {
-			/* Right button */
-			xev.u.u.detail = 3; 
-		} else if (ev->pbutton.button & 4) {
-			/* Middle button */
-			xev.u.u.detail = 2;
-		} else {
-			/* Other button */
-			uint32 i, val = 1;
-			for (i = 1; i <= MAXBUTTONS; i++) {
-				if (ev->pbutton.button & val) {
-					xev.u.u.detail = i;
-					break;
-				}
-				val <<= 1;
-			}
-		}
 		xev.u.u.type = ButtonPress;
-		mieqEnqueue(&xev);
 		break;
 
 	case evPtrButtonRelease:
-		if (ev->pbutton.button & 2) {
-			/* Right button */
-			xev.u.u.detail = 3; 
-		} else if (ev->pbutton.button & 4) {
-			/* Middle button */
-			xev.u.u.detail = 2;
-		} else {
-			/* Other button */
-			uint32 i, val = 1;
-			for (i = 1; i <= MAXBUTTONS; i++) {
-				if (ev->pbutton.button & val) {
-					xev.u.u.detail = i;
-					break;
-				}
-				val <<= 1;
-			}
-		}
 		xev.u.u.type = ButtonRelease;
-		mieqEnqueue(&xev);
+		break;
+	default:
+		/* Unknown pointer event */
+		return;
+	}
+
+	switch (ev->pbutton.button) {
+	case 2:
+		/* Right button */
+		xev.u.u.detail = 3;
+		break;
+	case 3:
+		/* Middle button */
+		xev.u.u.detail = 2;
+		break;
+	default:
+		/* Other button */
+		xev.u.u.detail = ev->pbutton.button;
 		break;
 	}
+	xev.u.keyButtonPointer.time = TVAL2TIME(ev->any.time);
+	mieqEnqueue(&xev);
 
 	return;
 }
@@ -139,20 +111,24 @@ xggiQueueMouseEvent(ggi_event *ev)
 static int
 xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 {
-	BYTE map[MAXBUTTONS+1];
+	BYTE *map;
 	int i;
 	DevicePtr pDev = (DevicePtr)pDevice;
 
 	switch (onoff) {
 	case DEVICE_INIT:
-		for (i = 0; i <= MAXBUTTONS; i++) {
+		if ((map = malloc(sizeof(BYTE)*(xggiScreen.ptrbuttons+1)))
+		    == NULL) {
+			FatalError("xggiMouseProc: Cannot allocate temporary memory!\n");
+		}
+		for (i = 0; i <= xggiScreen.ptrbuttons; i++) {
 			map[i] = i;
 		}
-		ggiSetEventMask(MASTER_VIS, emKeyboard | emPointer);
-		InitPointerDeviceStruct(pDev, map, MAXBUTTONS,
+		InitPointerDeviceStruct(pDev, map, xggiScreen.ptrbuttons,
 					miPointerGetMotionEvents,
 					(PtrCtrlProcPtr)NoopDDA,
 					miPointerGetMotionBufferSize());
+		free(map);
 		break;
 	
 	case DEVICE_ON:
@@ -234,12 +210,14 @@ InitInput(int argc, char *argv[])
 {
 	DeviceIntPtr p, k;
 
+	ggiSetEventMask(MASTER_VIS, emKeyboard | emPointer);
+
 	p = AddInputDevice(xggiMouseProc, TRUE);
 	k = AddInputDevice(xggiKeybdProc, TRUE);
 	RegisterPointerDevice(p);
 	RegisterKeyboardDevice(k);
 	miRegisterPointerDevice(screenInfo.screens[0], p);
 	mieqInit((DevicePtr) k, (DevicePtr) p);
-
+	
 	xggiInputTimer();
 }

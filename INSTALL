@@ -1,5 +1,5 @@
 			==============================		Updated:
-			XGGI Installation Instructions		981029
+			XGGI Installation Instructions		981117
 			==============================
 
 Binary
@@ -12,7 +12,7 @@ in your path.
 Source
 ======
 
-To compile XGGI yourself you need the XFree86 sources. XGGI 1.5.0 was 
+To compile XGGI yourself you need the XFree86 sources. XGGI 1.5.1 was 
 developed for XFree86 3.3.2 with bugfix patches 1-3. It may or may not
 build with other versions of XFree86.
 
@@ -22,7 +22,7 @@ cp -r ggi path/to/xc/programs/Xserver/hw/
 
 Then you need to apply the patch in XFree3.3.2.diff to the XFree sources.
 This is done with:
-patch -p1 < path/to/xggi-1.5.0/XFree3.3.2.diff
+patch -p1 < path/to/xggi-1.5.1/XFree3.3.2.diff
 from the xc directory.
 
 Now you should be able to simply 'make World' to build XGGI.

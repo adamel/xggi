@@ -1,3 +1,14 @@
+981117	* Version 1.5.1 released
+	- Updated pointer button mapping for current LibGII
+	- Improved the pointer acceleration.
+	- Don't accelerate absolute pointer events - now XGGI works much
+	  better on X and Xlib targets without mouse grabbing.
+	- Added new commandline option "-buttons" to specify the number of
+	  pointer buttons. The default is 5 buttons.
+	- Added note in README about xmodmap requireing at least one running
+	  X client to work.
+	- Added German keymap.
+
 981029	* Version 1.5.0 released
 	- Ported to current LibGGI.
 	- Completely new keyboard handling. We now map the "label" field

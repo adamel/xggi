@@ -24,6 +24,7 @@
 ***************************************************************************
 */
 
+#include <stdlib.h>
 #include "X11/Xos.h"
 
 #define PSZ 8
@@ -41,9 +42,10 @@
 ggi_visual_t MASTER_VIS;
 struct xggiScreenInfo xggiScreen =
 {
-	GGI_AUTO,	/* Default width */
-	GGI_AUTO,	/* Default height */
-	0		/* Default depth */
+	DEFAULT_PTRBUTTONS,	/* Default number of pointer buttons */
+	GGI_AUTO,		/* Default width */
+	GGI_AUTO,		/* Default height */
+	0			/* Default depth */
 };
 
 static int
@@ -92,7 +94,8 @@ void
 ddxUseMsg()
 {
 	ErrorF("XGGI adds the following arguments:\n");
-	ErrorF("-ggimode W[xH[xD]]     set width, height, depth (bpp)\n");
+	ErrorF("-ggimode W[xH[xD] ]    set width, height, depth (bpp)\n");
+	ErrorF("-buttons nr-buttons    specify number of pointer buttons\n");
 }
 
 int
@@ -109,6 +112,14 @@ ddxProcessArgument (int argc, char *argv[], int i)
 			ErrorF("Invalid mode spec `-ggimode %s'"
 			       " - using defaults\n", argv[i+1]);
 		}
+		return 2;
+	}
+	if (!strcmp(argv[i], "-buttons")) {
+		if (i + 1 >= argc) {
+			ErrorF("Option `-buttons' requires an argument\n");
+			return 1;
+		}
+		xggiScreen.ptrbuttons = atoi(argv[i+1]);
 		return 2;
 	}
 

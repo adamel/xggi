@@ -27,7 +27,10 @@
 
 #include <ggi/ggi.h>
 
+#define DEFAULT_PTRBUTTONS	5
+
 struct xggiScreenInfo {
+	uint32 ptrbuttons;
 	int width;
 	int height;
 	int depth;

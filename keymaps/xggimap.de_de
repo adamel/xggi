@@ -1,0 +1,35 @@
+!==========================================================================
+!
+! xggimap.de_de -	German override keymap for XGGI
+!
+! This keymap gives you a German keymap on targets that have German
+! keymapping.
+!
+! Be sure to load xggimap.base first!
+!
+!==========================================================================
+
+
+keycode 137	= 0	equal		braceright
+keycode 138	= 1	exclam
+keycode 139	= 2	quotedbl	twosuperior
+keycode 140	= 3	section		threesuperior
+keycode 141	= 4	dollar
+keycode 142	= 5	percent
+keycode 143	= 6	ampersand
+keycode 144	= 7	slash		braceleft
+keycode 145	= 8	parenleft	bracketleft
+keycode 146	= 9	parenright	bracketright
+
+! AFAIK the Euro symbol isn't in X yet - right ?
+!keycode 151	= e	E		euro
+keycode 159	= m	M		mu
+keycode 163	= q	Q		at
+
+keycode 204	= ssharp	question	backslash
+
+keycode 214	= comma		semicolon
+keycode 215	= period	colon
+
+keycode 218	= plus		asterisk	dead_tilde
+keycode 221	= numbersign	apostrophe
