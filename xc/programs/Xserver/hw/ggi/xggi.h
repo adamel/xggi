@@ -34,19 +34,8 @@
 
 /* accel */
 Bool xggiAccelInit(int scr);
-
-/* accel_bs */
 Bool xggiAccelInitBackingStore(int scr);
-
-/* accel_gc */
 Bool xggiAccelSetupGC(int scr, GCPtr pGC);
-
-
-/* gc */
-GCPtr xggiAllocateGC(int scr);
-GCPtr xggiCloneGC(int scr, GCPtr pGC);
-
-Bool xggiCreateGC(GCPtr pGC);
 
 
 /* screen */

@@ -1,4 +1,4 @@
-/* $Id: accel_gc.c,v 1.4 2003/10/28 22:06:07 cegger Exp $
+/* $Id: accel_gc.c,v 1.5 2003/10/29 12:41:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -44,40 +44,8 @@
 #include "xggi_struct.h"
 
 
-static void xggiPutImage(DrawablePtr pDrawable,
-		     GCPtr pGC, int depth,
-		     int x, int y,
-		     int w, int h,
-		     int leftPad, int format,
-		     char *pBits)
-{
-	int scr;
-
-	scr = xggiGetScreenIdx(pGC->pScreen);
-
-	if ((pGC->alu == GXcopy) && (format == ZPixmap)) {
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
-
-		ggiPutBox(MASTER_VISUAL_VIS(scr),
-			  x + pDrawable->x, y + pDrawable->y,
-			  w, h, (void *) (pBits));
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0) {
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
-		return;
-	}	/* if */
-	GCBACKUP_OPS(scr, pGC)->PutImage(pDrawable,
-		pGC, depth, x, y, w, h,
-		leftPad, format, pBits);
-
-	return;
-}	/* xggiPutImage */
-
-
 #if 0
-static RegionPtr xggiCopyArea(
+RegionPtr xggiCopyArea(
 	     DrawablePtr pSrcDrawable,
 	     DrawablePtr pDstDrawable,
 	     GCPtr pGC,
@@ -334,51 +302,3 @@ static RegionPtr xggiCopyArea(
 }	/* xggiCopyArea */
 #endif
 
-
-
-
-Bool xggiAccelSetupGC(int scr, GCPtr pGC)
-{
-	if (SCREEN_GCINIT(scr) != 0) {
-#if XGGI_DEBUG
-		fprintf(stderr, "xggiAccelSetupGC already inited\n");
-#endif
-		return TRUE;
-	}	/* if */
-	if (SCREEN_GCIDX(scr) < 0) {
-#if XGGI_DEBUG
-		fprintf(stderr, "xggiAccelSetupGC not ready\n");
-#endif
-		return TRUE;
-	}	/* if */
-	/*
-	 * Allocate memory for the sw functions
-	 */
-	GCBACKUP_FUNCS(scr, pGC) = xalloc(sizeof(*pGC->funcs));
-	if (!GCBACKUP_FUNCS(scr, pGC))
-		goto err0;
-	GCBACKUP_OPS(scr, pGC) = xalloc(sizeof(*pGC->ops));
-	if (!GCBACKUP_OPS(scr, pGC))
-		goto err1;
-
-	/*
-	 * Copy the sw functions to their new place :)
-	 */
-	memcpy(GCBACKUP_FUNCS(scr, pGC), pGC->funcs, sizeof(*pGC->funcs));
-	memcpy(GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
-
-	/* now overload our own functions */
-	pGC->ops->PutImage = xggiPutImage;
-
-#if 0	/* Disable xggiCopyArea, until it works correctly */
-	pGC->ops->CopyArea = xggiCopyArea;
-#endif
-
-	SCREEN_GCINIT(scr) = 1;
-
-	return TRUE;
-
-err1:
-err0:
-	return FALSE;
-}	/* xggiAccelSetupGC */

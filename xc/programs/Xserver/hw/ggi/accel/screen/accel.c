@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.18 2003/10/27 22:30:07 cegger Exp $
+/* $Id: accel.c,v 1.19 2003/10/29 13:03:13 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration

@@ -1,4 +1,4 @@
-/* $Id: keyboard.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
+/* $Id: keyboard.c,v 1.1.1.1 2003/08/26 19:49:46 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Keyboard handling

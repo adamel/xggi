@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.2 2003/08/30 12:53:23 cegger Exp $
+/* $Id: input.c,v 1.3 2003/09/07 21:58:32 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices

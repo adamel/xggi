@@ -1,0 +1,32 @@
+XCOMM Makefile for XGGI files
+
+#include <Server.tmpl>
+
+SRCS =	bs_area.c copywindow.c getimage.c getspans.c paintwindow.c
+OBJS =	bs_area.o copywindow.o getimage.o getspans.o paintwindow.o
+
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../../../include -I$(SERVERSRC)/cfb \
+	-I$(SERVERSRC)/cfb16 -I$(SERVERSRC)/mfb \
+	-I../../../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
+#endif
+
+#if BuildRender
+INCLUDES += -I$(SERVERSRC)/render
+#endif
+
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+NormalLibraryObjectRule()
+NormalLibraryTarget(screen,$(OBJS))
+
+DependTarget()
+
+LintLibraryTarget(input, $(SRCS))
+NormalLintTarget($(SRCS))
+

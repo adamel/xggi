@@ -2,11 +2,8 @@ XCOMM Makefile for XGGI files
 
 #include <Server.tmpl>
 
-SRCS = 	accel.c accel_bs.c accel_gc.c gc.c graphics.c \
-	input.c keyboard.c misc.c screen.c visual.c
-
-OBJS = 	accel.o accel_bs.o accel_gc.o gc.o graphics.o \
-	input.o keyboard.o misc.o screen.o visual.o
+SRCS = 	graphics.c misc.c screen.c visual.c
+OBJS = 	graphics.o misc.o screen.o visual.o
 
 INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 	-I../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
@@ -22,12 +19,17 @@ INCLUDES += -I $(SERVERSRC)/render
 #endif
 
 
+SUBDIRS = input accel
+LIBS = input/libinput.a accel/libaccel.a
+
+
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
-XCOMM SpecialCObjectRule(input,$(ICONFIGFILES),$(EXT_DEFINES))
+MakeSubdirs($(SUBDIRS))
+DependSubdirs($(SUBDIRS))
 
+NormalLibraryTarget(xggi, $(OBJS) $(LIBS))
 NormalLibraryObjectRule()
-NormalLibraryTarget(xggi,$(OBJS))
 
 DependTarget()
 

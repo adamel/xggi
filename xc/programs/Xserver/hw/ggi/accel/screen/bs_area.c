@@ -1,4 +1,4 @@
-/* $Id: accel_bs.c,v 1.1 2003/10/20 18:01:54 cegger Exp $
+/* $Id: accel_bs.c,v 1.2 2003/10/26 23:12:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -27,26 +27,14 @@
 */
 
 
-#define PSZ 8
-#include <ggi/gg.h>
-   
-#include "mi.h"
-#include "cfb.h"
-#include "cfb16.h"
-#include "cfb24.h"
-#include "cfb32.h"
-   
-#include "scrnintstr.h"
-#include "gcstruct.h"
-   
-#include "xggi.h"
+#include "screen.h"
 
 
 /*
  * xggiSaveRestoreAreas - accelerated replacement for cfbSaveAreas & cfbRestoreAreas
  *
  */
-static void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
+void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 			RegionPtr prgnSave,	/* Region to save (pixmap/screen-relative) */
 			int xorg,		/* X origin of region */
 			int yorg,		/* Y origin of region */
@@ -78,15 +66,3 @@ static void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 	return;
 
 }	/* xggiSaveAreas */
-
-
-
-Bool xggiAccelInitBackingStore(int scr)
-{
-	ScreenPtr pScreen = SCREEN_SCR(scr);
-
-	pScreen->BackingStoreFuncs.SaveAreas = xggiSaveRestoreAreas;
-	pScreen->BackingStoreFuncs.RestoreAreas = xggiSaveRestoreAreas;
-
-	return TRUE;
-}	/* xggiAccelInitBackingStore */

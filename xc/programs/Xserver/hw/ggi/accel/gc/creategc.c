@@ -1,4 +1,4 @@
-/* $Id: gc.c,v 1.2 2003/10/20 16:23:41 cegger Exp $
+/* $Id: gc.c,v 1.3 2003/10/27 22:30:12 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -28,86 +28,7 @@
 */
 
 
-#define PSZ 8
-#include <ggi/gg.h>
-
-#include "mi.h"
-#include "cfb.h"
-#include "cfb16.h"
-#include "cfb24.h"
-#include "cfb32.h"
-   
-#include "scrnintstr.h"
-#include "gcstruct.h"
-         
-#include "xggi.h"
-
-
-#if 0
-GCPtr xggiAllocateGC(int scr)
-{
-	GCPtr pGC;
-	register char *ptr;
-	register DevUnion *ppriv;
-	register unsigned *sizes;
-	register unsigned size;
-	register int i;
-
-	ScreenPtr pScreen = SCREEN_SCR(scr);
-
-	pGC = (GCPtr)xalloc(pScreen->totalGCSize);
-	if (!pGC) {
-		return NULL;
-	}	/* if */
-
-	ppriv = (DevUnion *)(pGC + 1);
-	pGC->devPrivates = ppriv;
-	sizes = pScreen->GCPrivateSizes;
-	ptr = (char *)(ppriv + pScreen->GCPrivateLen);
-	for (i = pScreen->GCPrivateLen; --i >= 0;
-		ppriv++, sizes++)
-	{
-		size = *sizes;
-		if (size > 0) {
-			ppriv->ptr = (pointer)ptr;
-			ptr += size;
-		} else {
-			ppriv->ptr = (pointer)NULL;
-		}	/* if */
-        }	/* for */
-
-	return pGC;
-}	/* xggiAllocateGC */
-
-
-
-GCPtr xggiCloneGC(int scr, GCPtr pGC)
-{
-	GCPtr GCdst = NULL;
-
-	GCdst = xggiAllocateGC(scr);
-	if (GCdst == NULL) goto err0;
-
-	memcpy(GCdst, pGC, SCREEN_SCR(scr)->totalGCSize);
-
-	GCdst->funcs = xalloc(sizeof(*pGC->funcs));
-	if (!GCdst->funcs) goto err1;
-	GCdst->ops = xalloc(sizeof(*pGC->ops));
-	if (!GCdst->ops) goto err2;
-
-	memcpy(GCdst->funcs, pGC->funcs, sizeof(*pGC->funcs));
-	memcpy(GCdst->ops, pGC->ops, sizeof(*pGC->ops));
-
-	return GCdst;
-
-err2:
-	free(GCdst->funcs);
-err1:
-	free(GCdst);
-err0:
-	return NULL;
-}	/* xggiCloneGC */
-#endif
+#include "gc.h"
 
 
 Bool xggiCreateGC(GCPtr pGC)

@@ -1,0 +1,34 @@
+XCOMM Makefile for XGGI files
+
+#include <Server.tmpl>
+
+SRCS = init.c
+OBJS = init.o
+
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
+	-I$(SERVERSRC)/mfb -I../../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
+#endif
+
+#if BuildRender
+INCLUDES += -I $(SERVERSRC)/render
+#endif
+
+
+SUBDIRS = gc screen
+LIBS = gc/libgc.a screen/libscreen.a
+
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+MakeSubdirs($(SUBDIRS))
+DependSubdirs($(SUBDIRS))
+
+NormalLibraryTarget(accel, $(OBJS) $(LIBS))
+NormalLibraryObjectRule()
+
+DependTarget()
