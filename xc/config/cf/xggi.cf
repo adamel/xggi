@@ -106,7 +106,7 @@
  * experimental IPv6 support
  */
 #ifndef BuildIPv6
-#define BuildIPv6               NO
+#define BuildIPv6               YES
 #endif
 
 
