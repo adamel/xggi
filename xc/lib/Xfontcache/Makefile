@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.2 2004/04/23 18:41:58 eich Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -38,7 +40,7 @@ all::
 
 # operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
@@ -63,11 +65,12 @@ all::
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.4 2004/06/13 04:50:20 alanc Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +106,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +137,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +162,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -186,16 +191,15 @@ CXXEXTRA_INCLUDES =
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -252,7 +256,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -309,7 +313,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.241 2003/12/31 19:30:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -325,7 +329,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -341,14 +345,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -376,6 +382,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
   MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
         MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
@@ -422,7 +429,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -450,7 +457,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -492,7 +500,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -587,9 +596,17 @@ APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
+
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +740,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +771,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -774,9 +793,10 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -836,10 +856,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +868,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +895,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -883,6 +913,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = VendorDefines
 
 CXXPROJECT_DEFINES =
 
@@ -895,7 +926,7 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Threads.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Threads.tmpl,v 3.4 2002/11/14 21:01:14 tsi Exp $
+# $XFree86: xc/config/cf/Threads.tmpl,v 3.3tsi Exp $
 
     THREADS_CFLAGS =
    THREADS_DEFINES = -DXTHREADS  -D_REENTRANT -DXUSE_MTSAFE_API -DXNO_MTSAFE_UNISTDAPI  $(LIB_MT_DEFINES)
@@ -907,6 +938,8 @@ THREADS_CXXDEFINES = -DXTHREADS  -D_REENTRANT -DXUSE_MTSAFE_API -DXNO_MTSAFE_UNI
 THREADS_CXXLDFLAGS =
    THREADS_CXXLIBS =
 
+ REQUIREDLIBS = $(LDPRELIB) $(XLIB)
+
  FONTCACHESRCS = FontCache.c
  FONTCACHEOBJS = FontCache.o
 
@@ -917,7 +950,7 @@ THREADS_CXXLDFLAGS =
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.23 2003/05/25 03:12:21 dawes Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.23tsi Exp $
 
          CC = /usr/bin/cc
 
@@ -934,34 +967,103 @@ LIBNAME = Xfontcache
 all::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 includes::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+	@if [ -d unshared ]; then exit 0; else set -x; mkdir unshared; fi
 	$(_NULLCMD_)
 
 .c.o:
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	$(RM) $@ unshared/$@
+	 	$(CC) -c $(CCOPTIONS) $(THREADS_CFLAGS) $(ALLDEFINES) 	$(CDEBUGFLAGS) $(CLIBDEBUGFLAGS) $(_NOOP_) $*.c -o unshared/$@
+	$(_NULLCMD_)
 	$(RM) $@
-	 	$(CC) -c $(CFLAGS) $(_NOOP_) $*.c
-	$(_NULLCMD_)
-	$(_NULLCMD_)
+	 	$(CC) -c $(CFLAGS) $(_NOOP_) $(SHLIBDEF) $(SHAREDCODEDEF) $(PICFLAGS) $*.c
 
 cleandir::
 	$(_NULLCMD_)
 	$(_NULLCMD_)
+	-@if [ -d unshared ]; then \
+		set -x; $(RM) -r unshared; else exit 0; fi
 	$(_NULLCMD_)
-	$(_NULLCMD_)
+
+all:: lib$(LIBNAME).$(SOXFONTCACHEREV).dylib
+
+lib$(LIBNAME).$(SOXFONTCACHEREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
+	$(RM) $@~
+	@MAJREV=`echo $(SOXFONTCACHEREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
+	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
+	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOXFONTCACHEREV) -compatibility_version $(SOXFONTCACHEREV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
+	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
+	  if [ -d $(BUILDLIBDIR) ]; then \
+		:; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi;\
+	(set -x; $(RM) $(BUILDLIBDIR)/$$INSTALLNAME;\
+	(cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$$INSTALLNAME .))
+	$(RM) $@
+	$(MV) $@~ $@
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) lib$(LIBNAME).dylib; \
+	  $(LN) $@ lib$(LIBNAME).dylib); fi
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	$(RM) $(BUILDLIBDIR)/$@
+	cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$@ .
+	@if [ -d $(BUILDLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(BUILDLIBDIR)/lib$(LIBNAME).dylib; \
+	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
+
+cleandir::
+	@MAJREV=`echo $(SOXFONTCACHEREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
+	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
+	$(RM) lib$(LIBNAME).$(SOXFONTCACHEREV).dylib lib$(LIBNAME).dylib
+
+install:: lib$(LIBNAME).$(SOXFONTCACHEREV).dylib
+	@if [ -d $(DESTDIR)$(SHLIBDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(SHLIBDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(SHLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
+	fi
+	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOXFONTCACHEREV).dylib $(DESTDIR)$(SHLIBDIR)
+	@MAJREV=`echo $(SOXFONTCACHEREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
+	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
+	  $(LN) lib$(LIBNAME).$(SOXFONTCACHEREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
+	@if $(SOSYMLINK); then (set -x; \
+	  $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib; \
+	  $(LN) lib$(LIBNAME).$(SOXFONTCACHEREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).dylib); fi
 
 all:: lib$(LIBNAME).a
 
 lib$(LIBNAME).a: $(OBJS) $(EXTRAUNSHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@
-	$(AR) $@ $(OBJS) $(EXTRAUNSHAREDOBJS)
+	@(set -x; cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS)) || exit 1;
 	$(RANLIB) $@
 	@if [ -d $(BUILDLIBDIR) ]; then \
 		set +x; \
@@ -1037,9 +1139,15 @@ cleandir::
 
 all:: Xfontcache.$(MANNEWSUFFIX)
 
-Xfontcache.$(MANNEWSUFFIX)::  Xfontcache.$(MANSRCSUFFIX)
+Xfontcache.$(MANNEWSUFFIX): Xfontcache.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <Xfontcache.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	if test -z "$(PREPROCESSMANPAGES)" ; then \
+	   cd `dirname Xfontcache` && \
+	   $(LN) `basename Xfontcache.$(MANSRCSUFFIX)` `basename $@`; \
+	else \
+	      	     $(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) \
+	     < Xfontcache.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@; \
+	fi
 
 cleandir::
 	$(RM) Xfontcache.$(MANNEWSUFFIX)
@@ -1056,6 +1164,14 @@ install.man:: Xfontcache.$(MANNEWSUFFIX)
 	$(INSTALL) $(INSTALLFLAGS) $(INSTMANFLAGS) Xfontcache.$(MANNEWSUFFIX) $(DESTDIR)$(LIBMANDIR)/Xfontcache.$(MANSUFFIX)
 
 install.man:: Xfontcache.$(MANSUFFIX).html
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	@SUF=`expr $(MANSUFFIX) \: '\(.\)'`; \
 	for i in FontCacheQueryExtension FontCacheQueryVersion FontCacheGetCacheSettings FontCacheChangeCacheSettings FontCacheGetCacheStatistics; do (set -x; \
 	  $(RM) $(DESTDIR)$(DOCHTMLDIR)/$$i.$$SUF.html; \
@@ -1066,9 +1182,9 @@ install.man:: Xfontcache.$(MANSUFFIX).html
 install.man::
 	@(TMP="#tmp.$$$$"; \
 	$(RM) $${TMP}; \
-	echo .so `basename $(MANDIR)`/Xfontcache.$(MANSUFFIX) > $${TMP}; \
+	echo .so `basename $(LIBMANDIR)`/Xfontcache.$(MANSUFFIX) > $${TMP}; \
 	for i in FontCacheQueryExtension FontCacheQueryVersion FontCacheGetCacheSettings FontCacheChangeCacheSettings FontCacheGetCacheStatistics; do (set -x; \
-	$(INSTALL) $(INSTALLFLAGS) $(INSTMANFLAGS) $${TMP} $(DESTDIR)$(MANDIR)/$$i.$(MANSUFFIX)); \
+	$(INSTALL) $(INSTALLFLAGS) $(INSTMANFLAGS) $${TMP} $(DESTDIR)$(LIBMANDIR)/$$i.$(MANSUFFIX)); \
 	done; \
 	$(RM) $${TMP})
 
@@ -1076,7 +1192,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1089,22 +1205,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1117,7 +1243,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1127,11 +1253,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit

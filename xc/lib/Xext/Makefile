@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.145 2003/06/12 14:12:24 eich Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.2 2004/04/23 18:41:58 eich Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.83 2003/07/07 15:34:20 eich Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -36,15 +38,15 @@ all::
 
 # platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
 
-# operating system:  Darwin (6.6.0)
+# operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -58,16 +60,17 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.4 2004/06/13 04:50:20 alanc Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.120 2003/07/07 15:34:20 eich Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +106,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +137,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +162,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -186,16 +191,15 @@ CXXEXTRA_INCLUDES =
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -252,7 +256,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -309,7 +313,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.213 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.241 2003/12/31 19:30:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -325,7 +329,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -341,14 +345,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -376,11 +382,12 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
   MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
         MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
 
-          UCS2ANY = $(FONTSRC)/util/ucs2any.pl
+          UCS2ANY = $(XBUILDBINDIR)/ucs2any
       BDFTRUNCATE = $(FONTSRC)/util/bdftruncate.pl
      UCSMAPPREFIX = $(FONTSRC)/util/map-
 
@@ -414,7 +421,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
- CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES)
+ CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
 
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
@@ -422,7 +429,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -450,7 +457,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -492,7 +500,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -587,9 +596,17 @@ APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
+
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +740,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +771,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -774,14 +793,15 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
 
-SOEXPATREV = 0.3
+SOEXPATREV = 0.4
 DEPEXPATLIB =
 EXPATLIB =  -lexpat
 
@@ -806,8 +826,6 @@ XFTLIB =  -lXft
 
 LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
 SOFONTCONFIGREV = 1.0
@@ -824,6 +842,8 @@ FCCACHE = set -x; $(CLIENTENVSETUP) $(PRELOADXFTSETUP) FONTCONFIG_PATH=$(FONTCON
 
 FONTCONFIGDEFINES = -DFONTCONFIG
 
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
+
 LIBPNGINCDIR = /usr/include
 
 LIBPNGINC=
@@ -836,10 +856,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +868,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -873,6 +895,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -883,6 +913,7 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = VendorDefines
 
 CXXPROJECT_DEFINES =
 
@@ -891,11 +922,11 @@ CXXPROJECT_DEFINES =
 
 # $Xorg: Imakefile,v 1.3 2000/08/17 19:45:50 cpqbld Exp $
 
-# $XFree86: xc/lib/Xext/Imakefile,v 1.13 2003/04/15 22:33:55 paulo Exp $
+# $XFree86: xc/lib/Xext/Imakefile,v 1.12 2002/10/16 00:37:27 dawes Exp $
 
 # $Xorg: Threads.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Threads.tmpl,v 3.4 2002/11/14 21:01:14 tsi Exp $
+# $XFree86: xc/config/cf/Threads.tmpl,v 3.3tsi Exp $
 
     THREADS_CFLAGS =
    THREADS_DEFINES = -DXTHREADS  -D_REENTRANT -DXUSE_MTSAFE_API -DXNO_MTSAFE_UNISTDAPI  $(LIB_MT_DEFINES)
@@ -922,7 +953,7 @@ REQUIREDLIBS = $(LDPRELIB) $(XONLYLIB)
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.23 2003/05/25 03:12:21 dawes Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.23tsi Exp $
 
          CC = /usr/bin/cc
 
@@ -968,11 +999,20 @@ all:: lib$(LIBNAME).$(SOXEXTREV).dylib
 
 lib$(LIBNAME).$(SOXEXTREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@~
-	@MAJREV=`echo $(SOXEXTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXEXTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
 	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOXEXTREV) -compatibility_version $(SOXEXTREV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
 	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
-	  ($(RM) $(BUILDLIBDIR)/$$INSTALLNAME; 	cd $(BUILDLIBDIR); $(LN) $(BUILDINCTOP)/$(CURRENT_DIR)/$$INSTALLNAME .)
+	  if [ -d $(BUILDLIBDIR) ]; then \
+		:; \
+	else \
+		if [ -h $(BUILDLIBDIR) ]; then \
+			(set -x; rm -f $(BUILDLIBDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(BUILDLIBDIR)); \
+	fi;\
+	(set -x; $(RM) $(BUILDLIBDIR)/$$INSTALLNAME;\
+	(cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/$$INSTALLNAME .))
 	$(RM) $@
 	$(MV) $@~ $@
 	@if $(SOSYMLINK); then (set -x; \
@@ -1001,7 +1041,7 @@ lib$(LIBNAME).$(SOXEXTREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS
 	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
 
 cleandir::
-	@MAJREV=`echo $(SOXEXTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXEXTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
 	$(RM) lib$(LIBNAME).$(SOXEXTREV).dylib lib$(LIBNAME).dylib
 
@@ -1015,7 +1055,7 @@ install:: lib$(LIBNAME).$(SOXEXTREV).dylib
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOXEXTREV).dylib $(DESTDIR)$(SHLIBDIR)
-	@MAJREV=`echo $(SOXEXTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXEXTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
 	  $(LN) lib$(LIBNAME).$(SOXEXTREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
 	@if $(SOSYMLINK); then (set -x; \
@@ -1026,7 +1066,7 @@ all:: lib$(LIBNAME).a
 
 lib$(LIBNAME).a: $(OBJS) $(EXTRAUNSHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@
-	(cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS))
+	@(set -x; cd unshared && $(AR) ../$@ $(OBJS) $(EXTRAUNSHAREDOBJS)) || exit 1;
 	$(RANLIB) $@
 	@if [ -d $(BUILDLIBDIR) ]; then \
 		set +x; \
@@ -1090,7 +1130,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1103,22 +1143,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1131,7 +1181,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1141,11 +1191,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1171,251 +1231,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-globals.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-globals.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-globals.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-globals.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-globals.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-globals.o: ../../exports/include/X11/X.h
-globals.o: ../../exports/include/X11/Xfuncproto.h
-globals.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-globals.o: ../../exports/include/X11/extensions/Xext.h
-extutil.o: /usr/include/stdio.h /usr/include/sys/types.h
-extutil.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-extutil.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-extutil.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-extutil.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-extutil.o: ../../exports/include/X11/Xlibint.h
-extutil.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-extutil.o: ../../exports/include/X11/Xfuncproto.h
-extutil.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-extutil.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-extutil.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-extutil.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-extutil.o: /usr/include/string.h /usr/include/stdlib.h
-extutil.o: ../../exports/include/X11/extensions/Xext.h
-extutil.o: ../../exports/include/X11/extensions/extutil.h
-XMultibuf.o: ../../exports/include/X11/Xlibint.h
-XMultibuf.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-XMultibuf.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XMultibuf.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XMultibuf.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XMultibuf.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XMultibuf.o: ../../exports/include/X11/X.h
-XMultibuf.o: ../../exports/include/X11/Xfuncproto.h
-XMultibuf.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XMultibuf.o: ../../exports/include/X11/Xproto.h
-XMultibuf.o: ../../exports/include/X11/Xmd.h
-XMultibuf.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XMultibuf.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XMultibuf.o: /usr/include/string.h /usr/include/stdlib.h /usr/include/stdio.h
-XMultibuf.o: ../../exports/include/X11/extensions/Xext.h
-XMultibuf.o: ../../exports/include/X11/extensions/extutil.h
-XMultibuf.o: ../../exports/include/X11/extensions/multibufst.h
-XMultibuf.o: ../../exports/include/X11/extensions/multibuf.h
-XShape.o: ../../exports/include/X11/Xlibint.h
-XShape.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-XShape.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XShape.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XShape.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XShape.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XShape.o: ../../exports/include/X11/X.h
-XShape.o: ../../exports/include/X11/Xfuncproto.h
-XShape.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XShape.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-XShape.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XShape.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XShape.o: /usr/include/string.h /usr/include/stdlib.h
-XShape.o: ../../exports/include/X11/Xutil.h ../../lib/X11/region.h
-XShape.o: ../../exports/include/X11/extensions/Xext.h
-XShape.o: ../../exports/include/X11/extensions/extutil.h
-XShape.o: ../../exports/include/X11/extensions/shapestr.h
-XShape.o: ../../exports/include/X11/extensions/shape.h
-XShm.o: /usr/include/stdio.h /usr/include/sys/types.h
-XShm.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XShm.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XShm.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XShm.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XShm.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-XShm.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-XShm.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XShm.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-XShm.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XShm.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XShm.o: /usr/include/string.h /usr/include/stdlib.h
-XShm.o: ../../exports/include/X11/extensions/XShm.h
-XShm.o: ../../exports/include/X11/extensions/shmstr.h
-XShm.o: ../../exports/include/X11/extensions/XShm.h
-XShm.o: ../../exports/include/X11/extensions/Xext.h
-XShm.o: ../../exports/include/X11/extensions/extutil.h ImUtil.h
-MITMisc.o: ../../exports/include/X11/Xlibint.h
-MITMisc.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-MITMisc.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-MITMisc.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-MITMisc.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-MITMisc.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-MITMisc.o: ../../exports/include/X11/X.h
-MITMisc.o: ../../exports/include/X11/Xfuncproto.h
-MITMisc.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-MITMisc.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-MITMisc.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-MITMisc.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-MITMisc.o: /usr/include/string.h /usr/include/stdlib.h
-MITMisc.o: ../../exports/include/X11/extensions/MITMisc.h
-MITMisc.o: ../../exports/include/X11/extensions/mitmiscstr.h
-MITMisc.o: ../../exports/include/X11/extensions/MITMisc.h
-MITMisc.o: ../../exports/include/X11/extensions/Xext.h
-MITMisc.o: ../../exports/include/X11/extensions/extutil.h
-XTestExt1.o: /usr/include/stdio.h /usr/include/sys/types.h
-XTestExt1.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XTestExt1.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XTestExt1.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XTestExt1.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XTestExt1.o: ../../exports/include/X11/Xproto.h
-XTestExt1.o: ../../exports/include/X11/Xmd.h
-XTestExt1.o: ../../exports/include/X11/Xprotostr.h
-XTestExt1.o: ../../exports/include/X11/Xlibint.h
-XTestExt1.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-XTestExt1.o: ../../exports/include/X11/Xfuncproto.h
-XTestExt1.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XTestExt1.o: /usr/include/errno.h /usr/include/sys/errno.h
-XTestExt1.o: ../../exports/include/X11/Xfuncs.h /usr/include/string.h
-XTestExt1.o: /usr/include/stdlib.h
-XTestExt1.o: ../../exports/include/X11/extensions/xtestext1.h
-XSync.o: /usr/include/stdio.h /usr/include/sys/types.h
-XSync.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XSync.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XSync.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XSync.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XSync.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-XSync.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-XSync.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XSync.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-XSync.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XSync.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XSync.o: /usr/include/string.h /usr/include/stdlib.h
-XSync.o: ../../exports/include/X11/extensions/Xext.h
-XSync.o: ../../exports/include/X11/extensions/extutil.h
-XSync.o: ../../exports/include/X11/extensions/syncstr.h
-XSync.o: ../../exports/include/X11/extensions/sync.h
-Xdbe.o: /usr/include/stdio.h /usr/include/sys/types.h
-Xdbe.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-Xdbe.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-Xdbe.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-Xdbe.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-Xdbe.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-Xdbe.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-Xdbe.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-Xdbe.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-Xdbe.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-Xdbe.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-Xdbe.o: /usr/include/string.h /usr/include/stdlib.h
-Xdbe.o: ../../exports/include/X11/extensions/Xext.h
-Xdbe.o: ../../exports/include/X11/extensions/extutil.h
-Xdbe.o: ../../exports/include/X11/extensions/Xdbe.h
-Xdbe.o: ../../exports/include/X11/extensions/Xdbeproto.h
-XLbx.o: /usr/include/stdio.h /usr/include/sys/types.h
-XLbx.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XLbx.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XLbx.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XLbx.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XLbx.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-XLbx.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-XLbx.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XLbx.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-XLbx.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XLbx.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XLbx.o: /usr/include/string.h /usr/include/stdlib.h
-XLbx.o: ../../exports/include/X11/extensions/XLbx.h
-XLbx.o: ../../exports/include/X11/Xdefs.h
-XLbx.o: ../../exports/include/X11/extensions/lbxstr.h
-XLbx.o: ../../exports/include/X11/extensions/Xext.h
-XLbx.o: ../../exports/include/X11/extensions/extutil.h
-XSecurity.o: ../../exports/include/X11/Xlibint.h
-XSecurity.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-XSecurity.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XSecurity.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XSecurity.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XSecurity.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XSecurity.o: ../../exports/include/X11/X.h
-XSecurity.o: ../../exports/include/X11/Xfuncproto.h
-XSecurity.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XSecurity.o: ../../exports/include/X11/Xproto.h
-XSecurity.o: ../../exports/include/X11/Xmd.h
-XSecurity.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XSecurity.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XSecurity.o: /usr/include/string.h /usr/include/stdlib.h /usr/include/stdio.h
-XSecurity.o: ../../exports/include/X11/extensions/Xext.h
-XSecurity.o: ../../exports/include/X11/extensions/extutil.h
-XSecurity.o: ../../exports/include/X11/extensions/securstr.h
-XSecurity.o: ../../exports/include/X11/extensions/security.h
-XSecurity.o: ../../exports/include/X11/Xauth.h
-XAppgroup.o: ../../exports/include/X11/Xlibint.h
-XAppgroup.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-XAppgroup.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-XAppgroup.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-XAppgroup.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-XAppgroup.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-XAppgroup.o: ../../exports/include/X11/X.h
-XAppgroup.o: ../../exports/include/X11/Xfuncproto.h
-XAppgroup.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XAppgroup.o: ../../exports/include/X11/Xproto.h
-XAppgroup.o: ../../exports/include/X11/Xmd.h
-XAppgroup.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XAppgroup.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XAppgroup.o: /usr/include/string.h /usr/include/stdlib.h
-XAppgroup.o: ../../exports/include/X11/extensions/Xagstr.h
-XAppgroup.o: ../../exports/include/X11/extensions/Xag.h /usr/include/stdarg.h
-XAppgroup.o: ../../exports/include/X11/extensions/Xext.h
-XAppgroup.o: ../../exports/include/X11/extensions/extutil.h
-Xcup.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-Xcup.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-Xcup.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-Xcup.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-Xcup.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-Xcup.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-Xcup.o: ../../exports/include/X11/Xfuncproto.h
-Xcup.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-Xcup.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-Xcup.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-Xcup.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-Xcup.o: /usr/include/string.h /usr/include/stdlib.h
-Xcup.o: ../../exports/include/X11/extensions/Xcupstr.h
-Xcup.o: ../../exports/include/X11/extensions/Xcup.h
-Xcup.o: ../../exports/include/X11/extensions/Xext.h
-Xcup.o: ../../exports/include/X11/extensions/extutil.h
-DPMS.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-DPMS.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-DPMS.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-DPMS.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-DPMS.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-DPMS.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-DPMS.o: ../../exports/include/X11/Xfuncproto.h
-DPMS.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-DPMS.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-DPMS.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-DPMS.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-DPMS.o: /usr/include/string.h /usr/include/stdlib.h
-DPMS.o: ../../exports/include/X11/extensions/dpms.h
-DPMS.o: ../../exports/include/X11/extensions/dpmsstr.h
-DPMS.o: ../../exports/include/X11/extensions/Xext.h
-DPMS.o: ../../exports/include/X11/extensions/extutil.h /usr/include/stdio.h
-XEVI.o: ../../exports/include/X11/Xlibint.h ../../exports/include/X11/Xlib.h
-XEVI.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-XEVI.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-XEVI.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-XEVI.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-XEVI.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-XEVI.o: ../../exports/include/X11/Xfuncproto.h
-XEVI.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-XEVI.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-XEVI.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-XEVI.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-XEVI.o: /usr/include/string.h /usr/include/stdlib.h
-XEVI.o: ../../exports/include/X11/extensions/XEVI.h
-XEVI.o: ../../exports/include/X11/extensions/XEVIstr.h
-XEVI.o: ../../exports/include/X11/extensions/Xext.h
-XEVI.o: ../../exports/include/X11/extensions/extutil.h
-XEVI.o: ../../exports/include/X11/Xutil.h

@@ -6,20 +6,22 @@
 # ----------------------------------------------------------------------
 # Makefile generated from "Imake.tmpl" and <Imakefile>
 # $Xorg: Imake.tmpl,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
+# $XdotOrg: xc/config/cf/Imake.tmpl,v 1.5 2004/07/21 07:31:09 anholt Exp $
 #
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.151 2003/10/29 05:51:37 dawes Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.155 2003/12/24 18:58:41 dickey Exp $
 # ----------------------------------------------------------------------
 
 all::
 
 .SUFFIXES: .i
 
+# $XdotOrg: xc/config/cf/Imake.cf,v 1.2 2004/04/23 18:41:58 eich Exp $
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -38,7 +40,7 @@ all::
 
 # operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.8 2003/10/09 22:43:18 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
@@ -63,11 +65,12 @@ all::
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
 # rules:  $Xorg: Imake.rules,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
+# rules:  $XdotOrg: xc/config/cf/Imake.rules,v 1.4 2004/06/13 04:50:20 alanc Exp $
 #
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +106,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +137,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +162,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -186,9 +191,10 @@ CXXEXTRA_INCLUDES =
     FILEMANSUFFIX = 5
     MISCMANSUFFIX = 7
   DRIVERMANSUFFIX = 4
+   ADMINMANSUFFIX = 8
      MANSRCSUFFIX = man
      MANNEWSUFFIX = _man
-          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__projectroot__=$(PROJECTROOT) $(XORGMANDEFS) $(VENDORMANDEFS)
+          MANDEFS = -D__apploaddir__=$(XAPPLOADDIR) -D__appmansuffix__=$(MANSUFFIX) -D__filemansuffix__=$(FILEMANSUFFIX) -D__libmansuffix__=$(LIBMANSUFFIX) -D__miscmansuffix__=$(MISCMANSUFFIX) -D__drivermansuffix__=$(DRIVERMANSUFFIX) -D__adminmansuffix__=$(ADMINMANSUFFIX) -D__projectroot__=$(PROJECTROOT) -D__xconfigfile__=$(XCONFIGFILE) -D__xconfigdir__=$(XCONFIGDIR) -D__xlogfile__=$(XLOGFILE) -D__xservername__=$(XSERVERNAME) $(XORGMANDEFS) $(VENDORMANDEFS)
 
    COMPRESSMANCMD = gzip -n
 
@@ -250,7 +256,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -307,7 +313,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.230 2003/10/26 11:40:52 herrb Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.241 2003/12/31 19:30:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -323,7 +329,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -339,14 +345,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -374,6 +382,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
             FONTC = $(CLIENTENVSETUP) $(PRELOADFONTSETUP) $(XBUILDBINDIR)/bdftopcf
   MKFONTSCALE_DIR = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale -b -s -l
         MKFONTDIR = $(CLIENTENVSETUP) $(MKFONTSCALE_DIR)
+      MKFONTSCALE = $(PRELOADFREETYPESETUP) $(XBUILDBINDIR)/mkfontscale
        XCURSORGEN = $(CLIENTENVSETUP) $(PRELOADSETUP) $(XBUILDBINDIR)/xcursorgen
 
       MKHTMLINDEX = $(PERLENVSETUP) $(PERL) $(PERLOPTS) $(CONFIGSRC)/util/mkhtmlindex.pl
@@ -420,7 +429,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.19 2003/11/04 00:24:36 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -448,7 +457,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -490,7 +500,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -584,6 +595,13 @@ DEPAPPLEWMLIB = $(TOP)/exports/lib/libAppleWM.a
 APPLEWMLIB =  -lAppleWM
 
 LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
+
+   WINDOWSWMLIBSRC = $(LIBSRC)/windows
+
+DEPWINDOWSWMLIB = $(TOP)/exports/lib/libWindowsWM.a
+WINDOWSWMLIB =  -lWindowsWM
+
+LINTWINDOWSWM = $(WINDOWSWMLIBSRC)/llib-WindowsWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
@@ -775,9 +793,10 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -876,6 +895,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -886,17 +913,19 @@ XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
        LDPOSTLIBS = -L$(USRLIBDIR)
      TOP_INCLUDES = -I$(TOP) $(TOP_X_INCLUDES)
   PROJECT_DEFINES =
+   VENDOR_DEFINES = VendorDefines
 
 CXXPROJECT_DEFINES =
 
 # ----------------------------------------------------------------------
 # start of Imakefile
 
-# $XFree86: xc/lib/Xft/Imakefile,v 1.26 2003/10/24 16:20:53 tsi Exp $
+# $XFree86: xc/lib/Xft/Imakefile,v 1.28 2003/11/17 15:18:04 tsi Exp $
+# $XdotOrg$
 
 # $Xorg: Threads.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Threads.tmpl,v 3.4 2002/11/14 21:01:14 tsi Exp $
+# $XFree86: xc/config/cf/Threads.tmpl,v 3.3tsi Exp $
 
     THREADS_CFLAGS =
    THREADS_DEFINES = -DXTHREADS  -D_REENTRANT -DXUSE_MTSAFE_API -DXNO_MTSAFE_UNISTDAPI  $(LIB_MT_DEFINES)
@@ -915,9 +944,9 @@ TYPE1DIR=$(LIBDIR)/fonts/Type1
 WARNINGS=-Wall -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations -Wnested-externs
 
 INCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES) -I$(XBUILDINCDIR) $(WARNINGS)
-DEFINES=$(FREETYPE2DEFINES) $(RENDERDEFINES)
+DEFINES=$(FREETYPE2DEFINES) $(RENDERDEFINES) -DXFREE86_FT2
 
-XFT_REVISION=0
+XFT_REVISION=2
 
 FREETYPE_LIBS=$(FREETYPE2LIB)
 FREETYPE_CFLAGS=$(FREETYPE2INCLUDES)
@@ -927,7 +956,6 @@ FONTCONFIG_CFLAGS=$(FONTCONFIGINCLUDES)
 FONTCONFIG_LIBS=$(FONTCONFIGLIB)
 
 FONTCONFIG_LIBS=-L$(USRLIBDIR) -lfontconfig
-
 FONTCONFIG_CFLAGS=-I$(INCROOT)
 
 FREETYPE_LIBS=-L$(USRLIBDIR) -lfreetype
@@ -936,7 +964,9 @@ FREETYPE_CFLAGS=-I$(INCROOT)/freetype2
 XRENDER_LIBS=-L$(USRLIBDIR) -lXrender
 XRENDER_CFLAGS=-I$(INCROOT)
 
-SUBSTVARS=prefix="$(PROJECTROOT)" 	  exec_prefix="$(BINDIR)" 	  libdir="$(USRLIBDIR)" 	  includedir="$(INCROOT)" 	  PACKAGE_VERSION="$(SOXFTREV).$(XFT_REVISION)" 	  FREETYPE_LIBS="$(FREETYPE_LIBS)" 	  FREETYPE_CFLAGS="$(FREETYPE_CFLAGS)" 	  XRENDER_LIBS="$(XRENDER_LIBS)" 	  XRENDER_CFLAGS="$(XRENDER_CFLAGS)" 	  FONTCONFIG_CFLAGS="$(FONTCONFIG_CFLAGS)" 	  FONTCONFIG_LIBS="$(FONTCONFIG_LIBS)"
+RPATH_CFLAG =
+
+SUBSTVARS=prefix="$(PROJECTROOT)" 	  exec_prefix="$(BINDIR)" 	  libdir="$(USRLIBDIR)" 	  hardcode_libdir_flag_spec="$(RPATH_CFLAG)" 	  includedir="$(INCROOT)" 	  VERSION="$(SOXFTREV).$(XFT_REVISION)" 	  FREETYPE_LIBS="$(FREETYPE_LIBS)" 	  FREETYPE_CFLAGS="$(FREETYPE_CFLAGS)" 	  XRENDER_LIBS="$(XRENDER_LIBS)" 	  XRENDER_CFLAGS="$(XRENDER_CFLAGS)" 	  FONTCONFIG_CFLAGS="$(FONTCONFIG_CFLAGS)" 	  FONTCONFIG_LIBS="$(FONTCONFIG_LIBS)"
 
 REQUIREDLIBS=$(LDPRELIBS) $(XRENDERLIB) $(XLIB) $(FONTCONFIGLIB) $(EXPATLIB) $(FREETYPE2LIB)
 
@@ -948,7 +978,7 @@ HEADERS = Xft.h XftCompat.h
 
 # $Xorg: Library.tmpl,v 1.3 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Library.tmpl,v 3.24 2003/10/21 17:41:43 tsi Exp $
+# $XFree86: xc/config/cf/Library.tmpl,v 3.23tsi Exp $
 
          CC = /usr/bin/cc
 
@@ -994,7 +1024,7 @@ all:: lib$(LIBNAME).$(SOXFTREV).dylib
 
 lib$(LIBNAME).$(SOXFTREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
 	$(RM) $@~
-	@MAJREV=`echo $(SOXFTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXFTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  INSTALLNAME=lib$(LIBNAME).$$MAJREV.dylib; \
 	  set -x; (cd .; $(CC) -o ./$@~ $(SHLIBLDFLAGS) -install_name $(USRLIBDIR)/$$INSTALLNAME -current_version $(SOXFTREV) -compatibility_version $(SOXFTREV) $(OBJS) $(EXTRASHAREDOBJS) $(REQUIREDLIBS)); \
 	  $(RM) $$INSTALLNAME; $(LN) $@ $$INSTALLNAME; \
@@ -1036,7 +1066,7 @@ lib$(LIBNAME).$(SOXFTREV).dylib:  $(OBJS) $(EXTRASHAREDOBJS) $(EXTRALIBRARYDEPS)
 	  cd $(BUILDLIBDIR) && $(LN) $(BUILDLIBTOP)/$(CURRENT_DIR)/lib$(LIBNAME).dylib .); fi
 
 cleandir::
-	@MAJREV=`echo $(SOXFTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXFTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	set -x; $(RM) lib$(LIBNAME).$$MAJREV.dylib
 	$(RM) lib$(LIBNAME).$(SOXFTREV).dylib lib$(LIBNAME).dylib
 
@@ -1050,7 +1080,7 @@ install:: lib$(LIBNAME).$(SOXFTREV).dylib
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(SHLIBDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTLIBFLAGS) lib$(LIBNAME).$(SOXFTREV).dylib $(DESTDIR)$(SHLIBDIR)
-	@MAJREV=`echo $(SOXFTREV) | sed 's/\.[^\.]*$$//'`; \
+	@MAJREV=`echo $(SOXFTREV) | sed 's/\([0-9]*\)\(\.[0-9]*\)\{1,2\}/\1/'`; \
 	  set -x; $(RM) $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib && \
 	  $(LN) lib$(LIBNAME).$(SOXFTREV).dylib $(DESTDIR)$(SHLIBDIR)/lib$(LIBNAME).$$MAJREV.dylib
 	@if $(SOSYMLINK); then (set -x; \
@@ -1166,9 +1196,15 @@ cleandir::
 
 all:: Xft.$(MANNEWSUFFIX)
 
-Xft.$(MANNEWSUFFIX)::  Xft.$(MANSRCSUFFIX)
+Xft.$(MANNEWSUFFIX): Xft.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <Xft.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	if test -z "$(PREPROCESSMANPAGES)" ; then \
+	   cd `dirname Xft` && \
+	   $(LN) `basename Xft.$(MANSRCSUFFIX)` `basename $@`; \
+	else \
+	      	     $(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) \
+	     < Xft.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@; \
+	fi
 
 cleandir::
 	$(RM) Xft.$(MANNEWSUFFIX)
@@ -1289,11 +1325,21 @@ tags::
 man_keywords::
 
 html_index::
+	@if [ -d $(DESTDIR)$(DOCHTMLDIR) ]; then \
+		set +x; \
+	else \
+		if [ -h $(DESTDIR)$(DOCHTMLDIR) ]; then \
+			(set -x; rm -f $(DESTDIR)$(DOCHTMLDIR)); \
+		fi; \
+		(set -x; $(MKDIRHIER) $(DESTDIR)$(DOCHTMLDIR)); \
+	fi
 	$(HTMLINDEXCMD) $(DESTDIR)$(DOCHTMLDIR)
 
 clean:: cleandir
 
 distclean:: cleandir
+
+    PREPROCESSMANPAGES = true
 
 # ----------------------------------------------------------------------
 # empty rules for directories that do not have SUBDIRS - do not edit
@@ -1319,610 +1365,3 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
-# DO NOT DELETE
-
-xftcolor.o: xftint.h ../../exports/include/X11/Xlib.h
-xftcolor.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-xftcolor.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
-xftcolor.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
-xftcolor.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
-xftcolor.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-xftcolor.o: ../../exports/include/X11/Xfuncproto.h
-xftcolor.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftcolor.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftcolor.o: ../../exports/include/freetype2/freetype/freetype.h
-xftcolor.o: ../../exports/include/freetype2/ft2build.h
-xftcolor.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftcolor.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftcolor.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftcolor.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftcolor.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftcolor.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftcolor.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftcolor.o: /usr/include/ctype.h /usr/include/runetype.h
-xftcolor.o: /usr/include/string.h /usr/include/stdio.h /usr/include/stdlib.h
-xftcolor.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftcolor.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftcolor.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftcolor.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftcolor.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftcolor.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftcolor.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftcolor.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftcolor.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftcolor.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftcolor.o: ../../exports/include/fontconfig/fontconfig.h
-xftcolor.o: ../../exports/include/X11/extensions/Xrender.h
-xftcolor.o: ../../exports/include/X11/extensions/render.h
-xftcolor.o: ../../exports/include/X11/Xutil.h
-xftcolor.o: ../../exports/include/fontconfig/fcprivate.h
-xftcolor.o: ../../exports/include/fontconfig/fcfreetype.h
-xftcolor.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdbg.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftdbg.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftdbg.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftdbg.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftdbg.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftdbg.o: /usr/include/ppc/endian.h xftint.h ../../exports/include/X11/Xlib.h
-xftdbg.o: ../../exports/include/X11/X.h
-xftdbg.o: ../../exports/include/X11/Xfuncproto.h
-xftdbg.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftdbg.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftdbg.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdbg.o: ../../exports/include/freetype2/ft2build.h
-xftdbg.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftdbg.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftdbg.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdbg.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftdbg.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftdbg.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftdbg.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftdbg.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftdbg.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftdbg.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftdbg.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftdbg.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftdbg.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftdbg.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftdbg.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftdbg.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdbg.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftdbg.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftdbg.o: ../../exports/include/fontconfig/fontconfig.h
-xftdbg.o: ../../exports/include/X11/extensions/Xrender.h
-xftdbg.o: ../../exports/include/X11/extensions/render.h
-xftdbg.o: ../../exports/include/X11/Xutil.h
-xftdbg.o: ../../exports/include/fontconfig/fcprivate.h
-xftdbg.o: ../../exports/include/fontconfig/fcfreetype.h
-xftdbg.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdpy.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftdpy.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftdpy.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftdpy.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftdpy.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftdpy.o: /usr/include/stdlib.h /usr/include/ctype.h /usr/include/runetype.h
-xftdpy.o: ../../exports/include/X11/Xlibint.h
-xftdpy.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftdpy.o: ../../exports/include/X11/Xfuncproto.h
-xftdpy.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftdpy.o: ../../exports/include/X11/Xproto.h ../../exports/include/X11/Xmd.h
-xftdpy.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-xftdpy.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-xftdpy.o: /usr/include/string.h xftint.h Xft.h /usr/include/stdarg.h
-xftdpy.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdpy.o: ../../exports/include/freetype2/ft2build.h
-xftdpy.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftdpy.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftdpy.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdpy.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftdpy.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftdpy.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftdpy.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftdpy.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftdpy.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftdpy.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftdpy.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftdpy.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftdpy.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftdpy.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftdpy.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdpy.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftdpy.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftdpy.o: ../../exports/include/fontconfig/fontconfig.h
-xftdpy.o: ../../exports/include/X11/extensions/Xrender.h
-xftdpy.o: ../../exports/include/X11/extensions/render.h
-xftdpy.o: ../../exports/include/X11/Xutil.h
-xftdpy.o: ../../exports/include/fontconfig/fcprivate.h
-xftdpy.o: ../../exports/include/fontconfig/fcfreetype.h
-xftdpy.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdraw.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftdraw.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftdraw.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftdraw.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftdraw.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftdraw.o: /usr/include/stdlib.h /usr/include/string.h xftint.h
-xftdraw.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftdraw.o: ../../exports/include/X11/Xfuncproto.h
-xftdraw.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftdraw.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftdraw.o: ../../exports/include/freetype2/freetype/freetype.h
-xftdraw.o: ../../exports/include/freetype2/ft2build.h
-xftdraw.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftdraw.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftdraw.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdraw.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftdraw.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftdraw.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftdraw.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftdraw.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/setjmp.h
-xftdraw.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftdraw.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftdraw.o: ../../exports/include/X11/Xmd.h
-xftdraw.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftdraw.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftdraw.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftdraw.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftdraw.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftdraw.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftdraw.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftdraw.o: ../../exports/include/fontconfig/fontconfig.h
-xftdraw.o: ../../exports/include/X11/extensions/Xrender.h
-xftdraw.o: ../../exports/include/X11/extensions/render.h
-xftdraw.o: ../../exports/include/X11/Xutil.h
-xftdraw.o: ../../exports/include/fontconfig/fcprivate.h
-xftdraw.o: ../../exports/include/fontconfig/fcfreetype.h
-xftdraw.o: ../../exports/include/freetype2/freetype/freetype.h
-xftextent.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftextent.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftextent.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftextent.o: /usr/include/string.h xftint.h ../../exports/include/X11/Xlib.h
-xftextent.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-xftextent.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftextent.o: ../../exports/include/X11/X.h
-xftextent.o: ../../exports/include/X11/Xfuncproto.h
-xftextent.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftextent.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftextent.o: ../../exports/include/freetype2/freetype/freetype.h
-xftextent.o: ../../exports/include/freetype2/ft2build.h
-xftextent.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftextent.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftextent.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftextent.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftextent.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftextent.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftextent.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftextent.o: /usr/include/ctype.h /usr/include/runetype.h
-xftextent.o: /usr/include/stdio.h /usr/include/setjmp.h
-xftextent.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftextent.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftextent.o: ../../exports/include/X11/Xmd.h
-xftextent.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftextent.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftextent.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftextent.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftextent.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftextent.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftextent.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftextent.o: ../../exports/include/fontconfig/fontconfig.h
-xftextent.o: ../../exports/include/X11/extensions/Xrender.h
-xftextent.o: ../../exports/include/X11/extensions/render.h
-xftextent.o: ../../exports/include/X11/Xutil.h
-xftextent.o: ../../exports/include/fontconfig/fcprivate.h
-xftextent.o: ../../exports/include/fontconfig/fcfreetype.h
-xftextent.o: ../../exports/include/freetype2/freetype/freetype.h
-xftfont.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftfont.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftfont.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftfont.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftfont.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftfont.o: /usr/include/stdlib.h xftint.h ../../exports/include/X11/Xlib.h
-xftfont.o: ../../exports/include/X11/X.h
-xftfont.o: ../../exports/include/X11/Xfuncproto.h
-xftfont.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftfont.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftfont.o: ../../exports/include/freetype2/freetype/freetype.h
-xftfont.o: ../../exports/include/freetype2/ft2build.h
-xftfont.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftfont.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftfont.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftfont.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftfont.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftfont.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftfont.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftfont.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftfont.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftfont.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftfont.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftfont.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftfont.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftfont.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftfont.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftfont.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftfont.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftfont.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftfont.o: ../../exports/include/fontconfig/fontconfig.h
-xftfont.o: ../../exports/include/X11/extensions/Xrender.h
-xftfont.o: ../../exports/include/X11/extensions/render.h
-xftfont.o: ../../exports/include/X11/Xutil.h
-xftfont.o: ../../exports/include/fontconfig/fcprivate.h
-xftfont.o: ../../exports/include/fontconfig/fcfreetype.h
-xftfont.o: ../../exports/include/freetype2/freetype/freetype.h
-xftinit.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftinit.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftinit.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftinit.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftinit.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftinit.o: /usr/include/ppc/endian.h xftint.h
-xftinit.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftinit.o: ../../exports/include/X11/Xfuncproto.h
-xftinit.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftinit.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftinit.o: ../../exports/include/freetype2/freetype/freetype.h
-xftinit.o: ../../exports/include/freetype2/ft2build.h
-xftinit.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftinit.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftinit.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftinit.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftinit.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftinit.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftinit.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftinit.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftinit.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftinit.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftinit.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftinit.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftinit.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftinit.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftinit.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftinit.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftinit.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftinit.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftinit.o: ../../exports/include/fontconfig/fontconfig.h
-xftinit.o: ../../exports/include/X11/extensions/Xrender.h
-xftinit.o: ../../exports/include/X11/extensions/render.h
-xftinit.o: ../../exports/include/X11/Xutil.h
-xftinit.o: ../../exports/include/fontconfig/fcprivate.h
-xftinit.o: ../../exports/include/fontconfig/fcfreetype.h
-xftinit.o: ../../exports/include/freetype2/freetype/freetype.h
-xftinit.o: ../../exports/include/X11/Xlibint.h
-xftinit.o: ../../exports/include/X11/Xproto.h
-xftinit.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-xftinit.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-xftlist.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftlist.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftlist.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h xftint.h
-xftlist.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftlist.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftlist.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-xftlist.o: ../../exports/include/X11/Xfuncproto.h
-xftlist.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftlist.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftlist.o: ../../exports/include/freetype2/freetype/freetype.h
-xftlist.o: ../../exports/include/freetype2/ft2build.h
-xftlist.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftlist.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftlist.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftlist.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftlist.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftlist.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftlist.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftlist.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftlist.o: /usr/include/stdio.h /usr/include/setjmp.h
-xftlist.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftlist.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftlist.o: ../../exports/include/X11/Xmd.h
-xftlist.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftlist.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftlist.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftlist.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftlist.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftlist.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftlist.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftlist.o: ../../exports/include/fontconfig/fontconfig.h
-xftlist.o: ../../exports/include/X11/extensions/Xrender.h
-xftlist.o: ../../exports/include/X11/extensions/render.h
-xftlist.o: ../../exports/include/X11/Xutil.h
-xftlist.o: ../../exports/include/fontconfig/fcprivate.h
-xftlist.o: ../../exports/include/fontconfig/fcfreetype.h
-xftlist.o: ../../exports/include/freetype2/freetype/freetype.h
-xftname.o: xftint.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftname.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftname.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftname.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftname.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftname.o: ../../exports/include/X11/X.h
-xftname.o: ../../exports/include/X11/Xfuncproto.h
-xftname.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftname.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftname.o: ../../exports/include/freetype2/freetype/freetype.h
-xftname.o: ../../exports/include/freetype2/ft2build.h
-xftname.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftname.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftname.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftname.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftname.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftname.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftname.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftname.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftname.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/setjmp.h
-xftname.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftname.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftname.o: ../../exports/include/X11/Xmd.h
-xftname.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftname.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftname.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftname.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftname.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftname.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftname.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftname.o: ../../exports/include/fontconfig/fontconfig.h
-xftname.o: ../../exports/include/X11/extensions/Xrender.h
-xftname.o: ../../exports/include/X11/extensions/render.h
-xftname.o: ../../exports/include/X11/Xutil.h
-xftname.o: ../../exports/include/fontconfig/fcprivate.h
-xftname.o: ../../exports/include/fontconfig/fcfreetype.h
-xftname.o: ../../exports/include/freetype2/freetype/freetype.h
-xftstr.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftstr.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftstr.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftstr.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftstr.o: xftint.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftstr.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftstr.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-xftstr.o: ../../exports/include/X11/Xfuncproto.h
-xftstr.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftstr.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftstr.o: ../../exports/include/freetype2/freetype/freetype.h
-xftstr.o: ../../exports/include/freetype2/ft2build.h
-xftstr.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftstr.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftstr.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftstr.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftstr.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftstr.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftstr.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftstr.o: /usr/include/stdio.h /usr/include/setjmp.h
-xftstr.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftstr.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftstr.o: ../../exports/include/X11/Xmd.h
-xftstr.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftstr.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftstr.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftstr.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftstr.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftstr.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftstr.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftstr.o: ../../exports/include/fontconfig/fontconfig.h
-xftstr.o: ../../exports/include/X11/extensions/Xrender.h
-xftstr.o: ../../exports/include/X11/extensions/render.h
-xftstr.o: ../../exports/include/X11/Xutil.h
-xftstr.o: ../../exports/include/fontconfig/fcprivate.h
-xftstr.o: ../../exports/include/fontconfig/fcfreetype.h
-xftstr.o: ../../exports/include/freetype2/freetype/freetype.h
-xftswap.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftswap.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftswap.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftswap.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftswap.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftswap.o: ../../exports/include/X11/X.h
-xftswap.o: ../../exports/include/X11/Xfuncproto.h
-xftswap.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h xftint.h
-xftswap.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftswap.o: ../../exports/include/freetype2/freetype/freetype.h
-xftswap.o: ../../exports/include/freetype2/ft2build.h
-xftswap.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftswap.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftswap.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftswap.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftswap.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftswap.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftswap.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftswap.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftswap.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/setjmp.h
-xftswap.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftswap.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftswap.o: ../../exports/include/X11/Xmd.h
-xftswap.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftswap.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftswap.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftswap.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftswap.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftswap.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftswap.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftswap.o: ../../exports/include/fontconfig/fontconfig.h
-xftswap.o: ../../exports/include/X11/extensions/Xrender.h
-xftswap.o: ../../exports/include/X11/extensions/render.h
-xftswap.o: ../../exports/include/X11/Xutil.h
-xftswap.o: ../../exports/include/fontconfig/fcprivate.h
-xftswap.o: ../../exports/include/fontconfig/fcfreetype.h
-xftswap.o: ../../exports/include/freetype2/freetype/freetype.h
-xftxlfd.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftxlfd.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftxlfd.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftxlfd.o: /usr/include/string.h /usr/include/stdio.h
-xftxlfd.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
-xftxlfd.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h xftint.h
-xftxlfd.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftxlfd.o: ../../exports/include/X11/Xfuncproto.h
-xftxlfd.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftxlfd.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/freetype.h
-xftxlfd.o: ../../exports/include/freetype2/ft2build.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftxlfd.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftxlfd.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftxlfd.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/setjmp.h
-xftxlfd.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftxlfd.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftxlfd.o: ../../exports/include/X11/Xmd.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftxlfd.o: ../../exports/include/fontconfig/fontconfig.h
-xftxlfd.o: ../../exports/include/X11/extensions/Xrender.h
-xftxlfd.o: ../../exports/include/X11/extensions/render.h
-xftxlfd.o: ../../exports/include/X11/Xutil.h
-xftxlfd.o: ../../exports/include/fontconfig/fcprivate.h
-xftxlfd.o: ../../exports/include/fontconfig/fcfreetype.h
-xftxlfd.o: ../../exports/include/freetype2/freetype/freetype.h
-xftfreetype.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftfreetype.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftfreetype.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
-xftfreetype.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftfreetype.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftfreetype.o: /usr/include/ppc/endian.h /usr/include/string.h xftint.h
-xftfreetype.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftfreetype.o: ../../exports/include/X11/Xfuncproto.h
-xftfreetype.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftfreetype.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/freetype.h
-xftfreetype.o: ../../exports/include/freetype2/ft2build.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftfreetype.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftfreetype.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftfreetype.o: /usr/include/ctype.h /usr/include/runetype.h
-xftfreetype.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftfreetype.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftfreetype.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftfreetype.o: ../../exports/include/fontconfig/fontconfig.h
-xftfreetype.o: ../../exports/include/X11/extensions/Xrender.h
-xftfreetype.o: ../../exports/include/X11/extensions/render.h
-xftfreetype.o: ../../exports/include/X11/Xutil.h
-xftfreetype.o: ../../exports/include/fontconfig/fcprivate.h
-xftfreetype.o: ../../exports/include/fontconfig/fcfreetype.h
-xftfreetype.o: ../../exports/include/freetype2/freetype/freetype.h
-xftfreetype.o: ../../exports/include/X11/Xlibint.h
-xftfreetype.o: ../../exports/include/X11/Xproto.h
-xftfreetype.o: ../../exports/include/X11/Xprotostr.h /usr/include/errno.h
-xftfreetype.o: /usr/include/sys/errno.h ../../exports/include/X11/Xfuncs.h
-xftglyphs.o: /usr/include/stdio.h /usr/include/sys/types.h
-xftglyphs.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
-xftglyphs.o: /usr/include/machine/types.h /usr/include/ppc/types.h
-xftglyphs.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
-xftglyphs.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-xftglyphs.o: /usr/include/stdlib.h /usr/include/string.h xftint.h
-xftglyphs.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
-xftglyphs.o: ../../exports/include/X11/Xfuncproto.h
-xftglyphs.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftglyphs.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/freetype.h
-xftglyphs.o: ../../exports/include/freetype2/ft2build.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftglyphs.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftglyphs.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftglyphs.o: /usr/include/ctype.h /usr/include/runetype.h
-xftglyphs.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
-xftglyphs.o: /usr/include/ppc/setjmp.h /usr/include/machine/signal.h
-xftglyphs.o: /usr/include/ppc/signal.h ../../exports/include/X11/Xmd.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftglyphs.o: ../../exports/include/fontconfig/fontconfig.h
-xftglyphs.o: ../../exports/include/X11/extensions/Xrender.h
-xftglyphs.o: ../../exports/include/X11/extensions/render.h
-xftglyphs.o: ../../exports/include/X11/Xutil.h
-xftglyphs.o: ../../exports/include/fontconfig/fcprivate.h
-xftglyphs.o: ../../exports/include/fontconfig/fcfreetype.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/freetype.h
-xftglyphs.o: ../../exports/include/freetype2/freetype/ftoutln.h
-xftrender.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftrender.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftrender.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h xftint.h
-xftrender.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftrender.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftrender.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-xftrender.o: ../../exports/include/X11/Xfuncproto.h
-xftrender.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftrender.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftrender.o: ../../exports/include/freetype2/freetype/freetype.h
-xftrender.o: ../../exports/include/freetype2/ft2build.h
-xftrender.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftrender.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftrender.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftrender.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftrender.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftrender.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftrender.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftrender.o: /usr/include/ctype.h /usr/include/runetype.h
-xftrender.o: /usr/include/string.h /usr/include/stdio.h /usr/include/setjmp.h
-xftrender.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftrender.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftrender.o: ../../exports/include/X11/Xmd.h
-xftrender.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftrender.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftrender.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftrender.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftrender.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftrender.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftrender.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftrender.o: ../../exports/include/fontconfig/fontconfig.h
-xftrender.o: ../../exports/include/X11/extensions/Xrender.h
-xftrender.o: ../../exports/include/X11/extensions/render.h
-xftrender.o: ../../exports/include/X11/Xutil.h
-xftrender.o: ../../exports/include/fontconfig/fcprivate.h
-xftrender.o: ../../exports/include/fontconfig/fcfreetype.h
-xftrender.o: ../../exports/include/freetype2/freetype/freetype.h
-xftcore.o: /usr/include/stdlib.h /usr/include/machine/ansi.h
-xftcore.o: /usr/include/ppc/ansi.h /usr/include/machine/types.h
-xftcore.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h xftint.h
-xftcore.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
-xftcore.o: /usr/include/sys/appleapiopts.h /usr/include/machine/endian.h
-xftcore.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
-xftcore.o: ../../exports/include/X11/Xfuncproto.h
-xftcore.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
-xftcore.o: ../../exports/include/X11/Xmd.h Xft.h /usr/include/stdarg.h
-xftcore.o: ../../exports/include/freetype2/freetype/freetype.h
-xftcore.o: ../../exports/include/freetype2/ft2build.h
-xftcore.o: ../../exports/include/freetype2/freetype/config/ftheader.h
-xftcore.o: ../../exports/include/freetype2/freetype/internal/internal.h
-xftcore.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftcore.o: ../../exports/include/freetype2/freetype/config/ftoption.h
-xftcore.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-xftcore.o: /usr/include/limits.h /usr/include/machine/limits.h
-xftcore.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-xftcore.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/string.h
-xftcore.o: /usr/include/stdio.h /usr/include/setjmp.h
-xftcore.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-xftcore.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-xftcore.o: ../../exports/include/X11/Xmd.h
-xftcore.o: ../../exports/include/freetype2/freetype/fterrors.h
-xftcore.o: ../../exports/include/freetype2/freetype/ftmoderr.h
-xftcore.o: ../../exports/include/freetype2/freetype/fterrdef.h
-xftcore.o: ../../exports/include/freetype2/freetype/fttypes.h
-xftcore.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
-xftcore.o: ../../exports/include/freetype2/freetype/ftsystem.h
-xftcore.o: ../../exports/include/freetype2/freetype/ftimage.h
-xftcore.o: ../../exports/include/fontconfig/fontconfig.h
-xftcore.o: ../../exports/include/X11/extensions/Xrender.h
-xftcore.o: ../../exports/include/X11/extensions/render.h
-xftcore.o: ../../exports/include/X11/Xutil.h
-xftcore.o: ../../exports/include/fontconfig/fcprivate.h
-xftcore.o: ../../exports/include/fontconfig/fcfreetype.h
-xftcore.o: ../../exports/include/freetype2/freetype/freetype.h
