@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.146 2003/09/21 10:54:13 herrb Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -38,7 +38,7 @@ all::
 
 # operating system:  Darwin (6.8.0)
 
-# $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.rules,v 1.9 2003/10/11 09:40:12 herrb Exp $
 
        XGGISRC = $(SERVERSRC)/hw/ggi
 
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +103,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +134,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +159,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -194,8 +196,6 @@ CXXEXTRA_INCLUDES =
 
             TROFF = groff -Tps
             NROFF = nroff
-
-         HTMLROFF = groff -Thtml
 
          MSMACROS = -ms
         MANMACROS = -man
@@ -252,7 +252,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -300,7 +300,7 @@ MODLDCOMBINEFLAGS = -X -r
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.224 2003/10/03 14:57:35 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.239 2003/12/12 03:20:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -325,7 +325,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -341,14 +341,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -422,7 +424,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.17 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -450,7 +452,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -492,7 +495,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -589,7 +593,8 @@ LINTAPPLEWM = $(APPLEWMLIBSRC)/llib-AppleWM.ln
 
     XFONTCACHELIBSRC = $(LIBSRC)/Xfontcache
 
-DEPXFONTCACHELIB = $(TOP)/exports/lib/libXfontcache.a
+SOXFONTCACHEREV = 1.2
+DEPXFONTCACHELIB =
 XFONTCACHELIB =  -lXfontcache
 
 LINTXFONTCACHE = $(XFONTCACHELIBSRC)/llib-Xfontcache.ln
@@ -723,7 +728,8 @@ LINTXKEY = $(XKEYSRC)/llib-Xkey.ln
 
          FSLIBSRC = $(LIBSRC)/FS
 
-DEPFSLIB = $(TOP)/exports/lib/libFS.a
+SOFSREV = 6.0
+DEPFSLIB =
 FSLIB =  -lFS
 
 LINTFS = $(FSLIBSRC)/llib-FS.ln
@@ -753,7 +759,8 @@ LINTFONTSTUB = $(FONTSUBLIBSRC)/llib-fntstubs.ln
 
          FONTENCLIBSRC = $(LIBSRC)/fontenc
 
-DEPXFONTENCLIB = $(TOP)/exports/lib/libfontenc.a
+SOFONTENCREV = 1.0
+DEPXFONTENCLIB =
 XFONTENCLIB =  -lfontenc
 
 LINTXFONTENC = $(FONTENCLIBSRC)/llib-fontenc.ln
@@ -774,9 +781,10 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -836,10 +844,11 @@ LIBPNGLIB = -lpng
 
     XKBFILELIBSRC = $(LIBSRC)/xkbfile
 
-DEPXKBFILELIB = $(TOP)/exports/lib/libxkbfile.a
+SOXKBFILEREV =  1.0
+DEPXKBFILELIB =
 XKBFILELIB =  -lxkbfile
 
-LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
+LINTXKBFILE = $(XKBFILESRC)/llib-xkbfile.ln
 
      XKBCOMPSRC = $(PROGRAMSRC)/xkbcomp
 
@@ -847,10 +856,11 @@ LINTXKBFILE = $(XKBFILELIBSRC)/llib-xkbfile.ln
 
     XKBUILIBSRC = $(LIBSRC)/xkbui
 
-DEPXKBUILIB = $(TOP)/exports/lib/libxkbui.a
+SOXKBUIREV =  1.0
+DEPXKBUILIB =
 XKBUILIB =  -lxkbui
 
-LINTXKBUI = $(XKBUILIBSRC)/llib-xkbui.ln
+LINTXKBUI = $(XKBUISRC)/llib-xkbui.ln
 
         XTRAPLIBSRC = $(LIBSRC)/XTrap
 
@@ -872,6 +882,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS8 = $(DEPLIBS)
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
+
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
 
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
@@ -1018,7 +1036,7 @@ all:: xkbcomp.$(MANNEWSUFFIX)
 
 xkbcomp.$(MANNEWSUFFIX)::  xkbcomp.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xkbcomp.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xkbcomp.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
 
 cleandir::
 	$(RM) xkbcomp.$(MANNEWSUFFIX)
@@ -1038,7 +1056,7 @@ depend:: $(DEPEND)
 
 $(DEPEND):
 	@echo "checking $@ over in $(DEPENDSRC) first..."; \
-	cd $(DEPENDSRC) && $(MAKE); \
+	cd $(DEPENDSRC) && $(MAKE) makedependonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 depend::
@@ -1093,22 +1111,32 @@ depend::
 	$(RM) $@
 	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.c > $@
 
+.SUFFIXES: .ii
+
+.cc.ii:
+	$(RM) $@
+	 	$(CC) -E $(CFLAGS) $(_NOOP_) $*.cc > $@
+
 .SUFFIXES: .s
 
 .c.s:
 	$(RM) $@
 	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.c
 
+.cc.s:
+	$(RM) $@
+	 	$(CC) -S $(CFLAGS) $(_NOOP_) $*.cc
+
 emptyrule::
 
 cleandir::
-	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut  grohtml*.png *-auto-*.png "#"*
+	$(RM) *.CKP *.ln *.BAK *.bak *.o core errs ,* *~ *.a .emacs_* tags TAGS make.log MakeOut   "#"*
 
 Makefile:: $(IMAKE)
 
 $(IMAKE) $(IMAKE).o:
 	-@(cd $(IMAKESRC) && if [ -f Makefile ]; then \
-	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) all; else \
+	echo "checking $@ in $(IMAKESRC) first..."; $(MAKE) imakeonly; else \
 	echo "bootstrapping $@ from Makefile.ini in $(IMAKESRC) first..."; \
 	$(MAKE) -f Makefile.ini BOOTSTRAPCFLAGS="$(BOOTSTRAPCFLAGS)"; fi; \
 	echo "okay, continuing in $(CURRENT_DIR)")
@@ -1121,7 +1149,7 @@ Makefile::
 
 $(RMAN):
 	@echo "checking $(RMANBASENAME) over in $(TOP)/config/util first..."; \
-	cd $(TOP)/config/util && $(MAKE) $(RMANBASENAME); \
+	cd $(TOP)/config/util && $(MAKE) rmanonly; \
 	echo "okay, continuing in $(CURRENT_DIR)"
 
 tags::
@@ -1272,3 +1300,445 @@ distclean::
 # ----------------------------------------------------------------------
 # dependencies generated by makedepend
 
+# DO NOT DELETE
+
+xkbcomp.o: /usr/include/stdio.h /usr/include/sys/types.h
+xkbcomp.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+xkbcomp.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+xkbcomp.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+xkbcomp.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+xkbcomp.o: /usr/include/ctype.h /usr/include/runetype.h
+xkbcomp.o: ../../exports/include/X11/keysym.h
+xkbcomp.o: ../../exports/include/X11/keysymdef.h /usr/include/sys/stat.h
+xkbcomp.o: /usr/include/sys/time.h /usr/include/time.h
+xkbcomp.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+xkbcomp.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+xkbcomp.o: /usr/include/signal.h /usr/include/sys/signal.h
+xkbcomp.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h xkbcomp.h
+xkbcomp.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+xkbcomp.o: ../../exports/include/X11/Xfuncproto.h
+xkbcomp.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+xkbcomp.o: ../../exports/include/X11/XKBlib.h
+xkbcomp.o: ../../exports/include/X11/extensions/XKBstr.h
+xkbcomp.o: ../../exports/include/X11/extensions/XKB.h utils.h
+xkbcomp.o: ../../exports/include/X11/Xos.h /usr/include/string.h
+xkbcomp.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
+xkbcomp.o: ../../exports/include/X11/Xarch.h
+xkbcomp.o: ../../exports/include/X11/Xfuncs.h
+xkbcomp.o: ../../exports/include/X11/extensions/XKM.h
+xkbcomp.o: ../../exports/include/X11/extensions/XKBfile.h
+xkbcomp.o: /usr/include/stdlib.h xkbpath.h parseutils.h misc.h tokens.h
+xkbcomp.o: ../../exports/include/X11/extensions/XKBgeom.h
+xkbscan.o: /usr/include/stdio.h /usr/include/sys/types.h
+xkbscan.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+xkbscan.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+xkbscan.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+xkbscan.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+xkbscan.o: /usr/include/ctype.h /usr/include/runetype.h
+xkbscan.o: ../../exports/include/X11/Xos.h
+xkbscan.o: ../../exports/include/X11/Xosdefs.h /usr/include/string.h
+xkbscan.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
+xkbscan.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+xkbscan.o: /usr/include/signal.h /usr/include/sys/signal.h
+xkbscan.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+xkbscan.o: /usr/include/sys/time.h /usr/include/time.h
+xkbscan.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+xkbscan.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xlib.h
+xkbscan.o: ../../exports/include/X11/X.h
+xkbscan.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
+xkbscan.o: ../../exports/include/X11/XKBlib.h
+xkbscan.o: ../../exports/include/X11/extensions/XKBstr.h
+xkbscan.o: ../../exports/include/X11/extensions/XKB.h tokens.h utils.h
+xkbscan.o: ../../exports/include/X11/Xfuncs.h parseutils.h xkbcomp.h
+xkbscan.o: ../../exports/include/X11/extensions/XKM.h
+xkbscan.o: ../../exports/include/X11/extensions/XKBfile.h
+expr.o: xkbcomp.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+expr.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+expr.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+expr.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+expr.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+expr.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
+expr.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+expr.o: ../../exports/include/X11/XKBlib.h
+expr.o: ../../exports/include/X11/extensions/XKBstr.h
+expr.o: ../../exports/include/X11/extensions/XKB.h utils.h
+expr.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+expr.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+expr.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
+expr.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+expr.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
+expr.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+expr.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
+expr.o: ../../exports/include/X11/extensions/XKM.h
+expr.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+expr.o: /usr/include/ctype.h /usr/include/runetype.h
+vmod.o: /usr/include/stdio.h /usr/include/sys/types.h
+vmod.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+vmod.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+vmod.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+vmod.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h xkbcomp.h
+vmod.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+vmod.o: ../../exports/include/X11/Xfuncproto.h
+vmod.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+vmod.o: ../../exports/include/X11/XKBlib.h
+vmod.o: ../../exports/include/X11/extensions/XKBstr.h
+vmod.o: ../../exports/include/X11/extensions/XKB.h utils.h
+vmod.o: ../../exports/include/X11/Xos.h /usr/include/string.h
+vmod.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
+vmod.o: /usr/include/sys/unistd.h /usr/include/signal.h
+vmod.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+vmod.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
+vmod.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+vmod.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
+vmod.o: ../../exports/include/X11/extensions/XKM.h
+vmod.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h misc.h
+vmod.o: vmod.h
+indicators.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+indicators.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+indicators.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+indicators.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+indicators.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+indicators.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+indicators.o: ../../exports/include/X11/Xfuncproto.h
+indicators.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+indicators.o: ../../exports/include/X11/XKBlib.h
+indicators.o: ../../exports/include/X11/extensions/XKBstr.h
+indicators.o: ../../exports/include/X11/extensions/XKB.h utils.h
+indicators.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+indicators.o: /usr/include/string.h /usr/include/fcntl.h
+indicators.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+indicators.o: /usr/include/sys/unistd.h /usr/include/signal.h
+indicators.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+indicators.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+indicators.o: /usr/include/time.h /usr/include/machine/limits.h
+indicators.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+indicators.o: ../../exports/include/X11/Xfuncs.h
+indicators.o: ../../exports/include/X11/extensions/XKM.h
+indicators.o: ../../exports/include/X11/extensions/XKBfile.h misc.h tokens.h
+indicators.o: expr.h vmod.h indicators.h action.h compat.h
+misc.o: xkbcomp.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+misc.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+misc.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+misc.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+misc.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+misc.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
+misc.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+misc.o: ../../exports/include/X11/XKBlib.h
+misc.o: ../../exports/include/X11/extensions/XKBstr.h
+misc.o: ../../exports/include/X11/extensions/XKB.h utils.h
+misc.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+misc.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+misc.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
+misc.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+misc.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
+misc.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+misc.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
+misc.o: ../../exports/include/X11/extensions/XKM.h
+misc.o: ../../exports/include/X11/extensions/XKBfile.h xkbpath.h tokens.h
+misc.o: keycodes.h misc.h ../../exports/include/X11/keysym.h
+misc.o: ../../exports/include/X11/keysymdef.h parseutils.h
+misc.o: ../../exports/include/X11/extensions/XKBgeom.h
+keymap.o: xkbcomp.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+keymap.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+keymap.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+keymap.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+keymap.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+keymap.o: ../../exports/include/X11/X.h
+keymap.o: ../../exports/include/X11/Xfuncproto.h
+keymap.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+keymap.o: ../../exports/include/X11/XKBlib.h
+keymap.o: ../../exports/include/X11/extensions/XKBstr.h
+keymap.o: ../../exports/include/X11/extensions/XKB.h utils.h
+keymap.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+keymap.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+keymap.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+keymap.o: /usr/include/signal.h /usr/include/sys/signal.h
+keymap.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+keymap.o: /usr/include/sys/time.h /usr/include/time.h
+keymap.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+keymap.o: ../../exports/include/X11/Xarch.h
+keymap.o: ../../exports/include/X11/Xfuncs.h
+keymap.o: ../../exports/include/X11/extensions/XKM.h
+keymap.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+keymap.o: vmod.h action.h misc.h indicators.h
+keycodes.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+keycodes.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+keycodes.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+keycodes.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+keycodes.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+keycodes.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+keycodes.o: ../../exports/include/X11/Xfuncproto.h
+keycodes.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+keycodes.o: ../../exports/include/X11/XKBlib.h
+keycodes.o: ../../exports/include/X11/extensions/XKBstr.h
+keycodes.o: ../../exports/include/X11/extensions/XKB.h utils.h
+keycodes.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+keycodes.o: /usr/include/string.h /usr/include/fcntl.h
+keycodes.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+keycodes.o: /usr/include/sys/unistd.h /usr/include/signal.h
+keycodes.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+keycodes.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+keycodes.o: /usr/include/time.h /usr/include/machine/limits.h
+keycodes.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+keycodes.o: ../../exports/include/X11/Xfuncs.h
+keycodes.o: ../../exports/include/X11/extensions/XKM.h
+keycodes.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+keycodes.o: keycodes.h misc.h alias.h
+keytypes.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+keytypes.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+keytypes.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+keytypes.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+keytypes.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+keytypes.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+keytypes.o: ../../exports/include/X11/Xfuncproto.h
+keytypes.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+keytypes.o: ../../exports/include/X11/XKBlib.h
+keytypes.o: ../../exports/include/X11/extensions/XKBstr.h
+keytypes.o: ../../exports/include/X11/extensions/XKB.h utils.h
+keytypes.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+keytypes.o: /usr/include/string.h /usr/include/fcntl.h
+keytypes.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+keytypes.o: /usr/include/sys/unistd.h /usr/include/signal.h
+keytypes.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+keytypes.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+keytypes.o: /usr/include/time.h /usr/include/machine/limits.h
+keytypes.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+keytypes.o: ../../exports/include/X11/Xfuncs.h
+keytypes.o: ../../exports/include/X11/extensions/XKM.h
+keytypes.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+keytypes.o: vmod.h action.h misc.h
+compat.o: ../../exports/include/X11/Xos.h ../../exports/include/X11/Xosdefs.h
+compat.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+compat.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+compat.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+compat.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+compat.o: /usr/include/ppc/endian.h /usr/include/string.h
+compat.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h /usr/include/unistd.h
+compat.o: /usr/include/sys/unistd.h /usr/include/signal.h
+compat.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+compat.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+compat.o: /usr/include/time.h /usr/include/machine/limits.h
+compat.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+compat.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+compat.o: ../../exports/include/X11/X.h
+compat.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
+compat.o: ../../exports/include/X11/XKBlib.h
+compat.o: ../../exports/include/X11/extensions/XKBstr.h
+compat.o: ../../exports/include/X11/extensions/XKB.h utils.h
+compat.o: /usr/include/stdio.h ../../exports/include/X11/Xfuncs.h
+compat.o: ../../exports/include/X11/extensions/XKM.h
+compat.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+compat.o: vmod.h misc.h indicators.h action.h
+action.o: xkbcomp.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+action.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+action.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+action.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+action.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+action.o: ../../exports/include/X11/X.h
+action.o: ../../exports/include/X11/Xfuncproto.h
+action.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+action.o: ../../exports/include/X11/XKBlib.h
+action.o: ../../exports/include/X11/extensions/XKBstr.h
+action.o: ../../exports/include/X11/extensions/XKB.h utils.h
+action.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+action.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+action.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+action.o: /usr/include/signal.h /usr/include/sys/signal.h
+action.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+action.o: /usr/include/sys/time.h /usr/include/time.h
+action.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+action.o: ../../exports/include/X11/Xarch.h
+action.o: ../../exports/include/X11/Xfuncs.h
+action.o: ../../exports/include/X11/extensions/XKM.h
+action.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+action.o: keycodes.h vmod.h misc.h action.h
+alias.o: xkbcomp.h ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+alias.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+alias.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+alias.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+alias.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+alias.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
+alias.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+alias.o: ../../exports/include/X11/XKBlib.h
+alias.o: ../../exports/include/X11/extensions/XKBstr.h
+alias.o: ../../exports/include/X11/extensions/XKB.h utils.h
+alias.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+alias.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+alias.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+alias.o: /usr/include/signal.h /usr/include/sys/signal.h
+alias.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+alias.o: /usr/include/sys/time.h /usr/include/time.h
+alias.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+alias.o: ../../exports/include/X11/Xarch.h ../../exports/include/X11/Xfuncs.h
+alias.o: ../../exports/include/X11/extensions/XKM.h
+alias.o: ../../exports/include/X11/extensions/XKBfile.h misc.h alias.h
+alias.o: keycodes.h ../../exports/include/X11/extensions/XKBgeom.h
+symbols.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+symbols.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+symbols.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+symbols.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+symbols.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+symbols.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+symbols.o: ../../exports/include/X11/Xfuncproto.h
+symbols.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+symbols.o: ../../exports/include/X11/XKBlib.h
+symbols.o: ../../exports/include/X11/extensions/XKBstr.h
+symbols.o: ../../exports/include/X11/extensions/XKB.h utils.h
+symbols.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+symbols.o: /usr/include/string.h /usr/include/fcntl.h
+symbols.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+symbols.o: /usr/include/sys/unistd.h /usr/include/signal.h
+symbols.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+symbols.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+symbols.o: /usr/include/time.h /usr/include/machine/limits.h
+symbols.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+symbols.o: ../../exports/include/X11/Xfuncs.h
+symbols.o: ../../exports/include/X11/extensions/XKM.h
+symbols.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+symbols.o: ../../exports/include/X11/keysym.h
+symbols.o: ../../exports/include/X11/keysymdef.h
+symbols.o: ../../exports/include/X11/Xutil.h /usr/include/stdlib.h vmod.h
+symbols.o: action.h keycodes.h misc.h alias.h
+geometry.o: xkbcomp.h ../../exports/include/X11/Xlib.h
+geometry.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+geometry.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+geometry.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+geometry.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+geometry.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+geometry.o: ../../exports/include/X11/Xfuncproto.h
+geometry.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+geometry.o: ../../exports/include/X11/XKBlib.h
+geometry.o: ../../exports/include/X11/extensions/XKBstr.h
+geometry.o: ../../exports/include/X11/extensions/XKB.h utils.h
+geometry.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+geometry.o: /usr/include/string.h /usr/include/fcntl.h
+geometry.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+geometry.o: /usr/include/sys/unistd.h /usr/include/signal.h
+geometry.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+geometry.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+geometry.o: /usr/include/time.h /usr/include/machine/limits.h
+geometry.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+geometry.o: ../../exports/include/X11/Xfuncs.h
+geometry.o: ../../exports/include/X11/extensions/XKM.h
+geometry.o: ../../exports/include/X11/extensions/XKBfile.h tokens.h expr.h
+geometry.o: vmod.h misc.h indicators.h action.h keycodes.h alias.h
+geometry.o: ../../exports/include/X11/extensions/XKBgeom.h
+xkbpath.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+xkbpath.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+xkbpath.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+xkbpath.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+xkbpath.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+xkbpath.o: ../../exports/include/X11/X.h
+xkbpath.o: ../../exports/include/X11/Xfuncproto.h
+xkbpath.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+xkbpath.o: ../../exports/include/X11/XKBlib.h
+xkbpath.o: ../../exports/include/X11/extensions/XKBstr.h
+xkbpath.o: ../../exports/include/X11/extensions/XKB.h utils.h
+xkbpath.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+xkbpath.o: /usr/include/string.h /usr/include/fcntl.h
+xkbpath.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+xkbpath.o: /usr/include/sys/unistd.h /usr/include/signal.h
+xkbpath.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+xkbpath.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+xkbpath.o: /usr/include/time.h /usr/include/machine/limits.h
+xkbpath.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+xkbpath.o: ../../exports/include/X11/Xfuncs.h /usr/include/stdlib.h
+xkbpath.o: ../../exports/include/X11/extensions/XKM.h xkbpath.h
+listing.o: /usr/include/stdio.h /usr/include/sys/types.h
+listing.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+listing.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+listing.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+listing.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+listing.o: /usr/include/ctype.h /usr/include/runetype.h
+listing.o: /usr/include/sys/stat.h /usr/include/sys/time.h
+listing.o: /usr/include/time.h /usr/include/machine/limits.h
+listing.o: /usr/include/ppc/limits.h ../../exports/include/X11/keysym.h
+listing.o: ../../exports/include/X11/keysymdef.h xkbcomp.h
+listing.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+listing.o: ../../exports/include/X11/Xfuncproto.h
+listing.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+listing.o: ../../exports/include/X11/XKBlib.h
+listing.o: ../../exports/include/X11/extensions/XKBstr.h
+listing.o: ../../exports/include/X11/extensions/XKB.h utils.h
+listing.o: ../../exports/include/X11/Xos.h /usr/include/string.h
+listing.o: /usr/include/fcntl.h /usr/include/sys/fcntl.h
+listing.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+listing.o: /usr/include/signal.h /usr/include/sys/signal.h
+listing.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+listing.o: ../../exports/include/X11/Xarch.h
+listing.o: ../../exports/include/X11/Xfuncs.h
+listing.o: ../../exports/include/X11/extensions/XKM.h
+listing.o: ../../exports/include/X11/extensions/XKBfile.h
+listing.o: /usr/include/stdlib.h /usr/include/limits.h
+listing.o: /usr/include/sys/syslimits.h /usr/include/dirent.h
+listing.o: /usr/include/sys/dirent.h xkbpath.h parseutils.h misc.h tokens.h
+listing.o: ../../exports/include/X11/extensions/XKBgeom.h
+xkbparse.o: /usr/include/sys/cdefs.h /usr/include/stdlib.h
+xkbparse.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+xkbparse.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+xkbparse.o: parseutils.h xkbcomp.h ../../exports/include/X11/Xlib.h
+xkbparse.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+xkbparse.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+xkbparse.o: ../../exports/include/X11/X.h
+xkbparse.o: ../../exports/include/X11/Xfuncproto.h
+xkbparse.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+xkbparse.o: ../../exports/include/X11/XKBlib.h
+xkbparse.o: ../../exports/include/X11/extensions/XKBstr.h
+xkbparse.o: ../../exports/include/X11/extensions/XKB.h utils.h
+xkbparse.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+xkbparse.o: /usr/include/string.h /usr/include/fcntl.h
+xkbparse.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+xkbparse.o: /usr/include/sys/unistd.h /usr/include/signal.h
+xkbparse.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+xkbparse.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+xkbparse.o: /usr/include/time.h /usr/include/machine/limits.h
+xkbparse.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+xkbparse.o: ../../exports/include/X11/Xfuncs.h
+xkbparse.o: ../../exports/include/X11/extensions/XKM.h
+xkbparse.o: ../../exports/include/X11/extensions/XKBfile.h
+xkbparse.o: ../../exports/include/X11/keysym.h
+xkbparse.o: ../../exports/include/X11/keysymdef.h
+xkbparse.o: ../../exports/include/X11/extensions/XKBgeom.h
+parseutils.o: parseutils.h xkbcomp.h ../../exports/include/X11/Xlib.h
+parseutils.o: /usr/include/sys/types.h /usr/include/sys/appleapiopts.h
+parseutils.o: /usr/include/sys/cdefs.h /usr/include/machine/types.h
+parseutils.o: /usr/include/ppc/types.h /usr/include/machine/ansi.h
+parseutils.o: /usr/include/ppc/ansi.h /usr/include/machine/endian.h
+parseutils.o: /usr/include/ppc/endian.h ../../exports/include/X11/X.h
+parseutils.o: ../../exports/include/X11/Xfuncproto.h
+parseutils.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+parseutils.o: ../../exports/include/X11/XKBlib.h
+parseutils.o: ../../exports/include/X11/extensions/XKBstr.h
+parseutils.o: ../../exports/include/X11/extensions/XKB.h utils.h
+parseutils.o: /usr/include/stdio.h ../../exports/include/X11/Xos.h
+parseutils.o: /usr/include/string.h /usr/include/fcntl.h
+parseutils.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+parseutils.o: /usr/include/sys/unistd.h /usr/include/signal.h
+parseutils.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+parseutils.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+parseutils.o: /usr/include/time.h /usr/include/machine/limits.h
+parseutils.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+parseutils.o: ../../exports/include/X11/Xfuncs.h
+parseutils.o: ../../exports/include/X11/extensions/XKM.h
+parseutils.o: ../../exports/include/X11/extensions/XKBfile.h xkbpath.h
+parseutils.o: ../../exports/include/X11/keysym.h
+parseutils.o: ../../exports/include/X11/keysymdef.h
+parseutils.o: ../../exports/include/X11/extensions/XKBgeom.h
+parseutils.o: ../../exports/include/X11/Xalloca.h
+utils.o: utils.h /usr/include/stdio.h /usr/include/sys/types.h
+utils.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
+utils.o: /usr/include/machine/types.h /usr/include/ppc/types.h
+utils.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
+utils.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
+utils.o: ../../exports/include/X11/Xos.h ../../exports/include/X11/Xosdefs.h
+utils.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+utils.o: /usr/include/unistd.h /usr/include/sys/unistd.h
+utils.o: /usr/include/signal.h /usr/include/sys/signal.h
+utils.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
+utils.o: /usr/include/sys/time.h /usr/include/time.h
+utils.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+utils.o: ../../exports/include/X11/Xarch.h
+utils.o: ../../exports/include/X11/Xfuncproto.h
+utils.o: ../../exports/include/X11/Xfuncs.h /usr/include/stddef.h
+utils.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdlib.h
+utils.o: /usr/include/stdarg.h

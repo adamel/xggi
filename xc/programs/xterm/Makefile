@@ -10,7 +10,7 @@
 #
 #
 #
-# $XFree86: xc/config/cf/Imake.tmpl,v 3.149 2003/10/21 17:41:43 tsi Exp $
+# $XFree86: xc/config/cf/Imake.tmpl,v 3.154 2003/11/04 01:59:31 dawes Exp $
 # ----------------------------------------------------------------------
 
 all::
@@ -19,7 +19,7 @@ all::
 
 # $Xorg: Imake.cf,v 1.4 2000/08/17 19:41:45 cpqbld Exp $
 
-# $XFree86: xc/config/cf/Imake.cf,v 3.84 2003/10/07 20:39:59 herrb Exp $
+# $XFree86: xc/config/cf/Imake.cf,v 3.88 2003/12/16 21:30:21 herrb Exp $
 
 # -----------------------------------------------------------------------
 # site-specific configuration parameters that need to come before
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.127 2003/10/25 01:21:24 dawes Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.128 2003/11/15 03:25:17 dawes Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -103,15 +103,15 @@ TCLIBDIR =
          IMAKESRC = $(CONFIGSRC)/imake
         DEPENDSRC = $(CONFIGSRC)/makedepend
 
-          INCROOT = /usr/X11R6/include
-        USRLIBDIR = /usr/X11R6/lib
+          INCROOT = /Users/christop/devel/ggiroot/usr/XGGI/include
+        USRLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
            VARDIR = /var
         VARLIBDIR = $(VARDIR)/lib
   SYSTEMUSRLIBDIR = /usr/lib
   SYSTEMUSRINCDIR = /usr/include
-         SHLIBDIR = /usr/X11R6/lib
+         SHLIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib
        LINTLIBDIR = $(USRLIBDIR)/lint
-          MANPATH = /usr/X11R6/man
+          MANPATH = /Users/christop/devel/ggiroot/usr/XGGI/man
     MANSOURCEPATH = $(MANPATH)/man
            MANDIR = $(MANSOURCEPATH)$(MANSUFFIX)
         LIBMANDIR = $(MANSOURCEPATH)$(LIBMANSUFFIX)
@@ -134,7 +134,9 @@ TCLIBDIR =
               CXX = /usr/bin/c++
 
           CXXFILT = c++filt
-           CXXLIB =
+
+           CXXLIB = -lstdc++
+
     CXXDEBUGFLAGS = -Os
 CXXDEPENDINCLUDES =
  CXXEXTRA_DEFINES =
@@ -157,7 +159,7 @@ CXXEXTRA_INCLUDES =
 
                LD = ld
 
-              LEX = lex
+              LEX = flex -l
                M4 = m4
           M4FLAGS =
            LEXLIB = -ll
@@ -250,7 +252,7 @@ MODLDCOMBINEFLAGS = -X -r
      INSTDATFLAGS = -m 0444
     INSTKMEMFLAGS = -m 4711
 
-      PROJECTROOT = /usr/X11R6
+      PROJECTROOT = /Users/christop/devel/ggiroot/usr/XGGI
 
       CDEBUGFLAGS = -Os
         CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
@@ -298,7 +300,7 @@ MODLDCOMBINEFLAGS = -X -r
 
 # $Xorg: X11.rules,v 1.4 2000/08/17 19:41:46 cpqbld Exp $
 
-# $XFree86: xc/config/cf/X11.rules,v 1.6 2001/01/17 16:22:31 dawes Exp $
+# $XFree86: xc/config/cf/X11.rules,v 1.7 2003/11/05 18:15:51 dawes Exp $
 
 # ----------------------------------------------------------------------
 # X Window System Build Parameters and Rules
@@ -307,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.229 2003/10/22 04:25:53 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.239 2003/12/12 03:20:32 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -323,7 +325,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
 # X Window System make variables; these need to be coordinated with rules
 
              XTOP = $(TOP)
-           BINDIR = /usr/X11R6/bin
+           BINDIR = /Users/christop/devel/ggiroot/usr/XGGI/bin
      BUILDINCROOT = $(TOP)/exports
       BUILDINCDIR = $(BUILDINCROOT)/include
       BUILDINCTOP = ../..
@@ -339,14 +341,16 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
      XBUILDBINDIR = $(XBUILDINCROOT)/bin
            INCDIR = $(INCROOT)
            ADMDIR = /usr/adm
-           LIBDIR = /usr/X11R6/lib/X11
-       LIBEXECDIR = /usr/X11R6/libexec
+           LIBDIR = /Users/christop/devel/ggiroot/usr/XGGI/lib/X11
+       LIBEXECDIR = /Users/christop/devel/ggiroot/usr/XGGI/libexec
         MODULEDIR = $(USRLIBDIR)/modules
    TOP_X_INCLUDES = -I$(TOP)/exports/include
 
-        ETCX11DIR = /etc/X11
+       INSTSRCDIR = /Users/christop/devel/ggiroot/usr/XGGI/src
 
-          CONFDIR = $(ETCX11DIR)
+        ETCX11DIR = /Users/christop/devel/ggiroot/usr/XGGI/etc
+
+          CONFDIR = $(VARDIR)
 
            DOCDIR = $(LIBDIR)/doc
        DOCHTMLDIR = $(DOCDIR)/html
@@ -420,7 +424,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
        XENVLIBDIR = $(TOP)/exports/lib
    CLIENTENVSETUP = DYLD_LIBRARY_PATH=$(XENVLIBDIR)
 
-# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.18 2003/10/15 22:47:47 herrb Exp $
+# $XFree86: xc/config/cf/darwinLib.tmpl,v 1.20 2003/11/18 19:04:54 torrey Exp $
 
           XLIBSRC = $(LIBSRC)/X11
 
@@ -448,7 +452,8 @@ LINTEXTENSIONLIB = $(LINTEXTENSION)
 
     XSSLIBSRC = $(LIBSRC)/Xss
 
-DEPXSSLIB = $(TOP)/exports/lib/libXss.a
+SOXSSREV = 1.0
+DEPXSSLIB =
 XSSLIB =  -lXss
 
 LINTXSS = $(XSSLIBSRC)/llib-Xss.ln
@@ -490,7 +495,8 @@ LINTXV = $(XVLIBSRC)/llib-Xv.ln
 
     XVMCLIBSRC = $(LIBSRC)/XvMC
 
-DEPXVMCLIB = $(TOP)/exports/lib/libXvMC.a
+SOXVMCREV = 1.0
+DEPXVMCLIB =
 XVMCLIB =  -lXvMC
 
 LINTXVMC = $(XVMCLIBSRC)/llib-XvMC.ln
@@ -775,9 +781,10 @@ FREETYPE2LIB =  -lfreetype
 
 LINTFREETYPE2 = $(FREETYPE2LIBSRC)/llib-freetype.ln
 
-FREETYPE2INCDIR=$(BUILDINCDIR)/freetype2
+FREETYPE2INCDIR=$(BUILDINCDIR)
 
-FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR)
+FREETYPE2INCLUDES = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/freetype2
+
 FREETYPE2DEFINES = -DFREETYPE2
 
           EXPATLIBSRC = $(LIBSRC)/expat
@@ -876,6 +883,14 @@ LINTXTRAP = $(XTRAPLIBSRC)/llib-XTrap.ln
          DEPLIBS9 = $(DEPLIBS)
          DEPLIBS10 = $(DEPLIBS)
 
+      FT2PRELOADPATTERN = libfreetype.so.?
+
+       FCPRELOADPATTERN = libfontconfig.so.?
+
+      XFTPRELOADPATTERN = libXft.so.?
+  XRENDERPRELOADPATTERN = libXrender.so.?
+    XFONTPRELOADPATTERN = libXfont*.so.?
+
 XMULIBONLY = -lXmu
 XMULIB = $(XMULIBONLY) $(XTOOLLIB) $(XLIB)
 
@@ -901,7 +916,7 @@ CXXPROJECT_DEFINES =
 # bcopy (or memcpy) cannot, write a routine called bcopy and link it in
 # or add -Dbcopy=mybcopy to the DEFINES list below.
 #
-# $XFree86: xc/programs/xterm/Imakefile,v 3.51 2003/10/24 20:38:22 tsi Exp $
+# $XFree86: xc/programs/xterm/Imakefile,v 3.53 2003/12/12 03:22:02 dawes Exp $
 #
 
 SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
@@ -919,7 +934,7 @@ SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
         UTF8SRC = charclass.c precompose.c wcwidth.c xutf8.c
         UTF8OBJ = charclass.o precompose.o wcwidth.o xutf8.o
 
-         XRFDEF = -DXRENDERFONT
+         XRFDEF = -DXRENDERFONT -DXFREE86_FT2
         XRFLIBS = $(XFTLIB) $(FONTCONFIGLIB) $(FREETYPE2LIB) $(EXPATLIB) $(XRENDERLIB)
      XRFDEPLIBS = $(DEPXFTLIB) $(DEPFONTCONFIGLIB) $(DEPFREETYPE2LIB) $(DEPEXPATLIB) $(DEPXRENDERLIB)
     XRFINCLUDES = $(XFTINCLUDES) -I$(XBUILDINCDIR)
@@ -929,8 +944,8 @@ SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
    MISC_DEFINES =
     XKB_DEFINES =
    PATH_DEFINES = -DPROJECTROOT=$(PROJECTROOT)
-        DEFINES = -I. $(XKB_DEFINES) $(TERMCAPDEFINES) $(FEATURE_DEFINES) $(SCROLLBAR_RIGHT) $(UTF8_OPTION) $(XRFDEF) $(PATH_DEFINES) $(TRACEDEF)
-       INCLUDES = $(XRFINCLUDES)
+        DEFINES = $(XKB_DEFINES) $(TERMCAPDEFINES) $(FEATURE_DEFINES) $(SCROLLBAR_RIGHT) $(UTF8_OPTION) $(XRFDEF) $(PATH_DEFINES) $(TRACEDEF)
+       INCLUDES = -I. $(XRFINCLUDES)
 
         MAINSRC = main.c
         MAINOBJ = main.o
@@ -1080,43 +1095,6 @@ install:: terminfo
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTDATFLAGS) terminfo $(DESTDIR)$(LIBDIR)/etc/xterm.terminfo
 
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/app-defaults; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/app-defaults); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/app-defaults); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d app-defaults -a ! -h app-defaults ]; then \
-	    (cd app-defaults; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/app-defaults; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r app-defaults; \
-	  $(LN) $${RELPATH}$(CONFDIR)/app-defaults .; \
-	fi
-
 install:: XTerm.ad
 	@if [ -d $(DESTDIR)$(XAPPLOADDIR) ]; then \
 		set +x; \
@@ -1128,43 +1106,6 @@ install:: XTerm.ad
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTAPPFLAGS) XTerm.ad $(DESTDIR)$(XAPPLOADDIR)/XTerm
 
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/app-defaults; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/app-defaults); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/app-defaults); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d app-defaults -a ! -h app-defaults ]; then \
-	    (cd app-defaults; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/app-defaults; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r app-defaults; \
-	  $(LN) $${RELPATH}$(CONFDIR)/app-defaults .; \
-	fi
-
 install:: UXTerm.ad
 	@if [ -d $(DESTDIR)$(XAPPLOADDIR) ]; then \
 		set +x; \
@@ -1175,43 +1116,6 @@ install:: UXTerm.ad
 		(set -x; $(MKDIRHIER) $(DESTDIR)$(XAPPLOADDIR)); \
 	fi
 	$(INSTALL) $(INSTALLFLAGS) $(INSTAPPFLAGS) UXTerm.ad $(DESTDIR)$(XAPPLOADDIR)/UXTerm
-
-install::
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-	  $(RM) $(DESTDIR)$(CONFDIR)/app-defaults; \
-	fi
-	@if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(LIBDIR)/. ]; then \
-			(set -x; rm -f $(DESTDIR)$(LIBDIR)/.); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(LIBDIR)/.); \
-	fi
-	@if [ -d $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-		set +x; \
-	else \
-		if [ -h $(DESTDIR)$(CONFDIR)/app-defaults ]; then \
-			(set -x; rm -f $(DESTDIR)$(CONFDIR)/app-defaults); \
-		fi; \
-		(set -x; $(MKDIRHIER) $(DESTDIR)$(CONFDIR)/app-defaults); \
-	fi
-	@for flag in ${MAKEFLAGS} ''; do \
-	  case "$$flag" in *=*) ;; --*) ;; *[i]*) set +e;; esac; done; \
-	if [ -d $(DESTDIR)$(LIBDIR)/. ]; then \
-	  RELPATH=`echo $(LIBDIR)/. | \
-		sed -e 's:^/::' -e 's:[^/.][^/]*:..:'g -e 's:/\.$$::'`; \
-	  cd $(DESTDIR)$(LIBDIR)/.; \
-	  if [ -d app-defaults -a ! -h app-defaults ]; then \
-	    (cd app-defaults; tar cf - . | \
-		(cd $(DESTDIR)$(CONFDIR)/app-defaults; \
-		 tar xf -; exit 0); exit 0); \
-	  fi; \
-	  $(RM) -r app-defaults; \
-	  $(LN) $${RELPATH}$(CONFDIR)/app-defaults .; \
-	fi
 
 install:: XTerm-col.ad
 	@if [ -d $(DESTDIR)$(XAPPLOADDIR) ]; then \
@@ -1251,7 +1155,7 @@ all:: xterm.$(MANNEWSUFFIX)
 
 xterm.$(MANNEWSUFFIX)::  xterm.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xterm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <xterm.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
 
 cleandir::
 	$(RM) xterm.$(MANNEWSUFFIX)
@@ -1294,7 +1198,7 @@ all:: resize.$(MANNEWSUFFIX)
 
 resize.$(MANNEWSUFFIX)::  resize.$(MANSRCSUFFIX)
 	$(RM) $@
-	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <resize.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
+	 	$(RAWCPP)  $(MANDEFS) $(EXTRAMANDEFS) <resize.$(MANSRCSUFFIX) | sed -e '/^#  *[0-9][0-9]*  *.*$$/d' 			-e '/^#line  *[0-9][0-9]*  *.*$$/d' 			-e '/^[ 	]*XCOMM$$/s/XCOMM/#/' 			-e '/^[ 	]*XCOMM[^a-zA-Z0-9_]/s/XCOMM/#/' 			-e '/^[ 	]*XHASH/s/XHASH/#/' 			-e '/\@\@$$/s/\@\@$$/\\/' >$@
 
 cleandir::
 	$(RM) resize.$(MANNEWSUFFIX)
@@ -1450,10 +1354,10 @@ button.o: ../../exports/include/X11/Xmu/Misc.h
 button.o: ../../exports/include/X11/Xfuncs.h
 button.o: ../../exports/include/X11/Xmu/Converters.h
 button.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-button.o: ../../exports/include/freetype2/freetype/freetype.h
-button.o: ../../exports/include/freetype2/ft2build.h
+button.o: ../../exports/include/ft2build.h
 button.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 button.o: ../../exports/include/freetype2/freetype/internal/internal.h
+button.o: ../../exports/include/freetype2/freetype/freetype.h
 button.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 button.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 button.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1472,8 +1376,7 @@ button.o: ../../exports/include/fontconfig/fontconfig.h
 button.o: ../../exports/include/X11/extensions/Xrender.h
 button.o: ../../exports/include/X11/extensions/render.h
 button.o: ../../exports/include/X11/Xft/XftCompat.h
-button.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-button.o: ../../exports/include/X11/Xatom.h
+button.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xatom.h
 button.o: ../../exports/include/X11/Xmu/Atoms.h
 button.o: ../../exports/include/X11/Xmu/StdSel.h ./xutf8.h ./data.h ./error.h
 button.o: ./menu.h ./xcharmouse.h ./charclass.h ./wcwidth.h
@@ -1520,10 +1423,10 @@ charproc.o: ../../exports/include/X11/Xmu/Misc.h
 charproc.o: ../../exports/include/X11/Xfuncs.h
 charproc.o: ../../exports/include/X11/Xmu/Converters.h
 charproc.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-charproc.o: ../../exports/include/freetype2/freetype/freetype.h
-charproc.o: ../../exports/include/freetype2/ft2build.h
+charproc.o: ../../exports/include/ft2build.h
 charproc.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 charproc.o: ../../exports/include/freetype2/freetype/internal/internal.h
+charproc.o: ../../exports/include/freetype2/freetype/freetype.h
 charproc.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 charproc.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 charproc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1542,7 +1445,7 @@ charproc.o: ../../exports/include/fontconfig/fontconfig.h
 charproc.o: ../../exports/include/X11/extensions/Xrender.h
 charproc.o: ../../exports/include/X11/extensions/render.h
 charproc.o: ../../exports/include/X11/Xft/XftCompat.h
-charproc.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
+charproc.o: ../../exports/include/X11/Xpoll.h
 charproc.o: ../../exports/include/X11/Xatom.h
 charproc.o: ../../exports/include/X11/cursorfont.h
 charproc.o: ../../exports/include/X11/Xmu/Atoms.h
@@ -1600,10 +1503,10 @@ charsets.o: ../../exports/include/X11/Xmu/Misc.h
 charsets.o: ../../exports/include/X11/Xfuncs.h
 charsets.o: ../../exports/include/X11/Xmu/Converters.h
 charsets.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-charsets.o: ../../exports/include/freetype2/freetype/freetype.h
-charsets.o: ../../exports/include/freetype2/ft2build.h
+charsets.o: ../../exports/include/ft2build.h
 charsets.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 charsets.o: ../../exports/include/freetype2/freetype/internal/internal.h
+charsets.o: ../../exports/include/freetype2/freetype/freetype.h
 charsets.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 charsets.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 charsets.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1622,8 +1525,8 @@ charsets.o: ../../exports/include/fontconfig/fontconfig.h
 charsets.o: ../../exports/include/X11/extensions/Xrender.h
 charsets.o: ../../exports/include/X11/extensions/render.h
 charsets.o: ../../exports/include/X11/Xft/XftCompat.h
-charsets.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-charsets.o: ./data.h ./fontutils.h ../../exports/include/X11/keysym.h
+charsets.o: ../../exports/include/X11/Xpoll.h ./data.h ./fontutils.h
+charsets.o: ../../exports/include/X11/keysym.h
 charsets.o: ../../exports/include/X11/keysymdef.h
 cursor.o: ./xterm.h ../../exports/include/X11/Xos.h
 cursor.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
@@ -1668,10 +1571,10 @@ cursor.o: ../../exports/include/X11/Xmu/Misc.h
 cursor.o: ../../exports/include/X11/Xfuncs.h
 cursor.o: ../../exports/include/X11/Xmu/Converters.h
 cursor.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-cursor.o: ../../exports/include/freetype2/freetype/freetype.h
-cursor.o: ../../exports/include/freetype2/ft2build.h
+cursor.o: ../../exports/include/ft2build.h
 cursor.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 cursor.o: ../../exports/include/freetype2/freetype/internal/internal.h
+cursor.o: ../../exports/include/freetype2/freetype/freetype.h
 cursor.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 cursor.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 cursor.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1690,19 +1593,28 @@ cursor.o: ../../exports/include/fontconfig/fontconfig.h
 cursor.o: ../../exports/include/X11/extensions/Xrender.h
 cursor.o: ../../exports/include/X11/extensions/render.h
 cursor.o: ../../exports/include/X11/Xft/XftCompat.h
-cursor.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-cursor.o: ./data.h
-data.o: ./ptyx.h ../../exports/include/X11/IntrinsicP.h
-data.o: ../../exports/include/X11/Intrinsic.h
-data.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+cursor.o: ../../exports/include/X11/Xpoll.h ./data.h
+data.o: ./data.h ./xterm.h ../../exports/include/X11/Xos.h
+data.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 data.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 data.o: /usr/include/machine/types.h /usr/include/ppc/types.h
 data.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
 data.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-data.o: ../../exports/include/X11/X.h ../../exports/include/X11/Xfuncproto.h
-data.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+data.o: /usr/include/string.h /usr/include/fcntl.h /usr/include/sys/fcntl.h
+data.o: /usr/include/unistd.h /usr/include/sys/unistd.h /usr/include/signal.h
+data.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+data.o: /usr/include/ppc/signal.h /usr/include/sys/time.h /usr/include/time.h
+data.o: /usr/include/machine/limits.h /usr/include/ppc/limits.h
+data.o: ../../exports/include/X11/Xarch.h /usr/include/sys/param.h
+data.o: /usr/include/sys/syslimits.h /usr/include/machine/param.h
+data.o: /usr/include/ppc/param.h /usr/include/stdlib.h
+data.o: /usr/include/sys/wait.h /usr/include/errno.h /usr/include/sys/errno.h
+data.o: ./proto.h ./ptyx.h ../../exports/include/X11/IntrinsicP.h
+data.o: ../../exports/include/X11/Intrinsic.h
+data.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+data.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
 data.o: ../../exports/include/X11/Xutil.h
-data.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
+data.o: ../../exports/include/X11/Xresource.h
 data.o: ../../exports/include/X11/Core.h
 data.o: ../../exports/include/X11/Composite.h
 data.o: ../../exports/include/X11/Constraint.h
@@ -1722,19 +1634,16 @@ data.o: ../../exports/include/X11/Xmu/Misc.h
 data.o: ../../exports/include/X11/Xfuncs.h
 data.o: ../../exports/include/X11/Xmu/Converters.h
 data.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-data.o: ../../exports/include/freetype2/freetype/freetype.h
-data.o: ../../exports/include/freetype2/ft2build.h
+data.o: ../../exports/include/ft2build.h
 data.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 data.o: ../../exports/include/freetype2/freetype/internal/internal.h
+data.o: ../../exports/include/freetype2/freetype/freetype.h
 data.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 data.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 data.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-data.o: /usr/include/limits.h /usr/include/machine/limits.h
-data.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-data.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdio.h
-data.o: /usr/include/stdlib.h /usr/include/setjmp.h
+data.o: /usr/include/limits.h /usr/include/ctype.h /usr/include/runetype.h
+data.o: /usr/include/stdio.h /usr/include/setjmp.h
 data.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-data.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
 data.o: ../../exports/include/X11/Xmd.h
 data.o: ../../exports/include/freetype2/freetype/fterrors.h
 data.o: ../../exports/include/freetype2/freetype/ftmoderr.h
@@ -1746,16 +1655,8 @@ data.o: ../../exports/include/freetype2/freetype/ftimage.h
 data.o: ../../exports/include/fontconfig/fontconfig.h
 data.o: ../../exports/include/X11/extensions/Xrender.h
 data.o: ../../exports/include/X11/extensions/render.h
-data.o: ../../exports/include/X11/Xft/XftCompat.h ./data.h ./xterm.h
-data.o: ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-data.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-data.o: /usr/include/sys/unistd.h /usr/include/signal.h
-data.o: /usr/include/sys/signal.h /usr/include/sys/time.h /usr/include/time.h
-data.o: ../../exports/include/X11/Xarch.h /usr/include/sys/param.h
-data.o: /usr/include/machine/param.h /usr/include/ppc/param.h
-data.o: /usr/include/sys/wait.h /usr/include/errno.h /usr/include/sys/errno.h
-data.o: ./proto.h ../../exports/include/X11/Xpoll.h
-data.o: ../../exports/include/X11/Xmd.h
+data.o: ../../exports/include/X11/Xft/XftCompat.h
+data.o: ../../exports/include/X11/Xpoll.h
 doublechr.o: ./xterm.h ../../exports/include/X11/Xos.h
 doublechr.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 doublechr.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1799,10 +1700,10 @@ doublechr.o: ../../exports/include/X11/Xmu/Misc.h
 doublechr.o: ../../exports/include/X11/Xfuncs.h
 doublechr.o: ../../exports/include/X11/Xmu/Converters.h
 doublechr.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-doublechr.o: ../../exports/include/freetype2/freetype/freetype.h
-doublechr.o: ../../exports/include/freetype2/ft2build.h
+doublechr.o: ../../exports/include/ft2build.h
 doublechr.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 doublechr.o: ../../exports/include/freetype2/freetype/internal/internal.h
+doublechr.o: ../../exports/include/freetype2/freetype/freetype.h
 doublechr.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 doublechr.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 doublechr.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1821,20 +1722,30 @@ doublechr.o: ../../exports/include/fontconfig/fontconfig.h
 doublechr.o: ../../exports/include/X11/extensions/Xrender.h
 doublechr.o: ../../exports/include/X11/extensions/render.h
 doublechr.o: ../../exports/include/X11/Xft/XftCompat.h
-doublechr.o: ../../exports/include/X11/Xpoll.h
-doublechr.o: ../../exports/include/X11/Xmd.h ./data.h ./fontutils.h
-fontutils.o: ./fontutils.h ./ptyx.h ../../exports/include/X11/IntrinsicP.h
-fontutils.o: ../../exports/include/X11/Intrinsic.h
-fontutils.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+doublechr.o: ../../exports/include/X11/Xpoll.h ./data.h ./fontutils.h
+fontutils.o: ./fontutils.h ./xterm.h ../../exports/include/X11/Xos.h
+fontutils.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 fontutils.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 fontutils.o: /usr/include/machine/types.h /usr/include/ppc/types.h
 fontutils.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
 fontutils.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-fontutils.o: ../../exports/include/X11/X.h
-fontutils.o: ../../exports/include/X11/Xfuncproto.h
-fontutils.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+fontutils.o: /usr/include/string.h /usr/include/fcntl.h
+fontutils.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+fontutils.o: /usr/include/sys/unistd.h /usr/include/signal.h
+fontutils.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+fontutils.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+fontutils.o: /usr/include/time.h /usr/include/machine/limits.h
+fontutils.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+fontutils.o: /usr/include/sys/param.h /usr/include/sys/syslimits.h
+fontutils.o: /usr/include/machine/param.h /usr/include/ppc/param.h
+fontutils.o: /usr/include/stdlib.h /usr/include/sys/wait.h
+fontutils.o: /usr/include/errno.h /usr/include/sys/errno.h ./proto.h ./ptyx.h
+fontutils.o: ../../exports/include/X11/IntrinsicP.h
+fontutils.o: ../../exports/include/X11/Intrinsic.h
+fontutils.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+fontutils.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
 fontutils.o: ../../exports/include/X11/Xutil.h
-fontutils.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
+fontutils.o: ../../exports/include/X11/Xresource.h
 fontutils.o: ../../exports/include/X11/Core.h
 fontutils.o: ../../exports/include/X11/Composite.h
 fontutils.o: ../../exports/include/X11/Constraint.h
@@ -1855,20 +1766,17 @@ fontutils.o: ../../exports/include/X11/Xmu/Misc.h
 fontutils.o: ../../exports/include/X11/Xfuncs.h
 fontutils.o: ../../exports/include/X11/Xmu/Converters.h
 fontutils.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-fontutils.o: ../../exports/include/freetype2/freetype/freetype.h
-fontutils.o: ../../exports/include/freetype2/ft2build.h
+fontutils.o: ../../exports/include/ft2build.h
 fontutils.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 fontutils.o: ../../exports/include/freetype2/freetype/internal/internal.h
+fontutils.o: ../../exports/include/freetype2/freetype/freetype.h
 fontutils.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 fontutils.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 fontutils.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-fontutils.o: /usr/include/limits.h /usr/include/machine/limits.h
-fontutils.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-fontutils.o: /usr/include/ctype.h /usr/include/runetype.h
-fontutils.o: /usr/include/stdio.h /usr/include/stdlib.h /usr/include/setjmp.h
-fontutils.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-fontutils.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-fontutils.o: ../../exports/include/X11/Xmd.h
+fontutils.o: /usr/include/limits.h /usr/include/ctype.h
+fontutils.o: /usr/include/runetype.h /usr/include/stdio.h
+fontutils.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
+fontutils.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 fontutils.o: ../../exports/include/freetype2/freetype/fterrors.h
 fontutils.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 fontutils.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -1879,17 +1787,9 @@ fontutils.o: ../../exports/include/freetype2/freetype/ftimage.h
 fontutils.o: ../../exports/include/fontconfig/fontconfig.h
 fontutils.o: ../../exports/include/X11/extensions/Xrender.h
 fontutils.o: ../../exports/include/X11/extensions/render.h
-fontutils.o: ../../exports/include/X11/Xft/XftCompat.h ./proto.h ./data.h
-fontutils.o: ./xterm.h ../../exports/include/X11/Xos.h /usr/include/fcntl.h
-fontutils.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
-fontutils.o: /usr/include/sys/unistd.h /usr/include/signal.h
-fontutils.o: /usr/include/sys/signal.h /usr/include/sys/time.h
-fontutils.o: /usr/include/time.h ../../exports/include/X11/Xarch.h
-fontutils.o: /usr/include/sys/param.h /usr/include/machine/param.h
-fontutils.o: /usr/include/ppc/param.h /usr/include/sys/wait.h
-fontutils.o: /usr/include/errno.h /usr/include/sys/errno.h
-fontutils.o: ../../exports/include/X11/Xpoll.h
-fontutils.o: ../../exports/include/X11/Xmd.h ./menu.h ./xstrings.h
+fontutils.o: ../../exports/include/X11/Xft/XftCompat.h
+fontutils.o: ../../exports/include/X11/Xpoll.h ./main.h ./data.h ./menu.h
+fontutils.o: ./xstrings.h
 input.o: ./xterm.h ../../exports/include/X11/Xos.h
 input.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 input.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -1933,10 +1833,10 @@ input.o: ../../exports/include/X11/Xmu/Misc.h
 input.o: ../../exports/include/X11/Xfuncs.h
 input.o: ../../exports/include/X11/Xmu/Converters.h
 input.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-input.o: ../../exports/include/freetype2/freetype/freetype.h
-input.o: ../../exports/include/freetype2/ft2build.h
+input.o: ../../exports/include/ft2build.h
 input.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 input.o: ../../exports/include/freetype2/freetype/internal/internal.h
+input.o: ../../exports/include/freetype2/freetype/freetype.h
 input.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 input.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 input.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -1955,8 +1855,7 @@ input.o: ../../exports/include/fontconfig/fontconfig.h
 input.o: ../../exports/include/X11/extensions/Xrender.h
 input.o: ../../exports/include/X11/extensions/render.h
 input.o: ../../exports/include/X11/Xft/XftCompat.h
-input.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-input.o: ../../exports/include/X11/keysym.h
+input.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/keysym.h
 input.o: ../../exports/include/X11/keysymdef.h
 input.o: ../../exports/include/X11/DECkeysym.h
 input.o: ../../exports/include/X11/Sunkeysym.h ./xutf8.h ./data.h
@@ -2001,10 +1900,10 @@ menu.o: ../../exports/include/X11/Xmu/Misc.h
 menu.o: ../../exports/include/X11/Xfuncs.h
 menu.o: ../../exports/include/X11/Xmu/Converters.h
 menu.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-menu.o: ../../exports/include/freetype2/freetype/freetype.h
-menu.o: ../../exports/include/freetype2/ft2build.h
+menu.o: ../../exports/include/ft2build.h
 menu.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 menu.o: ../../exports/include/freetype2/freetype/internal/internal.h
+menu.o: ../../exports/include/freetype2/freetype/freetype.h
 menu.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 menu.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 menu.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2023,8 +1922,7 @@ menu.o: ../../exports/include/fontconfig/fontconfig.h
 menu.o: ../../exports/include/X11/extensions/Xrender.h
 menu.o: ../../exports/include/X11/extensions/render.h
 menu.o: ../../exports/include/X11/Xft/XftCompat.h
-menu.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-menu.o: ./data.h ./menu.h ./fontutils.h
+menu.o: ../../exports/include/X11/Xpoll.h ./data.h ./menu.h ./fontutils.h
 menu.o: ../../exports/include/X11/Xmu/CharSet.h
 menu.o: ../../exports/include/X11/Xaw/SimpleMenu.h
 menu.o: ../../exports/include/X11/Xaw/Box.h
@@ -2071,10 +1969,10 @@ misc.o: ../../exports/include/X11/Xmu/Misc.h
 misc.o: ../../exports/include/X11/Xfuncs.h
 misc.o: ../../exports/include/X11/Xmu/Converters.h
 misc.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-misc.o: ../../exports/include/freetype2/freetype/freetype.h
-misc.o: ../../exports/include/freetype2/ft2build.h
+misc.o: ../../exports/include/ft2build.h
 misc.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 misc.o: ../../exports/include/freetype2/freetype/internal/internal.h
+misc.o: ../../exports/include/freetype2/freetype/freetype.h
 misc.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 misc.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 misc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2093,9 +1991,8 @@ misc.o: ../../exports/include/fontconfig/fontconfig.h
 misc.o: ../../exports/include/X11/extensions/Xrender.h
 misc.o: ../../exports/include/X11/extensions/render.h
 misc.o: ../../exports/include/X11/Xft/XftCompat.h
-misc.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-misc.o: /usr/include/sys/stat.h /usr/include/pwd.h
-misc.o: ../../exports/include/X11/Xatom.h
+misc.o: ../../exports/include/X11/Xpoll.h /usr/include/sys/stat.h
+misc.o: /usr/include/pwd.h ../../exports/include/X11/Xatom.h
 misc.o: ../../exports/include/X11/cursorfont.h
 misc.o: ../../exports/include/X11/Xmu/Error.h
 misc.o: ../../exports/include/X11/Xmu/SysUtil.h
@@ -2145,10 +2042,10 @@ print.o: ../../exports/include/X11/Xmu/Misc.h
 print.o: ../../exports/include/X11/Xfuncs.h
 print.o: ../../exports/include/X11/Xmu/Converters.h
 print.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-print.o: ../../exports/include/freetype2/freetype/freetype.h
-print.o: ../../exports/include/freetype2/ft2build.h
+print.o: ../../exports/include/ft2build.h
 print.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 print.o: ../../exports/include/freetype2/freetype/internal/internal.h
+print.o: ../../exports/include/freetype2/freetype/freetype.h
 print.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 print.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 print.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2167,8 +2064,7 @@ print.o: ../../exports/include/fontconfig/fontconfig.h
 print.o: ../../exports/include/X11/extensions/Xrender.h
 print.o: ../../exports/include/X11/extensions/render.h
 print.o: ../../exports/include/X11/Xft/XftCompat.h
-print.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-print.o: ./data.h ./menu.h ./error.h
+print.o: ../../exports/include/X11/Xpoll.h ./data.h ./menu.h ./error.h
 ptydata.o: ./data.h ./xterm.h ../../exports/include/X11/Xos.h
 ptydata.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 ptydata.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2212,10 +2108,10 @@ ptydata.o: ../../exports/include/X11/Xmu/Misc.h
 ptydata.o: ../../exports/include/X11/Xfuncs.h
 ptydata.o: ../../exports/include/X11/Xmu/Converters.h
 ptydata.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-ptydata.o: ../../exports/include/freetype2/freetype/freetype.h
-ptydata.o: ../../exports/include/freetype2/ft2build.h
+ptydata.o: ../../exports/include/ft2build.h
 ptydata.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 ptydata.o: ../../exports/include/freetype2/freetype/internal/internal.h
+ptydata.o: ../../exports/include/freetype2/freetype/freetype.h
 ptydata.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 ptydata.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 ptydata.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2234,7 +2130,7 @@ ptydata.o: ../../exports/include/fontconfig/fontconfig.h
 ptydata.o: ../../exports/include/X11/extensions/Xrender.h
 ptydata.o: ../../exports/include/X11/extensions/render.h
 ptydata.o: ../../exports/include/X11/Xft/XftCompat.h
-ptydata.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
+ptydata.o: ../../exports/include/X11/Xpoll.h
 screen.o: /usr/include/stdio.h /usr/include/sys/types.h
 screen.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 screen.o: /usr/include/machine/types.h /usr/include/ppc/types.h
@@ -2278,10 +2174,10 @@ screen.o: ../../exports/include/X11/Xmu/Misc.h
 screen.o: ../../exports/include/X11/Xfuncs.h
 screen.o: ../../exports/include/X11/Xmu/Converters.h
 screen.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-screen.o: ../../exports/include/freetype2/freetype/freetype.h
-screen.o: ../../exports/include/freetype2/ft2build.h
+screen.o: ../../exports/include/ft2build.h
 screen.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 screen.o: ../../exports/include/freetype2/freetype/internal/internal.h
+screen.o: ../../exports/include/freetype2/freetype/freetype.h
 screen.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 screen.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 screen.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2299,9 +2195,8 @@ screen.o: ../../exports/include/fontconfig/fontconfig.h
 screen.o: ../../exports/include/X11/extensions/Xrender.h
 screen.o: ../../exports/include/X11/extensions/render.h
 screen.o: ../../exports/include/X11/Xft/XftCompat.h
-screen.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-screen.o: ./error.h ./data.h ./xcharmouse.h ./xterm_io.h
-screen.o: /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
+screen.o: ../../exports/include/X11/Xpoll.h ./error.h ./data.h ./xcharmouse.h
+screen.o: ./xterm_io.h /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
 screen.o: /usr/include/sys/ioccom.h /usr/include/sys/filio.h
 screen.o: /usr/include/sys/sockio.h /usr/include/termios.h
 screen.o: /usr/include/sys/termios.h /usr/include/sys/ttydefaults.h
@@ -2349,10 +2244,10 @@ scrollbar.o: ../../exports/include/X11/Xmu/Misc.h
 scrollbar.o: ../../exports/include/X11/Xfuncs.h
 scrollbar.o: ../../exports/include/X11/Xmu/Converters.h
 scrollbar.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-scrollbar.o: ../../exports/include/freetype2/freetype/freetype.h
-scrollbar.o: ../../exports/include/freetype2/ft2build.h
+scrollbar.o: ../../exports/include/ft2build.h
 scrollbar.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 scrollbar.o: ../../exports/include/freetype2/freetype/internal/internal.h
+scrollbar.o: ../../exports/include/freetype2/freetype/freetype.h
 scrollbar.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 scrollbar.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 scrollbar.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2372,7 +2267,6 @@ scrollbar.o: ../../exports/include/X11/extensions/Xrender.h
 scrollbar.o: ../../exports/include/X11/extensions/render.h
 scrollbar.o: ../../exports/include/X11/Xft/XftCompat.h
 scrollbar.o: ../../exports/include/X11/Xpoll.h
-scrollbar.o: ../../exports/include/X11/Xmd.h
 scrollbar.o: ../../exports/include/X11/Xatom.h
 scrollbar.o: ../../exports/include/X11/Xaw/Scrollbar.h ./data.h ./error.h
 scrollbar.o: ./menu.h ./xcharmouse.h
@@ -2416,10 +2310,10 @@ tabs.o: ../../exports/include/X11/Xmu/Misc.h
 tabs.o: ../../exports/include/X11/Xfuncs.h
 tabs.o: ../../exports/include/X11/Xmu/Converters.h
 tabs.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-tabs.o: ../../exports/include/freetype2/freetype/freetype.h
-tabs.o: ../../exports/include/freetype2/ft2build.h
+tabs.o: ../../exports/include/ft2build.h
 tabs.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 tabs.o: ../../exports/include/freetype2/freetype/internal/internal.h
+tabs.o: ../../exports/include/freetype2/freetype/freetype.h
 tabs.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 tabs.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 tabs.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2438,8 +2332,7 @@ tabs.o: ../../exports/include/fontconfig/fontconfig.h
 tabs.o: ../../exports/include/X11/extensions/Xrender.h
 tabs.o: ../../exports/include/X11/extensions/render.h
 tabs.o: ../../exports/include/X11/Xft/XftCompat.h
-tabs.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-tabs.o: ./data.h
+tabs.o: ../../exports/include/X11/Xpoll.h ./data.h
 util.o: ./xterm.h ../../exports/include/X11/Xos.h
 util.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 util.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2480,10 +2373,10 @@ util.o: ../../exports/include/X11/Xmu/Misc.h
 util.o: ../../exports/include/X11/Xfuncs.h
 util.o: ../../exports/include/X11/Xmu/Converters.h
 util.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-util.o: ../../exports/include/freetype2/freetype/freetype.h
-util.o: ../../exports/include/freetype2/ft2build.h
+util.o: ../../exports/include/ft2build.h
 util.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 util.o: ../../exports/include/freetype2/freetype/internal/internal.h
+util.o: ../../exports/include/freetype2/freetype/freetype.h
 util.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 util.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 util.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2502,8 +2395,8 @@ util.o: ../../exports/include/fontconfig/fontconfig.h
 util.o: ../../exports/include/X11/extensions/Xrender.h
 util.o: ../../exports/include/X11/extensions/render.h
 util.o: ../../exports/include/X11/Xft/XftCompat.h
-util.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-util.o: ./data.h ./error.h ./menu.h ./fontutils.h ./wcwidth.h
+util.o: ../../exports/include/X11/Xpoll.h ./data.h ./error.h ./menu.h
+util.o: ./fontutils.h ./wcwidth.h
 xstrings.o: ./xterm.h ../../exports/include/X11/Xos.h
 xstrings.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 xstrings.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2547,10 +2440,10 @@ xstrings.o: ../../exports/include/X11/Xmu/Misc.h
 xstrings.o: ../../exports/include/X11/Xfuncs.h
 xstrings.o: ../../exports/include/X11/Xmu/Converters.h
 xstrings.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-xstrings.o: ../../exports/include/freetype2/freetype/freetype.h
-xstrings.o: ../../exports/include/freetype2/ft2build.h
+xstrings.o: ../../exports/include/ft2build.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 xstrings.o: ../../exports/include/freetype2/freetype/internal/internal.h
+xstrings.o: ../../exports/include/freetype2/freetype/freetype.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2569,8 +2462,7 @@ xstrings.o: ../../exports/include/fontconfig/fontconfig.h
 xstrings.o: ../../exports/include/X11/extensions/Xrender.h
 xstrings.o: ../../exports/include/X11/extensions/render.h
 xstrings.o: ../../exports/include/X11/Xft/XftCompat.h
-xstrings.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-xstrings.o: ./xstrings.h
+xstrings.o: ../../exports/include/X11/Xpoll.h ./xstrings.h
 TekPrsTbl.o: ./Tekparse.h
 Tekproc.o: ./xterm.h ../../exports/include/X11/Xos.h
 Tekproc.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
@@ -2615,10 +2507,10 @@ Tekproc.o: ../../exports/include/X11/Xmu/Misc.h
 Tekproc.o: ../../exports/include/X11/Xfuncs.h
 Tekproc.o: ../../exports/include/X11/Xmu/Converters.h
 Tekproc.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-Tekproc.o: ../../exports/include/freetype2/freetype/freetype.h
-Tekproc.o: ../../exports/include/freetype2/ft2build.h
+Tekproc.o: ../../exports/include/ft2build.h
 Tekproc.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 Tekproc.o: ../../exports/include/freetype2/freetype/internal/internal.h
+Tekproc.o: ../../exports/include/freetype2/freetype/freetype.h
 Tekproc.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 Tekproc.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 Tekproc.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2637,23 +2529,34 @@ Tekproc.o: ../../exports/include/fontconfig/fontconfig.h
 Tekproc.o: ../../exports/include/X11/extensions/Xrender.h
 Tekproc.o: ../../exports/include/X11/extensions/render.h
 Tekproc.o: ../../exports/include/X11/Xft/XftCompat.h
-Tekproc.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
+Tekproc.o: ../../exports/include/X11/Xpoll.h
 Tekproc.o: ../../exports/include/X11/Xatom.h
 Tekproc.o: ../../exports/include/X11/cursorfont.h
 Tekproc.o: ../../exports/include/X11/Xmu/CharSet.h ./Tekparse.h ./data.h
 Tekproc.o: ./error.h ./menu.h
-VTPrsTbl.o: ./VTparse.h ./ptyx.h ../../exports/include/X11/IntrinsicP.h
-VTPrsTbl.o: ../../exports/include/X11/Intrinsic.h
-VTPrsTbl.o: ../../exports/include/X11/Xlib.h /usr/include/sys/types.h
+VTPrsTbl.o: ./VTparse.h ./xterm.h ../../exports/include/X11/Xos.h
+VTPrsTbl.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 VTPrsTbl.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
 VTPrsTbl.o: /usr/include/machine/types.h /usr/include/ppc/types.h
 VTPrsTbl.o: /usr/include/machine/ansi.h /usr/include/ppc/ansi.h
 VTPrsTbl.o: /usr/include/machine/endian.h /usr/include/ppc/endian.h
-VTPrsTbl.o: ../../exports/include/X11/X.h
-VTPrsTbl.o: ../../exports/include/X11/Xfuncproto.h
-VTPrsTbl.o: ../../exports/include/X11/Xosdefs.h /usr/include/stddef.h
+VTPrsTbl.o: /usr/include/string.h /usr/include/fcntl.h
+VTPrsTbl.o: /usr/include/sys/fcntl.h /usr/include/unistd.h
+VTPrsTbl.o: /usr/include/sys/unistd.h /usr/include/signal.h
+VTPrsTbl.o: /usr/include/sys/signal.h /usr/include/machine/signal.h
+VTPrsTbl.o: /usr/include/ppc/signal.h /usr/include/sys/time.h
+VTPrsTbl.o: /usr/include/time.h /usr/include/machine/limits.h
+VTPrsTbl.o: /usr/include/ppc/limits.h ../../exports/include/X11/Xarch.h
+VTPrsTbl.o: /usr/include/sys/param.h /usr/include/sys/syslimits.h
+VTPrsTbl.o: /usr/include/machine/param.h /usr/include/ppc/param.h
+VTPrsTbl.o: /usr/include/stdlib.h /usr/include/sys/wait.h
+VTPrsTbl.o: /usr/include/errno.h /usr/include/sys/errno.h ./proto.h ./ptyx.h
+VTPrsTbl.o: ../../exports/include/X11/IntrinsicP.h
+VTPrsTbl.o: ../../exports/include/X11/Intrinsic.h
+VTPrsTbl.o: ../../exports/include/X11/Xlib.h ../../exports/include/X11/X.h
+VTPrsTbl.o: ../../exports/include/X11/Xfuncproto.h /usr/include/stddef.h
 VTPrsTbl.o: ../../exports/include/X11/Xutil.h
-VTPrsTbl.o: ../../exports/include/X11/Xresource.h /usr/include/string.h
+VTPrsTbl.o: ../../exports/include/X11/Xresource.h
 VTPrsTbl.o: ../../exports/include/X11/Core.h
 VTPrsTbl.o: ../../exports/include/X11/Composite.h
 VTPrsTbl.o: ../../exports/include/X11/Constraint.h
@@ -2674,20 +2577,17 @@ VTPrsTbl.o: ../../exports/include/X11/Xmu/Misc.h
 VTPrsTbl.o: ../../exports/include/X11/Xfuncs.h
 VTPrsTbl.o: ../../exports/include/X11/Xmu/Converters.h
 VTPrsTbl.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-VTPrsTbl.o: ../../exports/include/freetype2/freetype/freetype.h
-VTPrsTbl.o: ../../exports/include/freetype2/ft2build.h
+VTPrsTbl.o: ../../exports/include/ft2build.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/internal/internal.h
+VTPrsTbl.o: ../../exports/include/freetype2/freetype/freetype.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
-VTPrsTbl.o: /usr/include/limits.h /usr/include/machine/limits.h
-VTPrsTbl.o: /usr/include/ppc/limits.h /usr/include/sys/syslimits.h
-VTPrsTbl.o: /usr/include/ctype.h /usr/include/runetype.h /usr/include/stdio.h
-VTPrsTbl.o: /usr/include/stdlib.h /usr/include/setjmp.h
-VTPrsTbl.o: /usr/include/machine/setjmp.h /usr/include/ppc/setjmp.h
-VTPrsTbl.o: /usr/include/machine/signal.h /usr/include/ppc/signal.h
-VTPrsTbl.o: ../../exports/include/X11/Xmd.h
+VTPrsTbl.o: /usr/include/limits.h /usr/include/ctype.h
+VTPrsTbl.o: /usr/include/runetype.h /usr/include/stdio.h
+VTPrsTbl.o: /usr/include/setjmp.h /usr/include/machine/setjmp.h
+VTPrsTbl.o: /usr/include/ppc/setjmp.h ../../exports/include/X11/Xmd.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/fterrors.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/ftmoderr.h
 VTPrsTbl.o: ../../exports/include/freetype2/freetype/fterrdef.h
@@ -2699,6 +2599,7 @@ VTPrsTbl.o: ../../exports/include/fontconfig/fontconfig.h
 VTPrsTbl.o: ../../exports/include/X11/extensions/Xrender.h
 VTPrsTbl.o: ../../exports/include/X11/extensions/render.h
 VTPrsTbl.o: ../../exports/include/X11/Xft/XftCompat.h
+VTPrsTbl.o: ../../exports/include/X11/Xpoll.h
 main.o: ./version.h ./xterm.h ../../exports/include/X11/Xos.h
 main.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 main.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -2739,10 +2640,10 @@ main.o: ../../exports/include/X11/Xmu/Misc.h
 main.o: ../../exports/include/X11/Xfuncs.h
 main.o: ../../exports/include/X11/Xmu/Converters.h
 main.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-main.o: ../../exports/include/freetype2/freetype/freetype.h
-main.o: ../../exports/include/freetype2/ft2build.h
+main.o: ../../exports/include/ft2build.h
 main.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 main.o: ../../exports/include/freetype2/freetype/internal/internal.h
+main.o: ../../exports/include/freetype2/freetype/freetype.h
 main.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 main.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 main.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2761,7 +2662,7 @@ main.o: ../../exports/include/fontconfig/fontconfig.h
 main.o: ../../exports/include/X11/extensions/Xrender.h
 main.o: ../../exports/include/X11/extensions/render.h
 main.o: ../../exports/include/X11/Xft/XftCompat.h
-main.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
+main.o: ../../exports/include/X11/Xpoll.h
 main.o: ../../exports/include/X11/cursorfont.h
 main.o: ../../exports/include/X11/Xlocale.h /usr/include/pwd.h ./data.h
 main.o: ./error.h ./menu.h ./main.h ./xstrings.h ./xterm_io.h
@@ -2814,10 +2715,10 @@ charclass.o: ../../exports/include/X11/Xmu/Misc.h
 charclass.o: ../../exports/include/X11/Xfuncs.h
 charclass.o: ../../exports/include/X11/Xmu/Converters.h
 charclass.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-charclass.o: ../../exports/include/freetype2/freetype/freetype.h
-charclass.o: ../../exports/include/freetype2/ft2build.h
+charclass.o: ../../exports/include/ft2build.h
 charclass.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 charclass.o: ../../exports/include/freetype2/freetype/internal/internal.h
+charclass.o: ../../exports/include/freetype2/freetype/freetype.h
 charclass.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 charclass.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 charclass.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2836,8 +2737,7 @@ charclass.o: ../../exports/include/fontconfig/fontconfig.h
 charclass.o: ../../exports/include/X11/extensions/Xrender.h
 charclass.o: ../../exports/include/X11/extensions/render.h
 charclass.o: ../../exports/include/X11/Xft/XftCompat.h
-charclass.o: ../../exports/include/X11/Xpoll.h
-charclass.o: ../../exports/include/X11/Xmd.h ./charclass.h
+charclass.o: ../../exports/include/X11/Xpoll.h ./charclass.h
 precompose.o: ./precompose.h
 wcwidth.o: ./wcwidth.h /usr/include/stddef.h /usr/include/machine/types.h
 wcwidth.o: /usr/include/ppc/types.h /usr/include/sys/cdefs.h
@@ -2885,10 +2785,10 @@ xutf8.o: ../../exports/include/X11/Xmu/Misc.h
 xutf8.o: ../../exports/include/X11/Xfuncs.h
 xutf8.o: ../../exports/include/X11/Xmu/Converters.h
 xutf8.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-xutf8.o: ../../exports/include/freetype2/freetype/freetype.h
-xutf8.o: ../../exports/include/freetype2/ft2build.h
+xutf8.o: ../../exports/include/ft2build.h
 xutf8.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 xutf8.o: ../../exports/include/freetype2/freetype/internal/internal.h
+xutf8.o: ../../exports/include/freetype2/freetype/freetype.h
 xutf8.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 xutf8.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 xutf8.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2907,8 +2807,7 @@ xutf8.o: ../../exports/include/fontconfig/fontconfig.h
 xutf8.o: ../../exports/include/X11/extensions/Xrender.h
 xutf8.o: ../../exports/include/X11/extensions/render.h
 xutf8.o: ../../exports/include/X11/Xft/XftCompat.h
-xutf8.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-xutf8.o: ../../exports/include/X11/Xatom.h
+xutf8.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xatom.h
 xutf8.o: ../../exports/include/X11/Xmu/Xmu.h
 xutf8.o: ../../exports/include/X11/Xmu/Atoms.h
 xutf8.o: ../../exports/include/X11/Xmu/CharSet.h
@@ -2958,10 +2857,10 @@ resize.o: ../../exports/include/X11/Xmu/Misc.h
 resize.o: ../../exports/include/X11/Xfuncs.h
 resize.o: ../../exports/include/X11/Xmu/Converters.h
 resize.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-resize.o: ../../exports/include/freetype2/freetype/freetype.h
-resize.o: ../../exports/include/freetype2/ft2build.h
+resize.o: ../../exports/include/ft2build.h
 resize.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 resize.o: ../../exports/include/freetype2/freetype/internal/internal.h
+resize.o: ../../exports/include/freetype2/freetype/freetype.h
 resize.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 resize.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 resize.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -2980,13 +2879,12 @@ resize.o: ../../exports/include/fontconfig/fontconfig.h
 resize.o: ../../exports/include/X11/extensions/Xrender.h
 resize.o: ../../exports/include/X11/extensions/render.h
 resize.o: ../../exports/include/X11/Xft/XftCompat.h
-resize.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-resize.o: ./xstrings.h ./xterm_io.h /usr/include/sys/ioctl.h
-resize.o: /usr/include/sys/ttycom.h /usr/include/sys/ioccom.h
-resize.o: /usr/include/sys/filio.h /usr/include/sys/sockio.h
-resize.o: /usr/include/termios.h /usr/include/sys/termios.h
-resize.o: /usr/include/sys/ttydefaults.h /usr/include/sys/resource.h
-resize.o: /usr/include/pwd.h
+resize.o: ../../exports/include/X11/Xpoll.h ./xstrings.h ./xterm_io.h
+resize.o: /usr/include/sys/ioctl.h /usr/include/sys/ttycom.h
+resize.o: /usr/include/sys/ioccom.h /usr/include/sys/filio.h
+resize.o: /usr/include/sys/sockio.h /usr/include/termios.h
+resize.o: /usr/include/sys/termios.h /usr/include/sys/ttydefaults.h
+resize.o: /usr/include/sys/resource.h /usr/include/pwd.h
 xstrings.o: ./xterm.h ../../exports/include/X11/Xos.h
 xstrings.o: ../../exports/include/X11/Xosdefs.h /usr/include/sys/types.h
 xstrings.o: /usr/include/sys/appleapiopts.h /usr/include/sys/cdefs.h
@@ -3030,10 +2928,10 @@ xstrings.o: ../../exports/include/X11/Xmu/Misc.h
 xstrings.o: ../../exports/include/X11/Xfuncs.h
 xstrings.o: ../../exports/include/X11/Xmu/Converters.h
 xstrings.o: ../../exports/include/X11/Xft/Xft.h /usr/include/stdarg.h
-xstrings.o: ../../exports/include/freetype2/freetype/freetype.h
-xstrings.o: ../../exports/include/freetype2/ft2build.h
+xstrings.o: ../../exports/include/ft2build.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftheader.h
 xstrings.o: ../../exports/include/freetype2/freetype/internal/internal.h
+xstrings.o: ../../exports/include/freetype2/freetype/freetype.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftconfig.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftoption.h
 xstrings.o: ../../exports/include/freetype2/freetype/config/ftstdlib.h
@@ -3052,5 +2950,4 @@ xstrings.o: ../../exports/include/fontconfig/fontconfig.h
 xstrings.o: ../../exports/include/X11/extensions/Xrender.h
 xstrings.o: ../../exports/include/X11/extensions/render.h
 xstrings.o: ../../exports/include/X11/Xft/XftCompat.h
-xstrings.o: ../../exports/include/X11/Xpoll.h ../../exports/include/X11/Xmd.h
-xstrings.o: ./xstrings.h
+xstrings.o: ../../exports/include/X11/Xpoll.h ./xstrings.h
