@@ -1,4 +1,4 @@
-/* $Id: gc.c,v 1.3 2003/10/27 22:30:12 cegger Exp $
+/* $Id: creategc.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -52,7 +52,7 @@ Bool xggiCreateGC(GCPtr pGC)
 		break;
 	case 24:
 	case 32:
-		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+		if (MASTER_VISUAL_BPP(scr) == 24) {
 			ret = cfb24CreateGC(pGC);
 		} else {
 			ret = cfb32CreateGC(pGC);
