@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.4 2003/10/09 20:35:39 cegger Exp $
+/* $Id: screen.c,v 1.5 2003/10/16 18:08:34 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -64,6 +64,8 @@ static void reset_xggiscreen(int i)
 	SCREEN_SCR(i) = NULL;
 	SCREEN_BACKBUFFER(i) = NULL;
 	SCREEN_ISMAPPED(i) = 1;
+
+	SCREEN(i).GC = NULL;
 
 	return;
 }
