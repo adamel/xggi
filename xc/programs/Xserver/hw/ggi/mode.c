@@ -1,4 +1,4 @@
-/* $Id: mode.c,v 1.2 2003/11/11 06:36:07 cegger Exp $
+/* $Id: mode.c,v 1.3 2003/11/11 17:02:38 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Mode handling
@@ -43,10 +43,12 @@ int xggiSwitchMode(int scr, ggi_mode *mode)
 	}	/* if */
 
 	ggiCheckMode(MASTER_VISUAL_VIS(scr), mode);
-
+#if 0
 	if (scr == 0) {
 		gt = MASTER_VISUAL_MODE(scr).graphtype;
 	}	/* if */
+#endif
+	gt = MASTER_VISUAL_MODE(MASTER_SCREEN_NR).graphtype;
 
 	if (GT_SIZE(mode->graphtype) != 1 &&
 	    GT_SIZE(mode->graphtype) != 8 &&
