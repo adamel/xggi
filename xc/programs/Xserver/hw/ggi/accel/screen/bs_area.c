@@ -1,4 +1,4 @@
-/* $Id: accel_bs.c,v 1.2 2003/10/26 23:12:47 cegger Exp $
+/* $Id: bs_area.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -41,11 +41,13 @@ void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 			WindowPtr pWin)
 {
 	int scr;
+	BoxPtr pbox;
+	int nboxes;
 
 	scr = xggiGetScreenIdx(pPixmap->drawable.pScreen);
 
-	BoxPtr pbox = REGION_RECTS(prgnSave);
-	int nboxes = REGION_NUM_RECTS(prgnSave);
+	pbox = REGION_RECTS(prgnSave);
+	nboxes = REGION_NUM_RECTS(prgnSave);
 
 	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 	while(nboxes--) {
