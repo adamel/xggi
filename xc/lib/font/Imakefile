@@ -69,16 +69,6 @@ REQUIREDLIBS = SharedXfontReqs
 FREETYPEPROFILEOBJS = FreeType/profiled/?*.o
       FREETYPEDONES = FreeType/DONE
 #endif
-#if BuildXTrueType
-            XTTDIRS = X-TrueType
-#if XTTInLibXFont
-      XTTSHAREDOBJS = X-TrueType/?*.o
-      XTTSTATICOBJS = X-TrueType/$(STATIC_OBJSDIR)?*.o
-       XTTDEBUGOBJS = X-TrueType/debugger/?*.o
-     XTTPROFILEOBJS = X-TrueType/profiled/?*.o
-           XTTDONES = X-TrueType/DONE
-#endif
-#endif
 #if BuildBuiltinFonts
         BUILTINDIRS = builtins
   BUILTINSHAREDOBJS = builtins/?*.o
@@ -98,30 +88,30 @@ FONTCACHEPROFILEOBJS = fontcache/profiled/?*.o
 
        SUBDIRS = bitmap fontfile fc $(FONTCACHEDIRS) \
 		 $(SPEEDODIRS) $(TYPE1DIRS) \
-		 $(FREETYPEDIRS) $(XTTDIRS) $(BUILTINDIRS) \
+		 $(FREETYPEDIRS) $(BUILTINDIRS) \
 		 util $(STUBDIRS)
    SHARED_OBJS = bitmap/?*.o fontfile/?*.o fc/?*.o $(FONTCACHESHAREDOBJS) \
 		 $(SPEEDOSHAREDOBJS) $(TYPE1SHAREDOBJS) \
-		 $(FREETYPESHAREDOBJS) $(XTTSHAREDOBJS) \
+		 $(FREETYPESHAREDOBJS) \
 		 $(BUILTINSHAREDOBJS) util/?*.o
    STATIC_OBJS = bitmap/$(STATIC_OBJSDIR)?*.o fontfile/$(STATIC_OBJSDIR)?*.o \
 		 fc/$(STATIC_OBJSDIR)?*.o $(FONTCACHESTATICOBJS) \
 		 $(SPEEDOSTATICOBJS) $(TYPE1STATICOBJS) \
-		 $(FREETYPESTATICOBJS) $(XTTSTATICOBJS) \
+		 $(FREETYPESTATICOBJS) \
 		 $(BUILTINSTATICOBJS) util/$(STATIC_OBJSDIR)?*.o
     DEBUG_OBJS = bitmap/debugger/?*.o fontfile/debugger/?*.o fc/debugger/?*.o \
 		 $(FONTCACHEDEBUGOBJS) \
 		 $(SPEEDODEBUGOBJS) $(TYPE1DEBUGOBJS) \
-		 $(FREETYPEDEBUGOBJS) $(XTTDEBUGOBJS) \
+		 $(FREETYPEDEBUGOBJS) \
 		 $(BUILTINDEBUGOBJS) util/debugger/?*.o
   PROFILE_OBJS = bitmap/profiled/?*.o fontfile/profiled/?*.o fc/profiled/?*.o \
 		 $(FONTCACHEPROFILEOBJS) \
 		 $(SPEEDOPROFILEOBJS) $(TYPE1PROFILEOBJS) \
-		 $(FREETYPEPROFILEOBJS) $(XTTPROFILEOBJS) \
+		 $(FREETYPEPROFILEOBJS) \
 		 $(BUILTINPROFILEOBJS) util/profiled/?*.o
          DONES = bitmap/DONE fontfile/DONE fc/DONE $(FONTCACHEDONES) \
 		 $(SPEEDODONES) $(TYPE1DONES) \
-		 $(FREETYPEDONES) $(XTTDONES) \
+		 $(FREETYPEDONES) \
 		 $(BUILTINDONES) util/DONE
 
 #if BuildServer && DoLoadableServer

@@ -123,10 +123,13 @@ from The Open Group.
 #else
 #include "Xmd.h"
 #include "Xdefs.h"
+#endif
+
+#ifdef FONTMODULE
+#include "os.h"
 #include "xf86_ansic.h"
 #endif
 
-#include "os.h"
 #include "fntfilst.h"
 #include "fontutil.h"
 #include "FSproto.h"
