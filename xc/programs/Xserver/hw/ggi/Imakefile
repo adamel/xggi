@@ -8,12 +8,19 @@ SRCS = 	accel.c accel_bs.c accel_gc.c gc.c graphics.c \
 OBJS = 	accel.o accel_bs.o accel_gc.o gc.o graphics.o \
 	input.o keyboard.o misc.o screen.o visual.o
 
-INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
-	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
+	-I$(SERVERSRC)/mfb -I../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb
 
 #if GGI_NON_DEFAULT_INSTALLDIR
 INCLUDES += -I/GGI_ROOT/include
 #endif
+
+#if BuildRender
+INCLUDES += -I $(SERVERSRC)/render
+#endif
+
 
 DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
 
