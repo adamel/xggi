@@ -84,6 +84,15 @@
 #define MakeDllModules		NO
 #endif
 
+
+/* Since DoLoadableServer is too experimental
+ * we enforce a static builded server
+ */
+#ifdef DoLoadableServer
+# if DoLoadableServer
+#  undef DoLoadableServer
+# endif
+#endif
 /*
  * We make a static server
  * dynamic is untested so far.
