@@ -51,14 +51,6 @@ INSTPGMFLAGS =
 #define AllFBLibs PreFbLibs $(FB) $(CFB) PostFbLibs
 
 #if BuildGlxExt
-#if GlxStubLib && !DoLoadableServer
-      GLXLIB = glxStub/LibraryTargetName(ServerGlx) 
-      GLXDIR = glxStub
-#else
-#if defined(GlxStaticServerLib) && !DoLoadableServer
-      GLXLIB = GlxStaticServerLib
-      GLXDIR = 
-#else
 #if BuildXF86DRI
       DRILIB = GL/dri/ModuleLibraryTargetName(dri)
 #else
@@ -71,18 +63,15 @@ INSTPGMFLAGS =
 #else
 #if DoLoadableServer
       GLXLIB = GL/glx/ModuleLibraryTargetName(glx) \
-               GL/mesa/src/ModuleLibraryTargetName(GLcore)
+               GL/mesa/GLcore/ModuleLibraryTargetName(GLcore)
 #else
       GLXLIB = GL/glx/ModuleLibraryTargetName(glx) \
-               GL/mesa/src/X/ModuleLibraryTargetName(GLcoreX) \
-               GL/mesa/src/ModuleLibraryTargetName(GLcore) \
+               GL/mesa/GLcore/ModuleLibraryTargetName(GLcore) \
                $(DRILIB)
 #endif
 #endif
       GLXDIR = GL
       GLXEXT = $(GLXLIB)
-#endif
-#endif
 #endif
 
 #if BuildXInputExt
