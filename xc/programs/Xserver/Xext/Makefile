@@ -44,7 +44,7 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ----------------------------------------------------------------------
 # site-specific configuration parameters that go after
@@ -58,7 +58,7 @@ all::
 
 # $Xorg: xf86.rules,v 1.3 2000/08/17 19:41:48 cpqbld Exp $
 
-# $XGGI: xc/config/cf/xggi.rules,v 3.34 2001/07/19 02:22:44 tsi Exp $
+# $XFree86: xc/config/cf/xf86.rules,v 3.35 2003/09/01 21:20:01 tsi Exp $
 
 # ---------------------------------------------------------------------
 # Imake rules for building libraries, programs, scripts, and data files
@@ -67,7 +67,7 @@ all::
 #
 #
 #
-# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.120 2003/07/07 15:34:20 eich Exp $
+# rules:  $XFree86: xc/config/cf/Imake.rules,v 3.121 2003/09/01 21:19:59 tsi Exp $
 
 X_BYTE_ORDER = X_BIG_ENDIAN
 
@@ -309,7 +309,7 @@ MODLDCOMBINEFLAGS = -X -r
 #
 #
 #
-# $XFree86: xc/config/cf/X11.tmpl,v 1.213 2003/08/25 04:05:57 dawes Exp $
+# $XFree86: xc/config/cf/X11.tmpl,v 1.219 2003/09/09 03:20:27 dawes Exp $
 
 XORGRELSTRING = Release 6.6
 XORGMANNAME = X Version 11
@@ -414,7 +414,7 @@ FCHOWN_DEFINES = -DHAS_FCHOWN
         PSWRAPSRC = $(XTOP)/config/pswrap
      TRANSCOMMSRC = $(LIBSRC)/xtrans
    TRANS_INCLUDES = -I$(TRANSCOMMSRC)
- CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES)
+ CONNECTION_FLAGS = -DTCPCONN -DUNIXCONN  $(STICKY_DEFINES) $(FCHOWN_DEFINES) -DIPv6
 
       XORGMANDEFS = -D__xorgversion__='"$(XORGRELSTRING)" "$(XORGMANNAME)"'
     VENDORMANDEFS = -D__vendorversion__="$(VENDORMANVERSION) $(VENDORMANNAME)"
@@ -806,8 +806,6 @@ XFTLIB =  -lXft
 
 LINTXFT = $(XFTLIBSRC)/llib-Xft.ln
 
-XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
-
           FONTCONFIGLIBSRC = $(LIBSRC)/fontconfig
 
 SOFONTCONFIGREV = 1.0
@@ -823,6 +821,8 @@ FONTCONFIGINCLUDES = -I$(FONTCONFIGINCDIR)
 FCCACHE = set -x; $(CLIENTENVSETUP) $(PRELOADXFTSETUP) FONTCONFIG_PATH=$(FONTCONFIGLIBSRC) $(XBUILDBINDIR)/fc-cache
 
 FONTCONFIGDEFINES = -DFONTCONFIG
+
+XFTINCLUDES=$(FONTCONFIGINCLUDES) $(FREETYPE2INCLUDES)
 
 LIBPNGINCDIR = /usr/include
 
@@ -901,7 +901,7 @@ CXXPROJECT_DEFINES =
 
   CCOPTIONS = -Wall -Wpointer-arith -Wstrict-prototypes 				-Wmissing-prototypes -Wmissing-declarations 				-Wredundant-decls -Wnested-externs 				-no-cpp-precomp -Wsign-compare -Wconversion 				-Wreturn-types -Wswitch -Wshadow
 
-STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                                                    -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG $(SERVER_THREAD_DEFINES)
+STD_DEFINES = -D__powerpc__ -D__DARWIN__                                 -DNO_ALLOCA -DX_LOCALE -DCSRG_BASED -DSHAPE  -DXKB -DLBX -DXAPPGROUP 	-DXCSECURITY -DTOGCUP  	-DXF86BIGFONT  	   	 -DRENDER -DRANDR -DAVOID_GLYPHBLT -DPIXPRIV -DSINGLEDEPTH                                                                 -DXGGILOADER  -DXGGIServer                                                                                                   -DSMART_SCHEDULE                                 -DBUILDDEBUG -DXResExtension                                 -DX_BYTE_ORDER=X_BIG_ENDIAN -DNDEBUG  $(SERVER_THREAD_DEFINES)
 CDEBUGFLAGS = -g
 EXT_DEFINES =  -DMITMISC -DXTEST -DXTRAP 	-DXSYNC -DXCMISC -DXRECORD 	-DMITSHM -DBIGREQS  	 -DDBE  -DEVI 	   	 -DFONTCACHE
 OS_DEFINES  = -DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR                                 -DDDXOSVERRORF
