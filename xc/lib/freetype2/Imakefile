@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/freetype2/Imakefile,v 1.14 2003/05/29 14:53:29 dawes Exp $
+XCOMM $XFree86: xc/lib/freetype2/Imakefile,v 1.15 2003/10/24 16:21:12 tsi Exp $
 
 #define IHaveSubdirs
 #define PassCDebugFlags
@@ -28,8 +28,12 @@ FREETYPESRC = $(FREETYPETOP)/src
 FREETYPEINC = $(FREETYPETOP)/include/freetype
 
 #ifdef DarwinArchitecture
+# if DarwinQuartzSupport
 DEFINES = -DTARGET_API_MAC_CARBON=TRUE Freetype2BuildDefines
 REQUIREDLIBS = -framework CoreServices -framework ApplicationServices
+# else
+DEFINES = -DDARWIN_NO_CARBON Freetype2BuildDefines
+# endif
 #else
 DEFINES = Freetype2BuildDefines
 #endif
@@ -53,7 +57,8 @@ INCLUDES = -I. $(FREETYPE2INCLUDES)\
 	-I$(FREETYPESRC)/truetype\
 	-I$(FREETYPESRC)/type1\
 	-I$(FREETYPESRC)/type42\
-	-I$(FREETYPESRC)/winfonts
+	-I$(FREETYPESRC)/winfonts\
+	-I$(XBUILDINCDIR)
 
 SUBDIRS=freetype
 
@@ -89,7 +94,7 @@ OBJS_BASE = ftbase.o \
             ftwinfnt.o \
             ftxf86.o
 
-#if defined(DarwinArchitecture)
+#if defined(DarwinArchitecture) && DarwinQuartzSupport
 SRCS_MACBASE  = ftmac.c
 OBJS_MACBASE  = ftmac.o
 #endif
@@ -217,7 +222,7 @@ LinkSourceFile(fttype1.c,$(FREETYPESRC)/base)
 LinkSourceFile(ftwinfnt.c,$(FREETYPESRC)/base)
 LinkSourceFile(ftxf86.c,$(FREETYPESRC)/base)
 
-#if defined(DarwinArchitecture)
+#if defined(DarwinArchitecture) && DarwinQuartzSupport
 LinkSourceFile(ftmac.c,$(FREETYPESRC)/base)
 #endif
 

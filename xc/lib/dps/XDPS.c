@@ -35,7 +35,7 @@
  * 
  * Author:  Adobe Systems Incorporated
  */
-/* $XFree86: xc/lib/dps/XDPS.c,v 1.4 2003/09/13 21:33:01 dawes Exp $ */
+/* $XFree86: xc/lib/dps/XDPS.c,v 1.5 2003/10/24 15:50:20 tsi Exp $ */
 
 #define NEED_EVENTS
 #define NEED_REPLIES
@@ -1380,7 +1380,7 @@ XDPSLTestErrorCode(Display *dpy, int ecode)
     XExtCodes *c = XDPSLGetCodes(dpy);
 
     if (c == NULL)
-        return False;	/* Not inited on that display; must be False */
+        return not_pserror;
 
     switch (ecode - c->first_error)
         {
