@@ -1,4 +1,4 @@
-/* $Id: creategc.c,v 1.1 2003/11/20 09:50:10 cegger Exp $
+/* $Id: creategc.c,v 1.2 2003/11/20 19:30:27 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -42,11 +42,11 @@ Bool xggiCreateGC(GCPtr pGC)
 		ret = SCREEN_SCRBACKUP(scr)->CreateGC(pGC);
 	} else {
 		ret = SCREEN_SCR(scr)->CreateGC(pGC);
-	}
+	}	/* if */
+
 
 	/* handle failure */
 	if (ret != TRUE) return ret;
-
 
 	/* then overload the functions again
 	 * - this time with our own accelerated

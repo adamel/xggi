@@ -1,4 +1,4 @@
-/* $Id: creategc.c,v 1.1 2003/11/20 09:50:10 cegger Exp $
+/* $Id: destroygc.c,v 1.1 2003/11/20 19:29:41 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -38,7 +38,6 @@ void xggiDestroyGC(GCPtr pGC)
 
 	scr = xggiGetScreenIdx(pGC->pScreen);
 
-
 	/* undo overloading, free memory
 	 */
 	ret = xggiAccelDestroyGC(scr, pGC);
@@ -51,7 +50,7 @@ void xggiDestroyGC(GCPtr pGC)
 	 */
 	if (pGC->funcs && pGC->funcs->DestroyGC) {
 		pGC->funcs->DestroyGC(pGC);
-	}
+	}	/* if */
 
-	return;
+	return /* ret */;
 }	/* xggiCreateGC */
