@@ -46,6 +46,7 @@ int cfbWindowPrivateIndex;
 int cfbGCPrivateIndex;
 #ifdef CFB_NEED_SCREEN_PRIVATE
 int cfbScreenPrivateIndex;
+static unsigned long cfbScreenPrivateGeneration = 0;
 #endif
 
 extern RegionPtr (*cfbPuntCopyPlane)();
@@ -77,9 +78,12 @@ cfbAllocatePrivates(pScreen, window_index, gc_index)
 	return FALSE;
     cfbPuntCopyPlane = miCopyPlane;
 #ifdef CFB_NEED_SCREEN_PRIVATE
-    cfbScreenPrivateIndex = AllocateScreenPrivateIndex ();
-    if (cfbScreenPrivateIndex == -1)
-	return FALSE;
+    if (cfbScreenPrivateGeneration != serverGeneration) {
+	    cfbScreenPrivateIndex = AllocateScreenPrivateIndex ();
+	    if (cfbScreenPrivateIndex == -1)
+		    return FALSE;
+	    cfbScreenPrivateGeneration = serverGeneration;
+    }
 #endif
     return TRUE;
 }

@@ -244,6 +244,13 @@ XCOMM $XFree86: xc/config/cf/xf86site.def,v 3.101.2.25 1998/11/08 09:06:29 dawes
  */
 
 /*
+ * XGGI is supported on all platforms, but requires LibGGI.
+ * Uncomment this if you don't have LibGGI installed.
+ *
+#define XGGIServer		NO
+ */
+
+/*
  * To disable building the Xnest server, uncomment this.
  *
 #define XnestServer		NO

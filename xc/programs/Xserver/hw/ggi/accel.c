@@ -6,19 +6,22 @@
    Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
    Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2, or (at your option)
-   any later version.
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
 
-   You should have received a copy of the GNU General Public License
-   along with this program; if not, write to the Free Software
-   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ***************************************************************************
 */
@@ -178,19 +181,25 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 	ordering = (unsigned int *)ALLOCATE_LOCAL(nbox * sizeof(unsigned int));
 
 	if (ordering) {
+		int scr = xggiGetScreenIdx(pWin->drawable.pScreen);
+
 		xggiFindOrdering((DrawablePtr)pWin, (DrawablePtr)pWin,
 				 &dummyGC, nbox, pboxOrig,
 				 ptOldOrg.x, ptOldOrg.y,
 				 pWin->drawable.x, pWin->drawable.y, ordering);
-	
+		ggiResourceRelease(xggiScreens[scr].dbuf->resource);
 		for (i = 0; i < nbox; i++) {
 			pbox = &pboxOrig[ordering[i]];
-			ggiCopyBox(MASTER_VIS,
+			ggiCopyBox(xggiScreens[scr].vis,
 				   pbox->x1 + dx, pbox->y1 + dy,
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
 		}
-
+		if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
+				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
+		    != 0) {
+			FatalError("Unable to re-acquire DirectBuffer\n");
+		}
 		DEALLOCATE_LOCAL(ordering);
 	}
 	
@@ -202,9 +211,11 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
  * xggiScreenInit
  *
  */
+extern miBSFuncRec cfbBSFuncRec,   cfb16BSFuncRec;
+extern miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
 
 Bool
-xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
+xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	       int xsize, int ysize, int dpix, int dpiy, int width)
 {
 	VisualPtr visuals;
@@ -218,17 +229,17 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 	Bool Rstatus;
 	VisualPtr visual;
 	pointer oldDevPrivate = 0;
+	int scr;
+	miBSFuncPtr bsFuncs;
 
-	static miBSFuncRec xggiBSFuncRec = {
-		cfbSaveAreas,
-		cfbRestoreAreas,
-		(void (*)()) 0,
-		(PixmapPtr (*)()) 0,
-		(PixmapPtr (*)()) 0,
-	};
-	static unsigned long cfbGeneration = 0;
+	scr = xggiGetScreenIdx(pScreen);
 
-	switch (xggiScreen.depth) {
+#ifdef XGGI_DEBUG
+	ErrorF("scr: %d, depth: %d, bpp:%d\n", scr, xggiScreens[scr].depth,
+	       xggiScreens[scr].bitsPerPixel);
+#endif
+
+	switch (xggiScreens[scr].depth) {
 	case 8:
 		bitsPerRGB = 8;
 		break;
@@ -242,23 +253,26 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 		bitsPerRGB = 8;
 		break;
 	}
-	
-	if (cfbGeneration != serverGeneration) {
-		/* Only TrueColor for 16/32bpp */
-		if (xggiScreen.bitsPerPixel > 8) {
-			if (!cfbSetVisualTypes(xggiScreen.depth,
-					       1 << TrueColor, bitsPerRGB)) {
-				return FALSE;
-			}
-		}
-		if (!cfbInitVisuals(&visuals, &depths, &nvisuals, 
-				    &ndepths, &rootdepth, &defaultVisual,
-				    1 << (xggiScreen.bitsPerPixel - 1),
-				    bitsPerRGB)) {
+
+	/* Only TrueColor for 16/32bpp */
+	if (xggiScreens[scr].bitsPerPixel > 8) {
+		if (!cfbSetVisualTypes(xggiScreens[scr].depth,
+				       1 << TrueColor, bitsPerRGB)) {
+			ErrorF("cfbSetVisualTypes failed\n");
 			return FALSE;
 		}
-		cfbGeneration = serverGeneration;
 	}
+	if (!cfbInitVisuals(&visuals, &depths, &nvisuals, 
+			    &ndepths, &rootdepth, &defaultVisual,
+			    1 << (xggiScreens[scr].bitsPerPixel - 1),
+			    bitsPerRGB)) {
+		ErrorF("cfbInitVisuals failed\n");
+		return FALSE;
+	}
+
+#ifdef XGGI_DEBUG
+	ErrorF("rootdepth: %d\n", rootdepth);
+#endif
 
 	if (rootdepth > 8) {
 		for (i = 0, visual = visuals; i < nvisuals; i++, visual++) {
@@ -266,11 +280,11 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 			    || visual->class == TrueColor) {
 #define PIXFMT(scr)	((scr).dbuf->buffer.plb.pixelformat)
 				visual->redMask
-					= PIXFMT(xggiScreen)->red_mask;
+					= PIXFMT(xggiScreens[scr])->red_mask;
 				visual->greenMask
-					= PIXFMT(xggiScreen)->green_mask;
+					= PIXFMT(xggiScreens[scr])->green_mask;
 				visual->blueMask
-					= PIXFMT(xggiScreen)->blue_mask;
+					= PIXFMT(xggiScreens[scr])->blue_mask;
 #undef PIXFMT
 				visual->offsetRed
 					= mask2offset(visual->redMask);
@@ -281,8 +295,10 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 			}
 		}
 	}
-  
-	cfbWindowPrivateIndex = cfbGCPrivateIndex = -1;
+
+	if (scr == 0) {
+		cfbWindowPrivateIndex = cfbGCPrivateIndex = -1;
+	}
 	pScreen->defColormap = FakeClientID(0);
 	pScreen->whitePixel = (Pixel) 1;
 	pScreen->blackPixel = (Pixel) 0;
@@ -294,13 +310,14 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 
 	switch (rootdepth) {
 	case 8:
+		bsFuncs = &cfbBSFuncRec;
 		pScreen->GetImage = cfbGetImage;
 		pScreen->GetSpans = cfbGetSpans;
 		pScreen->PaintWindowBackground = cfbPaintWindow;
 		pScreen->PaintWindowBorder = cfbPaintWindow;
 		pScreen->CreateGC = cfbCreateGC;
-		if (!cfbAllocatePrivates(pScreen, &cfbWindowPrivateIndex,
-					 &cfbGCPrivateIndex)) {
+		if (!cfbAllocatePrivates(pScreen, NULL, NULL)) {
+			ErrorF("cfbAllocatePrivates failed\n");
 			return FALSE;
 		}
 		pScreen->CreateWindow = cfbCreateWindow;
@@ -311,19 +328,18 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 		pScreen->UnrealizeWindow = cfbUnmapWindow;
 		pScreen->CreatePixmap = cfbCreatePixmap;
 		pScreen->DestroyPixmap = cfbDestroyPixmap;
-		mfbRegisterCopyPlaneProc (pScreen, cfbCopyPlane);
+		mfbRegisterCopyPlaneProc(pScreen, cfbCopyPlane);
 		break;
 	case 15:
 	case 16:
-		xggiBSFuncRec.SaveAreas = cfb16SaveAreas;
-		xggiBSFuncRec.RestoreAreas = cfb16RestoreAreas;
+		bsFuncs = &cfb16BSFuncRec;
 		pScreen->GetImage = cfb16GetImage;
 		pScreen->GetSpans = cfb16GetSpans;
 		pScreen->PaintWindowBackground = cfb16PaintWindow;
 		pScreen->PaintWindowBorder = cfb16PaintWindow;
 		pScreen->CreateGC = cfb16CreateGC;
-		if (!cfb16AllocatePrivates(pScreen, &cfbWindowPrivateIndex,
-					   &cfbGCPrivateIndex)) {
+		if (!cfb16AllocatePrivates(pScreen, NULL, NULL)) {
+			ErrorF("cfb16AllocatePrivates failed\n");
 			return FALSE;
 		}
 		pScreen->CreateWindow = cfb16CreateWindow;
@@ -334,21 +350,19 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 		pScreen->UnrealizeWindow = cfb16UnmapWindow;
 		pScreen->CreatePixmap = cfb16CreatePixmap;
 		pScreen->DestroyPixmap = cfb16DestroyPixmap;
-		mfbRegisterCopyPlaneProc (pScreen, cfb16CopyPlane);
+		mfbRegisterCopyPlaneProc(pScreen, cfb16CopyPlane);
 		break;
 	case 24:
 	case 32:
-		if (xggiScreen.bitsPerPixel == 24) {
-			xggiBSFuncRec.SaveAreas = cfb24SaveAreas;
-			xggiBSFuncRec.RestoreAreas = cfb24RestoreAreas;
+		if (xggiScreens[scr].bitsPerPixel == 24) {
+			bsFuncs = &cfb24BSFuncRec;
 			pScreen->GetImage = cfb24GetImage;
 			pScreen->GetSpans = cfb24GetSpans;
 			pScreen->PaintWindowBackground = cfb24PaintWindow;
 			pScreen->PaintWindowBorder = cfb24PaintWindow;
 			pScreen->CreateGC = cfb24CreateGC;
-			if (!cfb24AllocatePrivates(pScreen,
-						   &cfbWindowPrivateIndex,
-						   &cfbGCPrivateIndex)) {
+			if (!cfb24AllocatePrivates(pScreen, NULL, NULL)) {
+				ErrorF("cfb24AllocatePrivates failed\n");
 				return FALSE;
 			}
 			pScreen->CreateWindow = cfb24CreateWindow;
@@ -360,18 +374,16 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 			pScreen->UnrealizeWindow = cfb24UnmapWindow;
 			pScreen->CreatePixmap = cfb24CreatePixmap;
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
-			mfbRegisterCopyPlaneProc (pScreen, cfb24CopyPlane);
+			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 		} else {
-			xggiBSFuncRec.SaveAreas = cfb32SaveAreas;
-			xggiBSFuncRec.RestoreAreas = cfb32RestoreAreas;
+			bsFuncs = &cfb32BSFuncRec;
 			pScreen->GetImage = cfb32GetImage;
 			pScreen->GetSpans = cfb32GetSpans;
 			pScreen->PaintWindowBackground = cfb32PaintWindow;
 			pScreen->PaintWindowBorder = cfb32PaintWindow;
 			pScreen->CreateGC = cfb32CreateGC;
-			if (!cfb32AllocatePrivates(pScreen,
-						   &cfbWindowPrivateIndex, 
-						   &cfbGCPrivateIndex)) {
+			if (!cfb32AllocatePrivates(pScreen, NULL, NULL)) {
+				ErrorF("cfb32AllocatePrivates failed\n");
 				return FALSE;
 			}
 			pScreen->CreateWindow = cfb32CreateWindow;
@@ -383,7 +395,7 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 			pScreen->UnrealizeWindow = cfb32UnmapWindow;
 			pScreen->CreatePixmap = cfb32CreatePixmap;
 			pScreen->DestroyPixmap = cfb32DestroyPixmap;
-			mfbRegisterCopyPlaneProc (pScreen, cfb32CopyPlane);
+			mfbRegisterCopyPlaneProc(pScreen, cfb32CopyPlane);
 		}
 		break;
 	default:
@@ -401,11 +413,15 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 
 	Rstatus = miScreenInit(pScreen, pbits, xsize, ysize, dpix, dpiy, width,
 			       rootdepth, ndepths, depths, defaultVisual,
-			       nvisuals, visuals, &xggiBSFuncRec);
+			       nvisuals, visuals, bsFuncs);
 
 	switch (rootdepth) {
+	case 8:
+		pScreen->CloseScreen = cfbCloseScreen;
+		break;
 	case 15:
 	case 16:
+		pScreen->CloseScreen = cfb16CloseScreen;
 		pScreen->CreateScreenResources = cfb16CreateScreenResources;
 		pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr
 			= pScreen->devPrivate;
@@ -413,13 +429,15 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 		break;
 	case 24:
 	case 32:
-		if (xggiScreen.bitsPerPixel == 24) {
+		if (xggiScreens[scr].bitsPerPixel == 24) {
+			pScreen->CloseScreen = cfb24CloseScreen;
 			pScreen->CreateScreenResources
 				= cfb24CreateScreenResources;
 			pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr
 				= pScreen->devPrivate;
 			pScreen->devPrivate = oldDevPrivate;
 		} else {
+			pScreen->CloseScreen = cfb32CloseScreen;
 			pScreen->CreateScreenResources 
 				= cfb32CreateScreenResources;
 			pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr
@@ -428,7 +446,7 @@ xggiScreenInit(register ScreenPtr pScreen, pointer pbits,
 		}
 		break;
 	}
-
+	
 	return Rstatus;
 }
 

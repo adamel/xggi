@@ -7,19 +7,22 @@
    Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
    Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2, or (at your option)
-   any later version.
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
 
-   You should have received a copy of the GNU General Public License
-   along with this program; if not, write to the Free Software
-   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ***************************************************************************
 */
@@ -36,6 +39,22 @@
 #include "mi.h"
 
 #include "xggi.h"
+
+
+struct xggi_hotkeys {
+	uint32 keys[4];
+	void (*handler)(void);
+	int mask;
+};
+
+static void handle_serverkill(void);
+
+static struct xggi_hotkeys hotkeys[] = {
+    {{ GIIK_CtrlL, GIIK_AltL, GIIUC_BackSpace, GIIK_VOID },
+     handle_serverkill, },
+};
+#define NUMHANDLERS	(sizeof(hotkeys)/sizeof(struct xggi_hotkeys))
+
 
 static void
 MouseQueueMovement(DeviceIntPtr device, int dx, int dy, Time tm)
@@ -117,14 +136,14 @@ xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 
 	switch (onoff) {
 	case DEVICE_INIT:
-		if ((map = malloc(sizeof(BYTE)*(xggiScreen.ptrbuttons+1)))
+		if ((map = malloc(sizeof(BYTE)*(xggiScreens[0].ptrbuttons+1)))
 		    == NULL) {
 			FatalError("xggiMouseProc: Cannot allocate temporary memory!\n");
 		}
-		for (i = 0; i <= xggiScreen.ptrbuttons; i++) {
+		for (i = 0; i <= xggiScreens[0].ptrbuttons; i++) {
 			map[i] = i;
 		}
-		InitPointerDeviceStruct(pDev, map, xggiScreen.ptrbuttons,
+		InitPointerDeviceStruct(pDev, map, xggiScreens[0].ptrbuttons,
 					miPointerGetMotionEvents,
 					(PtrCtrlProcPtr)NoopDDA,
 					miPointerGetMotionBufferSize());
@@ -147,25 +166,77 @@ xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 }
 
 void
-ProcessInputEvents()
+ProcessInputEvents(void)
 {
 	mieqProcessInputEvents();
 	miPointerUpdate();
 }
 
-void
-AbortDDX()
-{
-	ggiExit();
-}
 
 static void
-xggiDispatchEvents()
+hotkeys_reset(void)
 {
-	ggi_event ev;
-	struct timeval ztime = {0,0};
-    
-	while (ggiEventPoll(MASTER_VIS, emAll, &ztime)) {
+	int i, j;
+
+	for (i = 0; i < NUMHANDLERS; i++) {
+		hotkeys[i].mask = 0;
+		for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
+			hotkeys[i].mask |= (1 << j);
+		}
+	}
+}
+
+
+static void
+handle_serverkill(void)
+{
+	if (xggiInfo.allowzap) {
+		FatalError("Server killed by Ctrl-Alt-Backspace\n");
+	}
+}
+
+
+static void
+handle_hotkeys(ggi_event *ev)
+{
+	if (ev->any.type == evKeyPress) {
+		int i, j;
+		for (i = 0; i < NUMHANDLERS; i++) {
+			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
+				if (ev->key.label == hotkeys[i].keys[j]) {
+					hotkeys[i].mask &= ~(1 << j);
+					if (hotkeys[i].mask == 0) {
+						hotkeys[i].handler();
+					}
+				}
+			}
+		}
+	} else {
+		int i, j;
+		for (i = 0; i < NUMHANDLERS; i++) {
+			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
+				if (ev->key.label == hotkeys[i].keys[j]) {
+					hotkeys[i].mask |= (1 << j);
+				}
+			}
+		}
+	}
+}
+
+
+static void
+xggiDispatchEvents(void)
+{
+	struct timeval tv = {0,0};
+	int n;
+	int screen = 0;
+
+	if (! ggiEventPoll(MASTER_VIS, emAll, &tv)) return;
+
+	n = ggiEventsQueued(MASTER_VIS, emAll);
+	while (n--) {
+		ggi_event ev;
+
 		ggiEventRead(MASTER_VIS, &ev, emAll);
 		
 		switch (ev.any.type) {
@@ -175,28 +246,100 @@ xggiDispatchEvents()
 		case evPtrButtonRelease:
 			xggiQueueMouseEvent(&ev);
 			break;
+
 		case evKeyPress:
-		case evKeyRepeat:
 		case evKeyRelease:
+			handle_hotkeys(&ev);
+		case evKeyRepeat:
 			xggiQueueKeyboardEvent(&ev);
 			break;
+
+		case evCommand:
+			if (!xggiScreens[screen].ismapped) break;
+
+			if (ev.cmd.code == GGICMD_REQUEST_SWITCH) {
+				ggi_cmddata_switchrequest *data = (void*)
+					ev.cmd.data;
+				if (data->request == GGI_REQSW_UNMAP) {
+					ggi_event ev;
+
+					ev.cmd.size = sizeof(gii_cmd_nodata_event);
+					ev.cmd.type = evCommand;
+					ev.cmd.code =GGICMD_ACKNOWLEDGE_SWITCH;
+
+					/* Map X display away */
+					xggiUnmapDisplay();
+					/* Reset hotkey state */
+					hotkeys_reset();
+					/* Acknowledge unmap */
+					ggiEventSend(MASTER_VIS, &ev);
+					/* Disable pointer events */
+					ggiSetEventMask(MASTER_VIS, emCommand |
+							emExpose | emKeyboard);
+					/* We don't want any more events now */
+					goto end_of_eventloop;
+				}
+			}
+			break;
+
+		case evExpose:
+			if (!xggiScreens[screen].ismapped) {
+				xggiMapDisplay();
+				/* Enable pointer events */
+				ggiSetEventMask(MASTER_VIS, emCommand |
+						emExpose |
+						emKeyboard | emPointer);
+			}
+			break;
+
 		default:
 			break;
 		}
-		ztime.tv_sec = 0;
-		ztime.tv_usec = 0;
+	}
+  end_of_eventloop:
+}
+
+
+static void
+change_vendor(void)
+{
+/* From dix/main.c */
+extern char *ConnectionInfo;
+	xConnSetup *setup = (xConnSetup *) ConnectionInfo;
+	char *vendorstring = ConnectionInfo + sizeof(xConnSetup);
+	char *ggivendorstring = GGIVENDOR_STRING;
+	int len, ggilen;
+
+	len = setup->nbytesVendor;
+	ggilen = strlen(ggivendorstring);
+
+	if (ggilen <= len) {
+		memcpy(vendorstring, ggivendorstring, ggilen);
+		for (; ggilen < len; ggilen++) {
+			vendorstring[ggilen] = '\0';
+		}
+		setup->nbytesVendor = ggilen;
 	}
 }
+
 
 static CARD32
 xggiSnarf(OsTimerPtr timer, CARD32 time, pointer data)
 {
+	static int vendorgeneration = 0;
+
+	if (vendorgeneration != serverGeneration) {
+		/* This must go here :( */
+		change_vendor();
+		vendorgeneration = serverGeneration;
+	}
+
 	xggiDispatchEvents();
 	return 20 /* Millis */;
 }
 
 static void
-xggiInputTimer()
+xggiInputTimer(void)
 {
 	static OsTimerPtr timer;
 	timer = TimerSet(NULL, 0, 20 /* Millis */, xggiSnarf, NULL);
@@ -208,9 +351,12 @@ xggiInputTimer()
 void
 InitInput(int argc, char *argv[])
 {
+	ggi_event ev;
+
 	DeviceIntPtr p, k;
 
-	ggiSetEventMask(MASTER_VIS, emKeyboard | emPointer);
+	ggiSetEventMask(MASTER_VIS, emCommand | emExpose
+			| emKeyboard | emPointer);
 
 	p = AddInputDevice(xggiMouseProc, TRUE);
 	k = AddInputDevice(xggiKeybdProc, TRUE);
@@ -220,4 +366,13 @@ InitInput(int argc, char *argv[])
 	mieqInit((DevicePtr) k, (DevicePtr) p);
 	
 	xggiInputTimer();
+
+	/* Don't halt the application on unmap */
+	ev.cmd.size = sizeof(gii_cmd_nodata_event);
+	ev.cmd.type = evCommand;
+	ev.cmd.code = GGICMD_NOHALT_ON_UNMAP;
+	ggiEventSend(MASTER_VIS, &ev);
+
+	/* Init hotkey stuff */
+	hotkeys_reset();
 }

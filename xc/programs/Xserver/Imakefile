@@ -209,7 +209,7 @@ DDXDIR1 = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) $(DDXDIR1) $(DEPDIRS)
 GGIOBJS = hw/ggi/input.o hw/ggi/keyboard.o hw/ggi/graphics.o hw/ggi/accel.o
 GGILIBS = CFB8Libs CFB16Libs CFB24Libs CFB32Libs
-ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS),$(GGILIBS),$(SYSLIBS) -lggi)
+ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS),$(GGILIBS),$(SYSLIBS) -lgg -lggi)
 #ifndef ServerToInstall
 #define ServerToInstall XGGI
 #endif
@@ -437,7 +437,6 @@ SetUIDServerTarget(Xsvga,$(SVGASUBDIRS),$(SVGAOBJS),$(SVGALIBS),$(SVGASYSLIBS))
 
 
 #ifdef XFree86Version
-#error ******************************************* XFree86Version defined!
 XF86INIT   = $(XF86COMSRC)/xf86Init.o $(XF86CONFIGSRC)/xf86IniExt.o
 XF86MINIT  = $(XF86COMSRC)/xf86Init_m.o $(XF86CONFIGSRC)/xf86MIniExt.o
 XF86CONFIG = $(XF86CONFIGSRC)/xf86_Option.o

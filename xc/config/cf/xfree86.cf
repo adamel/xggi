@@ -24,6 +24,13 @@ XCOMM $XConsortium: xfree86.cf /main/34 1996/12/06 11:45:18 rws $
  */
 
 /*
+ * XGGI is platform independent
+ */
+#ifndef XGGIServer
+#define XGGIServer		YES
+#endif
+
+/*
  * For Intel x86 platforms, the default is to build all X servers which
  * are supported on this platform.
  */
@@ -577,7 +584,8 @@ XCOMM $XConsortium: xfree86.cf /main/34 1996/12/06 11:45:18 rws $
 #if XF86AccelServer || XF86SVGAServer || XF98AccelServer || \
     XF98GANBWAPServer || XF98NEC480Server || XF98NKVNECServer || \
     XF98WABSServer || XF98WABEPServer || XF98WSNAServer || XF98TGUIServer || \
-    XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer
+    XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer || \
+    XGGIServer
 #define BuildPexExt		YES
 #else
 #define BuildPexExt		NO
@@ -593,7 +601,8 @@ XCOMM $XConsortium: xfree86.cf /main/34 1996/12/06 11:45:18 rws $
 #  if XF86AccelServer || XF86SVGAServer || XF98AccelServer || \
       XF98GANBWAPServer || XF98NEC480Server || XF98NKVNECServer || \
       XF98WABSServer || XF98WABEPServer || XF98WSNAServer || XF98TGUIServer || \
-      XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer
+      XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer || \
+      XGGIServer
 #    define BuildGlxExt             YES
 #  else
 #    define BuildGlxExt             NO
@@ -608,7 +617,8 @@ XCOMM $XConsortium: xfree86.cf /main/34 1996/12/06 11:45:18 rws $
 #if XF86AccelServer || XF86SVGAServer || XF98AccelServer || \
     XF98GANBWAPServer || XF98NEC480Server || XF98NKVNECServer || \
     XF98WABSServer || XF98WABEPServer || XF98WSNAServer || XF98TGUIServer || \
-    XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer
+    XF98MGAServer || XF98SVGAServer || XF68FBDevServer || XF86FBDevServer || \
+    XGGIServer
 #define BuildXIE		YES
 #else
 #define BuildXIE		NO

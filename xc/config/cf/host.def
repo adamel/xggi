@@ -1,0 +1,159 @@
+/*
+ * The higly stripped down XGGI source tree doesn't contain this
+ *
+ */
+#define XprtServer			NO
+#define InstallXserverSetUID		NO
+#define BuildScreenSaverLibrary		NO
+#define BuildXF86MiscLibrary		NO
+#define BuildXF86DGALibrary		NO
+#define BuildXF86VidModeLibrary		NO
+#define BuildDPMSLibrary		NO
+#define BuildXF86VidModeExt		NO
+#define BuildXF86MiscExt		NO
+#define BuildXF86DGA			NO
+#define BuildDPMSExt			NO
+
+/*
+ * LBX isn't multihead safe
+ *
+ */
+#define BuildLBX			NO
+
+/*
+ * PEX and XIE are large and seldom used.
+ * Comment these three defines out if you need them.
+ *
+ */
+#define BuildPexExt			NO
+#define BuildXIE			NO
+#define BuildXIElib			NO
+
+/*
+ * If you have build-specific modifications in your host.def file, but
+ * want an empty host.def file installed when doing 'make install',
+ * uncomment the following
+ *
+ */
+#define InstallEmptyHostDef
+
+/*
+ * Which servers do you wish to build, you can save a lot of disk space
+ * by only compiling the server you will be using.  It will also save you
+ * considerable compile time. The default is to build all servers supported
+ * on your platform.
+ *
+ * The following servers are supported in Intel x86 platforms
+ *
+ */
+#define XF86SVGAServer          NO
+#define XF86VGA16Server         NO
+#define XF86VGA16DualServer	NO
+#define XF86MonoServer          NO
+#define XF86MonoDualServer	NO
+#define XF86S3Server            NO
+#define XF86S3VServer           NO
+#define XF86I8514Server         NO
+#define XF86Mach8Server         NO
+#define XF86Mach32Server        NO
+#define XF86Mach64Server        NO
+#define XF86P9000Server		NO
+#define XF86AGXServer		NO
+#define XF86W32Server		NO
+#define XF86I128Server		NO
+#define XF86GLINTServer		NO
+#define XF86FBDevServer		NO
+
+/*
+ * Which servers do you wish to build, you can save a lot of disk space
+ * by only compiling the server you will be using.  It will also save you
+ * considerable compile time.
+ *
+ * The following servers are supported on Digital Alpha platforms:
+ *
+ */
+#define XF86SVGAServer          NO
+#define XF86MonoServer          NO
+#define XF86S3Server            NO
+#define XF86S3VServer           NO
+#define XF86P9000Server		NO
+#define XF86TGAServer		NO
+#define XF86GLINTServer		NO
+#define XF86Mach64Server	NO
+#define XF86I128Server		NO
+
+/*
+ * Which servers do you wish to build, you can save a lot of disk space
+ * by only compiling the server you will be using.  It will also save you
+ * considerable compile time.
+ *
+ * The following server is supported on Mips/Arc platforms:
+ *
+ */
+#define XF86S3Server            NO
+
+/*
+ * The following server is supported on Motorola 68k platforms:
+ *
+ */
+#define XF68FBDevServer		NO
+
+/*
+ * To disable building the Xnest server, uncomment this.
+ *
+ */
+#define XnestServer		NO
+
+/*
+ * To disable building Xvfb, uncomment this.
+ *
+ */
+#define XVirtualFramebufferServer	NO
+
+/*
+ * To disable building the font server, uncomment this.
+ *
+ */
+#define BuildFontServer		NO
+
+/*
+ * Do you want to Build Fonts (Usually you only want to build and install
+ * fonts once, if this is a first time install you will want to build the
+ * fonts)
+ *
+ */
+#define BuildFonts		NO
+
+/*
+ * To not install the local font directory, uncomment the following
+ *
+ */
+#define MakeLocalFontDir	NO
+
+/*
+ * To build only the servers with a cut-down source tree, uncomment
+ * this.
+ *
+ */
+#define BuildServersOnly	YES
+
+/*
+ * To disable building XInput support, uncomment this
+ *
+ */
+#define BuildXInputExt		NO
+
+/*
+ * if your system supports dynamic loading of modules using
+ * dlopen set this to YES.
+ *
+ */
+#define BuildDynamicLoading	YES
+
+/*
+ * By default the application defaults files are always installed.
+ * Uncommenting the the following will prevent exising application
+ * defaults files from being over-written.
+ *
+ */
+#define InstallAppDefFiles	NO

@@ -1,3 +1,5 @@
+#define USE_GGI
+
 /* $XConsortium: cfbpntwin.c,v 5.18 94/04/17 20:28:57 dpw Exp $ */
 /* $XFree86: xc/programs/Xserver/cfb/cfbpntwin.c,v 3.0 1996/06/29 09:05:45 dawes Exp $ */
 /***********************************************************
@@ -58,6 +60,11 @@ SOFTWARE.
 #include "cfb.h"
 #include "cfbmskbits.h"
 #include "mi.h"
+
+#ifdef USE_GGI
+#include <ggi/ggi.h>
+#include "../hw/ggi/xggi.h"
+#endif
 
 void
 cfbPaintWindow(pWin, pRegion, what)
@@ -202,16 +209,36 @@ cfbFillBoxSolid (pDrawable, nBox, pBox, pixel)
     int		    nmiddle;
     register int    m;
     int		    w;
+    int		    scr;
 #if PSZ == 24
     int leftIndex, rightIndex;
     unsigned long piQxelArray[3], xOffset, *pdstULC; /*upper left corner*/
+#endif
 
+    cfbGetLongWidthAndPointer(pDrawable, widthDst, pdstBase);
+
+    scr = xggiGetScreenIdx(pDrawable->pScreen);
+#ifdef USE_GGI
+    if (pdstBase == (unsigned long*) xggiScreens[scr].pfbMemory) {
+	    ggiResourceRelease(xggiScreens[scr].dbuf->resource);
+	    ggiSetGCForeground(xggiScreens[scr].vis, pixel);
+	    for (; nBox; nBox--, pBox++) {
+		    ggiDrawBox(xggiScreens[scr].vis, pBox->x1, pBox->y1,
+			       pBox->x2 - pBox->x1, pBox->y2 - pBox->y1);
+	    }
+	    if (ggiResourceAcquire(xggiScreens[scr].dbuf->resource,
+				   GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0) {
+		    FatalError("Unable to re-acquire DirectBuffer\n");
+	    }
+	    return;
+    }
+#endif
+
+#if PSZ == 24
     piQxelArray[0] = (pixel&0xFFFFFF) | ((pixel&0xFF)<<24);
     piQxelArray[1] = ((pixel&0xFFFF00)>>8) | ((pixel&0xFFFF)<<16);
     piQxelArray[2] = ((pixel&0xFFFFFF)<<8) | ((pixel&0xFF0000)>>16);
 #endif
-
-    cfbGetLongWidthAndPointer(pDrawable, widthDst, pdstBase);
 
     rrop_xor = PFILL(pixel);
     for (; nBox; nBox--, pBox++)

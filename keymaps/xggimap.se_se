@@ -5,23 +5,53 @@
 ! This keymap gives you a Swedish keymap on targets that have Swedish
 ! keymapping.
 !
-! Be sure to load xggimap.base first!
-!
 !==========================================================================
 
 
-keycode 137	= 0	equal		braceright
-keycode 138	= 1	exclam
-keycode 139	= 2	quotedbl	at
-keycode 140	= 3	numbersign	sterling
-keycode 141	= 4	oneeighth	dollar
-keycode 142	= 5	percent
-keycode 143	= 6	ampersand
-keycode 144	= 7	slash		braceleft
-keycode 145	= 8	parenleft	bracketleft
-keycode 146	= 9	parenright	bracketright
+keycode 119	= Mode_switch Multi_key
 
-keycode 211	= apostrophe	asterisk
-keycode 214	= comma		semicolon
-keycode 215	= period	colon
+keycode 137	= 0	equal		braceright	degree
+keycode 138	= 1	exclam		onesuperior	exclamdown
+keycode 139	= 2	quotedbl	at		oneeighth
+keycode 140	= 3	numbersign	sterling	sterling
+keycode 141	= 4	dollar		currency	dollar
+keycode 142	= 5	percent		onehalf		threeeighths
+keycode 143	= 6	ampersand	threequarters	fiveeighths
+keycode 144	= 7	slash		braceleft	seveneighths
+keycode 145	= 8	parenleft	bracketleft	trademark
+keycode 146	= 9	parenright	bracketright	plusminus
 
+keycode 147	= a	A		ae		AE
+keycode 148	= b	B		rightdoublequotemark apostrophe
+keycode 149	= c	C		cent		copyright
+keycode 150	= d	D		eth		ETH
+! Euro symbol requires a recent XFree version
+!keycode 151	= e	E		EuroSign
+keycode 152	= f	F		dstroke		ordfeminine
+keycode 153	= g	G		eng		ENG
+keycode 154	= h	H		hstroke		Hstroke
+keycode 155	= i	I		rightarrow	idotless
+
+keycode 157	= k	K		kra		ampersand
+keycode 158	= l	L		lstroke		Lstroke
+keycode 159	= m	M		mu		masculine
+
+keycode 161	= o	O		oslash		Ooblique
+keycode 162	= p	P		thorn		THORN
+keycode 163	= q	Q		at		Greek_OMEGA
+keycode 164	= r	R		paragraph	registered
+keycode 165	= s	S		ssharp		section
+keycode 166	= t	T		tslash		Tslash
+keycode 167	= u	U		downarrow	uparrow
+keycode 168	= v	V		leftdoublequotemark grave
+keycode 169	= w	W		lstroke		Lstroke
+keycode 170	= x	X		guillemotright	greater
+keycode 171	= y	Y		leftarrow	yen
+keycode 172	= z	Z		guillemotleft	less
+
+
+keycode 206	= minus	underscore	dead_belowdot	dead_abovedot
+
+keycode 211	= apostrophe asterisk	dead_grave	dead_breve
+keycode 214	= comma	     semicolon	horizconnector	multiply
+keycode 215	= period     colon	periodcentered	division

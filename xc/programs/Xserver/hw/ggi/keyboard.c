@@ -6,23 +6,27 @@
    Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
    Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
 
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2, or (at your option)
-   any later version.
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
 
-   This program is distributed in the hope that it will be useful,
-   but WITHOUT ANY WARRANTY; without even the implied warranty of
-   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-   GNU General Public License for more details.
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
 
-   You should have received a copy of the GNU General Public License
-   along with this program; if not, write to the Free Software
-   Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ***************************************************************************
 */
 
+#include "X.h"
 #include "inputstr.h"
 #include "input.h"
 #include "mi.h"
@@ -31,14 +35,8 @@
 #include "keysymdef.h"
 
 #include "xggi.h"
+#include "keymap.h"
 
-	
-#define MIN_KEYCODE  8
-#define MAX_KEYCODE  255
-#define NUM_KEYCODES (MAX_KEYCODE - MIN_KEYCODE + 1)
-#define GLYPHS_PER_KEY 4
-
-static KeySym xggiKeymap[NUM_KEYCODES * GLYPHS_PER_KEY];
 
 static uint32 ggicodemap[NUM_KEYCODES] = {
 	GIIK_F1,
@@ -128,18 +126,19 @@ static uint32 ggicodemap[NUM_KEYCODES] = {
 	GIIK_PAsterisk,	/* Star */
 	GIIK_PSlash,
 	GIIK_PEnter,
-	GIIK_PComma,
-	GIIK_PDot,
+	GIIK_VOID,
+	GIIK_VOID,
 	GIIK_PPlusMinus,
 	GIIK_PParenLeft,
 	GIIK_PParenRight,	/* 90 */
 	GIIK_PSpace,
 	GIIK_PTab,
 	GIIK_PBegin,
-	GIIK_PInsert,
+	GIIK_VOID,
+
 	GIIK_PEqual,
 	GIIK_PSeparator,
-	GIIK_PF0,
+	GIIK_PDecimal,
 	GIIK_PF1,
 	GIIK_PF2,
 	GIIK_PF3,		/* 100 */
@@ -162,10 +161,10 @@ static uint32 ggicodemap[NUM_KEYCODES] = {
 	GIIK_SuperR,
 	GIIK_HyperL,
 	GIIK_HyperR,
-	GIIK_TopL,
-	GIIK_TopR,		/* 120 */
-	GIIK_FrontL,
-	GIIK_FrontR,
+	GIIK_ShiftLock,			/* New keys */
+	GIIK_VOID,		/* 120 */
+	GIIK_VOID,
+	GIIK_VOID,
 
 	GIIUC_BackSpace,		/* "Easily" mapped keys */
 	GIIUC_Tab,
@@ -266,7 +265,15 @@ static uint32 ggicodemap[NUM_KEYCODES] = {
 	GIIUC_NumberSign,
 	GIIUC_BackSlash,
 	
-	GIIUC_Tilde,		/* 216 */
+	GIIUC_Tilde,
+	GIIUC_Section,
+
+	GIIK_DeadAcute,			/* Dead keys */
+	GIIK_DeadDiaeresis,
+	GIIK_DeadCircumflex,	/* 220 */
+	GIIK_DeadTilde,
+	GIIK_DeadCedilla,
+	GIIK_DeadGrave,
 	
 };
 
@@ -356,9 +363,58 @@ xggiKeybdProc(DeviceIntPtr pDevice, int onoff)
 	KeySymsRec keySyms;
 	CARD8 modMap[MAP_LENGTH];
 	DevicePtr pDev = (DevicePtr)pDevice;
+	KeySym *ksym;
+	int i;
 	
 	switch (onoff) {
 	case DEVICE_INIT:
+		/* Clear map */
+		for (i = 0; i < MAP_LENGTH; i++) {
+			modMap[i] = NoSymbol;
+		}
+  
+		for (ksym = xggiKeymap, i = MIN_KEYCODE;
+		     i < (NUM_KEYCODES + MIN_KEYCODE);
+		     i++, ksym += 4) {
+			switch (*ksym) {
+			case XK_Shift_L:
+			case XK_Shift_R:
+				modMap[i] = ShiftMask;
+				break;
+				
+			case XK_Control_L:
+			case XK_Control_R:
+				modMap[i] = ControlMask;
+				break;
+      
+			case XK_Caps_Lock:
+				modMap[i] = LockMask;
+				break;
+      
+			case XK_Alt_L:
+			case XK_Alt_R:
+				modMap[i] = AltMask;
+				break;
+      
+			case XK_Num_Lock:
+				modMap[i] = NumLockMask;
+				break;
+
+			case XK_Scroll_Lock:
+				modMap[i] = ScrollLockMask;
+				break;
+
+			case XK_Kana_Lock:
+			case XK_Kana_Shift:
+				modMap[i] = KanaMask;
+				break;
+
+			case XK_Mode_switch:
+				modMap[i] = AltLangMask;
+				break;
+
+			}
+		}
 		keySyms.minKeyCode = MIN_KEYCODE;
 		keySyms.maxKeyCode = MAX_KEYCODE;
 		keySyms.mapWidth = GLYPHS_PER_KEY;

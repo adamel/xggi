@@ -92,7 +92,7 @@ extern unsigned long serverGeneration;
 #endif
 
 #ifndef MAXSCREENS
-#define MAXSCREENS	3
+#define MAXSCREENS	9
 #endif
 #define MAXCLIENTS	128
 #define MAXDITS		1
