@@ -1,4 +1,4 @@
-/* $Id: creategc.c,v 1.2 2003/11/19 16:16:08 cegger Exp $
+/* $Id: creategc.c,v 1.1 2003/11/20 09:50:10 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -38,27 +38,11 @@ Bool xggiCreateGC(GCPtr pGC)
 
 	scr = xggiGetScreenIdx(pGC->pScreen);
 
-	/* first setup the sw rendering stuff */
-	switch (SCREEN_ROOTDEPTH(scr)) {
-	case 1:
-		ret = mfbCreateGC(pGC);
-		break;
-	case 8:
-		ret = cfbCreateGC(pGC);
-		break;
-	case 15:
-	case 16:
-		ret = cfb16CreateGC(pGC);
-		break;
-	case 24:
-	case 32:
-		if (MASTER_VISUAL_BPP(scr) == 24) {
-			ret = cfb24CreateGC(pGC);
-		} else {
-			ret = cfb32CreateGC(pGC);
-		}
-		break;
-	}	/* switch */
+	if (SCREEN_SCRIDX(scr) > 0) {
+		ret = SCREEN_SCRBACKUP(scr)->CreateGC(pGC);
+	} else {
+		ret = SCREEN_SCR(scr)->CreateGC(pGC);
+	}
 
 	/* handle failure */
 	if (ret != TRUE) return ret;
