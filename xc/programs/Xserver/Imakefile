@@ -151,7 +151,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
         BSDEMUL = $(DEPXBSDLIB)
 #if DoLoadableServer
             MFB = mfb/ModuleLibraryTargetName(mfb)
-	     FB = fb/ModuleLibraryTargetName(fb)
+             FB = fb/ModuleLibraryTargetName(fb)
             CFB = cfb/ModuleLibraryTargetName(cfb) \
 		  cfb16/ModuleLibraryTargetName(cfb16) \
 		  cfb24/ModuleLibraryTargetName(cfb24) \
@@ -169,7 +169,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
           LAYER = miext/layer/ModuleLibraryTargetName(layer) 
 #else 
             MFB = mfb/LibraryTargetName(mfb)
-	     FB = fb/LibraryTargetName(fb)
+             FB = fb/LibraryTargetName(fb)
             CFB = cfb16/LibraryTargetName(cfb16) \
 		  cfb24/LibraryTargetName(cfb24) \
 		  cfb32/LibraryTargetName(cfb32) \
@@ -222,7 +222,7 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
            CBRT = mi/LibraryTargetName(cbrt)
 #endif
         STDDIRS = include dix os mi $(XPDDXDIR) $(EXTDIRS)
-	  FBDIR = fb
+          FBDIR = fb
          MFBDIR = mfb
         CFB4DIR = cfb4
         CFB8DIR = cfb
