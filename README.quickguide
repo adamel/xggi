@@ -75,12 +75,25 @@ and executables, and only rebuilds what is out of date.
 2. Starting XGGI
 ================
 
-Adapt the startx.sh script to start your favourite window manager
-and the right keymapping.
+Use the startx.sh script to start XGGI with the wmaker as
+window manager and the german keyboard layout.
+Those default settings work out of the box after successful
+compilation.
+
+If you don't like those settings, adapt the startx.sh script
+to start your favourite window manager and the right keymapping.
 
 Then simply type:
 
-	% startx.sh &
+	% startx.sh
+
+To start XGGI on a different display number type:
+
+	% startx.sh :X
+
+where X is a integer number >= 0. You are free
+to pass _any_ options to XGGI right after
+the display number.
 
 
 
