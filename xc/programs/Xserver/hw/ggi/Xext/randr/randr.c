@@ -1,4 +1,4 @@
-/* $Id: visual.c,v 1.3 2003/10/16 19:47:46 cegger Exp $
+/* $Id: randr.c,v 1.1 2003/11/11 17:39:25 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - RANDR extension
@@ -71,6 +71,18 @@ static Bool RandRGetInfo(ScreenPtr pScreen, Rotation * rotations)
 
 	*rotations = RR_Rotate_0;
 
+#if 0
+	/* Bail if no depth has a visual associated with it */
+	for (n = 0; n < pScreen->numDepths; n++) {
+		if (pScreen->allowedDepths[n].numVids) {
+			break;
+		}
+	}
+	if (n == pScreen->numDepths) {
+		return FALSE;
+	}
+#endif
+
 	refresh = RandRModeRefresh (mode);
 	pSize = RRRegisterSize(pScreen,
 				(short)mode->virt.x, (short)mode->virt.y,
@@ -97,6 +109,7 @@ static Bool RandRGetInfo(ScreenPtr pScreen, Rotation * rotations)
 			RRSetCurrentConfig(pScreen, RR_Rotate_0, refresh0, pSize);
 		}	/* if */
 	}	/* if */
+
 	return TRUE;
 }	/* RandRGetInfo */
 
@@ -175,7 +188,7 @@ static Bool RandRSetConfig(ScreenPtr pScreen,
 	    (mode->visible.y == pSize->height) &&
 	    ((rate == 0) || (RandRModeRefresh(mode) == rate)))
 	{
-		goto weiter;
+		goto further;
 	}
 
 	if ((pSize->width == randrp->virtualX) &&
@@ -186,11 +199,11 @@ static Bool RandRSetConfig(ScreenPtr pScreen,
 		mode = ;
 #endif
 		useVirtual = TRUE;
-		goto weiter;
+		goto further;
 	}	/* if */
 	return FALSE;
 
-weiter:
+further:
 	if (!RandRSetMode(scr, mode, useVirtual)) {
 		return FALSE;
 	}	/* if */
