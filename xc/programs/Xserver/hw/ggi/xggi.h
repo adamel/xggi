@@ -71,6 +71,9 @@ struct xggiScreenInfo {
 	int numvisuals;
 	VisualID defaultVisual;
 	struct xggiVisualInfo *visuals;
+
+	GCPtr GC;
+	GCPtr GC_orig;
 };
 
 
@@ -120,11 +123,21 @@ extern struct xggiScreenInfo *xggiScreens;
 
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
 
-
+#ifndef MIN
+#define MIN(a,b)	((a) < (b) ? (a) : (b))
+#endif
+#ifndef MAX
+#define MAX(a,b)	((a) > (b) ? (a) : (b))
+#endif
 
 
 /* accel */
 Bool xggiAccelInit(ScreenPtr pScreen, int scr);
+Bool xggiAccelSetupGC(int scr, GCPtr pGC);
+
+
+/* gc */
+Bool xggiCreateGC(GCPtr pGC);
 
 
 /* screen */

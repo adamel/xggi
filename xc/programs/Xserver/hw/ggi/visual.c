@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.1 2003/09/04 21:35:16 cegger Exp $
+/* $Id: visual.c,v 1.1 2003/09/07 21:58:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - visual implementation
@@ -46,6 +46,8 @@
 
 static void reset_xggivisual(struct xggiVisualInfo *visual)
 {
+	memset(visual, 0, sizeof(struct xggiVisualInfo));
+
 	visual->vis = NULL;
 	visual->width = GGI_AUTO;
 	visual->height = GGI_AUTO;
@@ -55,6 +57,9 @@ static void reset_xggivisual(struct xggiVisualInfo *visual)
 	/* visual->mode = */
 	visual->dbuf = NULL;
 	visual->pfbMemory = NULL;
+
+	visual->GC = NULL;
+	visual->GC_orig = NULL;
 
 	return;
 }
@@ -113,6 +118,6 @@ int xggiGetVisualIdx(int scr, VisualID visualid)
 	FatalError("xggiGetVisualIdx: Tried to operate on invalid visual\n");
 
 	/* Never reached */
-	return -1; 
+	return -1;
 }
 
