@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.3 2003/09/04 21:35:16 cegger Exp $
+/* $Id: accel.c,v 1.4 2003/09/07 21:58:32 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -180,6 +180,59 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 	REGION_UNINIT(pWin->drawable.pScreen, &rgnDst);
 }
 
+/*
+ * xggiGetImage - accelerated replacement for cfbGetImage
+ *
+ */
+static void xggiGetImage(DrawablePtr pDrawable,
+			int sx, int sy, int w, int h,
+			unsigned int format,
+			unsigned long planeMask,
+			char *pdstLine)
+{
+	int scr;
+	scr = xggiGetScreenIdx(pDrawable->pScreen);
+
+	if (format == ZPixmap) {
+		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		ggiGetBox(MASTER_VISUAL(scr).vis, sx, sy, w, h, (void *)pdstLine);
+		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
+				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
+		{
+			FatalError("Unable to re-acquire DirectBuffer\n");
+		}
+
+		return;
+	}
+
+	switch (SCREEN_ROOTDEPTH(scr)) {
+	case 1:
+		mfbGetImage(pDrawable, sx, sy, w, h,
+				format, planeMask, pdstLine);
+		break;
+	case 8:
+		cfbGetImage(pDrawable, sx, sy, w, h,
+				format, planeMask, pdstLine);
+		break;
+	case 15:
+	case 16:
+		cfb16GetImage(pDrawable, sx, sy, w, h,
+				format, planeMask, pdstLine);
+		break;
+	case 24:
+	case 32:
+		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
+			cfb24GetImage(pDrawable, sx, sy, w, h,
+				format, planeMask, pdstLine);
+		} else {
+			cfb32GetImage(pDrawable, sx, sy, w, h,
+				format, planeMask, pdstLine);
+		}
+		break;
+	}
+}	/* xggiGetImage */
+
+
 
 /*
  * xggiAccelInit
@@ -190,7 +243,7 @@ extern int miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
 extern int miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
 #endif
 
-Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
+Bool xggiAccelInit(ScreenPtr pScreen, int scr)
 {
 #ifdef XGGI_DEBUG
 	ErrorF("scr: %d, depth: %d, bpp:%d\n", scr, xggiScreens[scr].depth,
@@ -198,10 +251,10 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 #endif
 
 	pScreen->CopyWindow = xggiCopyWindow;
+	pScreen->GetImage = xggiGetImage;
 
-	switch (rootdepth) {
+	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
-		pScreen->GetImage = mfbGetImage;
 		pScreen->GetSpans = mfbGetSpans;
 		pScreen->PaintWindowBackground = mfbPaintWindow;
 		pScreen->PaintWindowBorder = mfbPaintWindow;
@@ -221,7 +274,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
 		break;
 	case 8:
-		pScreen->GetImage = cfbGetImage;
 		pScreen->GetSpans = cfbGetSpans;
 		pScreen->PaintWindowBackground = cfbPaintWindow;
 		pScreen->PaintWindowBorder = cfbPaintWindow;
@@ -242,7 +294,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 		break;
 	case 15:
 	case 16:
-		pScreen->GetImage = cfb16GetImage;
 		pScreen->GetSpans = cfb16GetSpans;
 		pScreen->PaintWindowBackground = cfb16PaintWindow;
 		pScreen->PaintWindowBorder = cfb16PaintWindow;
@@ -264,7 +315,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 	case 24:
 	case 32:
 		if (MASTER_VISUAL(scr).bitsPerPixel == 24) {
-			pScreen->GetImage = cfb24GetImage;
 			pScreen->GetSpans = cfb24GetSpans;
 			pScreen->PaintWindowBackground = cfb24PaintWindow;
 			pScreen->PaintWindowBorder = cfb24PaintWindow;
@@ -284,7 +334,6 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 			pScreen->DestroyPixmap = cfb24DestroyPixmap;
 			mfbRegisterCopyPlaneProc(pScreen, cfb24CopyPlane);
 		} else {
-			pScreen->GetImage = cfb32GetImage;
 			pScreen->GetSpans = cfb32GetSpans;
 			pScreen->PaintWindowBackground = cfb32PaintWindow;
 			pScreen->PaintWindowBorder = cfb32PaintWindow;
@@ -307,12 +356,13 @@ Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth)
 		break;
 
 	default:
-		FatalError("root depth %d not supported\n", rootdepth);
+		FatalError("root depth %d not supported\n",
+			SCREEN_ROOTDEPTH(scr));
 	}
 
 	pScreen->CreateColormap = cfbInitializeColormap;
 	pScreen->DestroyColormap = (DestroyColormapProcPtr)NoopDDA;
-	if (rootdepth == 1) {
+	if (SCREEN_ROOTDEPTH(scr) == 1) {
 		pScreen->ResolveColor = mfbResolveColor;
 	} else {
 		pScreen->ResolveColor = cfbResolveColor;

@@ -62,6 +62,7 @@ struct xggiVisualInfo {
 
 struct xggiScreenInfo {
 	uint32 ptrbuttons;
+	int rootdepth;
 
 	ScreenPtr screen;
 	PixmapPtr backbuffer;
@@ -83,6 +84,7 @@ extern struct xggiScreenInfo *xggiScreens;
 #define SCREEN_BACKBUFFER(scr)		(SCREEN(scr).backbuffer)
 #define SCREEN_ISMAPPED(scr)		(SCREEN(scr).ismapped)
 #define SCREEN_VIS(scr, visnr)		(SCREEN(scr).visuals[visnr])
+#define SCREEN_ROOTDEPTH(scr)		(SCREEN(scr).rootdepth)
 
 
 #define VISUAL(scr, visnr)		(SCREEN_VIS(scr, visnr))
@@ -122,7 +124,7 @@ extern struct xggiScreenInfo *xggiScreens;
 
 
 /* accel */
-Bool xggiAccelInit(ScreenPtr pScreen, int scr, int rootdepth);
+Bool xggiAccelInit(ScreenPtr pScreen, int scr);
 
 
 /* screen */

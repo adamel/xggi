@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.2 2003/09/07 21:58:33 cegger Exp $
+/* $Id: screen.c,v 1.3 2003/10/02 16:42:41 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -170,12 +170,13 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		return FALSE;
 	}
 
+	SCREEN_ROOTDEPTH(scr) = rootdepth;
 
 #ifdef XGGI_DEBUG
-	ErrorF("rootdepth: %d\n", rootdepth);
+	ErrorF("rootdepth: %d\n", SCREEN_ROOTDEPTH(scr));
 #endif
 
-	if (rootdepth > 8) {
+	if (SCREEN_ROOTDEPTH(scr) > 8) {
 		for (i = 0, visual = visuals; i < nvisuals; i++, visual++) {
 			if (visual->class == DirectColor
 			    || visual->class == TrueColor) {
@@ -205,18 +206,18 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	pScreen->UnrealizeFont = mfbUnrealizeFont;
 
 
-	xggiAccelInit(pScreen, scr, rootdepth);
+	xggiAccelInit(pScreen, scr);
 
 
-	if (rootdepth != 8) {
+	if (SCREEN_ROOTDEPTH(scr) != 8) {
 		oldDevPrivate = pScreen->devPrivate;
 	}
 
 	Rstatus = miScreenInit(pScreen, pbits, xsize, ysize, dpix, dpiy, width,
-			       rootdepth, ndepths, depths, defaultVisual,
+			       SCREEN_ROOTDEPTH(scr), ndepths, depths, defaultVisual,
 			       nvisuals, visuals);
 
-	switch (rootdepth) {
+	switch (SCREEN_ROOTDEPTH(scr)) {
 	case 1:
 		pScreen->CloseScreen = mfbCloseScreen;
 		break;
