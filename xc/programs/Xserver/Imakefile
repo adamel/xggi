@@ -131,17 +131,15 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
       RANDRLIB = $(RANDRDIR)/librandr.a
 #endif
 #if DoLoadableServer
-     EXTENSIONS = $(OTHEREXTS) $(RENDERLIB) $(RANDRLIB)
-   LOADABLEEXTS = $(MISCEXT) $(DBEEXT) $(RECORDEXT) \
-                  $(GLXEXT) $(XTRAPEXT)
+     EXTENSIONS = $(OTHEREXTS) $(RANDRLIB) $(RENDERLIB)
+   LOADABLEEXTS = $(MISCEXT) $(DBEEXT) $(RECORDEXT) $(GLXEXT) $(XTRAPEXT)
         MISCEXT = Xext/LibraryTargetName(ext)
       OTHEREXTS = Xext/LibraryTargetName(exts) $(XKBEXT) $(XINPUTEXT) \
                   $(LBXEXT) $(SITEEXTS)
 #else
-     EXTENSIONS = $(OTHEREXTS) $(GLXEXT) $(RENDERLIB) $(RANDRLIB)
+     EXTENSIONS = $(OTHEREXTS) $(GLXEXT) $(RANDRLIB) $(RENDERLIB)
       OTHEREXTS = Xext/LibraryTargetName(ext) $(XKBEXT) $(XINPUTEXT) \
-                  $(LBXEXT) $(DBEEXT) $(RECORDEXT) \
-                  $(SITEEXTS) $(XTRAPEXT)
+                  $(LBXEXT) $(DBEEXT) $(RECORDEXT) $(SITEEXTS) $(XTRAPEXT)
 #endif
         EXTDIRS = Xext $(XKBDIR) $(XIDIR) $(GLXDIR) \
                   $(LBXDIRS) $(DBEDIR) $(RECORDDIR) $(SITEEXTDIRS) \
@@ -170,19 +168,19 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
           LAYER = miext/layer/ModuleLibraryTargetName(layer) 
 #else 
             MFB = mfb/LibraryTargetName(mfb)
-            CFB = cfb/LibraryTargetName(cfb) \
-		  cfb16/LibraryTargetName(cfb16) \
+            CFB = cfb16/LibraryTargetName(cfb16) \
 		  cfb24/LibraryTargetName(cfb24) \
-		  cfb32/LibraryTargetName(cfb32)
+		  cfb32/LibraryTargetName(cfb32) \
+		  cfb/LibraryTargetName(cfb)
            CFB8 = cfb/LibraryTargetName(cfb)
-           CFB4 = cfb/LibraryTargetName(cfb) \
-		  cfb4/LibraryTargetName(cfb4)
-          CFB16 = cfb/LibraryTargetName(cfb) \
-		  cfb16/LibraryTargetName(cfb16)
-          CFB24 = cfb/LibraryTargetName(cfb) \
-		  cfb24/LibraryTargetName(cfb24)
-          CFB32 = cfb/LibraryTargetName(cfb) \
-		  cfb32/LibraryTargetName(cfb32)
+           CFB4 = cfb4/LibraryTargetName(cfb4) \
+		  cfb/LibraryTargetName(cfb)
+          CFB16 = cfb16/LibraryTargetName(cfb16) \
+		  cfb/LibraryTargetName(cfb)
+          CFB24 = cfb24/LibraryTargetName(cfb24) \
+		  cfb/LibraryTargetName(cfb)
+          CFB32 = cfb32/LibraryTargetName(cfb32) \
+		  cfb/LibraryTargetName(cfb)
          SHADOW = miext/shadow/LibraryTargetName(shadow)
           LAYER = miext/layer/LibraryTargetName(layer) 
 #endif
@@ -223,6 +221,14 @@ XPFBLIBS = dix/LibraryTargetName(xpstubs)
 #endif
         STDDIRS = include dix os mi $(XPDDXDIR) $(EXTDIRS)
 
+         MFBDIR = mfb
+        CFB4DIR = cfb4
+        CFB8DIR = cfb
+       CFB16DIR = cfb16
+       CFB24DIR = cfb24
+       CFB32DIR = cfb32
+         AFBDIR = afb
+
 XCOMM
 XCOMM This turns off the default rule for compiling .c files because
 XCOMM this makefile does not really know how to build it.  This is really
@@ -235,13 +241,13 @@ XCOMM
 /*  		  Build rule blocks, add one for each server
  *  
  *  If a server needs mfb, its build block should have a line like:
- *  MFBDIR = mfb
+ *  MFBSUBDIR = mfb
  *  Similarly, its build block should have:
- *  CFB4DIR  = cfb4  (if the server needs 4 bit cfb)
- *  CFB8DIR  = cfb   (8 bit cfb)
- *  CFB16DIR = cfb16 (16 bit cfb)
- *  CFB24DIR = cfb24 (24 bit cfb)
- *  CFB32DIR = cfb32 (32 bit cfb)
+ *  CFB4SUBDIR  = cfb4  (if the server needs 4 bit cfb)
+ *  CFB8SUBDIR  = cfb   (8 bit cfb)
+ *  CFB16SUBDIR = cfb16 (16 bit cfb)
+ *  CFB24SUBDIR = cfb24 (24 bit cfb)
+ *  CFB32SUBDIR = cfb32 (32 bit cfb)
  *  
  *  If a server does not need all of the above components, simply
  *  omit the relevant lines from the build block.
@@ -255,21 +261,27 @@ XCOMM
 LMFCFBDIR = lmfcfb
 #endif
 
+#if HasParallelMake
+MakeMutex($(STDDIRS) mfb fb cfb cfb16 cfb24 cfb32)
+#endif
+
 #if XGGIServer
 XCOMM
 XCOMM Generic Graphics Interface X server
 XCOMM
-MFBDIR  = mfb
-CFB8DIR = cfb
-CFB16DIR = cfb16
-CFB24DIR = cfb24
-CFB32DIR = cfb32
+MFBSUBDIR  = mfb
+CFB4SUBDIR = cfb4
+CFB8SUBDIR = cfb
+CFB16SUBDIR = cfb16
+CFB24SUBDIR = cfb24
+CFB32SUBDIR = cfb32
 GGIDDXDIR = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
 
-GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/graphics.o \
+GGIOBJS = $(GGIDDXDIR)/accel.o $(GGIDDXDIR)/gc.o \
+		$(GGIDDXDIR)/graphics.o \
 		$(GGIDDXDIR)/input.o $(GGIDDXDIR)/keyboard.o \
 		$(GGIDDXDIR)/misc.o $(GGIDDXDIR)/screen.o \
 		$(GGIDDXDIR)/visual.o
@@ -299,16 +311,15 @@ ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), $(GGILIBS),$(GGI_DEPLIBS))
 VPATH = $(BUILDLIBDIR):$(USRLIBDIR)
 #endif
 
-
-CFBDIRS = $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR)
+CFBSUBDIRS = $(CFB8SUBDIR) $(CFB16SUBDIR) $(CFB24SUBDIR) $(CFB32SUBDIR)
 MIEXTDIRS = $(SHADOWDIR) $(LAYERDIR)
 IPLANDIRS = $(IPLAN2P2DIR) $(IPLAN2P4DIR) $(IPLAN2P8DIR)
 DDXDIRS = $(GGIDDXDIR)
-SUBDIRS = $(STDDIRS) $(MFBDIR) $(CFBDIRS) $(IPLANDIRS) $(ILBMDIR) $(AFBDIR) \
-          $(LMFCFBDIR) $(DDXDIRS) $(FBDIR) $(MIEXTDIRS)
+SUBDIRS = $(STDDIRS) $(MFBSUBDIR) $(CFBSUBDIRS) \
+	  $(IPLANDIRS) $(ILBMDIR) $(AFBSUBDIR) \
+          $(LMFCFBDIR) $(DDXDIRS) $(FBSUBDIR) $(MIEXTDIRS)
 
-#if  defined(ServerToInstall) && \
-    !defined(OS2Architecture)
+#if  defined(ServerToInstall) && !defined(OS2Architecture)
 install::
 	-(cd $(DESTDIR)$(BINDIR); $(RM) X; $(LN) ServerToInstall X)
 #endif
