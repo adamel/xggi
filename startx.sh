@@ -50,7 +50,7 @@ done
 # therefore needs no root permission.
 
 ( # FIXME: export is bash specific!
- export DISPLAY=$DIS; \
+ DISPLAY=${DIS}; export DISPLAY; \
  sleep 3; ${WM} & sleep 1 ;\
  ${XMODMAP} ./keymaps/xggimap.base ; \
  ${XMODMAP} ./keymaps/xggimap.de_de \
