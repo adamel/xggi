@@ -36,7 +36,7 @@ all::
 
 # platform:  $XFree86: xc/config/cf/darwin.cf,v 1.34 2002/12/04 04:40:15 torrey Exp $
 
-# operating system:  Darwin (6.6.0)
+# operating system:  Darwin (6.8.0)
 
 # $XFree86: xc/config/cf/darwinLib.rules,v 1.6 2003/05/25 01:27:37 dawes Exp $
 
@@ -908,7 +908,7 @@ SCROLLBAR_RIGHT = -DSCROLLBAR_RIGHT
   LOCAL_LDFLAGS = -Wl,-bind_at_load
 
  OSMAJORVERSION = 6
- OSMINORVERSION = 6
+ OSMINORVERSION = 8
 
         UTMPDEF = -DUTMP
 
