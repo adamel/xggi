@@ -77,40 +77,77 @@
 #define XVendorManNameString XGGI
 #endif
 
-
+/*
+ * GGI already has a portable module loading mechanism
+ */
 #ifndef MakeDllModules
 #define MakeDllModules		NO
 #endif
+
+/*
+ * We make a static server
+ * dynamic is untested so far.
+ */
 #ifndef DoLoadableServer
 #define DoLoadableServer	NO
 #endif
 
+
+/*
+ * experimental IPv6 support
+ */
 #ifndef BuildIPv6
 #define BuildIPv6               NO
 #endif
 
+
+/*
+ * Debugging
+ */
 #ifndef DebuggableLibraries
 #define DebuggableLibraries	YES
 #endif
 #ifndef DoDebugLib
 #define DoDebugLib		YES
 #endif
+
+
+/*
+ * Profiling
+ */
 #ifndef DoProfileLib
 #define DoProfileLib		NO
 #endif
 
+/*
+ * We enable gzip'd fonts
+ */
+#ifdef GzipFontCompression
+# if !GzipFontCompression
+#  undef GzipFontCompression
+# endif
+#endif
 
+#ifndef GzipFontCompression
+#define GzipFontCompression	YES
+#endif
+
+
+/* 
+ * Yes, we build the X-server
+ */
 #define BuildServer		YES
 
 /*
  * You'll probably want BuildDebug to be YES if you are debugging :)
  */
 #define BuildDebug		YES
-#define XGGIDevel		YES
 
 /*
  * This enables some settings for developers.
  */
+#define XGGIDevel		YES
+
 
 #ifndef XGGIDevel
 # if !defined(PatheticCpp) || !PatheticCpp
