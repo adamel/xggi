@@ -1,4 +1,4 @@
-/* $XFree86: xc/programs/Xserver/include/os.h,v 3.46 2003/08/27 19:57:21 herrb Exp $ */
+/* $XFree86: xc/programs/Xserver/include/os.h,v 3.49 2003/09/13 21:33:10 dawes Exp $ */
 /***********************************************************
 
 Copyright 1987, 1998  The Open Group
@@ -185,8 +185,6 @@ extern void CloseDownFileDescriptor(ClientPtr /* client */);
 
 extern void AvailableClientInput(ClientPtr /* client */);
 
-extern void Error(char* /*str*/);
-
 extern CARD32 GetTimeInMillis(void);
 
 extern void AdjustWaitForDelay(
@@ -215,9 +213,7 @@ extern OsTimerPtr TimerSet(
     pointer /* arg */);
 
 extern void TimerCheck(void);
-
 extern void TimerCancel(OsTimerPtr /* pTimer */);
-
 extern void TimerFree(OsTimerPtr /* pTimer */);
 
 extern SIGVAL AutoResetServer(int /*sig*/);
@@ -233,19 +229,17 @@ extern int set_font_authorizations(
     int * /*authlen */, 
     pointer /* client */);
 
+#ifndef _HAVE_XALLOC_DECLS
+#define _HAVE_XALLOC_DECLS
 extern pointer Xalloc(unsigned long /*amount*/);
+extern pointer Xcalloc(unsigned long /*amount*/);
+extern pointer Xrealloc(pointer /*ptr*/, unsigned long /*amount*/);
+extern void Xfree(pointer /*ptr*/);
+#endif
 
 extern pointer XNFalloc(unsigned long /*amount*/);
-
-extern pointer Xcalloc(unsigned long /*amount*/);
-
 extern pointer XNFcalloc(unsigned long /*amount*/);
-
-extern pointer Xrealloc(pointer /*ptr*/, unsigned long /*amount*/);
-
 extern pointer XNFrealloc(pointer /*ptr*/, unsigned long /*amount*/);
-
-extern void Xfree(pointer /*ptr*/);
 
 extern void OsInitAllocator(void);
 
@@ -258,24 +252,8 @@ extern OsSigHandlerPtr OsSignal(int /* sig */, OsSigHandlerPtr /* handler */);
 
 extern int auditTrailLevel;
 
-extern void AuditPrefix(const char *);
-
-extern void AuditF(const char* /*f*/, ...);
-
-extern void FatalError(const char* /*f*/, ...)
-#if defined(__GNUC__) && \
-    ((__GNUC__ > 2) || ((__GNUC__ == 2) && (__GNUC_MINOR__ > 4)))
-__attribute((noreturn))
-#endif
-;
-
-extern void ErrorF(const char* /*f*/, ...);
-
-extern void VErrorF(const char *f, va_list args);
-
 #ifdef SERVER_LOCK
 extern void LockServer(void);
-
 extern void UnlockServer(void);
 #endif
 
@@ -484,5 +462,56 @@ extern CallbackListPtr FlushCallback;
 extern void AbortDDX(void);
 extern void ddxGiveUp(void);
 extern int TimeSinceLastInputEvent(void);
+
+/* Logging. */
+typedef enum _LogParameter {
+    XLOG_FLUSH,
+    XLOG_SYNC,
+    XLOG_VERBOSITY,
+    XLOG_FILE_VERBOSITY
+} LogParameter;
+
+/* Flags for log messages. */
+typedef enum {
+    X_PROBED,			/* Value was probed */
+    X_CONFIG,			/* Value was given in the config file */
+    X_DEFAULT,			/* Value is a default */
+    X_CMDLINE,			/* Value was given on the command line */
+    X_NOTICE,			/* Notice */
+    X_ERROR,			/* Error message */
+    X_WARNING,			/* Warning message */
+    X_INFO,			/* Informational message */
+    X_NONE,			/* No prefix */
+    X_NOT_IMPLEMENTED,		/* Not implemented */
+    X_UNKNOWN = -1		/* unknown -- this must always be last */
+} MessageType;
+
+extern const char *LogInit(const char *fname, const char *backup);
+extern void LogClose(void);
+extern Bool LogSetParameter(LogParameter param, int value);
+extern void LogVWrite(int verb, const char *f, va_list args);
+extern void LogWrite(int verb, const char *f, ...);
+extern void LogVMessageVerb(MessageType type, int verb, const char *format,
+			    va_list args);
+extern void LogMessageVerb(MessageType type, int verb, const char *format,
+			   ...);
+extern void LogMessage(MessageType type, const char *format, ...);
+extern char *AuditPrefix(const char *f);
+extern void AuditF(const char *f, ...);
+extern void FatalError(const char *f, ...)
+#if defined(__GNUC__) && \
+    ((__GNUC__ > 2) || ((__GNUC__ == 2) && (__GNUC_MINOR__ > 4)))
+__attribute((noreturn))
+#endif
+;
+extern void VErrorF(const char *f, va_list args);
+extern void ErrorF(const char *f, ...);
+extern void Error(char *str);
+extern void LogPrintMarkers(void);
+
+#if defined(NEED_SNPRINTF) && !defined(IN_MODULE)
+extern int snprintf(char *str, size_t size, const char *format, ...);
+extern int vsnprintf(char *str, size_t size, const char *format, va_list ap);
+#endif
 
 #endif /* OS_H */
