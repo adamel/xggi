@@ -410,17 +410,6 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #  endif
 #endif
 
-/*
- * The Rush extension support.
- */
-#ifndef BuildXF86RushExt
-# define BuildXF86RushExt	YES
-#endif
-
-#ifndef LinuxFBDevSupport
-# define LinuxFBDevSupport	YES
-#endif
-
 /* For compatibility */
 #define SourceDefines		LinuxSourceDefines
 
