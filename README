@@ -110,11 +110,6 @@ xggimap.de_de, which contains the necessary overrides to produce a Swedish
 and German keymapping respectively. More keymaps will be added as I recieve
 them from contributors.
 
-IMPORTANT FOR LINUX-CONSOLE BASED TARGETS:
-To make AltGr work properly in XGGI you should execute
-xmodmap -e "keycode 119 = Mode_switch"
-_after_ you have lodaded the keymaps.
-
 
 Font path
 =========
