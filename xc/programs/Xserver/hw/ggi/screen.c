@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.9 2003/10/27 22:30:12 cegger Exp $
+/* $Id: screen.c,v 1.10 2003/10/29 12:41:33 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -115,18 +115,18 @@ static Bool xggiAllocatePrivates(int scr)
 
 	SCREEN_SCRIDX(scr) = AllocateScreenPrivateIndex();
 	if (SCREEN_SCRIDX(scr) < 0) {
-		ErrorF("xggiScreenReset: AllocateScreenPrivateIndex() failed\n");
+		ErrorF("xggiAllocatePrivates: AllocateScreenPrivateIndex() failed\n");
 		return FALSE;
 	}
 
 	SCREEN_GCIDX(scr) = AllocateGCPrivateIndex();
 	if (SCREEN_GCIDX(scr) < 0) {
-		ErrorF("xggiScreenReset: AllocateGCPrivateIndex() failed\n");
+		ErrorF("xggiAllocatePrivates: AllocateGCPrivateIndex() failed\n");
 		return FALSE;
 	}	/* if */
 
 	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(XGGIGCBackupRec))) {
-		ErrorF("xggiScreenReset: AllocateGCPrivateIndex() failed\n");
+		ErrorF("xggiAllocatePrivates: AllocateGCPrivate() failed\n");
 		return FALSE;
 	}	/* if */
 
@@ -240,8 +240,12 @@ Bool xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 			       SCREEN_ROOTDEPTH(scr), ndepths, depths, defaultVisual,
 			       nvisuals, visuals);
 
-	xggiAllocatePrivates(scr);
-	xggiAccelInit(scr);
+	if (xggiInfo.XGGIGeneration != serverGeneration) {
+		xggiAllocatePrivates(scr);
+		xggiAccelInit(scr);
+
+		xggiInfo.XGGIGeneration = serverGeneration;
+	}
 
 	return Rstatus;
 }	/* xggiScreenInit */
