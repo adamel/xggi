@@ -1,4 +1,4 @@
-/* $Id: copywindow.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: copywindow.c,v 1.2 2003/11/13 13:36:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -147,6 +147,12 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 
 	if (ordering) {
 		int scr = xggiGetScreenIdx(pWin->drawable.pScreen);
+
+		if (!(WINDOW_HAS_MASTER_VISUAL_BPP(pWin, scr))) {
+			ErrorF("BUG in xggiCopyWindow(): drawable depth %i != visual depth %i\n",
+				pWin->drawable.bitsPerPixel,
+				MASTER_VISUAL_BPP(scr));
+		}
 
 		xggiFindOrdering((DrawablePtr)pWin, (DrawablePtr)pWin,
 				 &dummyGC, nbox, pboxOrig,

@@ -1,4 +1,4 @@
-/* $Id: bs_area.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: bs_area.c,v 1.2 2003/11/02 00:07:36 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -45,6 +45,12 @@ void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 	int nboxes;
 
 	scr = xggiGetScreenIdx(pPixmap->drawable.pScreen);
+
+	if (!(PIXMAP_HAS_MASTER_VISUAL_BPP(pPixmap, scr))) {
+		ErrorF("BUG in xggiSaveRestoreAreas: pixmap depth %i != visual depth %i\n",
+			pPixmap->drawable.bitsPerPixel,
+			MASTER_VISUAL_BPP(scr));
+	}	/* if */
 
 	pbox = REGION_RECTS(prgnSave);
 	nboxes = REGION_NUM_RECTS(prgnSave);
