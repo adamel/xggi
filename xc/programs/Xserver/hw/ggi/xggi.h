@@ -3,7 +3,7 @@
 
    X server for LibGGI - Basic definitions
 
-   Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -76,6 +76,9 @@ xggiUnmapDisplay(void);
 
 extern void
 xggiMapDisplay(void);
+
+extern int
+xggiGetScreenIdx(ScreenPtr screen);
 
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
 

@@ -1,14 +1,14 @@
 			==========================		Updated:
-			XGGI - X server for LibGGI		990401
+			XGGI - X server for LibGGI		990516
 			==========================
 
 Introduction
 ============
 
 
-XGGI is an accelerated and fully multihead capable X server which uses
-LibGGI to do hardware independent graphics and input. It supports 8, 15,
-16, 24 and 32 bit modes on any LibGGI target that has a pixellinear
+XGGI is a partly accelerated and fully multihead capable X server which
+uses LibGGI to do hardware independent graphics and input. It supports 8,
+15, 16, 24 and 32 bit modes on any LibGGI target that has a pixellinear
 DirectBuffer, and should run in any resolution the target supports.
 
 XGGI has been successfully tested on the X, fbdev, svga, dga and tile targets.
@@ -120,9 +120,9 @@ Font path
 =========
 
 As XGGI does not read /etc/XF86Config you have to specify the fontpath by
-using the -fp argument to XGGI. Note that if you have your fonts in the
-standard location /usr/X11R6/lib/X11/fonts/ you don't need to specify
-a fontpath.
+passing the -fp option to XGGI. The -fp option takes a comma separated 
+fontpath as an argument. Note that if you have your fonts in the standard
+location /usr/X11R6/lib/X11/fonts/ you don't need to specify a fontpath.
 
 
 Hardware acceleration
@@ -141,18 +141,6 @@ http://www.stacken.kth.se/~mackan/ggi/xggi/
 or in /afs/stacken.kth.se/home/mackan/public_html/ggi/xggi
 
 New releases will also be uploaded to the GGI FTP server (see below).
-
-
-The GGI mailing list
-====================
-
-To subscribe to the GGI mailing list, send a message with the word
-"subscribe" in the Subject: field to ggi-develop-request@eskimo.com
-To unsubscribe from the GGI mailing list, send a message with the word
-"unsubscribe" in the Subject: field to ggi-develop-request@eskimo.com
-
-This is a very high volume mailing list with well over 1000 messages
-a month, so be prepared.
 
 
 Other GGI resources

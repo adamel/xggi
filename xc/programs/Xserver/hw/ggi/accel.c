@@ -3,8 +3,8 @@
 
    X server for LibGGI - Graphics acceleration
 
-   Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -211,7 +211,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
  * xggiScreenInit
  *
  */
-extern miBSFuncRec cfbBSFuncRec,   cfb16BSFuncRec;
+extern miBSFuncRec mfbBSFuncRec, cfbBSFuncRec, cfb16BSFuncRec;
 extern miBSFuncRec cfb24BSFuncRec, cfb32BSFuncRec;
 
 Bool
@@ -254,7 +254,6 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 		break;
 	}
 
-	/* Only TrueColor for 16/32bpp */
 	if (xggiScreens[scr].bitsPerPixel > 8) {
 		if (!cfbSetVisualTypes(xggiScreens[scr].depth,
 				       1 << TrueColor, bitsPerRGB)) {
@@ -309,6 +308,27 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 	pScreen->CopyWindow = xggiCopyWindow;
 
 	switch (rootdepth) {
+	case 1:
+		bsFuncs = &mfbBSFuncRec;
+		pScreen->GetImage = mfbGetImage;
+		pScreen->GetSpans = mfbGetSpans;
+		pScreen->PaintWindowBackground = mfbPaintWindow;
+		pScreen->PaintWindowBorder = mfbPaintWindow;
+		pScreen->CreateGC = mfbCreateGC;
+		if (!mfbAllocatePrivates(pScreen, NULL, NULL)) {
+			ErrorF("mfbAllocatePrivates failed\n");
+			return FALSE;
+		}
+		pScreen->CreateWindow = mfbCreateWindow;
+		pScreen->DestroyWindow = mfbDestroyWindow;
+		pScreen->PositionWindow = mfbPositionWindow;
+		pScreen->ChangeWindowAttributes = mfbChangeWindowAttributes;
+		pScreen->RealizeWindow = mfbMapWindow;
+		pScreen->UnrealizeWindow = mfbUnmapWindow;
+		pScreen->CreatePixmap = mfbCreatePixmap;
+		pScreen->DestroyPixmap = mfbDestroyPixmap;
+		mfbRegisterCopyPlaneProc(pScreen, mfbCopyPlane);
+		break;
 	case 8:
 		bsFuncs = &cfbBSFuncRec;
 		pScreen->GetImage = cfbGetImage;
@@ -404,7 +424,11 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 
 	pScreen->CreateColormap = cfbInitializeColormap;
 	pScreen->DestroyColormap = (DestroyColormapProcPtr)NoopDDA;
-	pScreen->ResolveColor = cfbResolveColor;
+	if (rootdepth == 1) {
+		pScreen->ResolveColor = mfbResolveColor;
+	} else {
+		pScreen->ResolveColor = cfbResolveColor;
+	}
 	pScreen->BitmapToRegion = mfbPixmapToRegion;
 
 	if (rootdepth != 8) {
@@ -416,6 +440,9 @@ xggiScreenInit(ScreenPtr pScreen, pointer pbits,
 			       nvisuals, visuals, bsFuncs);
 
 	switch (rootdepth) {
+	case 1:
+		pScreen->CloseScreen = mfbCloseScreen;
+		break;
 	case 8:
 		pScreen->CloseScreen = cfbCloseScreen;
 		break;

@@ -272,6 +272,8 @@ static KeySym xggiKeymap[NUM_KEYCODES * GLYPHS_PER_KEY] = {
 	XK_dead_cedilla,XK_dead_diaeresis, XK_bracketright, NoSymbol,
 	XK_dead_grave,	XK_dead_circumflex, XK_bracketleft, NoSymbol,
 
+	XK_bar,		XK_section,	NoSymbol,	NoSymbol,
+	XK_asciicircum,	XK_degree,	XK_notsign,	NoSymbol,
 };
 
 #endif /* _XGGI_KEYMAP_H */

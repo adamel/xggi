@@ -31,3 +31,5 @@ keycode 215	= period	colon		periodcentered	division
 keycode 218	= plus		asterisk	dead_tilde	dead_macron
 keycode 221	= numbersign	apostrophe	dead_grave
 
+keycode 119	= Mode_switch
+keycode 211	= dead_acute	dead_grave	

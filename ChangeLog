@@ -1,3 +1,19 @@
+990516	* Version 1.6.1 released
+
+990516
+	- Updated German keymap from Andreas Beck.
+	- Added GIIUC_Bar and GIIUC_Circumflex to recognized keys.
+
+990509
+	- Made Right Control usable for server kill too.
+
+990505
+	- Support command line option '-bpp' for XFree compability.
+	- Re-implemented reset_xggiscreen() in a portable way.
+
+990423
+	- Experimental support for 1bpp modes.
+
 990401	* Version 1.6.0 released
 
 990330

@@ -3,8 +3,8 @@
 
    X server for LibGGI - Keyboard handling
 
-   Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -274,6 +274,9 @@ static uint32 ggicodemap[NUM_KEYCODES] = {
 	GIIK_DeadTilde,
 	GIIK_DeadCedilla,
 	GIIK_DeadGrave,
+
+	GIIUC_Bar,
+	GIIUC_Circumflex,	/* 225 */
 	
 };
 

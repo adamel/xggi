@@ -3,9 +3,9 @@
 
    X server for LibGGI - Handling of graphics output
 
-   Copyright (C) 1997 Jason McMullan	[jmcc@cs.cmu.edu]
-   Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1997	   Jason McMullan	[jmcc@cs.cmu.edu]
+   Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -57,6 +57,7 @@ struct xggiGlobalInfo xggiInfo = {
 struct xggiScreenInfo *xggiScreens;
 
 static char *targetlist = NULL, *modelist = NULL;
+static int defaultbpp = 0;
 static int ggiinit = 0;
 
 
@@ -120,6 +121,7 @@ ddxUseMsg(void)
 "XGGI adds the following arguments:\n"
 "-targets targetlist    the target(s) we should open the screen(s) on\n"
 "-modes ggimodelist     the mode(s) we should use\n"
+"-bpp bitdepth          XFree86 compability option\n"
 "-rows numrows          number of screen rows in multihead configurations\n"
 #if 0 /* Rows are enough to describe the layout */
 "-columns               number of screen columns in multihead configurations\n"
@@ -149,6 +151,14 @@ ddxProcessArgument(int argc, char *argv[], int i)
 		}
 	        modelist = safe_alloc(strlen(argv[i+1])+1);
 		strcpy(modelist, argv[i+1]);
+		return 2;
+	}
+	if (!strcmp(argv[i], "-bpp")) {
+		if (i + 1 >= argc) {
+			ErrorF("Option `-bpp' requires an argument\n");
+			return 1;
+		}
+		defaultbpp = atoi(argv[i+1]);
 		return 2;
 	}
 	if (!strcmp(argv[i], "-rows")) {
@@ -209,6 +219,7 @@ xggiGetScreenIdx(ScreenPtr screen)
 		if (xggiScreens[i].screen == screen) return i;
 	}
 
+	*((uint32*)0) = 43;
 	FatalError("Tried to operate on invalid screen\n");
 
 	/* Never reached */
@@ -363,7 +374,9 @@ do_blit(ScreenPtr pScreen, int bits_per_pixel,
 	pixPt.x = pixPt.y = 0;
 	pScreen->RegionInit(&pixReg, &pixBox, 1);
 
-	if (bits_per_pixel == 8) {
+	if (bits_per_pixel == 1) {
+		mfbDoBitblt(src, dest, GXcopy, &pixReg, &pixPt);
+	} else if (bits_per_pixel == 8) { 
 		cfbDoBitblt(src, dest, GXcopy, &pixReg, &pixPt, 0xFF);
 	} else if (bits_per_pixel == 16) {
 		cfb16DoBitblt(src, dest, GXcopy, &pixReg, &pixPt, 0xFFFF);
@@ -389,14 +402,14 @@ xggiUnmapDisplay(void)
 		FatalError("Unable to allocate backbuffer!\n");
 	}
 
-	if (bits_per_pixel == 8) {
-		frontbuf = (PixmapPtr)pScreen->devPrivate;
-	} else if (bits_per_pixel == 16) {
+	if (bits_per_pixel == 16) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 24) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 32) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr;
+	} else {
+		frontbuf = (PixmapPtr)pScreen->devPrivate;
 	}
 
 	do_blit(pScreen, bits_per_pixel,
@@ -414,14 +427,14 @@ xggiMapDisplay(void) {
 	int bits_per_pixel = xggiScreens[0].bitsPerPixel;
 	PixmapPtr frontbuf;
 
-	if (bits_per_pixel == 8) {
-		frontbuf = (PixmapPtr)pScreen->devPrivate;
-	} else if (bits_per_pixel == 16) {
+	if (bits_per_pixel == 16) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb16ScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 24) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb24ScreenPrivateIndex].ptr;
 	} else if (bits_per_pixel == 32) {
 		frontbuf = (PixmapPtr)pScreen->devPrivates[cfb32ScreenPrivateIndex].ptr;
+	} else {
+		frontbuf = (PixmapPtr)pScreen->devPrivate;
 	}
 
 	frontbuf->devPrivate.ptr = xggiScreens[0].pfbMemory;
@@ -515,7 +528,6 @@ xggiFBInitProc(int index, ScreenPtr pScreen,
 	       int argc, char *argv[])
 {
 	const int dpix = 100, dpiy = 100;
-	int i;
 	int scr = index;
 	Bool ret;
 
@@ -536,6 +548,12 @@ xggiFBInitProc(int index, ScreenPtr pScreen,
 	pScreen->SaveScreen = xggiSaveScreen;
 
 	switch (xggiScreens[scr].depth) {
+	case 1:
+		pScreen->InstallColormap = mfbInstallColormap;
+		pScreen->UninstallColormap = mfbUninstallColormap;
+		pScreen->ListInstalledColormaps = mfbListInstalledColormaps;
+		pScreen->StoreColors = (void (*)())NoopDDA;
+		break;
 	case 15:
 	case 16:
 	case 24:
@@ -555,8 +573,12 @@ xggiFBInitProc(int index, ScreenPtr pScreen,
 
 	miDCInitialize(pScreen, &xggiPointerCursorFuncs);
 
-	ret = cfbCreateDefColormap(pScreen);
-	if (!ret) ErrorF("cfbCreateDefColormap failed\n");
+	if (xggiScreens[scr].depth == 1) {
+		ret = mfbCreateDefColormap(pScreen);
+	} else {
+		ret = cfbCreateDefColormap(pScreen);
+	}
+	if (!ret) ErrorF("[c|m]fbCreateDefColormap failed\n");
 
 	return ret;
 } 
@@ -594,22 +616,39 @@ count_targets(char *targets)
 static void
 reset_xggiscreen(int i)
 {
-	xggiScreens[i] = (struct xggiScreenInfo) {
-		NULL,			/* Visual */
-		DEFAULT_PTRBUTTONS,	/* Default number of pointer buttons */
-		GGI_AUTO,		/* Default width */
-		GGI_AUTO,		/* Default height */
-		0,			/* Default depth */
-		0, 			/* Stride */
-		0,			/* Bits per pixel */
-		{ 0, },			/* LibGGI mode */
-		NULL,			/* DB pointer */
-		NULL,			/* FB pointer */
-		NULL,			/* Screen pointer */
-		NULL,			/* Backbuffer pointer */
-		1			/* Screen mapped ? */
-	};
+	xggiScreens[i].vis		= NULL;
+	xggiScreens[i].ptrbuttons	= DEFAULT_PTRBUTTONS;
+	xggiScreens[i].width		= GGI_AUTO;
+	xggiScreens[i].height		= GGI_AUTO;
+	xggiScreens[i].depth		= 0;
+	xggiScreens[i].stride		= 0;
+	xggiScreens[i].bitsPerPixel	= 0;
+	/* xggiScreens[i].mode		= */
+	xggiScreens[i].dbuf		= NULL;
+	xggiScreens[i].pfbMemory	= NULL;
+	xggiScreens[i].screen		= NULL;
+	xggiScreens[i].backbuffer	= NULL;
+	xggiScreens[i].ismapped		= 1;
 }
+
+
+static ggi_graphtype
+bpp2gt(int bpp)
+{
+	switch (bpp) {
+	case 1:		return GT_1BIT;
+	case 2:		return GT_2BIT;
+	case 4:		return GT_4BIT;
+	case 8:		return GT_8BIT;
+	case 15:	return GT_15BIT;
+	case 16:	return GT_16BIT;
+	case 24:	return GT_24BIT;
+	case 32:	return GT_32BIT;
+	}
+	
+	return GT_AUTO;
+}
+
 
 
 static void
@@ -688,7 +727,7 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 			
 			while (*modes && isspace((int)*modes)) modes++;
 			if (*modes == '\0') {
-				modes == NULL;
+				modes = NULL;
 				goto end_of_modeparsing;
 			}
 			if (*modes != ':') {
@@ -701,13 +740,18 @@ InitGGI(ScreenInfo *screenInfo, int argc, char *argv[])
 		}
 	  end_of_modeparsing:
 
+		if (xggiScreens[i].mode.graphtype == GT_AUTO &&
+		    defaultbpp != 0) {
+			xggiScreens[i].mode.graphtype = bpp2gt(defaultbpp);
+		}
 		ggiCheckMode(xggiScreens[i].vis, &xggiScreens[i].mode);
 
 		if (i == 0) {
 			gt = xggiScreens[i].mode.graphtype;
 		}
 
-		if (GT_SIZE(xggiScreens[i].mode.graphtype) != 8 &&
+		if (GT_SIZE(xggiScreens[i].mode.graphtype) != 1 &&
+		    GT_SIZE(xggiScreens[i].mode.graphtype) != 8 &&
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 16 &&
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 24 &&
 		    GT_SIZE(xggiScreens[i].mode.graphtype) != 32) {

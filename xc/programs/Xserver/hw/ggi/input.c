@@ -3,9 +3,9 @@
 
    X server for LibGGI - Handling of input devices
 
-   Copyright (C) 1997 Jason McMullan	[jmcc@cs.cmu.edu]
-   Copyright (C) 1997 Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1997	   Jason McMullan	[jmcc@cs.cmu.edu]
+   Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -50,7 +50,7 @@ struct xggi_hotkeys {
 static void handle_serverkill(void);
 
 static struct xggi_hotkeys hotkeys[] = {
-    {{ GIIK_CtrlL, GIIK_AltL, GIIUC_BackSpace, GIIK_VOID },
+    {{ GIIK_Ctrl, GIIK_Alt, GIIUC_BackSpace, GIIK_VOID },
      handle_serverkill, },
 };
 #define NUMHANDLERS	(sizeof(hotkeys)/sizeof(struct xggi_hotkeys))
@@ -203,7 +203,7 @@ handle_hotkeys(ggi_event *ev)
 		int i, j;
 		for (i = 0; i < NUMHANDLERS; i++) {
 			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
-				if (ev->key.label == hotkeys[i].keys[j]) {
+				if (ev->key.sym == hotkeys[i].keys[j]) {
 					hotkeys[i].mask &= ~(1 << j);
 					if (hotkeys[i].mask == 0) {
 						hotkeys[i].handler();
@@ -215,7 +215,7 @@ handle_hotkeys(ggi_event *ev)
 		int i, j;
 		for (i = 0; i < NUMHANDLERS; i++) {
 			for (j = 0; hotkeys[i].keys[j] != GIIK_VOID; j++) {
-				if (ev->key.label == hotkeys[i].keys[j]) {
+				if (ev->key.sym == hotkeys[i].keys[j]) {
 					hotkeys[i].mask |= (1 << j);
 				}
 			}
