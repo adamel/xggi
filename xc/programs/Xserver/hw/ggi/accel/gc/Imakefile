@@ -3,8 +3,8 @@ XCOMM Makefile for XGGI files
 #define IHaveModules
 #include <Server.tmpl>
 
-SRCS =	copyarea.c creategc.c putimage.c
-OBJS =	copyarea.o creategc.o putimage.o
+SRCS =	copyarea.c putimage.c
+OBJS =	copyarea.o putimage.o
 
 INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
 	-I../../../../../../include -I$(SERVERSRC)/cfb \
