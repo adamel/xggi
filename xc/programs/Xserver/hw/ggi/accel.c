@@ -1,4 +1,4 @@
-/* $Id: accel.c,v 1.7 2003/10/09 22:37:44 cegger Exp $
+/* $Id: accel.c,v 1.8 2003/10/15 22:41:55 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -259,6 +259,44 @@ static void xggiGetImage(DrawablePtr pDrawable,
 	}
 }	/* xggiGetImage */
 
+
+#if 0	/* Disabled, because it causes a crash */
+/*
+ * xggiGetSpans - accelerated replacement for cfbGetSpans
+ *
+ */
+static void xggiGetSpans(
+		DrawablePtr pDrawable,	/* drawable from which to get bits */
+		int wMax,		/* largest value of all *pwidths */
+		DDXPointPtr ppt,	/* points to start copying from */
+		int *pwidth,		/* list of number of bits to copy */
+		int nspans,		/* number of scanlines to copy */
+		char *pchardstStart	/* where to put the bits */
+		)
+{
+	int scr;
+	int w;
+	int left, top, right, bottom;
+
+	scr = xggiGetScreenIdx(pDrawable->pScreen);
+
+	ggiGetGCClipping(MASTER_VISUAL(scr).vis,
+			&left, &top, &right, &bottom);
+
+	while (nspans--) {
+		w = MIN(ppt->x + *pwidth, right) - ppt->x;
+
+		ggiGetHLine(MASTER_VISUAL(scr).vis,
+				ppt->x, ppt->y, w,
+				(void *)pchardstStart);
+		pchardstStart += w;
+		pwidth++;
+		ppt++;
+	}
+
+	return;
+}	/* cfbGetSpans */
+#endif
 
 
 /*
