@@ -370,32 +370,13 @@ install:: fonts.alias							@@\
 #  define HasWeakSymbols		YES
 # endif
 
-/* XXX Xvfb currently causes a linker error: */
-/* XXX crtbegin.c(.fini+0x10): relocation truncated to fit: BRADDR text */
-# ifdef XVirtualFramebufferServer
-#  undef XVirtualFramebufferServer
-# endif
-# define XVirtualFramebufferServer	NO
-# ifdef XnestServer
-#  undef XnestServer
-# endif
-# define XnestServer	NO
-
 # if (OSMajorVersion < 3)
 #  define HasSharedLibraries	NO
 #  define SharedLibXThrStub	NO
 # endif
 
-# ifndef XF86Server
-#  if OSMajorVersion == 3 && OSMinorVersion >= 2 || OSMajorVersion > 3
-#    define XF86Server		YES
-#  else
-#    define XF86Server		NO
-#  endif
-# endif
-
-/* Definitions for building the XFree86 server */
-# if XF86Server
+/* Definitions for building the XGGI server */
+# if XGGIServer
 #   ifndef HasNetBSDApertureDriver
 #     define HasNetBSDApertureDriver	YES
 #   endif
@@ -407,7 +388,7 @@ install:: fonts.alias							@@\
 #   endif
 #   define UseMatroxHal		NO	/* Matrox HAL is i386 only */
 
-# endif /* XF86Server */
+# endif /* XGGIServer */
 
 # include <xggi.cf>
 
@@ -671,33 +652,24 @@ install:: fonts.alias							@@\
 #  endif
 # endif
 
-# ifndef XF86Server
-#   define XF86Server		YES
+# ifndef XGGIServer
+#   define XGGIServer		YES
 # endif
 
 /* Definitions for building the X server */
-# if XF86Server
+# if XGGIServer
 #   define ServerOSDefines	XGGIServerOSDefines -DDDXTIME -DDDXOSINIT
 #   define ServerExtraDefines	GccGasOption XGGIServerDefines
 #   ifndef DoLoadableServer
 #     define DoLoadableServer	YES
 #   endif
-#   ifndef XF86CardDrivers
-#    define XF86CardDrivers	ati mga glint s3virge sis savage\
-				trident chips tdfx \
-				DevelDrivers vga \
-				XF86OSCardDrivers XF86ExtraCardDrivers
-#   endif
-#   ifndef DevelDrivers 
-#    define DevelDrivers nv
-#   endif
 
     /* Support for USB Mices */
 #   ifndef UsbMouseSupport
-#     define UsbMouseSupport		YES
+#     define UsbMouseSupport		NO
 #   endif
 
-# endif /* XF86Server */
+# endif /* XGGIServer */
 
 # include <xggi.cf>
 
