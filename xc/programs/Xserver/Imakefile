@@ -273,10 +273,10 @@ GGILIBS = CFBLibs
 
 #if GGI_NON_DEFAULT_INSTALLDIR
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -L/GGI_ROOT/lib -lggi -lgii -lgg -lm -lz)
+	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -L/GGI_ROOT/lib -lggi -lgii -lgg MathLibrary -lz)
 #else
 ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS), \
-	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -lggi -lgii -lgg -lm -lz)
+	$(GGILIBS),$(FONTLIBS) $(LIBCWRAPPER) -lfreetype -lggi -lgii -lgg MathLibrary -lz)
 #endif
 #ifndef ServerToInstall
 #define ServerToInstall XGGI
