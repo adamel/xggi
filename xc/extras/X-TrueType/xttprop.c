@@ -30,7 +30,7 @@
 
 Notice===
 */
-/* $XFree86: xc/extras/X-TrueType/xttprop.c,v 1.5 2003/10/22 16:25:24 tsi Exp $ */
+/* $XFree86: xc/extras/X-TrueType/xttprop.c,v 1.6 2003/11/06 18:37:54 tsi Exp $ */
 
 #include "xttversion.h"
 
@@ -240,6 +240,8 @@ freetype_compute_props(FontInfoPtr pinfo,
         case average_width:
             pp->value = vals->width;
             break;
+	default:
+	    break;
         }
     }
 

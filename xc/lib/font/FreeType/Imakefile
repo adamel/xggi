@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/font/FreeType/Imakefile,v 1.29 2003/10/19 18:53:49 dawes Exp $
+XCOMM $XFree86: xc/lib/font/FreeType/Imakefile,v 1.30 2003/11/05 16:54:28 tsi Exp $
 
 #if BuildServer && DoLoadableServer
 #define IHaveSubdirs
@@ -7,7 +7,8 @@ XCOMM $XFree86: xc/lib/font/FreeType/Imakefile,v 1.29 2003/10/19 18:53:49 dawes 
 SUBDIRS = module
 #endif
 
-DEFINES = ServerExtraDefines StrcasecmpDefines Freetype2BuildDefines
+DEFINES = ServerExtraDefines StrcasecmpDefines Freetype2BuildDefines \
+	  -DXFREE86_FT2
 
 FT2INCS = -I$(FREETYPE2INCDIR) -I$(FREETYPE2INCDIR)/include
 

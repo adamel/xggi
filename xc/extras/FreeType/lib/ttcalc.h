@@ -14,6 +14,7 @@
  *  understand and accept it fully.
  *
  ******************************************************************/
+/* $XFree86: xc/extras/FreeType/lib/ttcalc.h,v 1.2 2003/11/07 22:34:40 tsi Exp $ */
 
 #ifndef TTCALC_H
 #define TTCALC_H
@@ -39,7 +40,12 @@
 #define SQRT_64( x )       Sqrt64( x )
 #define SQRT_32( x )       Sqrt32( x )
 
+#if !defined(TT_MAKE_OPTION_SINGLE_OBJECT) || \
+    !defined(TT_CONFIG_OPTION_NO_INTERPRETER)
+
   LOCAL_DEF TT_Int32  Sqrt64( TT_Int64  l );
+
+#endif
 
 #else /* LONG64 */
 
@@ -69,7 +75,12 @@
 
   LOCAL_DEF int  Order64( TT_Int64*  z );
 
+#if !defined(TT_MAKE_OPTION_SINGLE_OBJECT) || \
+    !defined(TT_CONFIG_OPTION_NO_INTERPRETER)
+
   LOCAL_DEF TT_Int32  Sqrt64( TT_Int64*  l );
+
+#endif
 
 #endif /* LONG64 */
 
