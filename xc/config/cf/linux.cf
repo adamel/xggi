@@ -268,6 +268,9 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # endif
 #endif
 
+
+#if 0	/* XGGI never can directly access kernel side DRI */
+
 /* The DRM module requires kernel services that appeared in late 2.1.x
    kernels and are known to be present in 2.2.x kernels. */
 #ifndef BuildXF86DRI
@@ -313,6 +316,8 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 #  define BuildLibGlxWithoutPIC	YES
 # endif
 #endif
+
+#endif	/* #if 0 */
 
 #if 0
 /*
