@@ -11,7 +11,7 @@ XCOMM $XFree86: xc/programs/Xserver/Imakefile,v 3.254 2002/01/07 20:38:21 dawes 
 
 #include <Server.tmpl>
 
-#ifdef XFree86Version
+#ifdef XGGIVersion
 /* Do not strip server binaries */
 INSTPGMFLAGS = 
 #endif
@@ -268,7 +268,7 @@ GGIDDXDIR = hw/ggi
 GGIDIRS = $(STDDIRS) $(MFBDIR) \
 	  $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) \
 	  $(DEPDIRS) $(GGIDDXDIR)
-GGIOBJS = hw/ggi/accel.o hw/ggi/graphics.o hw/ggi/input.o hw/ggi/keyboard.o
+GGIOBJS = hw/ggi/accel.o hw/ggi/graphics.o hw/ggi/input.o hw/ggi/keyboard.o hw/ggi/screen.o
 GGILIBS = CFBLibs
 
 #if GGI_NON_DEFAULT_INSTALLDIR
