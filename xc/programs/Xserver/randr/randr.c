@@ -1,5 +1,5 @@
 /*
- * $XFree86: xc/programs/Xserver/randr/randr.c,v 1.20 2003/09/03 20:30:15 dawes Exp $
+ * $XFree86: xc/programs/Xserver/randr/randr.c,v 1.22 2003/11/06 18:38:15 tsi Exp $
  *
  * Copyright © 2000, Compaq Computer Corporation, 
  * Copyright © 2002, Hewlett Packard, Inc.
@@ -73,8 +73,10 @@ static int SProcRRQueryVersion (ClientPtr pClient);
     real->mem = priv->mem; \
 }
 
+#if 0
 static CARD8	RRReqCode;
 static int	RRErrBase;
+#endif
 static int	RREventBase;
 static RESTYPE ClientType, EventType; /* resource types for event masks */
 static int	RRClientPrivateIndex;
@@ -299,8 +301,10 @@ RRExtensionInit (void)
 			     RRResetProc, StandardMinorOpcode);
     if (!extEntry)
 	return;
+#if 0
     RRReqCode = (CARD8) extEntry->base;
     RRErrBase = extEntry->errorBase;
+#endif
     RREventBase = extEntry->eventBase;
     EventSwapVector[RREventBase + RRScreenChangeNotify] = (EventSwapPtr) 
       SRRScreenChangeNotifyEvent;
@@ -534,7 +538,7 @@ ProcRRGetScreenInfo (ClientPtr client)
     ScreenPtr		    pScreen;
     rrScrPrivPtr	    pScrPriv;
     CARD8		    *extra;
-    int			    extraLen;
+    unsigned long	    extraLen;
 
     REQUEST_SIZE_MATCH(xRRGetScreenInfoReq);
     pWin = (WindowPtr)SecurityLookupWindow(stuff->window, client,
@@ -656,8 +660,8 @@ ProcRRGetScreenInfo (ClientPtr client)
 	data8 = (CARD8 *) rates;
 
 	if (data8 - (CARD8 *) extra != extraLen)
-	    FatalError ("RRGetScreenInfo bad extra len %d != %d\n",
-			data8 - (CARD8 *) extra, extraLen);
+	    FatalError ("RRGetScreenInfo bad extra len %ld != %ld\n",
+			(unsigned long)(data8 - (CARD8 *) extra), extraLen);
 	rep.length =  (extraLen + 3) >> 2;
     }
     if (client->swapped) {

@@ -1,5 +1,5 @@
 /*
- * $XFree86: xc/programs/Xserver/fb/fboverlay.c,v 1.5 2002/09/16 18:05:34 eich Exp $
+ * $XFree86: xc/programs/Xserver/fb/fboverlay.c,v 1.6 2003/11/03 05:11:00 tsi Exp $
  *
  * Copyright © 2000 SuSE, Inc.
  *
@@ -210,12 +210,9 @@ fbOverlayCopyWindow(WindowPtr	pWin,
     FbOverlayScrPrivPtr	pScrPriv = fbOverlayGetScrPriv(pWin->drawable.pScreen);
     RegionRec		rgnDst;
     int			dx, dy;
-    WindowPtr		pwinRoot;
     int			i;
     RegionRec		layerRgn[FB_OVERLAY_MAX];
     PixmapPtr		pPixmap;
-
-    pwinRoot = WindowTable[pWin->drawable.pScreen->myNum];
 
     dx = ptOldOrg.x - pWin->drawable.x;
     dy = ptOldOrg.y - pWin->drawable.y;

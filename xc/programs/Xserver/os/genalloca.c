@@ -22,6 +22,8 @@
 	allocating any.  It is a good idea to use alloca(0) in
 	your main control loop, etc. to force garbage collection.
 */
+/* $XFree86: xc/programs/Xserver/os/genalloca.c,v 1.3 2003/11/03 05:36:35 tsi Exp $ */
+
 #ifndef lint
 static char	SCCSid[] = "@(#)alloca.c	1.1";	/* for the "what" utility */
 #endif
