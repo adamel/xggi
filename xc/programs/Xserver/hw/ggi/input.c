@@ -1,11 +1,11 @@
-/* $Id:$
+/* $Id: input.c,v 1.5 2000/10/15 12:30:12 marcus Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
 
    Copyright (C) 1997	   Jason McMullan	[jmcc@cs.cmu.edu]
    Copyright (C) 1997	   Michael Krause	[rawstyle@ms.demo.org]
-   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 1998-2000 Marcus Sundberg	[marcus@ggi-project.org]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -300,41 +300,11 @@ xggiDispatchEvents(void)
 }
 
 
-static void
-change_vendor(void)
-{
-/* From dix/main.c */
-extern char *ConnectionInfo;
-	xConnSetup *setup = (xConnSetup *) ConnectionInfo;
-	char *vendorstring = ConnectionInfo + sizeof(xConnSetup);
-	char *ggivendorstring = GGIVENDOR_STRING;
-	int len, ggilen;
-
-	len = setup->nbytesVendor;
-	ggilen = strlen(ggivendorstring);
-
-	if (ggilen <= len) {
-		memcpy(vendorstring, ggivendorstring, ggilen);
-		for (; ggilen < len; ggilen++) {
-			vendorstring[ggilen] = '\0';
-		}
-		setup->nbytesVendor = ggilen;
-	}
-}
-
-
 static CARD32
 xggiSnarf(OsTimerPtr timer, CARD32 time, pointer data)
 {
-	static int vendorgeneration = 0;
-
-	if (vendorgeneration != serverGeneration) {
-		/* This must go here :( */
-		change_vendor();
-		vendorgeneration = serverGeneration;
-	}
-
 	xggiDispatchEvents();
+
 	return 20 /* Millis */;
 }
 

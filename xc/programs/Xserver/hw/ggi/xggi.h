@@ -32,7 +32,6 @@
 #include <ggi/ggi.h>
 
 #define DEFAULT_PTRBUTTONS	5
-#define GGIVENDOR_STRING	"The GGI Project"
 
 struct xggiGlobalInfo {
 	int numscreens;

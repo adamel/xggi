@@ -1,4 +1,9 @@
 /*
+ * Server identity
+ */
+#define XVendorString	"The GGI Project"
+
+/*
  * The higly stripped down XGGI source tree doesn't contain this
  *
  */
