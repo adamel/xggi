@@ -58,6 +58,10 @@ XCOMM platform:  $XFree86: xc/config/cf/cygwin.cf,v 3.53 2003/09/21 10:54:13 her
 
 #define HasSnprintf		YES
 
+#ifndef HasMakefileSafeInclude
+# define HasMakefileSafeInclude	YES
+#endif
+
 /*
  * Cygwin has Tcl/Tk, but you need to keep the version numbers
  * of the libs in sync.  These version numbers may change

@@ -270,9 +270,8 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 /* On x86, determine whether to build with MTRR support */
 #ifndef HasMTRRSupport
 # if defined (i386Architecture) || defined (AMD64Architecture)
-/* There is no certain way to know if <asm/mtrr.h> is available,
-   but it made it into kernel 2.2, so... */
-#  if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion >= 2)
+#  if OSMajorVersion > 2 || (OSMajorVersion == 2 && OSMinorVersion > 1) || \
+      (OSMajorVersion == 2 && OSMinorVersion == 1 && OSTeenyVersion >= 99)
 #   define HasMTRRSupport	YES
 #  else
 #   define HasMTRRSupport	NO
