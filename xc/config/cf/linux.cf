@@ -226,10 +226,26 @@ InstallNamedTargetNoClobber(install,file.ad,$(INSTAPPFLAGS),$(XAPPLOADDIR),class
 # ifndef HasLibCrypt
 #  define HasLibCrypt		NO
 # endif
+# ifndef HasBasename
+#  define HasBasename          NO
+# endif
+  /* Proliferation of C99isms makes -ansi unpalatable... */
+# if !defined(DefaultCCOptions) && !defined(UseInstalled) && HasGcc
+#  define DefaultCCOptions     GccWarningOptions
+# endif
 #endif
 
 #ifndef InstallXloadSetGID
 #define InstallXloadSetGID	NO
+#endif
+
+/*
+ * XXX Check which versions of Linux really have IPv6.  glibc 2.0 on
+ * Red Hat 5.2 doesn't.
+ */
+#if LinuxCLibMajorVersion < 6 || \
+    (LinuxCLibMajorVersion == 6 && LinuxCLibMinorVersion == 0)
+#define BuildIPv6		NO
 #endif
 
 /* <linux/input.h> support mainly for USB support */

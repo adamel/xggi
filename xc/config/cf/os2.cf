@@ -91,6 +91,7 @@ XCOMM hv: but in future a separate system)
 #define HasStickyDirBit		NO
 #define HasMkstemp		NO
 #define BuildThreadStubLibrary	NO
+#define HasBasename		NO	/* C-function, not shell utility!! */
 
 
 /*

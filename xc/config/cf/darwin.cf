@@ -85,7 +85,7 @@ XCOMM operating system:  OSName (OSMajorVersion./**/OSMinorVersion./**/OSTeenyVe
  * The default cpp-3.3 that ships with Panther inserts spurious #pragmas,
  * so we use the 3.1-based version.
  */
-#if (OSMajorVersion >= 7)
+#if OSMajorVersion >= 7
 # define CppCmd			/usr/bin/cpp3
 #else
 # define CppCmd			/usr/bin/cpp

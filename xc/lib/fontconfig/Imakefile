@@ -1,4 +1,4 @@
-XCOMM $XFree86: xc/lib/fontconfig/Imakefile,v 1.14 2003/10/31 20:49:04 herrb Exp $
+XCOMM $XFree86: xc/lib/fontconfig/Imakefile,v 1.16 2003/11/17 15:18:05 tsi Exp $
 
 #define DoNormalLib NormalLibFontconfig
 #define DoSharedLib SharedLibFontconfig
@@ -6,11 +6,7 @@ XCOMM $XFree86: xc/lib/fontconfig/Imakefile,v 1.14 2003/10/31 20:49:04 herrb Exp
 #define DoDebugLib DebugLibFontconfig
 #define DoProfileLib ProfileLibFontconfig
 #define HasSharedData YES
-#if !defined(OS2Architecture)
 #define LibName fontconfig
-#else
-#define LibName fontcfg
-#endif
 #define SoRev SOFONTCONFIGREV
 
 #define IncSubdir fontconfig
@@ -26,7 +22,7 @@ FONTCONFIGSRC=$(TOP)/extras/fontconfig
 
 INCLUDES=$(FREETYPE2INCLUDES) -I$(FONTCONFIGSRC)/src -I$(XBUILDINCDIR)
 
-DEFINES=-DFC_DEFAULT_FONTS='"$(FC_DEFAULT_FONTS)"' -DHAVE_EXPAT
+DEFINES=-DFC_DEFAULT_FONTS='"$(FC_DEFAULT_FONTS)"' -DHAVE_EXPAT -DXFREE86_FT2
 
 REQUIREDLIBS=$(LDPRELIBS) $(FREETYPE2LIB) $(EXPATLIB)
 
@@ -47,10 +43,6 @@ SpecialCObjectRule(sharedlib,NullParameter,$(SHLIBDEF))
 MANSUFFIX = $(LIBMANSUFFIX)
 InstallManPage(fontconfig,$(LIBMANDIR))
 DependTarget()
-
-#if defined(OS2Architecture)
-LinkFile(fontcfg-def.cpp,fontconfig-def.cpp)
-#endif
 
 FONTCONFIG_REVISION=1
 
