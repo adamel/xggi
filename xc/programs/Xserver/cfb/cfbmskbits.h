@@ -37,6 +37,8 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #if defined(XFREE86) || ( defined(__OpenBSD__) && defined(__alpha__) )
 #define NO_COMPILER_H_EXTRAS
 #include	"compiler.h"
+#else
+#define ldq_u(p) (*((unsigned long  *)(p)))
 #endif
 
 /*

@@ -1,0 +1,292 @@
+!==========================================================================
+!
+! xggimap.base -	Basic keymap for XGGI
+!
+! This keymap gives you a US keymap on targets that have US keymaping.
+! For other configurations you need to load one or more override maps.
+! Note that you should always load this keymap first, as the server itself
+! contains NO DEFAULT KEYMAP AT ALL.
+!
+!==========================================================================
+
+
+!==========================================================================
+! Keymap
+!==========================================================================
+
+! Function keys
+! =============
+keycode 8	= F1
+keycode 9	= F2
+keycode 10	= F3
+keycode 11	= F4
+keycode 12	= F5
+keycode 13	= F6
+keycode 14	= F7
+keycode 15	= F8
+keycode 16	= F9
+keycode 17	= F10
+keycode 18	= F11
+keycode 19	= F12
+keycode 20	= F13
+keycode 21	= F14
+keycode 22	= F15
+keycode 23	= F16
+keycode 24	= F17
+keycode 25	= F18
+keycode 26	= F19
+keycode 27	= F20
+keycode 28	= F21
+keycode 29	= F22
+keycode 30	= F23
+keycode 31	= F24
+keycode 32	= F25
+keycode 33	= F26
+keycode 34	= F27
+keycode 35	= F28
+keycode 36	= F29
+keycode 37	= F30
+keycode 38	= F31
+keycode 39	= F32
+keycode 40	= F33
+keycode 41	= F34
+keycode 42	= F35
+
+! Lock keys
+! =========
+keycode 43	= Caps_Lock
+keycode 44	= Num_Lock
+keycode 45	= Scroll_Lock
+
+! Misc keys
+! =========
+keycode 46	= Multi_key
+keycode 47	= Undo
+keycode 48	= Redo
+keycode 49	= Menu
+keycode 50	= Cancel
+keycode 51	= Print
+keycode 52	= Execute
+keycode 53	= Find
+keycode 54	= Begin
+keycode 55	= Clear
+keycode 56	= Insert
+keycode 57	= Select
+! keycode 58	= Macro
+keycode 59	= Help
+keycode 60	= Execute
+keycode 61	= Pause
+keycode 62	= Sys_Req
+keycode 63	= Mode_switch
+keycode 64	= Up
+keycode 65	= Down
+keycode 66	= Left
+keycode 67	= Right
+keycode 68	= Prior
+keycode 69	= Next
+keycode 70	= Home
+keycode 71	= End
+
+! Keys on numeric pad
+! ===================
+keycode 72	= KP_0
+keycode 73	= KP_1
+keycode 74	= KP_2
+keycode 75	= KP_3
+keycode 76	= KP_4
+keycode 77	= KP_5
+keycode 78	= KP_6
+keycode 79	= KP_7
+keycode 80	= KP_8
+keycode 81	= KP_9
+! keycode 82	= KP_A
+! keycode 83	= KP_B
+! keycode 84	= KP_C
+! keycode 85	= KP_D
+! keycode 86	= KP_E
+! keycode 87	= KP_F
+keycode 88	= KP_Add
+keycode 89	= KP_Subtract
+keycode 90	= KP_Multiply
+keycode 91	= KP_Divide
+keycode 92	= KP_Enter
+! 93 == "comma"
+keycode 93	= KP_Separator
+! 94 == "dot"
+keycode 94	= KP_Separator
+! keycode 95	= KP_PlusMinus
+! keycode 96	= KP_parenleft
+! keycode 97	= KP_parenright
+! keycode 98	= KP_space
+! keycode 99	= KP_tab
+keycode 100	= KP_Begin
+keycode 101	= KP_Insert
+keycode 102	= KP_Equal
+keycode 103	= KP_Separator
+! keycode 104	= KP_F0
+keycode 105	= KP_F1
+keycode 106	= KP_F2
+keycode 107	= KP_F3
+keycode 108	= KP_F4
+! keycode 109	= KP_F5
+! keycode 110	= KP_F6
+! keycode 111	= KP_F7
+! keycode 112	= KP_F8
+! keycode 113	= KP_F9
+
+! Modifier keys
+! =============
+keycode 114	= Shift_L
+keycode 115	= Shift_R
+keycode 116	= Control_L
+keycode 117	= Control_R
+keycode 118	= Alt_L
+keycode 119	= Alt_R
+keycode 120	= Meta_L
+keycode 121	= Meta_R
+keycode 122	= Super_L
+keycode 123	= Super_R
+keycode 124	= Hyper_L
+keycode 125	= Hyper_R
+! keycode 126	= Top_L
+! keycode 127	= Top_R
+! keycode 128	= Front_L
+! keycode 129	= Front_R
+
+keycode 130	= BackSpace
+keycode 131	= Tab
+! keycode 132	= LineFeed
+keycode 133	= Return
+keycode 134	= Escape
+keycode 135	= Delete
+keycode 136	= space
+
+! See below for 137-146
+! =====================
+
+keycode 147	= a	
+keycode 148	= b	
+keycode 149	= c	
+keycode 150	= d	
+keycode 151	= e
+keycode 152	= f
+keycode 153	= g
+keycode 154	= h
+keycode 155	= i
+keycode 156	= j
+keycode 157	= k
+keycode 158	= l
+keycode 159	= m
+keycode 160	= n
+keycode 161	= o
+keycode 162	= p
+keycode 163	= q
+keycode 164	= r
+keycode 165	= s
+keycode 166	= t
+keycode 167	= u
+keycode 168	= v
+keycode 169	= w
+keycode 170	= x
+keycode 171	= y
+keycode 172	= z
+
+keycode 173	= Agrave
+keycode 174	= Aacute
+keycode 175	= Acircumflex
+keycode 176	= Atilde
+keycode 177	= Adiaeresis
+keycode 178	= Aring
+keycode 179	= AE
+keycode 180	= Ccedilla
+keycode 181	= Egrave
+keycode 182	= Eacute
+keycode 183	= Ecircumflex
+keycode 184	= Ediaeresis
+keycode 185	= Igrave
+keycode 186	= Iacute
+keycode 187	= Icircumflex
+keycode 188	= Idiaeresis
+keycode 189	= ETH
+keycode 190	= Ntilde
+keycode 191	= Ograve
+keycode 192	= Oacute
+keycode 193	= Ocircumflex
+keycode 194	= Otilde
+keycode 195	= Odiaeresis
+keycode 196	= multiply	division
+keycode 197	= Ooblique
+keycode 198	= Ugrave
+keycode 199	= Uacute
+keycode 200	= Ucircumflex
+keycode 201	= Udiaeresis
+keycode 202	= Yacute
+keycode 203	= THORN
+keycode 204	= ssharp
+
+!==========================================================================
+! Modifiers
+!==========================================================================
+
+! First clear everything
+! ======================
+clear shift
+clear lock
+clear control
+clear mod1
+clear mod2
+clear mod3
+clear mod4
+clear mod5
+
+! Then set the modifiers we want
+! ==============================
+add shift	= Shift_L Shift_R
+add lock	= Caps_Lock
+add control	= Control_L Control_R
+add mod1	= Alt_L
+add mod2	= Num_Lock
+add mod3	= Mode_switch
+! If we define mod4 we can't use Alt_L as Meta in emacs
+! add mod4	= Meta_L 
+add mod5	= Scroll_Lock
+
+!==========================================================================
+! Country spcific mappings
+!==========================================================================
+
+! Default US mappings (102-key keyboard)
+! ======================================
+keycode 137	= 0	parenright
+keycode 138	= 1	exclam
+keycode 139	= 2	at
+keycode 140	= 3	numbersign
+keycode 141	= 4	dollar
+keycode 142	= 5	percent
+keycode 143	= 6	asciicircum
+keycode 144	= 7	ampersand
+keycode 145	= 8	asterisk
+keycode 146	= 9	parenleft
+
+keycode 205	= grave		asciitilde
+keycode 206	= minus		underscore
+keycode 207	= equal		plus
+keycode 208	= bracketleft	braceleft
+keycode 209	= bracketright	braceright
+keycode 210	= semicolon	colon
+keycode 211	= apostrophe	quotedbl
+keycode 212	= backslash	bar
+keycode 213	= less		greater		bar
+keycode 214	= comma		less
+keycode 215	= period	greater
+keycode 216	= slash		question
+
+! Misc international mappings which don't interfer with the above
+! ===============================================================
+keycode 217	= paragraph	onehalf
+keycode 218	= plus		question	backslash
+keycode 219	= acute		grave
+keycode 220	= diaeresis	asciicircum	asciitilde
+keycode 221	= numbersign	asciitilde
+keycode 222	= backslash	bar
+keycode 223	= asciitilde	onehalf

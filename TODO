@@ -1,0 +1,5 @@
+- Put xggimap.base in the server
+- Add more acceleration
+- Add XFree86 DGA, Misc and VidMode extensions
+- Add support for more different modes
+- Collect more international keytables

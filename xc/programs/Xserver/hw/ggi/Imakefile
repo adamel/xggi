@@ -1,0 +1,21 @@
+XCOMM $XConsortium: Imakefile,v 1.5 94/01/21 22:04:27 dpw Exp $
+XCOMM $XFree86: xc/programs/Xserver/hw/ggi/Imakefile,v 3.1 1995/07/05 12:36:57 dawes Exp $
+#include <Server.tmpl>
+
+SRCS = 	input.c keyboard.c graphics.c accel.c
+ 
+OBJS = 	input.o keyboard.o graphics.o accel.o
+
+INCLUDES = -I../../mi -I../../include -I../../os -I../../../../include \
+	-I../../cfb -I../../cfb16 -I../../mfb -I../../../../include/fonts
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+CCOPTIONS=
+
+all:: $(OBJS)
+
+XCOMM SpecialCObjectRule(input,$(ICONFIGFILES),$(EXT_DEFINES))
+NormalLibraryObjectRule()
+
+DependTarget()

@@ -1,0 +1,1172 @@
+diff -ur xc.orig/config/cf/linux.cf xc/config/cf/linux.cf
+--- xc.orig/config/cf/linux.cf	Mon Mar  2 12:55:22 1998
++++ xc/config/cf/linux.cf	Tue Oct 27 23:10:08 1998
+@@ -304,4 +304,4 @@
+ 	$(MAKE) -C dir $(MFLAGS) $(PARALLELMFLAGS) flags subname
+ 
+ #include <lnxLib.rules>
+-#include <xfree86.cf>
++#include <xggi.cf>
+diff -ur xc.orig/config/cf/site.def xc/config/cf/site.def
+--- xc.orig/config/cf/site.def	Sun Jun 22 12:32:21 1997
++++ xc/config/cf/site.def	Tue Oct 27 23:10:08 1998
+@@ -38,12 +38,12 @@
+  * Include this for easy XFree86 customisations
+  */
+ #ifndef SiteIConfigFiles
+-#define SiteIConfigFiles $(IRULESRC)/xf86site.def $(IRULESRC)/host.def
++#define SiteIConfigFiles $(IRULESRC)/xggisite.def $(IRULESRC)/host.def
+ #endif
+ 
+ #include <host.def>
+ 
+-#include <xf86site.def>
++#include <xggisite.def>
+ 
+ /* On systems where cpp doesn't expand correctly macros in include directives
+  * the two following macros need to be defined directly (where "X11" is
+diff -ur xc.orig/programs/Xserver/Imakefile xc/programs/Xserver/Imakefile
+--- xc.orig/programs/Xserver/Imakefile	Mon Mar  2 12:55:22 1998
++++ xc/programs/Xserver/Imakefile	Tue Oct 27 23:10:09 1998
+@@ -196,6 +196,25 @@
+  *  even if multiple servers that share subdirectories are being built.
+  */
+ 
++#if XGGIServer
++XCOMM
++XCOMM LibGGI based server
++XCOMM
++MFBDIR = mfb
++CFB8DIR = cfb
++CFB16DIR = cfb16
++CFB24DIR = cfb24
++CFB32DIR = cfb32
++DDXDIR1 = hw/ggi
++GGIDIRS = $(STDDIRS) $(MFBDIR) $(CFB8DIR) $(CFB16DIR) $(CFB24DIR) $(CFB32DIR) $(DDXDIR1) $(DEPDIRS)
++GGIOBJS = hw/ggi/input.o hw/ggi/keyboard.o hw/ggi/graphics.o hw/ggi/accel.o
++GGILIBS = CFB8Libs CFB16Libs CFB24Libs CFB32Libs
++ServerTarget(XGGI,$(GGIDIRS),$(GGIOBJS),$(GGILIBS),$(SYSLIBS) -lggi)
++#ifndef ServerToInstall
++#define ServerToInstall XGGI
++#endif
++#endif /* XGGIServer */
++
+ #if XdecServer
+ XCOMM
+ XCOMM Digital MIPS based WS server (ultrix 4.2 and beyond)
+@@ -418,6 +437,7 @@
+ 
+ 
+ #ifdef XFree86Version
++#error ******************************************* XFree86Version defined!
+ XF86INIT   = $(XF86COMSRC)/xf86Init.o $(XF86CONFIGSRC)/xf86IniExt.o
+ XF86MINIT  = $(XF86COMSRC)/xf86Init_m.o $(XF86CONFIGSRC)/xf86MIniExt.o
+ XF86CONFIG = $(XF86CONFIGSRC)/xf86_Option.o
+diff -ur xc.orig/programs/Xserver/cfb/cfbmskbits.h xc/programs/Xserver/cfb/cfbmskbits.h
+--- xc.orig/programs/Xserver/cfb/cfbmskbits.h	Tue May 27 08:28:09 1997
++++ xc/programs/Xserver/cfb/cfbmskbits.h	Tue Oct 27 23:10:09 1998
+@@ -37,6 +37,8 @@
+ #ifdef XFREE86
+ #define NO_COMPILER_H_EXTRAS
+ #include	"compiler.h"
++#else
++#define ldq_u(p) (*((unsigned long  *)(p)))
+ #endif
+ 
+ /*
+--- /dev/null	Mon Jul 18 01:46:18 1994
++++ xc/config/cf/xggi.cf	Thu Oct 29 01:55:45 1998
+@@ -0,0 +1,496 @@
++/*
++ * This configuration file contains all of the configuration
++ * information for the XFree86 based X Servers.
++ *
++ * Most of these settings can be overridden in a vendor.cf or the
++ * BeforeVendor part of the site.def file.
++ */
++
++/*
++ * The LinkKit needs to inherit some settings (from the xc build that
++ * generated it) before we go too much further...
++ */
++#ifndef XF86LinkKit
++#define XF86LinkKit	NO
++#endif
++#if XF86LinkKit
++#include <LinkKit.tmpl>
++#endif
++
++/*
++ * Default settings for which X Servers to build.
++ */
++
++#define XGGIServer		YES
++#define XprtServer		NO
++#define InstallXserverSetUID	NO		/* ;-) */
++
++#define BuildPexExt		YES
++#define BuildGlxExt             YES
++#define BuildXIE		YES
++
++#define BuildXInputExt		NO
++
++
++
++#ifndef BuildXIElib
++#define BuildXIElib	YES
++#endif
++
++#ifndef BuildDBElib
++#define BuildDBElib	YES
++#endif
++
++#ifndef BuildRECORDlib
++#define BuildRECORDlib	YES
++#endif
++
++#ifndef BuildXKBlib
++#define BuildXKBlib	YES
++#endif
++
++#ifndef BuildScreenSaverExt
++#define BuildScreenSaverExt	YES
++#endif
++
++/*
++ * Build XInput support
++ */
++#ifndef BuildXInputExt
++#define BuildXInputExt		YES
++#endif
++
++/*
++ * Include support for these XInput devices
++ */
++#ifndef WacomSupport
++#define WacomSupport		YES
++#endif
++#ifndef ElographicsSupport
++#define ElographicsSupport	YES 
++#endif
++#ifndef SummaSketchSupport
++#define SummaSketchSupport	YES
++#endif
++#ifndef JoystickSupport
++#define JoystickSupport		NO
++#endif
++
++/*
++ * Build the extra extension libs even when not including the extra extensions
++ * in the servers
++ */
++#ifndef BuildScreenSaverLibrary
++#define BuildScreenSaverLibrary	NO
++#endif
++#ifndef BuildXF86MiscLibrary
++#define BuildXF86MiscLibrary	NO
++#endif
++#ifndef BuildXF86DGALibrary
++#define BuildXF86DGALibrary	NO
++#endif
++#ifndef BuildXF86VidModeLibrary
++#define BuildXF86VidModeLibrary	NO
++#endif
++#ifndef BuildDPMSLibrary
++#define BuildDPMSLibrary	NO
++#endif
++
++/*
++ * Build the XFree86-VidMode extension
++ */
++#ifndef BuildXF86VidModeExt
++#define BuildXF86VidModeExt		NO
++#endif
++
++/*
++ * Build the XFree86-Misc extension
++ */
++#ifndef BuildXF86MiscExt
++#define BuildXF86MiscExt		NO
++#endif
++
++/*
++ * Build XF86Setup -- needs Tk and Tcl
++ */
++#ifndef BuildXF86Setup
++#if HasTk && HasTcl && BuildXF86VidModeLibrary && BuildXF86MiscLibrary && BuildXKBlib
++#define BuildXF86Setup			YES
++#else
++#define BuildXF86Setup			NO
++#endif
++#endif
++
++#ifndef XF86SetupUsesStaticTk
++#define XF86SetupUsesStaticTk		YES
++#endif
++#ifndef XF86SetupUsesStaticTcl
++#define XF86SetupUsesStaticTcl		YES
++#endif
++
++/*
++ * Build the XKBui lib if building XF86Setup
++ */
++#ifndef BuildXKBuilib
++#define BuildXKBuilib			BuildXF86Setup
++#endif
++
++/*
++ * Build the XFree86 DGA support
++ */
++#ifndef BuildXF86DGA
++#define BuildXF86DGA			NO
++#endif
++
++/*
++ * Build the DPMS extension support
++ */
++#ifndef BuildDPMSExt
++#define BuildDPMSExt			NO
++#endif
++
++#if Malloc0ReturnsNull
++#ifndef XtMalloc0ReturnsNullDefines
++#define XtMalloc0ReturnsNullDefines	Malloc0ReturnsNullDefines -DXTMALLOC_BC
++#endif
++#endif
++
++#ifndef UseInternalMalloc
++#define UseInternalMalloc	YES
++#endif
++
++#ifndef HasDlsymBug
++#define HasDlsymBug		NO
++#endif
++
++/*
++ * The expiry date for beta versions
++ *
++ * 853286400 is Wed Jan 15 00:00:00 1997 GMT
++ * 855964800 is Sat Feb 15 00:00:00 1997 GMT
++ * 866332800 is Sun Jun 15 00:00:00 1997 GMT
++ */
++#ifndef XF86ServerExpiry
++#define XF86ServerExpiry 866332800
++#endif
++
++/*
++ * Build the font server
++ */
++#ifndef BuildFontServer
++#define BuildFontServer		YES
++#endif
++
++/*
++ * By default, build all of the fonts.
++ */
++#ifndef Build75DpiFonts
++#define Build75DpiFonts		YES
++#endif
++#ifndef Build100DpiFonts
++#define Build100DpiFonts	YES
++#endif
++#ifndef BuildSpeedoFonts
++#define BuildSpeedoFonts	YES
++#endif
++#ifndef BuildType1Fonts
++#define BuildType1Fonts		YES
++#endif
++#ifndef BuildCyrillicFonts
++#define BuildCyrillicFonts	YES
++#endif
++#ifndef UseKoi8RForCyrillic
++#define UseKoi8RForCyrillic	YES
++#endif
++
++/*
++ * Build scanpci?
++ */
++#ifndef BuildScanpci
++#if SystemV || SystemV4 || (defined(LinuxArchitecture) && !defined(Mc68020Architecture)) || defined(i386BsdArchitecture) || defined(LynxOSArchitecture) || defined(OS2Architecture)
++#define BuildScanpci		YES
++#else
++#define BuildScanpci		NO
++#endif
++#endif
++
++#ifndef CompressAllFonts
++#define CompressAllFonts	YES
++#endif
++
++#ifndef GzipFontCompression
++#define GzipFontCompression	YES
++#endif
++
++#ifndef StripInstalledPrograms
++#define StripInstalledPrograms	YES
++#endif
++
++#ifndef HasLinuxDoc
++#define HasLinuxDoc		NO
++#endif
++
++#ifndef InstallJapaneseDocs
++#define InstallJapaneseDocs	NO
++#endif
++
++#if BuildXF86DGA
++#define XFree86DGADefines	-DXFreeXDGA
++#else
++#define XFree86DGADefines	/**/
++#endif
++
++#ifndef MakeHasPosixVariableSubstitutions
++#if !HasBsdMake
++#define MakeHasPosixVariableSubstitutions	NO
++#else
++#define MakeHasPosixVariableSubstitutions	YES
++#endif
++#endif
++
++/* Server defines required for all OSs */
++#ifndef XFree86ServerDefines
++#define XFree86ServerDefines	-DSTATIC_COLOR -DAVOID_GLYPHBLT -DPIXPRIV LinkKitDefines XFree86DGADefines
++#endif
++
++#ifndef XFree86ServerOSDefines
++#define XFree86ServerOSDefines	-DDDXOSINIT -DSERVER_LOCK -DDDXOSFATALERROR
++#endif
++
++#ifndef XFree86ConsoleDefines
++#ifdef i386BsdArchitecture
++#define XFree86ConsoleDefines	-DPCCONS_SUPPORT -DSYSCONS_SUPPORT -DPCVT_SUPPORT
++#else
++#define XFree86ConsoleDefines	/**/
++#endif
++#endif
++
++#ifndef UseServerLock
++#define UseServerLock	YES
++#endif
++
++#if XF86LinkKit
++/*
++ * Definitions for LinkKit self-containment.  This should work whether or not
++ * UseInstalled is defined.
++ */
++# ifndef HasLdRunPath
++#  define HasLdRunPath	NO
++# endif
++
++# ifndef TopIncludes
++#  ifdef IncRoot
++#   define TopIncludes	-I$(INCROOT)
++#  else
++#   define TopIncludes	/**/
++#  endif
++# endif
++# ifndef ClientLibDir
++#  if defined(UsrLibDir) || HasLdRunPath
++#   define ClientLibDir	/**/
++#  else
++#   define ClientLibDir	-L$(USRLIBDIR)
++#  endif
++# endif
++# ifndef LdPreLib
++#  if defined(LdPostLib) && defined(UsrLibDir) && !HasLdRunPath
++#   define LdPreLib	-L$(USRLIBDIR)
++#  else
++#   define LdPreLib	/**/
++#  endif
++# endif
++# ifndef LdPostLib
++#  if defined(UsrLibDir) && !HasLdRunPath
++#   define LdPostLib	-L$(USRLIBDIR)
++#  else
++#   define LdPostLib	/**/
++#  endif
++# endif
++
++#endif
++
++#ifndef LinkKitDefines
++#if XF86LinkKit
++#define LinkKitDefines	-DLINKKIT
++#else
++#define LinkKitDefines	/**/
++#endif
++#endif
++
++#ifndef ServerExtraDefines
++#define ServerExtraDefines	XFree86ServerDefines
++#endif
++
++#ifndef ServerOSDefines
++#define ServerOSDefines		XFree86ServerOSDefines
++#endif
++
++#ifndef LinkKitDir
++#define LinkKitDir	$(USRLIBDIR)/Server
++#endif
++
++LINKKITDIR = LinkKitDir
++XF98LINKKITDIR = LinkKitDir
++
++/*
++ * Some commonly refered to directories are defined here.
++ */
++
++#if XF86LinkKit
++       XF86SRC = $(TOP)
++  XF86ACCELSRC = $(XF86SRC)/lib86
++    XF86COMSRC = $(XF86SRC)/lib86
++ XF86CONFIGSRC = $(XF86SRC)
++     XF86HWSRC = $(XF86SRC)/lib86
++     XF86OSSRC = $(XF86SRC)/lib86
++     DRIVERSRC = $(XF86SRC)/drivers
++  VGADRIVERSRC = $(XF86SRC)/drivers/vga256
++VGA16DRIVERSRC = $(XF86SRC)/drivers/vga16
++ VGA2DRIVERSRC = $(XF86SRC)/drivers/vga2
++ MONODRIVERSRC = $(XF86SRC)/drivers/mono
++   S3DRIVERSRC = $(XF86SRC)/drivers/s3
++  S3VDRIVERSRC = $(XF86SRC)/drivers/s3_virge
++
++           XF98SRC = $(TOP)
++      XF98ACCELSRC = $(XF98SRC)/lib98
++        XF98COMSRC = $(XF98SRC)/lib98
++     XF98CONFIGSRC = $(XF98SRC)
++         XF98HWSRC = $(XF98SRC)/lib98
++      XF98HWNECSRC = $(XF98SRC)/lib98
++    XF98HWPWSKBSRC = $(XF98SRC)/lib98
++     XF98HWPWLBSRC = $(XF98SRC)/lib98
++    XF98HWGA968SRC = $(XF98SRC)/lib98
++         XF98OSSRC = $(XF98SRC)/lib98
++     XF98DRIVERSRC = $(XF98SRC)/drivers98
++  XF98VGADRIVERSRC = $(XF98SRC)/drivers98/vga256
++XF98VGA16DRIVERSRC = $(XF98SRC)/drivers98/vga16
++ XF98VGA2DRIVERSRC = $(XF98SRC)/drivers98/vga2
++ XF98MONODRIVERSRC = $(XF98SRC)/drivers98/mono
++XF98NECS3DRIVERSRC = $(XF98SRC)/drivers98/s3nec
++XF98PWSKBDRIVERSRC = $(XF98SRC)/drivers98/s3pwskb
++ XF98PWLBDRIVERSRC = $(XF98SRC)/drivers98/s3pwlb
++XF98GA968DRIVERSRC = $(XF98SRC)/drivers98/s3ga968
++
++#ifdef SiteIConfigFiles
++#undef SiteIConfigFiles
++#endif
++#define SiteIConfigFiles $(TOP)/xf86site.def $(TOP)/Imakefile $(IRULESRC)/host.def
++#else
++       XF86SRC = $(SERVERSRC)/hw/xfree86
++  XF86ACCELSRC = $(XF86SRC)/accel
++    XF86COMSRC = $(XF86SRC)/common
++ XF86CONFIGSRC = $(XF86COMSRC)
++     XF86HWSRC = $(XF86SRC)/common_hw
++     XF86OSSRC = $(XF86SRC)/os-support
++  VGADRIVERSRC = $(XF86SRC)/vga256/drivers
++VGA16DRIVERSRC = $(XF86SRC)/vga16/drivers
++ VGA2DRIVERSRC = $(XF86SRC)/vga2/drivers
++ MONODRIVERSRC = $(XF86SRC)/mono/drivers
++   S3DRIVERSRC = $(XF86SRC)/accel/s3/drivers
++  S3VDRIVERSRC = $(XF86SRC)/accel/s3_virge/drivers
++
++       XF68SRC = $(SERVERSRC)/hw/xfree68
++    XF68COMSRC = $(XF68SRC)/common
++ XF68CONFIGSRC = $(XF68COMSRC)
++     XF68OSSRC = $(XF68SRC)/os-support
++
++           XF98SRC = $(SERVERSRC)/hw/xfree98
++      XF98ACCELSRC = $(XF98SRC)/accel
++        XF98COMSRC = $(XF98SRC)/common
++     XF98CONFIGSRC = $(XF98COMSRC)
++         XF98HWSRC = $(XF98SRC)/common_hw/generic
++      XF98HWNECSRC = $(XF98SRC)/common_hw/nec
++    XF98HWPWSKBSRC = $(XF98SRC)/common_hw/pwskb
++     XF98HWPWLBSRC = $(XF98SRC)/common_hw/pwlb
++    XF98HWGA968SRC = $(XF98SRC)/common_hw/ga968
++         XF98OSSRC = $(XF98SRC)/os-support
++  XF98VGADRIVERSRC = $(XF98SRC)/vga256/drivers
++XF98VGA16DRIVERSRC = $(XF98SRC)/vga16/drivers
++ XF98VGA2DRIVERSRC = $(XF98SRC)/vga2/drivers
++ XF98MONODRIVERSRC = $(XF98SRC)/mono/drivers
++XF98NECS3DRIVERSRC = $(XF98SRC)/accel/s3nec/drivers
++XF98PWSKBDRIVERSRC = $(XF98SRC)/accel/s3pwskb/drivers
++ XF98PWLBDRIVERSRC = $(XF98SRC)/accel/s3pwlb/drivers
++XF98GA968DRIVERSRC = $(XF98SRC)/accel/s3ga968/drivers
++#endif
++
++/*
++ * Installed location of the XFree86 documentation
++ */
++
++        XFREE86DOCDIR = $(LIBDIR)/doc
++      XFREE86PSDOCDIR = $(XFREE86DOCDIR)/PostScript
++    XFREE86HTMLDOCDIR = $(XFREE86DOCDIR)/html
++XFREE86JAPANESEDOCDIR = $(XFREE86DOCDIR)/Japanese
++
++/*
++ * Other stuff used in the X Server source.
++ */
++
++#ifndef AsmDefines
++#define AsmDefines /**/
++#endif
++
++#ifndef OtherIConfigFiles
++#define OtherIConfigFiles $(IRULESRC)/xggi.cf $(IRULESRC)/xggi.rules
++#endif
++/*
++#ifndef XFree86Version
++#define XFree86Version	3310
++#endif
++*/
++#ifndef XVendorString
++#define XVendorString	"GGI Project - http://www.ggi-project.org/"
++#endif
++
++#ifndef XVendorRelease
++#define XVendorRelease	16
++#endif
++
++#ifndef UseRgbTxt
++#define UseRgbTxt	YES
++#endif
++
++#ifndef ManSuffix
++#define ManSuffix	1
++#endif
++
++/*
++ * GNU Compiler stuff
++ */
++#ifndef HasGcc2
++#define HasGcc2 NO
++#endif
++#ifndef HasGcc
++#define HasGcc HasGcc2
++#endif
++#ifndef HasGcc2ForCplusplus
++#define HasGcc2ForCplusplus HasGcc2
++#endif
++
++#if HasGcc
++#ifndef DefaultCCOptions
++#ifdef UseInstalled
++#define DefaultCCOptions /* -ansi */
++#else
++#define DefaultCCOptions -ansi -pedantic
++#endif
++#endif
++#if defined(UseInstalled) || XF86LinkKit
++#ifndef UseGccMakeDepend
++#define UseGccMakeDepend YES
++#endif
++#endif
++#endif
++
++#if HasGcc2 && defined(i386Architecture)
++#ifndef DefaultGcc2i386Opt
++#define DefaultGcc2i386Opt -O2 -fno-strength-reduce
++#endif
++#endif
++
++#ifndef DontDefineXF86Contrib
++#define XF86Contrib
++#endif
++
++#include <xggi.rules>
+--- /dev/null	Mon Jul 18 01:46:18 1994
++++ xc/config/cf/xggi.rules	Thu Oct 29 01:56:10 1998
+@@ -0,0 +1,182 @@
++/*
++ * These rules are needed to build the XGGI Server
++ */
++
++#ifndef CPPOnlyAsm
++#define CPPOnlyAsm(basename,options) RemoveFile(basename.i)		@@\
++	$(CPP) AsmDefines $(DEFINES) $(INCLUDES) options basename.s | \	@@\
++		grep -v '^\#' > basename.i
++#endif
++
++#ifndef AssembleObject
++#define AssembleObject(flags) CPPOnlyAsm($*,flags)			@@\
++	RemoveFile($*.o)						@@\
++	$(AS) -o $*.o $*.i						@@\
++	RemoveFile($*.i)
++#endif
++
++#ifndef NormalAsmObjectRule
++#define NormalAsmObjectRule()						@@\
++.s.o:									@@\
++	AssembleObject($(_NOOP_))					@@\
++									@@\
++.s.i:									@@\
++	CPPOnlyAsm($*,$(_NOOP_))
++#endif
++
++#ifndef ObjectFromSpecialAsmSource
++#define ObjectFromSpecialAsmSource(dst,src,flags)			@@\
++dst.s:  src.s								@@\
++	RemoveFile($@)							@@\
++	$(LN) $? $@							@@\
++									@@\
++dst.o:  dst.s								@@\
++	AssembleObject(flags)						@@\
++									@@\
++dst.i:  dst.s								@@\
++	CPPOnlyAsm(dst,flags)						@@\
++									@@\
++depend:: dst.s								@@\
++									@@\
++clean::									@@\
++	RemoveFile(dst.s)
++#endif
++
++#ifndef ObjectFromAsmSource
++#define ObjectFromAsmSource(src,flags)					@@\
++									@@\
++src.o:  src.s								@@\
++	AssembleObject(flags)						@@\
++									@@\
++src.i:  src.s								@@\
++	CPPOnlyAsm(dst,flags)						@@\
++									@@\
++depend:: src.s
++#endif
++
++#ifndef ObjectMapIncludeFromSpecialSource
++#define ObjectMapIncludeFromSpecialSource(dst,src,flags)		@@\
++dst.c:	src.c								@@\
++	RemoveFile($@)							@@\
++	echo "#include \"mfbmap.h\"" > $@				@@\
++	echo "#include \"$?\"" >> $@					@@\
++									@@\
++SpecialCObjectRule(dst,NullParameter,flags)				@@\
++									@@\
++depend::	dst.c							@@\
++									@@\
++clean::									@@\
++	RemoveFile(dst.c)
++#endif
++
++
++/*
++ * Rules for building config files from scripts
++ */
++
++#ifndef Depend
++# define Depend depend
++#endif
++ 
++#ifndef ConfigTargetLong
++#define ConfigTargetLong(target,dep,script,args,extra)			@@\
++all:: Configure								@@\
++									@@\
++Configure:: target.o							@@\
++									@@\
++target.c: script dep							@@\
++	$(MAKE) $(MFLAGS) Makefile					@@\
++	$(MAKE) $(MFLAGS) extra Concat(Build,target)			@@\
++									@@\
++Concat(Build,target):							@@\
++	$(RM) target.c							@@\
++	$(SHELL) script args						@@\
++									@@\
++clean::									@@\
++	$(RM) target.c
++#endif
++
++#define ConfigTarget(target,dep,script,args) ConfigTargetLong(target,dep,script,args,Depend)
++
++#define ConfigTargetNoDepend(target,dep,script,args) ConfigTargetLong(target,dep,script,args,)
++
++#if !XF86LinkKit
++
++/*
++ * Rules for installing LinkKit parts (target is install.linkkit)
++ */
++
++#ifndef InstallLinkKitNonExecFile
++#define InstallLinkKitNonExecFile(file,dest)				@@\
++install.linkkit:: file							@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c $(INSTDATFLAGS) file $(DESTDIR)dest
++#endif
++
++#ifndef InstallLinkKitLibrary
++#define InstallLinkKitLibrary(libname,dest)				@@\
++install.linkkit:: Concat(lib,libname.a)					@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c $(INSTLIBFLAGS) Concat(lib,libname.a) $(DESTDIR)dest @@\
++	RanLibrary($(RANLIBINSTFLAGS) Concat($(DESTDIR)dest/lib,libname.a))
++#endif
++
++#ifndef InstallLinkKitNamedLibrary
++#define InstallLinkKitNamedLibrary(libname,dlibname,dest)		@@\
++install.linkkit:: Concat(lib,libname.a)					@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c $(INSTLIBFLAGS) Concat(lib,libname.a) \		@@\
++	  Concat($(DESTDIR)dest/lib,dlibname.a)				@@\
++	RanLibrary($(RANLIBINSTFLAGS) Concat($(DESTDIR)dest/lib,dlibname.a))
++#endif
++
++#ifndef InstallLinkKitNamedNonExec
++#define InstallLinkKitNamedNonExec(srcname,dstname,dest)		@@\
++install.linkkit:: srcname						@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c $(INSTDATFLAGS) srcname $(DESTDIR)dest/dstname
++#endif
++
++#ifndef InstallLinkKitNamedProg
++#define InstallLinkKitNamedProg(srcname,dstname,dest)			@@\
++install.linkkit:: srcname						@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c $(INSTBINFLAGS) srcname $(DESTDIR)dest/dstname
++#endif
++
++#ifndef InstallLinkKitSubdirs
++#define InstallLinkKitSubdirs(dirs) \
++NamedTargetSubdirs(install.linkkit,dirs,"installing link kit",DESTDIR='$(DESTDIR)',install.linkkit)
++#endif
++
++#ifndef InstallLinkKitMultipleDestFlags
++#define InstallLinkKitMultipleDestFlags(list,dest,flags) \
++InstallMultipleDestFlags(install.linkkit,list,dest,flags)
++#endif
++
++#endif /* !XF86LinkKit */
++
++/*
++ * DynamicModuleTarget - build a module to be dynamically loaded
++ */
++#ifndef DynamicModuleTarget
++#define DynamicModuleTarget(module,modlist)				@@\
++AllTarget(module)							@@\
++									@@\
++module: modlist								@@\
++	RemoveFile($@)							@@\
++	$(LD) -o $@ $(SHLIBLDFLAGS) modlist				@@\
++									@@\
++clean::									@@\
++	RemoveFile(module)
++#endif /* DynamicModuleTarget */
++
++/*
++ * InstallDynamicModule - install a dynamic module
++ */
++#ifndef InstallDynamicModule
++#define InstallDynamicModule(module,dest)				@@\
++install:: module							@@\
++	MakeDir($(DESTDIR)dest)						@@\
++	$(INSTALL) -c module $(DESTDIR)dest
++#endif
+--- /dev/null	Mon Jul 18 01:46:18 1994
++++ xc/config/cf/xggisite.def	Thu Oct 29 01:57:47 1998
+@@ -0,0 +1,409 @@
++/******************************************************************************/
++/*
++ * This file is to provide a quick method for most people to change the
++ * behaviour of their XGGI installation without having to fully
++ * understand the workings of site.def and all the various '.cf' files.
++ *
++ * These are the most common settings you would choose for compiling and
++ * installing XGGI on the systems supported by it.
++ *
++ * A good way to use this file is to copy it to host.def, and make the
++ * changes there.  That way, future patches to this file won't fail.
++ * The host.def file will never be patched.
++ *
++ * The distributed version of this file should contain no uncommented
++ * definitions.  Such default definitions belong in xggi.cf.
++ */
++/******************************************************************************/
++
++/*
++ * If you have build-specific modifications in your host.def file, but
++ * want an empty host.def file installed when doing 'make install',
++ * uncomment the following
++ *
++#define InstallEmptyHostDef
++ */
++
++/*
++ * If using GCC 2.x on a system where it isn't the default, uncomment
++ * the following
++ *
++#define HasGcc2		YES
++#define HasGcc		YES
++ */
++
++/*
++ * If using GCC 2.x with C++ on a system where it isn't the default, uncomment
++ * the following.
++ *
++#define HasGcc2ForCplusplus	YES
++ */
++
++/*
++ * The default optimisation flags for GCC 2.x.  -fno-strength-reduce is
++ * here to work around a bug in -O2 for GCC 2.x on i386 platforms.
++ * If you are using a version that doesn't have this bug, you can
++ * uncomment the following line, and remove '-fno-strength-reduce'
++ * If you are building binaries for a 486, it may be beneficial to add
++ * -m486
++ *
++ */
++#define DefaultGcc2i386Opt	-O3 -fomit-frame-pointer
++
++/*
++ * For Linux, this should match the Binutils version you have.  This example
++ * is for 2.6.0.7.  See linux.cf for the default setting.
++ *
++ * This should automatically get set correctly by imake.
++ *
++#define LinuxBinUtilsMajorVersion	26
++ */
++
++/*
++ * For Linux, these should match the libc version you have.  This example
++ * is for libc.5.4.x.  See linux.cf for the default setting.
++ *
++ * This should automatically get set correctly by imake.
++ *
++#define LinuxCLibMajorVersion	5
++#define LinuxClibMinorVersion	4
++ */
++
++/*
++ * If you want to use the GNU malloc library, uncomment this
++ *
++#define UseGnuMalloc		YES
++ */
++
++/*
++ * Set this to whatever is required to access the GNU malloc library.
++ * The default is '-lgmalloc' unless is specified in the OS's .cf file.
++ *
++#define GnuMallocLibrary	-L/usr/local/lib -lgmalloc
++ */
++
++/*
++ * To disable the internal Xserver malloc, set this to NO
++ *
++#define UseInternalMalloc	YES
++ */
++
++/*
++ * Some Linux releases don't have a libtermcap.  In this case you may need
++ * to uncomment the following
++ *
++#define TermcapLibrary		-lncurses
++ */
++
++/*
++ * If you have Tk (which is required to build XF86Setup), uncomment this
++ * Note: version 4.0 or 4.1 is required, and XF86Setup links it statically by
++ * default.
++ *
++#define HasTk			YES
++ */
++
++/*
++ * Set the paths and names for your Tk library if they don't match the
++ * defaults (check your OS .cf file or Imake.tmpl for the defaults).
++ *
++ * Common values for TkLibName are tk4.0, tk4.1, etc.
++ *
++ * Some Linux releases need TkIncDir set to /usr/include/tcl, and some
++ * need it set to /usr/X11R6/include.
++ *
++ * Some Linux releases need TkLibDir set to /usr/X11R6/lib
++ *
++#define TkLibDir		/usr/local/lib
++#define TkIncDir		/usr/local/include
++#define TkLibName		tk
++ */
++
++/*
++ * By default, XF86Setup is linked with a static Tk library.  To change
++ * that, uncomment the following line.
++ *
++#define XF86SetupUsesStaticTk	NO
++ */
++
++/*
++ * If you have Tcl (which is required to build XF86Setup), uncomment this
++ * Note: version 7.4 or 7.5 is required, and XF86Setup links it statically by
++ * default.
++ *
++#define HasTcl			YES
++ */
++
++/*
++ * Set the paths and names for your Tcl library if they don't match the
++ * defaults (check your OS .cf file or Imake.tmpl for the defaults).
++ *
++ * Common values for TclLibName are tcl7.4, tcl7.5, etc.
++ *
++ * Some Linux releases need TclIncDir set to /usr/include/tcl.
++ *
++#define TclLibDir		/usr/local/lib
++#define TclIncDir		/usr/local/include
++#define TclLibName		tcl
++ */
++
++/*
++ * By default, XF86Setup is linked with a static Tcl library.  To change
++ * that, uncomment the following line.
++ *
++#define XF86SetupUsesStaticTcl	NO
++ */
++
++/*
++ * To disable building the font server, uncomment this.
++ *
++ */
++#define BuildFontServer		NO
++
++/*
++ * Do you want to Build Fonts (Usually you only want to build and install
++ * fonts once, if this is a first time install you will want to build the
++ * fonts)
++ *
++ */
++#define BuildFonts		NO
++
++/*
++ * To not build/install the 75dpi fonts, uncomment the following
++ *
++#define Build75DpiFonts		NO
++ */
++
++/*
++ * To not build/install the 100dpi fonts, uncomment the following
++ *
++#define Build100DpiFonts	NO
++ */
++
++/*
++ * To not build/install the Speedo fonts, uncomment the following
++ *
++#define BuildSpeedoFonts	NO
++ */
++
++/*
++ * To not build/install the Type1 fonts, uncomment the following
++ *
++#define BuildType1Fonts		NO
++ */
++
++/*
++ * To not build/install the Cyrillic fonts, uncomment the following
++ *
++#define BuildCyrillicFonts	NO
++ */
++
++/*
++ * To build only the servers with a cut-down source tree, uncomment
++ * this.
++ *
++ */
++#define BuildServersOnly	YES
++
++/*
++ * To disable building XInput support, uncomment this
++ *
++#define BuildXInputExt		NO
++ */
++
++/*
++ * Select the XInput devices you want by setting them to YES.       
++ *
++ * Note: Joystick support is only included for Linux and FreeBSD at the
++ * moment.  For Linux it requires the Joystick module to be installed (it
++ * isn't part of the standard kernel distribution).  For FreeBSD, a kernel
++ * will need to be built with the Joystick driver in order to be able to
++ * use this.
++ *
++#define JoystickSupport		NO
++#define WacomSupport		YES
++#define ElographicsSupport	YES 
++#define SummaSketchSupport	YES
++ */
++
++/*
++ * if your system supports dynamic loading of modules using
++ * dlopen set this to YES.
++ *
++ */
++#define BuildDynamicLoading	YES
++
++/*
++ * To disable the ScreenSaver Extension, uncomment this line.
++ *
++#define BuildScreenSaverExt	NO
++ */
++
++/*
++ * If you don't want to build PEX, uncomment this.
++ *
++#define BuildPexExt		NO
++ */
++
++/*
++ * If you don't want to build XIE, uncomment this.
++ *
++#define BuildXIE		NO
++ */
++
++/*
++ * If you don't want to build support for an external GLX server module or
++ * library, uncomment this.
++ *
++ * NOTE: XFree86 3.3 does not include GLX server source, module, or
++ *       functional libraries. Building in support does not require
++ *       availability of a GLX package, but will allow it to be used
++ *       when released (by dynamic load or relinking).  
++ *
++#define BuildGlxExt             NO
++ */
++
++/*
++ * If you aren't building with support for loadable modules and wish
++ * to statically link external GLX server libs instead of the default
++ * non-functional stub library, uncomment the following define and
++ * specify the space-seperated pathnames of those libraries here.
++ *
++#define GlxStaticServerLib	/full/path/name/to/glx/servGL/libServerGlx.a \
++				/full/path/name/to/glx/servGL/libMesaGlx.a
++ */ 
++
++/*
++ * If you want to build only the DIS (Document Imaging Subset of XIE)
++ * uncomment this line.  This option is only relevant when XIE is built.
++ *
++#define BuildDIS		YES
++ */
++
++/*
++ * By default, the sample config files for xinit, xdm and xfs are installed
++ * only when there is no pre-existing version installed.  Uncommenting the
++ * following lines will force the sample versions to be installed even if
++ * it means over-writing existing versions.
++ *
++#define InstallXinitConfig	YES
++#define InstallXdmConfig	YES
++#define InstallFSConfig		YES
++ */
++
++/*
++ * By default the application defaults files are always installed.
++ * Uncommenting the the following will prevent exising application
++ * defaults files from being over-written.
++ *
++ */
++#define InstallAppDefFiles	NO
++
++/*
++ * If you are running Solaris x86, and want to disable building support
++ * for the aperture driver, uncomment this.
++ *
++#define HasSolx86ApertureDriver	NO
++ */
++
++/*
++ * If you are running NetBSD 0.9C or later, or OpenBSD and want to disable
++ * building support for the NetBSD aperture driver, uncomment this.
++ *
++#define HasNetBSDApertureDriver NO
++ */
++
++/*
++ * If you are running SVR3 and have the mmap driver installed (for linear
++ * framebuffer access) uncomment this.
++ *
++#define HasSVR3mmapDrv	YES
++ */
++
++/*
++ * If you are using an SVR3 (like ISC 4.x) which supports long file names,
++ * you can * uncomment this to have manual pages installed under their
++ * full names
++ *
++#define ExpandManNames		YES
++ */
++
++/*
++ * For a POSIXized build on Interactive uncomment this
++ * Could be used with gcc 'till Version 2.6.3
++ * Should be used with gcc 2.7.2. 
++ *
++#define UsePosix		YES
++ */
++
++/*
++ * If you want XDMAUTH support (if you have Wraphelp.c), uncomment this.
++ *
++#define HasXdmAuth		YES
++ */
++
++/*
++ * To forceably build static libraries in addition to shared libraries,
++ * uncomment this.
++ *
++#define ForceNormalLib		YES
++ */
++
++/*
++ * Uncomment this if your default tools (eg, gcc, ld, as, etc) are
++ * not the Linux ELF versions.
++ *
++#define LinuxElfDefault		NO
++ */
++
++/*
++ * To use ELF format shared libraries for Linux, uncomment this.
++ * Note: gcc-2.6.0-941008 and gas-941008 (or later) is required for this.
++ * Check linux.cf if you have problems regarding the location of elf-aware
++ * gcc and gas binaries.
++ *
++ * The default setting of this is the same as the setting of LinuxElfDefault
++ *
++#define UseElfFormat		YES
++ */
++
++/*
++ * If you have trouble with make bombing out in Xlib, try uncommenting this.
++ * You will not get dependencies as a result, but better than nothing.
++ *
++#define MakeHashTableBug        YES
++ */
++
++/*
++ * If you do not want your man pages compress under SVR3 systems that
++ * support it, uncomment this.
++ *
++#define CompressManPages        NO
++ */
++
++/*
++ * LinuxDoc stuff.  Uncomment those of these you want.  Check in
++ * lnxdoc.tmpl for other things you might need to define/change here.
++ *
++#define HasLinuxDoc		YES
++#define HasLatex		YES
++#define HasDvips		YES
++#define BuildLinuxDocHtml	YES
++#define BuildAllDocs		YES
++ */
++
++/*
++ * To install Japanese versions of the documentation uncomment this.
++ * Note: The Japanese documentation consists of a subset of the
++ * XFree86 3.1 docs.
++ *
++#define InstallJapaneseDocs	YES
++ */
++
++/*
++ * By default, XF86Contrib is defined so build only those parts of
++ * of the contrib distribution supported by XFree86.  To prevent this
++ * from being defined, uncomment the following.
++ *
++#define DontDefineXF86Contrib
++ */

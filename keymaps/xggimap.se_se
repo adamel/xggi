@@ -1,0 +1,26 @@
+!==========================================================================
+!
+! xggimap.se_se -	Swedish override keymap for XGGI
+!
+! This keymap gives you a Swedish keymap on targets that have Swedish
+! keymaping.
+!
+! Be sure to load xggimap.base first!
+!
+!==========================================================================
+
+keycode 137	= 0	equal		braceright
+keycode 138	= 1	exclam
+keycode 139	= 2	quotedbl	at
+keycode 140	= 3	numbersign	sterling
+keycode 141	= 4	oneeighth	dollar
+keycode 142	= 5	percent
+keycode 143	= 6	ampersand
+keycode 144	= 7	slash		braceleft
+keycode 145	= 8	parenleft	bracketleft
+keycode 146	= 9	parenright	bracketright
+
+keycode 211	= apostrophe	asterisk
+keycode 214	= comma		semicolon
+keycode 215	= period	colon
+

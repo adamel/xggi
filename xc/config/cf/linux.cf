@@ -318,4 +318,4 @@ XCOMM binutils:	(LinuxBinUtilsMajorVersion)
 	$(MAKE) -C dir $(MFLAGS) $(PARALLELMFLAGS) flags subname
 
 #include <lnxLib.rules>
-#include <xfree86.cf>
+#include <xggi.cf>
