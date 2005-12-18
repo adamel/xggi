@@ -1,0 +1,37 @@
+XCOMM Makefile for XGGI files
+
+#define IHaveModules
+#include <Server.tmpl>
+#define IHaveSubdirs
+
+SRCS = done.c init.c
+OBJS = done.o init.o
+
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
+	-I$(SERVERSRC)/mfb -I../../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/include
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
+#endif
+
+
+SUBDIRS = gc screen
+MODULES = gc/gc_drv.o screen/screen_drv.o
+
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+MakeSubdirs($(SUBDIRS))
+DependSubdirs($(SUBDIRS))
+
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS) $(MODULES))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(accel,$(OBJS) $(MODULES))
+
+DependTarget()

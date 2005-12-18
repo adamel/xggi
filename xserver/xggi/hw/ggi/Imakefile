@@ -1,0 +1,41 @@
+XCOMM Makefile for XGGI files
+
+#define IHaveModules
+#include <Server.tmpl>
+#define IHaveSubdirs
+
+SRCS = 	graphics.c misc.c mode.c screen.c visual.c
+OBJS = 	graphics.o misc.o mode.o screen.o visual.o
+
+INCLUDES = -I$(SERVERSRC)/mi -I$(SERVERSRC)/include -I$(SERVERSRC)/os \
+	-I../../../../include -I$(SERVERSRC)/cfb -I$(SERVERSRC)/cfb16 \
+	-I$(SERVERSRC)/mfb -I../../../../include/fonts -I$(EXTINCSRC) \
+	-I$(SERVERSRC)/fb -I$(XGGISRC)/include
+
+#if GGI_NON_DEFAULT_INSTALLDIR
+INCLUDES += -I/GGI_ROOT/include
+#endif
+
+
+SUBDIRS = accel input Xext
+MODULES = accel/accel_drv.o input/input_drv.o Xext/xext_drv.o
+
+
+DEFINES = ServerOSDefines $(SHMDEF) $(MMAPDEF)
+
+MakeSubdirs($(SUBDIRS))
+DependSubdirs($(SUBDIRS))
+
+#if MakeHasPosixVariableSubstitutions
+SubdirLibraryRule($(OBJS) $(MODULES))
+#endif
+
+ModuleObjectRule()
+
+ObjectModuleTarget(xggi,$(OBJS) $(MODULES))
+
+DependTarget()
+
+LintLibraryTarget(xggi, $(SRCS))
+NormalLintTarget($(SRCS))
+
