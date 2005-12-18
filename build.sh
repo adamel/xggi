@@ -1,5 +1,26 @@
 #!/bin/sh
 
+# ATTENTION:
+#   This file is a customized copy from xorg repository util/modular/build.sh
+#   to build the whole tree with XGGI.
+#   Whenever you update this file then follow the steps:
+#      1. Run 'cvs log build.sh' and search for the revision number of the LAST rev. number.
+#         Remember it.
+#      2. Commit a copy of the file. Always use "Update from xorg repository to rev. <number>"
+#         as commit log, where <number> is the rev. number in the xorg tree.
+#         Remember the previous revision number.
+#      3. Merge the customization back into this file: cvs update -Pd -jBASE -jNEW build.sh
+#         BASE is the rev. number from step 1, NEW is the rev. number from step 2.
+#      4. Resolve evtl. conflicts, make sure the new version works as expected.
+#      5. Commit. Use "Merge customization diff from BASE to NEW" in the commitlog.
+#         Again, BASE is the rev. number from step 1, NEW is the rev. number from step 2.
+#      6. You're done.
+#
+#   Whenever you do some customizations, please keep the diff to the xorg version
+#   as minimal as possible to keep the above update process as simple as possible.
+
+
+
 # global environment variables you may set:
 # CACHE: absolute path to a global autoconf cache
 # QUIET: hush the configure script noise
