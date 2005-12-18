@@ -28,8 +28,12 @@ done
 for module in ${XORG_MODULES}
 do
 	if test -d ${module}; then
+		echo "Updating ${module}"
 		( cd ${module} && cvs ${CVS_OPTS} update ${XORG_BRANCH} -Pd; )
 	else
+		echo "Checking out ${module}"
 		cvs ${CVS_OPTS} -d${XORG_CVSROOT} checkout ${XORG_BRANCH} -P ${module}
 	fi
 done
+
+echo "Done. Now run build.sh  to build XGGI"
