@@ -274,7 +274,7 @@ build_app() {
 # The server requires at least the following libraries:
 # Xfont, Xau, Xdmcp
 build_xserver() {
-    build xserver xorg
+    build xserver xggi
 }
 
 build_driver_input() {
@@ -565,9 +565,9 @@ build_lib
 build data bitmaps
 build_app
 build_xserver
-build_driver
+#build_driver
 build_data
 build_font
-build_util
+#build_util
 
 date
