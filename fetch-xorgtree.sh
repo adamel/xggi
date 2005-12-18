@@ -1,7 +1,7 @@
 #!/bin/sh
 
 XORG_CVSROOT=":pserver:anoncvs@cvs.freedesktop.org:/cvs/xorg"
-XORG_MODULES="app data doc font lib proto"
+XORG_MODULES="app data doc font lib proto util/macros"
 
 XORG_BRANCH=
 CVS_OPTS="-z6 -q"
