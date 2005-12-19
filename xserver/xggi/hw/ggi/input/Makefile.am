@@ -1,8 +1,8 @@
 INCLUDES = @XORG_INCS@ -I../include
 
-noinst_LTLIBRARIES = input_drv.la
+noinst_LTLIBRARIES = libinput_drv.la
 
-input_drv_la_SOURCES = input.c keyboard.c
+libinput_drv_la_SOURCES = input.c keyboard.c
 
 SUBDIRS =
 

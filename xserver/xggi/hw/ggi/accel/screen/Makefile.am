@@ -1,8 +1,8 @@
 INCLUDES = @XORG_INCS@ -I../../include
 
-noinst_LTLIBRARIES = screen_drv.la
+noinst_LTLIBRARIES = libscreen_drv.la
 
-screen_drv_la_SOURCES =	\
+libscreen_drv_la_SOURCES =	\
 	bs_area.c	\
 	closescreen.c	\
 	copywindow.c	\

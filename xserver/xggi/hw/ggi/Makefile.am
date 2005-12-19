@@ -8,9 +8,9 @@ AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
 INCLUDES = @XORG_INCS@ -Iinclude/
 
 XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
-		accel/accel_drv.la \
-		input/input_drv.la \
-		Xext/xext_drv.la
+		accel/libaccel_drv.la \
+		input/libinput_drv.la \
+		Xext/libxext_drv.la
 
 DISTCLEANFILES =
 
