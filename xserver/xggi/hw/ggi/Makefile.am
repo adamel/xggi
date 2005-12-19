@@ -5,7 +5,7 @@ DIST_SUBDIRS = accel include input Xext
 bin_PROGRAMS = XGGI
 
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
-INCLUDES = @XORG_INCS@ 
+INCLUDES = @XORG_INCS@ -Iinclude/
 
 XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
 		accel/accel_drv.la \
