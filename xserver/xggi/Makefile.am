@@ -27,12 +27,12 @@ MFB_DIR=mfb
 endif
 
 if GLX
-GLX_DIR=GL
+#GLX_DIR=GL
 endif
 
 if XPRINT
-XPDDX_DIR=Xprint
-XPCONFIG_DIR=XpConfig
+#XPDDX_DIR=Xprint
+#XPCONFIG_DIR=XpConfig
 endif
 
 if LBX
@@ -107,6 +107,4 @@ DIST_SUBDIRS = \
 	composite \
 	GL \
 	hw \
-	Xprint \
-	XpConfig \
 	lbx
