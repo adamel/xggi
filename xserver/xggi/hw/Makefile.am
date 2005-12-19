@@ -1,4 +1,4 @@
-if XGGI
+if XORG
 XGGI_SUBDIRS = ggi
 endif
 
