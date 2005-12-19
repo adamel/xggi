@@ -1,49 +1,31 @@
-if DRI
-DRI_SUBDIR = dri
-endif
+SUBDIRS = accel include input Xext
 
-DOC_SUBDIR = doc
+DIST_SUBDIRS = accel include input Xext
 
-SUBDIRS = common ddc dummylib i2c x86emu int10 fbdevhw os-support parser rac \
-          ramdac shadowfb vbe vgahw xaa xf1bpp xf4bpp xf8_16bpp \
-	  xf8_32bpp xf8_32wid loader scanpci dixmods exa \
-	  $(DRI_SUBDIR) utils $(DOC_SUBDIR) getconfig
-
-DIST_SUBDIRS = common ddc dummylib i2c x86emu int10 fbdevhw os-support \
-               parser rac ramdac shadowfb vbe vgahw xaa xf1bpp xf4bpp \
-               xf8_16bpp xf8_32bpp xf8_32wid loader scanpci dixmods dri exa \
-	       utils doc getconfig
-
-bin_PROGRAMS = Xorg
+bin_PROGRAMS = XGGI
 
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
 INCLUDES = @XORG_INCS@ 
 
-Xorg_SOURCES = xorg.c
+XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
+		accel/accel_drv.la \
+		input/input_drv.la \
+		Xext/xext_drv.la
 
-DISTCLEANFILES = xorg.c
-
-xorg.c:
-	touch $@
+DISTCLEANFILES =
 
 OS_LIBS = os-support/libxorgos.la
 
 XORG_LIBS = \
             @XORG_CORE_LIBS@ \
-            common/libinit.a \
-            loader/libloader.a \
-            common/libcommon.a \
-            parser/libxf86config.a \
             $(OS_LIBS) \
-            dummylib/libdummy.a \
-	    dixmods/libdixmods.la \
             @XORG_LIBS@
 
-Xorg_LDADD = $(XORG_LIBS) \
-             @XSERVER_LIBS@ \
-	     dixmods/libxorgxkb.la
+XGGI_LDADD = $(XORG_LIBS) \
+             @XSERVER_LIBS@
 
-Xorg_LDFLAGS = $(LD_EXPORT_SYMBOLS_FLAG)
+
+XGGI_LDFLAGS = $(LD_EXPORT_SYMBOLS_FLAG)
 
 
 if SOLARIS_ASM_INLINE
@@ -62,13 +44,9 @@ install-data-local:
 
 
 install-exec-local: install-binPROGRAMS
-	(cd $(DESTDIR)$(bindir) && rm -f X && ln -s Xorg X)
-if INSTALL_SETUID
-	chown root $(DESTDIR)$(bindir)/Xorg
-	chmod u+s $(DESTDIR)$(bindir)/Xorg
-endif
+	(cd $(DESTDIR)$(bindir) && rm -f X && ln -s XGGI X)
 
 optionsdir = $(libdir)/X11
 dist_options_DATA = Options
 
-EXTRA_DIST = xorgconf.cpp
+EXTRA_DIST =
