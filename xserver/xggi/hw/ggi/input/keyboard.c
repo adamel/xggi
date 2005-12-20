@@ -1,4 +1,4 @@
-/* $Id: keyboard.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: keyboard.c,v 1.2 2005/12/20 22:27:21 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Keyboard handling
@@ -26,13 +26,13 @@
 ***************************************************************************
 */
 
-#include "X.h"
+#include <X11/X.h>
 #include "inputstr.h"
 #include "input.h"
 #include "mi.h"
 
-#include "keysym.h"
-#include "keysymdef.h"
+#include <X11/keysym.h>
+#include <X11/keysymdef.h>
 
 #include "xggi.h"
 #include "keymap.h"

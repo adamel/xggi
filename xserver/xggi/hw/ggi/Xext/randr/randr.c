@@ -1,4 +1,4 @@
-/* $Id: randr.c,v 1.2 2004/10/09 16:11:24 cegger Exp $
+/* $Id: randr.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - RANDR extension
@@ -26,7 +26,7 @@
 */
 
 
-#include "X.h"
+#include <X11/X.h>
 #include "os.h"
 #include "mibank.h"
 #include "mipointer.h"
