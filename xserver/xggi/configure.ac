@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.3 2005/12/20 21:37:30 cegger Exp $
+dnl $Id: configure.ac,v 1.4 2005/12/20 22:09:43 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -882,6 +882,8 @@ AC_MSG_RESULT([$XORG])
 
 
 dnl XGGI DDX
+GGI_INST_PATH
+
 AC_MSG_CHECKING([whether to build XGGI DDX])
 XGGI=yes   # of course...
 XORG_INCS="$XORG_DDXINCS"
