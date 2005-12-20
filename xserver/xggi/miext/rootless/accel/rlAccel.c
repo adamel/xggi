@@ -26,19 +26,58 @@
  * holders shall not be used in advertising or otherwise to promote the sale,
  * use or other dealings in this Software without prior written authorization.
  */
-/* $XdotOrg: $ */
+/* $XdotOrg: xc/programs/Xserver/miext/rootless/accel/rlAccel.c,v 1.3 2004/12/09 22:40:35 torrey Exp $ */
+
+/*
+ * The accelerated rootless code replaces some GC operations from fb with
+ * versions that call the rootless acceleration functions where appropriate.
+ * To work properly, this must be wrapped directly on top of fb. Nothing
+ * underneath this layer besides fb will get called.
+ */
+
+#ifdef HAVE_DIX_CONFIG_H
+#include <dix-config.h>
+#endif
 
 #include "rootless.h"
 #include "rlAccel.h"
 
 typedef struct _rlAccelScreenRec {
     CreateGCProcPtr CreateGC;
+    CloseScreenProcPtr CloseScreen;
 } rlAccelScreenRec, *rlAccelScreenPtr;
 
 static int rlAccelScreenPrivateIndex = -1;
 
 #define RLACCELREC(pScreen) \
    ((rlAccelScreenRec *)(pScreen)->devPrivates[rlAccelScreenPrivateIndex].ptr)
+
+/* This is mostly identical to fbGCOps. */
+static GCOps rlAccelOps = {
+    rlFillSpans,
+    fbSetSpans,
+    fbPutImage,
+    rlCopyArea,
+    fbCopyPlane,
+    fbPolyPoint,
+    fbPolyLine,
+    fbPolySegment,
+    fbPolyRectangle,
+    fbPolyArc,
+    miFillPolygon,
+    rlPolyFillRect,
+    fbPolyFillArc,
+    miPolyText8,
+    miPolyText16,
+    miImageText8,
+    miImageText16,
+    rlImageGlyphBlt,
+    fbPolyGlyphBlt,
+    fbPushPixels
+#ifdef NEED_LINEHELPER
+    ,NULL
+#endif
+};
 
 
 /*
@@ -55,15 +94,31 @@ rlCreateGC(GCPtr pGC)
     pScreen->CreateGC = s->CreateGC;
     result = s->CreateGC(pGC);
 
-    // Accelerated GC ops replace some ops
-    pGC->ops->FillSpans = rlFillSpans;
-    pGC->ops->CopyArea = rlCopyArea;
-    pGC->ops->PolyFillRect = rlPolyFillRect;
-    pGC->ops->ImageGlyphBlt = rlImageGlyphBlt;
+    // Accelerated GC ops replace some fb GC ops
+    pGC->ops = &rlAccelOps;
 
     // Rewrap
     s->CreateGC = pScreen->CreateGC;
     pScreen->CreateGC = rlCreateGC;
+
+    return result;
+}
+
+
+/*
+ * Clean up when closing a screen on server reset
+ */
+static Bool
+rlCloseScreen (int iScreen, ScreenPtr pScreen)
+{
+    rlAccelScreenRec *s = RLACCELREC(pScreen);
+    Bool result;
+
+    // Unwrap
+    pScreen->CloseScreen = s->CloseScreen;
+    result = pScreen->CloseScreen(iScreen, pScreen);
+
+    xfree(s);
 
     return result;
 }
@@ -83,15 +138,18 @@ RootlessAccelInit(ScreenPtr pScreen)
     if (rlAccelGeneration != serverGeneration) {
         rlAccelScreenPrivateIndex = AllocateScreenPrivateIndex();
         if (rlAccelScreenPrivateIndex == -1) return FALSE;
+        rlAccelGeneration = serverGeneration;
     }
 
     s = xalloc(sizeof(rlAccelScreenRec));
     if (!s) return FALSE;
     RLACCELREC(pScreen) = s;
 
-    // Wrap the one screen function we need
+    // Wrap the screen functions we need
     s->CreateGC = pScreen->CreateGC;
     pScreen->CreateGC = rlCreateGC;
+    s->CloseScreen = pScreen->CloseScreen;
+    pScreen->CloseScreen = rlCloseScreen;
 
     return TRUE;
 }

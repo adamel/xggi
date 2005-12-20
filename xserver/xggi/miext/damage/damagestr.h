@@ -1,5 +1,5 @@
 /*
- * $Id: damagestr.h,v 1.1 2004/10/07 19:26:52 cegger Exp $
+ * $Id: damagestr.h,v 1.6 2005/07/03 07:02:01 daniels Exp $
  *
  * Copyright © 2003 Keith Packard
  *
@@ -22,11 +22,17 @@
  * PERFORMANCE OF THIS SOFTWARE.
  */
 
+#ifdef HAVE_DIX_CONFIG_H
+#include <dix-config.h>
+#endif
+
 #ifndef _DAMAGESTR_H_
 #define _DAMAGESTR_H_
 
 #include "damage.h"
-#include "picturestr.h"
+#ifdef RENDER
+# include "picturestr.h"
+#endif
 
 typedef struct _damage {
     DamagePtr		pNext;

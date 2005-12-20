@@ -26,12 +26,16 @@ other dealings in this Software without prior written authorization
 from The Open Group.
 
 */
-/* $XFree86: xc/programs/Xserver/os/auth.c,v 1.14 2003/08/27 19:57:21 herrb Exp $ */
+/* $XFree86: auth.c,v 1.13 2003/04/27 21:31:08 herrb Exp $ */
 
 /*
  * authorization hooks for the server
  * Author:  Keith Packard, MIT X Consortium
  */
+
+#ifdef HAVE_DIX_CONFIG_H
+#include <dix-config.h>
+#endif
 
 #ifdef K5AUTH
 # include   <krb5/krb5.h>
@@ -45,10 +49,10 @@ from The Open Group.
 # include   <sys/stat.h>
 #ifdef XCSECURITY
 #define _SECURITY_SERVER
-# include   "extensions/security.h"
+# include   <X11/extensions/security.h>
 #endif
 #ifdef WIN32
-#include "Xw32defs.h"
+#include    <X11/Xw32defs.h>
 #endif
 
 struct protocol {
