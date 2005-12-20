@@ -1,4 +1,4 @@
-/* $Id: render.c,v 1.2 2004/10/07 19:26:44 cegger Exp $
+/* $Id: render.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - RENDER extension
@@ -30,6 +30,7 @@
 #include "fb.h"
 #include "picturestr.h"
 #endif
+#include <X11/extensions/render.h>
 
 #include "xggi.h"
 #include "xggi_Xext.h"
