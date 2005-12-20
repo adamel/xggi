@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.3 2003/11/20 19:36:45 cegger Exp $
+/* $Id: input.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -42,7 +42,7 @@
 
 
 struct xggi_hotkeys {
-	uint32 keys[4];
+	uint32_t keys[4];
 	void (*handler)(void);
 	int mask;
 };
@@ -134,7 +134,7 @@ xggiQueueMouseEvent(ggi_event *ev)
 static int xggiMouseProc(DeviceIntPtr pDevice, int onoff)
 {
 	BYTE *map;
-	uint32 i;
+	uint32_t i;
 	DevicePtr pDev = (DevicePtr)pDevice;
 
 	switch (onoff) {

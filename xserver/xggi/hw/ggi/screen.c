@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.11 2003/12/30 16:53:47 cegger Exp $
+/* $Id: screen.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -262,7 +262,7 @@ int xggiGetScreenIdx(ScreenPtr screen)
 	}
 
 #if 0	/* What's this? */
-	*((uint32*)0) = 43;
+	*((uint32_t*)0) = 43;
 #endif
 	FatalError("Tried to operate on invalid screen\n");
 

@@ -1,4 +1,4 @@
-/* $Id: keyboard.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: keyboard.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Keyboard handling
@@ -38,7 +38,7 @@
 #include "keymap.h"
 
 
-static uint32 ggicodemap[NUM_KEYCODES] = {
+static uint32_t ggicodemap[NUM_KEYCODES] = {
 	GIIK_F1,
 	GIIK_F2,
 	GIIK_F3,
@@ -291,7 +291,7 @@ LegalModifier(unsigned int key, DevicePtr pDev)
 }
 
 static int
-translate_key(uint32 sym, uint32 label)
+translate_key(uint32_t sym, uint32_t label)
 {
 	int i;
     

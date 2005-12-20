@@ -1,4 +1,4 @@
-/* $Id: visual.c,v 1.3 2003/10/16 19:47:46 cegger Exp $
+/* $Id: visual.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - visual implementation
@@ -110,7 +110,7 @@ int xggiGetVisualIdx(int scr, VisualID visualid)
 	}
 
 #if 0	/* What's this? */
-	*((uint32*)0) = 43;
+	*((uint32_t*)0) = 43;
 #endif
 	FatalError("xggiGetVisualIdx: Tried to operate on invalid visual\n");
 

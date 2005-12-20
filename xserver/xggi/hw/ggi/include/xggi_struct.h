@@ -151,7 +151,7 @@ struct xggiVisualInfo {
 };
 
 struct xggiScreenInfo {
-	uint32		ptrbuttons;
+	uint32_t	ptrbuttons;
 	int		rootdepth;
 
 	ScreenPtr	screen;
