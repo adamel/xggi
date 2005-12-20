@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.1 2005/12/18 18:05:39 cegger Exp $
+dnl $Id: configure.ac,v 1.2 2005/12/19 20:58:02 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -879,10 +879,6 @@ dnl Xorg DDX
 AC_MSG_CHECKING([whether to build Xorg DDX])
 if test "x$XORG" = xauto; then
 	XORG="yes"
-	case $host_os in
-		cygwin*) XORG="no" ;;
-		darwin*) XORG="no" ;;
-	esac
 fi
 AC_MSG_RESULT([$XORG])
 
