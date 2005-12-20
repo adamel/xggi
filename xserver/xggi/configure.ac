@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.4 2005/12/20 22:09:43 cegger Exp $
+dnl $Id: configure.ac,v 1.5 2005/12/20 22:29:17 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -892,9 +892,6 @@ AC_MSG_RESULT([$XGGI])
 AM_CONDITIONAL([XGGI], [test "x$XGGI" = xyes])
 AC_SUBST([XORG_LIBS])
 AC_SUBST([XORG_INCS])
-AM_CONDITIONAL(MFB, [test "x$XGGI" = xyes])
-AM_CONDITIONAL(CFB, [test "x$XGGI" = xyes])
-AM_CONDITIONAL(AFB, [test "x$XGGI" = xyes])
 
 
 # XORG_CORE_LIBS is needed even if you're not building the Xorg DDX
@@ -1144,9 +1141,9 @@ AM_CONDITIONAL([LINUX_IA64], [test "x$linux_ia64" = xyes])
 AM_CONDITIONAL([LINUX_ALPHA], [test "x$linux_alpha" = xyes])
 AM_CONDITIONAL([SOLARIS_USL_CONSOLE], [test "x$solaris_usl_console" = xyes])
 AM_CONDITIONAL([SOLARIS_ASM_INLINE], [test "x$solaris_asm_inline" = xyes])
-AM_CONDITIONAL(MFB, [test "x$XORG" = xyes])
-AM_CONDITIONAL(CFB, [test "x$XORG" = xyes])
-AM_CONDITIONAL(AFB, [test "x$XORG" = xyes])
+AM_CONDITIONAL(MFB, [test "x$XORG" = xyes -o "x$XGGI" = xyes])
+AM_CONDITIONAL(CFB, [test "x$XORG" = xyes -o "x$XGGI" = xyes])
+AM_CONDITIONAL(AFB, [test "x$XORG" = xyes -o "x$XGGI" = xyesa])
 
 dnl Xprint DDX
 
