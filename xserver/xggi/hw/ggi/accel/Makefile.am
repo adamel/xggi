@@ -1,5 +1,7 @@
 INCLUDES = @XORG_INCS@ -I../include
 
+AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@
+
 noinst_LTLIBRARIES = libaccel_drv.la
 
 libaccel_drv_la_SOURCES =	\
