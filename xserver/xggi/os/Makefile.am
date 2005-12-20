@@ -1,4 +1,4 @@
-noinst_LTLIBRARIES = libos.la libcwrapper.la
+noinst_LTLIBRARIES = libos.la
 
 AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
@@ -45,12 +45,12 @@ if NEED_STRLCAT
 libos_la_SOURCES += $(STRLCAT_SOURCES)
 endif
 
-libcwrapper_la_SOURCES = \
-	$(top_srcdir)/hw/xfree86/os-support/shared/libc_wrapper.c
-libcwrapper_la_CFLAGS = \
-	-DSELF_CONTAINED_WRAPPER \
-	-I$(top_srcdir)/hw/xfree86/os-support \
-	$(AM_CFLAGS)
+#libcwrapper_la_SOURCES = \
+#	$(top_srcdir)/hw/xfree86/os-support/shared/libc_wrapper.c
+#libcwrapper_la_CFLAGS = \
+#	-DSELF_CONTAINED_WRAPPER \
+#	-I$(top_srcdir)/hw/xfree86/os-support \
+#	$(AM_CFLAGS)
 
 EXTRA_DIST = $(K5AUTH_SOURCES) $(SECURERPC_SOURCES) $(INTERNALMALLOC_SOURCES) \
      $(XCSECURITY_SOURCES) $(XDMCP_SOURCES) $(LBX_SOURCES) $(STRLCAT_SOURCES)
