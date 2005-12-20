@@ -6,7 +6,7 @@
 #                    that Xorg loads
 noinst_LTLIBRARIES = libXext.la libXextbuiltin.la libXextmodule.la
 
-INCLUDES = -I$(top_srcdir)/hw/xfree86/dixmods/extmod -I$(top_srcdir)/hw/xfree86/os-support
+INCLUDES = -Iextmod -I$(top_srcdir)/hw/ggi/include
 
 AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
@@ -84,7 +84,7 @@ BUILTIN_SRCS += $(XEVIE_SRCS)
 endif
 
 # XPrint: Printing via X Protocol
-XPRINT_SRCS = xprint.c
+XPRINT_SRCS = # xprint.c
 if XPRINT
 BUILTIN_SRCS += $(XPRINT_SRCS)
 endif
@@ -128,7 +128,7 @@ libXext_la_SOURCES =		$(BUILTIN_SRCS) $(MODULE_SRCS)
 libXextbuiltin_la_SOURCES =	$(BUILTIN_SRCS)
 
 libXextmodule_la_SOURCES =	$(MODULE_SRCS)
-libXextmodule_la_CFLAGS = 	$(AM_CFLAGS) @MODULE_DEFINES@ -DEXTMODULE
+libXextmodule_la_CFLAGS = 	$(AM_CFLAGS) @MODULE_DEFINES@
 
 EXTRA_DIST = \
 	README.xtest1-ddx \
