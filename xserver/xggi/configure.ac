@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.2 2005/12/19 20:58:02 cegger Exp $
+dnl $Id: configure.ac,v 1.3 2005/12/20 21:37:30 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -877,10 +877,23 @@ fi
 dnl Xorg DDX
 
 AC_MSG_CHECKING([whether to build Xorg DDX])
-if test "x$XORG" = xauto; then
-	XORG="yes"
-fi
+XORG=no
 AC_MSG_RESULT([$XORG])
+
+
+dnl XGGI DDX
+AC_MSG_CHECKING([whether to build XGGI DDX])
+XGGI=yes   # of course...
+XORG_INCS="$XORG_DDXINCS"
+XORG_LIBS="$MI_LIB $FIXES_LIB $XEXTXORG_LIB $RENDER_LIB $RANDR_LIB $DAMAGE_LIB $MIEXT_DAMAGE_LIB $MIEXT_SHADOW_LIB $MIEXT_LAYER_LIB $XI_LIB $XKB_LIB $LBX_LIB $COMPOSITE_LIB $XPSTUBS_LIB $OS_LIB"
+AC_MSG_RESULT([$XGGI])
+AM_CONDITIONAL([XGGI], [test "x$XGGI" = xyes])
+AC_SUBST([XORG_LIBS])
+AC_SUBST([XORG_INCS])
+AM_CONDITIONAL(MFB, [test "x$XGGI" = xyes])
+AM_CONDITIONAL(CFB, [test "x$XGGI" = xyes])
+AM_CONDITIONAL(AFB, [test "x$XGGI" = xyes])
+
 
 # XORG_CORE_LIBS is needed even if you're not building the Xorg DDX
 XORG_CORE_LIBS="$DIX_LIB"
