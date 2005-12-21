@@ -65,6 +65,13 @@ SOFTWARE.
 #undef DPMSExtension
 #endif
 
+#undef XFreeXDGA
+#undef XF86DRI
+#undef XF86VIDMODE
+#undef XF86MISC
+#undef DPMSExtension
+#undef XV
+
 #include "misc.h"
 #include "extension.h"
 #include "micmap.h"

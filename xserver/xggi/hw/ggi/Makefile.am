@@ -51,7 +51,4 @@ install-data-local:
 install-exec-local: install-binPROGRAMS
 	(cd $(DESTDIR)$(bindir) && rm -f X && ln -s XGGI X)
 
-optionsdir = $(libdir)/X11
-dist_options_DATA = Options
-
 EXTRA_DIST =
