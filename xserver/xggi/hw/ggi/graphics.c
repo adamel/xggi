@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.15 2004/10/07 19:26:42 cegger Exp $
+/* $Id: graphics.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -89,12 +89,12 @@ static char *targetlist = NULL, *modelist = NULL;
 static int defaultbpp = 0;
 static int ggiinit = 0;
 
-
+#if 0
 void DPMSSet(int level);
 void DPMSSet(int level)
 {
 }
-
+#endif
 
 static void _ggiexit(void)
 {

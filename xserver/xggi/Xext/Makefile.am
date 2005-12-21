@@ -31,7 +31,8 @@ MODULE_SRCS =			\
 	sync.c			\
 	xcmisc.c		\
 	dpms.c			\
-	dpmsproc.h
+	dpmsproc.h		\
+	dpmsstubs.c
 
 # Optional sources included if extension enabled by configure.ac rules
 
