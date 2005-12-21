@@ -44,8 +44,15 @@ build() {
 	MESA=
     fi
 
+    if test "$1" = "xserver" && test "$2" = "xggi"; then
+	GGIROOT="--with-ggi=${GGIPREFIX}"
+    else
+	GGIROOT=
+    fi
+
+
     # Use "sh autogen.sh" since some scripts are not executable in CVS
-    sh autogen.sh --prefix=${PREFIX} ${MESA} ${QUIET:+--quiet} \
+    sh autogen.sh --prefix=${PREFIX} ${MESA} ${GGIROOT} ${QUIET:+--quiet} \
         ${CACHE:+--cache-file=}${CACHE} ${CONFFLAGS} || failed autogen $1 $2
     make || failed make $1 $2
     if test x"$CLEAN" = x1; then
@@ -470,6 +477,7 @@ usage() {
     echo "  -m path-to-mesa-sources-for-xserver : full path to Mesa sources"
     echo "  -n : do not quit after error; just print error message"
     echo "  -s sudo-command : sudo command to use"
+    echo "  --with-ggi : path to installed ggi"
 }
 
 # Process command line args
@@ -496,6 +504,9 @@ do
     -c)
 	CLEAN=1
 	;;
+    --with-ggi)
+	GGIPREFIX=$1
+	;;
     *)
 	PREFIX=$1
 	;;
@@ -505,6 +516,11 @@ do
 done
 
 if test x"${PREFIX}" = x ; then
+    usage
+    exit
+fi
+
+if test x"${GGIPREFIX}" = x ; then
     usage
     exit
 fi
