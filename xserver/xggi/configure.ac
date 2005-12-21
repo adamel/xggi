@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.5 2005/12/20 22:29:17 cegger Exp $
+dnl $Id: configure.ac,v 1.6 2005/12/20 22:52:37 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -881,17 +881,31 @@ XORG=no
 AC_MSG_RESULT([$XORG])
 
 
+
+MFB_INC='-I$(top_srcdir)/mfb'
+MFB_LIB='$(top_builddir)/mfb/libmfb.la'
+CFB_INC='-I$(top_srcdir)/cfb'
+CFB_LIB='$(top_builddir)/cfb/libcfb.la'
+CFB16_LIB='$(top_builddir)/cfb16/libcfb16.la'
+CFB24_LIB='$(top_builddir)/cfb24/libcfb24.la'
+CFB32_LIB='$(top_builddir)/cfb32/libcfb32.la'
+AFB_INC='-I$(top_srcdir)/afb'
+AFB_LIB='$(top_builddir)/afb/libafb.la'
+
 dnl XGGI DDX
 GGI_INST_PATH
 
 AC_MSG_CHECKING([whether to build XGGI DDX])
 XGGI=yes   # of course...
-XORG_INCS="$XORG_DDXINCS"
-XORG_LIBS="$MI_LIB $FIXES_LIB $XEXTXORG_LIB $RENDER_LIB $RANDR_LIB $DAMAGE_LIB $MIEXT_DAMAGE_LIB $MIEXT_SHADOW_LIB $MIEXT_LAYER_LIB $XI_LIB $XKB_LIB $LBX_LIB $COMPOSITE_LIB $XPSTUBS_LIB $OS_LIB"
+
+XORG_INCS="$MFB_INC $CFB_INC $AFB_INC"
+XORG_LIBS="$MI_LIB $FIXES_LIB $XEXTXORG_LIB $RENDER_LIB $RANDR_LIB $DAMAGE_LIB $MIEXT_DAMAGE_LIB $MIEXT_SHADOW_LIB $MIEXT_LAYER_LIB $XI_LIB $XKB_LIB $LBX_LIB $COMPOSITE_LIB $XPSTUBS_LIB $OS_LIB $MFB_LIB $CFB_LIB $CFB16_LIB $CFB24_LIB $CFB32_LIB $AFB_LIB"
+XORG_CFLAGS="$XSERVER_CFLAGS -DHAVE_XORG_CONFIG_H"
 AC_MSG_RESULT([$XGGI])
 AM_CONDITIONAL([XGGI], [test "x$XGGI" = xyes])
 AC_SUBST([XORG_LIBS])
 AC_SUBST([XORG_INCS])
+AC_SUBST([XORG_CFLAGS])
 
 
 # XORG_CORE_LIBS is needed even if you're not building the Xorg DDX
@@ -1143,7 +1157,7 @@ AM_CONDITIONAL([SOLARIS_USL_CONSOLE], [test "x$solaris_usl_console" = xyes])
 AM_CONDITIONAL([SOLARIS_ASM_INLINE], [test "x$solaris_asm_inline" = xyes])
 AM_CONDITIONAL(MFB, [test "x$XORG" = xyes -o "x$XGGI" = xyes])
 AM_CONDITIONAL(CFB, [test "x$XORG" = xyes -o "x$XGGI" = xyes])
-AM_CONDITIONAL(AFB, [test "x$XORG" = xyes -o "x$XGGI" = xyesa])
+AM_CONDITIONAL(AFB, [test "x$XORG" = xyes -o "x$XGGI" = xyes])
 
 dnl Xprint DDX
 
