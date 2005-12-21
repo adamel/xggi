@@ -7,22 +7,27 @@ bin_PROGRAMS = XGGI
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
 INCLUDES = @XORG_INCS@ -Iinclude/
 
-XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
-		accel/libaccel_drv.la \
-		input/libinput_drv.la \
-		Xext/libxext_drv.la
+XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c
+
+XGGI_COMPONENTS = \
+	accel/libaccel_drv.la \
+	input/libinput_drv.la \
+	Xext/libxext_drv.la
+
 
 DISTCLEANFILES =
 
-OS_LIBS = os-support/libxorgos.la
+OS_LIBS = -lggi -lgii -lgg
 
 XORG_LIBS = \
             @XORG_CORE_LIBS@ \
             $(OS_LIBS) \
             @XORG_LIBS@
 
-XGGI_LDADD = $(XORG_LIBS) \
-             @XSERVER_LIBS@
+XGGI_LDADD = \
+	$(XORG_LIBS) \
+	@XSERVER_LIBS@	\
+	$(XGGI_COMPONENTS)
 
 
 XGGI_LDFLAGS = $(LD_EXPORT_SYMBOLS_FLAG)
