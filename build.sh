@@ -44,7 +44,9 @@ build() {
 	MESA=
     fi
 
+    ACLOCAL_save=${ACLOCAL}
     if test "$1" = "xserver" && test "$2" = "xggi"; then
+	ACLOCAL="${ACLOCAL} -I ."
 	GGIROOT="--with-ggi=${GGIPREFIX}"
     else
 	GGIROOT=
@@ -66,6 +68,8 @@ build() {
     fi
     $SUDO env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install || \
 	failed install $1 $2
+
+    ACLOCAL=${ACLOCAL_save}
 
     cd ../..
 }
@@ -505,6 +509,7 @@ do
 	CLEAN=1
 	;;
     --with-ggi)
+	shift
 	GGIPREFIX=$1
 	;;
     *)
