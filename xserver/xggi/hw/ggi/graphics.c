@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: graphics.c,v 1.2 2005/12/21 21:24:42 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -98,9 +98,9 @@ void DPMSSet(int level)
 
 static void _ggiexit(void)
 {
-	xggiScreenFree();
-
 	if (ggiinit) {
+		xggiScreenFree();
+
 		ggiExit();
 		ggiinit = 0;
 	}
