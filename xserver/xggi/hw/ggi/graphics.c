@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.2 2005/12/21 21:24:42 cegger Exp $
+/* $Id: graphics.c,v 1.3 2005/12/22 22:52:14 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -614,7 +614,7 @@ xggiFBInitProc(int idx, ScreenPtr pScreen,
 }
 
 
-static int count_targets(char *targets)
+static int count_targets(const char *targets)
 {
 	char tgttemp[2048];
 	int count = 0;
@@ -626,7 +626,7 @@ static int count_targets(char *targets)
 
 		count++;
 
-		while (*targets && isspace((int)*targets)) targets++;
+		while (*targets && isspace((uint8_t)*targets)) targets++;
 		if (*targets == '\0') {
 			break;
 		}
@@ -663,8 +663,8 @@ static void
 InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 {
 	int i;
-	char *targets = targetlist;
-	char *modes = modelist;
+	const char *targets = targetlist;
+	const char *modes = modelist;
 
 	if (targets != NULL) {
 		xggiInfo.numscreens = count_targets(targets);
@@ -713,7 +713,7 @@ InitGGI(ScreenInfo *_screenInfo, int argc, char *argv[])
 				currtarget = tgttemp;
 			}
 
-			while (*targets && isspace((int)*targets)) targets++;
+			while (*targets && isspace((uint8_t)*targets)) targets++;
 			targets++;  /* skip ':' */
 		}
 
