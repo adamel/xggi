@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.7 2005/12/21 05:52:42 cegger Exp $
+dnl $Id: configure.ac,v 1.8 2005/12/21 22:20:50 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -225,29 +225,29 @@ AM_CONDITIONAL(SPARC64_VIDEO, [test "x$SPARC64_VIDEO" = xyes])
 
 DRI=no
 dnl it would be nice to autodetect these *CONS_SUPPORTs
-case $host_os in
-  *freebsd*)
-	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
-	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
-	AC_DEFINE(PCVT_SUPPORT, 1, [System has PCVT console])
-	AC_DEFINE(SYSCONS_SUPPORT, 1, [System has syscons console])
-	DRI=yes
-	;;
-  *netbsd*)
-	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
-	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
-	AC_DEFINE(WSCONS_SUPPORT, 1, [System has wscons console])
-	DRI=yes
-	;;
-  *openbsd*)
-	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
-	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
-	AC_DEFINE(WSCONS_SUPPORT, 1, [System has wscons console])
-	;;
-  *linux*)
-	DRI=yes
-	;;
-esac
+#case $host_os in
+#  *freebsd*)
+#	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
+#	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
+#	AC_DEFINE(PCVT_SUPPORT, 1, [System has PCVT console])
+#	AC_DEFINE(SYSCONS_SUPPORT, 1, [System has syscons console])
+#	DRI=yes
+#	;;
+#  *netbsd*)
+#	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
+#	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
+#	AC_DEFINE(WSCONS_SUPPORT, 1, [System has wscons console])
+#	DRI=yes
+#	;;
+#  *openbsd*)
+#	AC_DEFINE(CSRG_BASED, 1, [System is BSD-like])
+#	AC_DEFINE(PCCONS_SUPPORT, 1, [System has PC console])
+#	AC_DEFINE(WSCONS_SUPPORT, 1, [System has wscons console])
+#	;;
+#  *linux*)
+#	DRI=yes
+#	;;
+#esac
 
 AC_MSG_CHECKING(for MMX capable platform)
 if test "x$use_x86_asm" = xyes && test "x$GCC" = xyes ; then
