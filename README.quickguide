@@ -36,6 +36,11 @@ option:
 
 For other options, run build.sh without arguments.
 
+There are also some global environment variables you may set:
+CACHE: absolute path to a global autoconf cache
+QUIET: hush the configure script noise
+CONFFLAGS: flags to pass to all configure scripts
+
 
 2. Starting XGGI
 ================
