@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.8 2005/12/21 22:20:50 cegger Exp $
+dnl $Id: configure.ac,v 1.9 2005/12/24 12:59:50 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -25,7 +25,7 @@ dnl Process this file with autoconf to create configure.
 AC_PREREQ(2.57)
 dnl This is the not the Xorg version number, it's the server version number.
 dnl Yes, that's weird.
-AC_INIT([xggi-server], 1.7.0, [https://bugs.freedesktop.org/enter_bug.cgi?product=xorg], xggi-server)
+AC_INIT([xggi-server], 1.7.0, [http://www.ggi-project.org/contact.html], xggi-server)
 AC_CONFIG_SRCDIR([Makefile.am])
 AM_INIT_AUTOMAKE([dist-bzip2 foreign])
 AM_MAINTAINER_MODE
@@ -99,33 +99,33 @@ AC_CHECK_LIB(m, sqrt)
 
 AC_CHECK_HEADERS([ndbm.h dbm.h rpcsvc/dbm.h])
 
-dnl AGPGART headers
-AC_CHECK_HEADERS([linux/agpgart.h sys/agpio.h], AGP=yes)
-AM_CONDITIONAL(AGP, [test "x$AGP" = xyes])
+#dnl AGPGART headers
+#AC_CHECK_HEADERS([linux/agpgart.h sys/agpio.h], AGP=yes)
+#AM_CONDITIONAL(AGP, [test "x$AGP" = xyes])
 
-dnl APM header
-AC_CHECK_HEADERS([linux/apm_bios.h])
+#dnl APM header
+#AC_CHECK_HEADERS([linux/apm_bios.h])
 
-dnl fbdev header
-AC_CHECK_HEADERS([linux/fb.h], FBDEV=yes)
-AM_CONDITIONAL(FBDEVHW, [test "x$FBDEV" = xyes])
+#dnl fbdev header
+#AC_CHECK_HEADERS([linux/fb.h], FBDEV=yes)
+#AM_CONDITIONAL(FBDEVHW, [test "x$FBDEV" = xyes])
 
-dnl MTRR header
-AC_CHECK_HEADERS([asm/mtrr.h])
+#dnl MTRR header
+#AC_CHECK_HEADERS([asm/mtrr.h])
 
-dnl BSD MTRR header
-AC_CHECK_HEADERS([sys/memrange.h], ac_cv_memrange_h=yes)
-if test "x$ac_cv_memrange_h" = xyes; then
-	AC_DEFINE(HAS_MTRR_SUPPORT, 1, [Define to 1 if BSD MTRR support is
-		 available])
-fi
+#dnl BSD MTRR header
+#AC_CHECK_HEADERS([sys/memrange.h], ac_cv_memrange_h=yes)
+#if test "x$ac_cv_memrange_h" = xyes; then
+#	AC_DEFINE(HAS_MTRR_SUPPORT, 1, [Define to 1 if BSD MTRR support is
+#		 available])
+#fi
 
-dnl A NetBSD MTRR header
-AC_CHECK_HEADERS([machine/mtrr.h], ac_cv_mtrr_h=yes)
-if test "x$ac_cv_mtrr_h" = xyes; then
-	AC_DEFINE(HAS_MTRR_BUILTIN, 1, [Define to 1 if NetBSD built-in MTRR
-		support is available])
-fi
+#dnl A NetBSD MTRR header
+#AC_CHECK_HEADERS([machine/mtrr.h], ac_cv_mtrr_h=yes)
+#if test "x$ac_cv_mtrr_h" = xyes; then
+#	AC_DEFINE(HAS_MTRR_BUILTIN, 1, [Define to 1 if NetBSD built-in MTRR
+#		support is available])
+#fi
 
 dnl FreeBSD kldload support (sys/linker.h)
 AC_CACHE_CHECK([for sys/linker.h],
@@ -154,12 +154,12 @@ if test "x$ac_cv_sysv_ipc" = xyes; then
 	AC_DEFINE(HAVE_SYSV_IPC, 1, [Define to 1 if SYSV IPC is available])
 fi
 
-dnl glibc backtrace support check (hw/xfree86/common/xf86Events.c)
-AC_CHECK_HEADER([execinfo.h],[
-    AC_CHECK_LIB(c, backtrace, [
-        AC_DEFINE(HAVE_BACKTRACE, 1, [Has backtrace support])
-    ])]
-)
+#dnl glibc backtrace support check (hw/xfree86/common/xf86Events.c)
+#AC_CHECK_HEADER([execinfo.h],[
+#    AC_CHECK_LIB(c, backtrace, [
+#        AC_DEFINE(HAVE_BACKTRACE, 1, [Has backtrace support])
+#    ])]
+#)
 
 dnl ---------------------------------------------------------------------------
 dnl Bus options and CPU capabilities.  Replaces logic in
@@ -171,48 +171,48 @@ build_xf8_32wid="yes"
 
 dnl Override defaults as needed for specific platforms:
 
-case $host_cpu in
-  alpha*)
-	ALPHA_VIDEO=yes
-	case $host_os in
-		*netbsd*)	AC_DEFINE(USE_ALPHA_PIO, 1, [NetBSD PIO alpha IO]) ;;
-	esac
-	;;
-  arm*)
-	ARM_VIDEO=yes
-	;;
-  i*86)
-	use_x86_asm="yes"
-	I386_VIDEO=yes
-	case $host_os in
-		*linux*)	DEFAULT_INT10=vm86 ;;
-		*freebsd*)	AC_DEFINE(USE_DEV_IO) ;;
-		*netbsd*)	AC_DEFINE(USE_I386_IOPL) ;;
-		*openbsd*)	AC_DEFINE(USE_I386_IOPL) ;;
-	esac
-        ;;
-  powerpc*)
-	PPC_VIDEO=yes
-	case $host_os in
-		*freebsd*)	DEFAULT_INT10=stub ;;
-	esac
-	;;
-  sparc*)
-	build_xf8_32wid="yes"   # used by sunffb driver
-	xorg_loader_sparcmuldiv="yes"
-	SPARC64_VIDEO=yes
-	BSD_ARCH_SOURCES="sparc64_video.c ioperm_noop.c"
-	;;
-  x86_64*|amd64*)
-  	use_x86_asm="yes"
-	I386_VIDEO=yes
-	case $host_os in
-		*freebsd*)	AC_DEFINE(USE_DEV_IO, 1, [BSD /dev/io]) ;;
-		*netbsd*)	AC_DEFINE(USE_I386_IOPL, 1, [BSD i386 iopl]) ;;
-		*openbsd*)	AC_DEFINE(USE_AMD64_IOPL, 1, [BSD AMD64 iopl]) ;;
-	esac
-	;;
-esac
+#case $host_cpu in
+#  alpha*)
+#	ALPHA_VIDEO=yes
+#	case $host_os in
+#		*netbsd*)	AC_DEFINE(USE_ALPHA_PIO, 1, [NetBSD PIO alpha IO]) ;;
+#	esac
+#	;;
+#  arm*)
+#	ARM_VIDEO=yes
+#	;;
+#  i*86)
+#	use_x86_asm="yes"
+#	I386_VIDEO=yes
+#	case $host_os in
+#		*linux*)	DEFAULT_INT10=vm86 ;;
+#		*freebsd*)	AC_DEFINE(USE_DEV_IO) ;;
+#		*netbsd*)	AC_DEFINE(USE_I386_IOPL) ;;
+#		*openbsd*)	AC_DEFINE(USE_I386_IOPL) ;;
+#	esac
+#        ;;
+#  powerpc*)
+#	PPC_VIDEO=yes
+#	case $host_os in
+#		*freebsd*)	DEFAULT_INT10=stub ;;
+#	esac
+#	;;
+#  sparc*)
+#	build_xf8_32wid="yes"   # used by sunffb driver
+#	xorg_loader_sparcmuldiv="yes"
+#	SPARC64_VIDEO=yes
+#	BSD_ARCH_SOURCES="sparc64_video.c ioperm_noop.c"
+#	;;
+#  x86_64*|amd64*)
+#  	use_x86_asm="yes"
+#	I386_VIDEO=yes
+#	case $host_os in
+#		*freebsd*)	AC_DEFINE(USE_DEV_IO, 1, [BSD /dev/io]) ;;
+#		*netbsd*)	AC_DEFINE(USE_I386_IOPL, 1, [BSD i386 iopl]) ;;
+#		*openbsd*)	AC_DEFINE(USE_AMD64_IOPL, 1, [BSD AMD64 iopl]) ;;
+#	esac
+#	;;
+#esac
 
 AM_CONDITIONAL(BUILD_XF8_32WID, [test x$build_xf8_32wid = xyes])
 
@@ -265,13 +265,13 @@ OSNAME=`uname -srm`
 AC_DEFINE_UNQUOTED(OSNAME, "$OSNAME", 
 	[Define to OS Name string to display for build OS in Xorg log])
 
-DEFAULT_VENDOR_NAME="The X.Org Foundation"
-DEFAULT_VENDOR_NAME_SHORT="X.Org"
-DEFAULT_VERSION_MAJOR=6
-DEFAULT_VERSION_MINOR=99
-DEFAULT_VERSION_PATCH=99
-DEFAULT_VERSION_SNAP=904
-DEFAULT_RELEASE_DATE="14 December 2005"
+DEFAULT_VENDOR_NAME="The GGI Project"
+DEFAULT_VENDOR_NAME_SHORT="GGI"
+DEFAULT_VERSION_MAJOR=7
+DEFAULT_VERSION_MINOR=0
+DEFAULT_VERSION_PATCH=0
+DEFAULT_VERSION_SNAP=0
+DEFAULT_RELEASE_DATE="24 December 2005"
 DEFAULT_VENDOR_WEB="http://wiki.x.org"
 
 m4_ifdef([AS_HELP_STRING], , [m4_define([AS_HELP_STRING], m4_defn([AC_HELP_STRING]))])
@@ -383,7 +383,7 @@ AC_ARG_ENABLE(xf86vidmode,    AS_HELP_STRING([--disable-xf86vidmode], [Build XF8
 AC_ARG_ENABLE(xf86misc,       AS_HELP_STRING([--disable-xf86misc], [Build XF86Misc extension (default: enabled)]), [XF86MISC=$enableval], [XF86MISC=yes])
 AC_ARG_ENABLE(xcsecurity,     AS_HELP_STRING([--disable-xcsecurity], [Build Security extension (default: enabled)]), [XCSECURITY=$enableval], [XCSECURITY=yes])
 AC_ARG_ENABLE(xevie,          AS_HELP_STRING([--disable-xevie], [Build XEvIE extension (default: enabled)]), [XEVIE=$enableval], [XEVIE=yes])
-AC_ARG_ENABLE(lbx,            AS_HELP_STRING([--disable-lbx], [Build LBX extension (default: enabled)]), [LBX=$enableval], [LBX=yes])
+AC_ARG_ENABLE(lbx,            AS_HELP_STRING([--disable-lbx], [Build LBX extension (default: enabled)]), [LBX=$enableval], [LBX=auto])
 AC_ARG_ENABLE(appgroup,       AS_HELP_STRING([--disable-appgroup], [Build XC-APPGROUP extension (default: enabled)]), [APPGROUP=$enableval], [APPGROUP=yes])
 AC_ARG_ENABLE(cup,            AS_HELP_STRING([--disable-cup], [Build TOG-CUP extension (default: enabled)]), [CUP=$enableval], [CUP=yes])
 AC_ARG_ENABLE(evi,            AS_HELP_STRING([--disable-evi], [Build Extended-Visual-Information extension (default: enabled)]), [EVI=$enableval], [EVI=yes])
@@ -535,6 +535,16 @@ else
 fi
 AM_CONDITIONAL(GLX, test "x$GLX" = xyes)
 AC_SUBST([MESA_SOURCE])
+
+PKG_CHECK_MODULES([LBXUTIL_TEST], [lbxutil], [have_lbxutil=yes], [have_lbxutil=no])
+
+if test "x$LBX" = xauto; then
+    if test "x$have_lbxutil" = "xyes"; then
+	LBX="yes"
+    else
+	LBX="no"
+    fi
+fi
 
 AM_CONDITIONAL(LBX, [test "x$LBX" = xyes])
 if test "x$LBX" = xyes; then
@@ -818,11 +828,11 @@ if test "x$DMX" = xyes; then
 	AC_SUBST([XDMX_LIBS])
 
 dnl USB sources in DMX require <linux/input.h>
-	AC_CHECK_HEADER([linux/input.h], DMX_BUILD_USB="yes",
-			DMX_BUILD_USB="no")
+#	AC_CHECK_HEADER([linux/input.h], DMX_BUILD_USB="yes",
+#			DMX_BUILD_USB="no")
 dnl Linux sources in DMX require <linux/keyboard.h>
-	AC_CHECK_HEADER([linux/keyboard.h], DMX_BUILD_LNX="yes",
-			DMX_BUILD_LNX="no")
+#	AC_CHECK_HEADER([linux/keyboard.h], DMX_BUILD_LNX="yes",
+#			DMX_BUILD_LNX="no")
 	if test "x$GLX" = xyes; then
 		PKG_CHECK_MODULES([GL], [glproto])
 	fi
@@ -898,9 +908,26 @@ GGI_INST_PATH
 AC_MSG_CHECKING([whether to build XGGI DDX])
 XGGI=yes   # of course...
 
+# The Xorg binary needs to export symbols so that they can be used from modules
+# Some platforms require extra flags to do this.   gcc should set these flags
+# when -rdynamic is passed to it, other compilers/linkers may need to be added
+# here.
+if test "x$GCC" = "xyes"; then
+	GCC_WARNINGS1="-Wall -Wpointer-arith -Wstrict-prototypes"
+	GCC_WARNINGS2="-Wmissing-prototypes -Wmissing-declarations"
+	GCC_WARNINGS3="-Wnested-externs -fno-strict-aliasing"
+	GCC_WARNINGS="$GCC_WARNINGS1 $GCC_WARNINGS2 $GCC_WARNINGS3"
+	if test "x$WERROR" = "xyes"; then
+		GCC_WARNINGS="${GCC_WARNINGS} -Werror"
+	fi
+	XSERVER_CFLAGS="$GCC_WARNINGS $XSERVER_CFLAGS"
+	LD_EXPORT_SYMBOLS_FLAG="-rdynamic"
+fi
+
 XORG_INCS="$MFB_INC $CFB_INC $AFB_INC"
-XORG_LIBS="$MI_LIB $DBE_LIB $FIXES_LIB $XKB_LIB $XKB_STUB_LIB $XTRAP_LIB $XEXT_LIB $RENDER_LIB $RANDR_LIB $RECORD_LIB $DAMAGE_LIB $MIEXT_DAMAGE_LIB $MIEXT_SHADOW_LIB $MIEXT_LAYER_LIB $XI_LIB $XKB_LIB $LBX_LIB $COMPOSITE_LIB $XPSTUBS_LIB $OS_LIB $MFB_LIB $CFB_LIB $CFB16_LIB $CFB24_LIB $CFB32_LIB $AFB_LIB"
+XORG_LIBS="$MI_LIB $DBE_LIB $FIXES_LIB $XKB_LIB $XKB_STUB_LIB $XTRAP_LIB $XEXTXORG_LIB $RENDER_LIB $RANDR_LIB $RECORD_LIB $DAMAGE_LIB $MIEXT_DAMAGE_LIB $MIEXT_SHADOW_LIB $MIEXT_LAYER_LIB $XI_LIB $XKB_LIB $LBX_LIB $COMPOSITE_LIB $XPSTUBS_LIB $OS_LIB $MFB_LIB $CFB_LIB $CFB16_LIB $CFB24_LIB $CFB32_LIB $AFB_LIB"
 XORG_CFLAGS="$XSERVER_CFLAGS -DHAVE_XORG_CONFIG_H"
+
 AC_MSG_RESULT([$XGGI])
 AM_CONDITIONAL([XGGI], [test "x$XGGI" = xyes])
 AC_SUBST([XORG_LIBS])
