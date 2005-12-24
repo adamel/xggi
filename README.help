@@ -19,7 +19,7 @@ and left a socketpipe file in /tmp/.X11-unix/
 
 Solution:
 
-Remove the file in /tmp/.X11-unix/ and try again
+Remove the pipe in /tmp/.X11-unix/ and try again
 
 --------------------------------------------------------------------
 
@@ -44,20 +44,14 @@ could not open default font 'fixed'
 Cause:
 
 The font path couldn't be initialized because you probably have gzip compressed
-fonts and GzipFontCompressed is set to NO in xc/config/xggi.cf.
+fonts and there was no zlib for developers installed, so XGGI (and the libs) got compiled
+w/o gzip support.
 
 
 Solution:
 
-If you have gzip compressed fonts set GzipFontCompressed to YES in
-xc/config/xggi.cf. Then cd into the xc toplevel dir and type:
-
-	% make World
-
-Hint: If you do 'make Everything' you will run into this problem
-again. 'make Everything' is not enough, even if you already did
-a 'make World' before. The build system is too weak to let this work.
-Sorry.
+If you have gzip compressed fonts install zlib for developers (= libs + header),
+then rebuild.
 
 
 --------------------------------------------------------------------
@@ -163,7 +157,7 @@ AUDIT: Sat Sep 13 17:21:05 2003: 283 XGGI: client 1 rejected from local host
 Xlib: connection to ":1.0" refused by server
 Xlib: No protocol specified
 
-./xc/programs/xmodmap/xmodmap:  unable to open display ':1'
+./app/xmodmap/xmodmap:  unable to open display ':1'
 AUDIT: Sat Sep 13 17:21:49 2003: 283 XGGI: client 1 rejected from local host
 
 Further XGGI is unuseable, because it refuses every connection.
