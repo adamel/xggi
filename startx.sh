@@ -9,12 +9,12 @@ fi
 
 # Use default wm
 if test -z "${WM}"; then
-	WM="./xc/programs/twm/twm"
+	WM="./app/twm/src/twm"
 fi
 
-XMODMAP="./xc/programs/xmodmap/xmodmap"
+XMODMAP="./app/xmodmap/xmodmap"
 
-XAUTH="./xc/programs/xauth/xauth"
+XAUTH="./app/xauth/xauth"
 
 
 # set up default Xauth info for this machine
@@ -56,4 +56,8 @@ done
  ${XMODMAP} ./keymaps/xggimap.de_de \
 ) &
 
-exec ./xc/programs/Xserver/XGGI $* -noxfreeemu
+if test -z "${DEBUG}"; then
+	exec ./xserver/xggi/hw/ggi/XGGI $@
+else
+	${DEBUG} ./xserver/xggi/hw/ggi/XGGI
+fi
