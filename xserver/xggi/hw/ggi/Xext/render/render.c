@@ -1,4 +1,4 @@
-/* $Id: render.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: render.c,v 1.2 2005/12/20 23:52:20 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - RENDER extension
@@ -24,6 +24,10 @@
 
 ***************************************************************************
 */
+
+#ifdef HAVE_XORG_CONFIG_H
+#include <xorg-config.h>
+#endif
 
 
 #ifdef RENDER

@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.3 2005/12/22 22:52:14 cegger Exp $
+/* $Id: graphics.c,v 1.4 2005/12/22 22:57:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -26,6 +26,10 @@
 
 ***************************************************************************
 */
+
+#ifdef HAVE_XORG_CONFIG_H
+#include <xorg-config.h>
+#endif
 
 #include <stdlib.h>
 #include <string.h>
