@@ -7,7 +7,12 @@ bin_PROGRAMS = XGGI
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
 INCLUDES = @XORG_INCS@ -Iinclude/
 
-XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c
+XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
+	$(top_srcdir)/Xi/stubs.c	\
+	$(top_srcdir)/Xext/dpmsstubs.c	\
+	$(top_srcdir)/mi/miinitext.c	\
+	$(top_srcdir)/fb/fbcmap.c
+
 
 XGGI_COMPONENTS = \
 	accel/libaccel_drv.la \

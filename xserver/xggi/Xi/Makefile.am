@@ -3,7 +3,6 @@ noinst_LTLIBRARIES = libXi.la
 AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
 libXi_la_SOURCES =	\
-	stubs.c	\
 	allowev.c \
 	allowev.h \
 	chgdctl.c \

@@ -8,7 +8,6 @@ AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
 # libminimi is for dmx - it has different defines for miinitext.c
 libminimi_la_SOURCES = 	\
-	miinitext.c	\
 	cbrt.c		\
 	mi.h		\
 	miarc.c		\
