@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.10 2005/12/24 22:50:14 cegger Exp $
+dnl $Id: configure.ac,v 1.11 2005/12/25 07:58:23 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -913,15 +913,15 @@ XGGI=yes   # of course...
 # when -rdynamic is passed to it, other compilers/linkers may need to be added
 # here.
 if test "x$GCC" = "xyes"; then
-	GCC_WARNINGS1="-Wall -Wpointer-arith -Wstrict-prototypes"
-	GCC_WARNINGS2="-Wmissing-prototypes -Wmissing-declarations"
-	GCC_WARNINGS3="-Wnested-externs -fno-strict-aliasing"
-	GCC_WARNINGS="$GCC_WARNINGS1 $GCC_WARNINGS2 $GCC_WARNINGS3"
+	GCC_WARNINGS1="-Wall -Wpointer-arith -Wstrict-prototypes -Wwrite-strings"
+	GCC_WARNINGS2="-Wmissing-prototypes -Wmissing-declarations -Wcast-qual"
+	GCC_WARNINGS3="-Wnested-externs -Wredundant-decls -Wuninitialized"
+	GCC_WARNINGS4="-Wimplicit-function-declaration"
+	GCC_WARNINGS="$GCC_WARNINGS1 $GCC_WARNINGS2 $GCC_WARNINGS3 $GCC_WARNINGS4"
 	if test "x$WERROR" = "xyes"; then
 		GCC_WARNINGS="${GCC_WARNINGS} -Werror"
 	fi
 	XSERVER_CFLAGS="$GCC_WARNINGS $XSERVER_CFLAGS"
-	LD_EXPORT_SYMBOLS_FLAG="-rdynamic"
 fi
 
 XORG_INCS="$MFB_INC $CFB_INC $AFB_INC"
