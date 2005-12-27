@@ -1,41 +1,36 @@
 SUBDIRS = accel include input Xext
 
-DIST_SUBDIRS = accel include input Xext
+DIST_SUBDIRS = $(SUBDIRS)
 
 bin_PROGRAMS = XGGI
 
-AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@ @LOADER_DEFINES@
+AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@
 INCLUDES = @XORG_INCS@ -Iinclude/
 
-XGGI_SOURCES = graphics.c misc.c mode.c screen.c visual.c \
+noinst_LTLIBRARIES = libxggi.la
+
+OS_LIBS = -lggi -lgii -lgg
+
+libxggi_la_SOURCES = graphics.c misc.c mode.c screen.c visual.c	\
 	$(top_srcdir)/Xi/stubs.c	\
 	$(top_srcdir)/Xext/dpmsstubs.c	\
 	$(top_srcdir)/mi/miinitext.c	\
 	$(top_srcdir)/fb/fbcmap.c
 
+libxggi_la_LIBADD =	\
+	accel/libaccel_drv.la	\
+	input/libinput_drv.la	\
+	Xext/libxext_drv.la	\
+	@XORG_LIBS@		\
+	@XORG_CORE_LIBS@	\
+	@XSERVER_LIBS@		\
+	$(OS_LIBS)
 
-XGGI_COMPONENTS = \
-	accel/libaccel_drv.la \
-	input/libinput_drv.la \
-	Xext/libxext_drv.la
-
+XGGI_SOURCES =
 
 DISTCLEANFILES =
 
-OS_LIBS = -lggi -lgii -lgg
-
-XORG_LIBS = \
-            @XORG_CORE_LIBS@ \
-            $(OS_LIBS) \
-            @XORG_LIBS@
-
-XGGI_LDADD = \
-	$(XORG_LIBS) \
-	@XSERVER_LIBS@	\
-	$(XGGI_COMPONENTS)
-
-
-XGGI_LDFLAGS = $(LD_EXPORT_SYMBOLS_FLAG)
+XGGI_LDADD = libxggi.la
 
 
 if SOLARIS_ASM_INLINE
