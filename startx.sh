@@ -20,7 +20,7 @@ XAUTH="./app/xauth/xauth"
 # set up default Xauth info for this machine
 case `uname` in
 Linux*) 
-	if [ -z "`hostname --version | grep GNU`" ]; then
+	if [ -z "`hostname --version 2>&1 | grep GNU`" ]; then
 		hostname=`hostname -f`
 	else
 		hostname=`hostname`
