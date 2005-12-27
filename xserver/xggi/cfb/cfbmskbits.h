@@ -34,10 +34,13 @@ THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #include	<X11/X.h>
 #include	<X11/Xmd.h>
 #include	"servermd.h"
+#include	"compiler.h"
+#if 0
 #if defined(XFREE86) || ( defined(__OpenBSD__) && defined(__alpha__) ) \
 	|| (defined(__bsdi__))
 #include	"xf86_ansic.h"
 #include	"compiler.h"
+#endif
 #endif
 
 /*
