@@ -29,8 +29,8 @@ Example:
 
 	% build.sh /usr/XGGI
 
-If you have GGI installed in an non-default location, use the --with-ggi
-option:
+If you have GGI installed in an non-default location, the --with-ggi
+option is necessary:
 
 	% build.sh --with-ggi /home/ggi/ggiroot /usr/XGGI
 
