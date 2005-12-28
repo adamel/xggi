@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: input.c,v 1.2 2005/12/20 22:27:21 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -75,6 +75,8 @@ xggiQueueMouseEvent(ggi_event *ev)
 	DevicePtr pMouse;
 	xEvent xev;
 	static int oldx = 0, oldy = 0;
+	int32_t wheel = 0;
+	int ptrmove = 0;
 
 	pMouse = LookupPointerDevice();
 	if (!pMouse->on) return;
@@ -89,7 +91,9 @@ xggiQueueMouseEvent(ggi_event *ev)
 				     (unsigned)TVAL2TIME(ev->any.time));
 		oldx = ev->pmove.x;
 		oldy = ev->pmove.y;
-		return;
+		wheel = ev->pmove.wheel;
+		ptrmove = 1;
+		break;
 
 	case evPtrRelative:
 		MouseQueueMovement((DeviceIntPtr)pMouse,
@@ -97,7 +101,9 @@ xggiQueueMouseEvent(ggi_event *ev)
 				   (unsigned)TVAL2TIME(ev->any.time));
 		oldx += ev->pmove.x;
 		oldy += ev->pmove.y;
-		return;
+		wheel = ev->pmove.wheel;
+		ptrmove = 1;
+		break;
 
 	case evPtrButtonPress:
 		xev.u.u.type = ButtonPress;
@@ -110,6 +116,8 @@ xggiQueueMouseEvent(ggi_event *ev)
 		/* Unknown pointer event */
 		return;
 	}
+
+	if (ptrmove) goto wheel;
 
 	switch (ev->pbutton.button) {
 	case 2:
@@ -127,6 +135,54 @@ xggiQueueMouseEvent(ggi_event *ev)
 	}
 	xev.u.keyButtonPointer.time = TVAL2TIME(ev->any.time);
 	mieqEnqueue(&xev);
+
+	return;
+
+wheel:
+	/* Convert Wheel-Event to Buttons 4 and 5.
+	 * This way X-Applications receive wheel-events.
+	 *
+	 * XXX: Marking text with first button pressed doesn't
+	 *   seem to work anymore in xterm. But it still does in
+	 *   other applications such as firefox (1.0.7)
+	 *   and OpenOffice 2.0. You can still select a text in
+	 *   xterm by marking the start with first and the end
+	 *   with the second button. Is this a bug or a feature?
+	 */
+	do {
+		xEvent xev4;
+		xEvent xev5;
+
+		int curWheelButton4State;
+		int curWheelButton5State;
+
+
+		xev4.u.keyButtonPointer.time =
+			xev5.u.keyButtonPointer.time = TVAL2TIME(ev->any.time);
+		xev4.u.u.detail = 4;
+		xev5.u.u.detail = 5;
+
+		if (wheel < 0) {
+			/* Wheel Up */
+			curWheelButton4State = ButtonPress;
+			curWheelButton5State = ButtonRelease;
+		} else if (wheel > 0) {
+			/* Wheel down */
+			curWheelButton4State = ButtonRelease;
+			curWheelButton5State = ButtonPress;
+		} else {
+			/* Wheel Stop */
+			curWheelButton4State = ButtonRelease;
+			curWheelButton5State = ButtonRelease;
+		}
+
+		xev4.u.u.type = curWheelButton4State;
+		xev5.u.u.type = curWheelButton5State;
+
+		mieqEnqueue(&xev4);
+		mieqEnqueue(&xev5);
+
+	} while (0);
 
 	return;
 }
