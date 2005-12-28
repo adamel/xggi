@@ -71,7 +71,7 @@ EOF
 done
 
 
-LOGFILE=`echo ".XGGI${DIS}.log" | sed -e "s/:/./g"`
+LOGFILE=`echo ".xggi${DIS}.log" | sed -e "s/:/./g"`
 
 
 # We start the clients _first_ with a short delay,
@@ -89,7 +89,7 @@ LOGFILE=`echo ".XGGI${DIS}.log" | sed -e "s/:/./g"`
 if test -z "${DEBUG}"; then
 	exec XGGI $@ >$HOME/${LOGFILE} 2>&1
 else
-	${DEBUG} XGGI
+	${DEBUG} `which XGGI`
 fi
 
 if test x"$removelist" != x; then
