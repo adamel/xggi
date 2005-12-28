@@ -1,8 +1,9 @@
 0. Build Requirements
 1. Build Instructions
-2. Starting XGGI
-3. Troubleshooting
-4. How can I help out?
+2. Install XGGI
+3. Starting XGGI
+4. Troubleshooting
+5. How can I help out?
 
 
 0. Build Requirements
@@ -15,9 +16,18 @@ automake 1.9.0 or newer
 pkg-config 0.15.0 or newer
 libtool 1.5.14 or newer
 
-Also make sure, aclocal finds pkg.m4 and libtool.m4 even with
+Also make sure, aclocal finds pkg.m4 and libtool.m4 even with a
 given -I xyz, where xyz points to any other directory but aclocal's
-share/aclocal/.
+share/aclocal/ or you will see many buildfailures.
+
+In the current development stage of XGGI you also need the xorg
+sources. Fetch them:
+
+	% fetch-xorgtree.sh
+
+(Rerun fetch-xorgtree.sh to also update the xorg sources)
+In the future it shouldn't need them when you have a native
+Xorg X11R7 up and running.
 
 
 1. Build Instructions
@@ -42,16 +52,47 @@ QUIET: hush the configure script noise
 CONFFLAGS: flags to pass to all configure scripts
 
 
-2. Starting XGGI
+2. Install XGGI
+===============
+
+During the build, the libs and binaries already have been
+installed for various OS specific reasons.
+
+Copy the files in keymaps to /etc/X11/keymaps/:
+
+	% mkdir -p /etc/X11/keymaps/
+	% cp keymaps/xggimap.* /etc/X11/keymaps/
+
+This ensures, you will have the proper keyboard settings.
+
+Copy the startx.sh script to <prefix>/bin, where <prefix>
+is the XGGI install directory from 1.
+
+Set your environment variables, $PATH and $LD_LIBRARY_PATH:
+
+	% PATH="<prefix>/bin:$PATH"
+	% LD_LIBRARY_PATH="<prefix>/lib:$LD_LIBRARY_PATH"
+	% export PATH LD_LIBRARY_PATH
+
+Now a `which XGGI' should print:
+
+<prefix>/bin/XGGI
+
+
+3. Starting XGGI
 ================
 
-Use the startx.sh script to start XGGI with the wmaker as
-window manager and the german keyboard layout.
+Launch startx.sh script to start XGGI with twm as
+default window manager and the german keyboard layout.
 Those default settings work out of the box after successful
 compilation.
 
-If you don't like those settings, adapt the startx.sh script
-to start your favourite window manager and the right keymapping.
+If you don't like the default settings:
+   Set the WM environment variable to the window manager you
+   prefer over the default one.
+   Replace 'xggimap.de_de' with the keymapping file you prefer
+   or remove it for US keymapping.
+
 
 Then simply type:
 
@@ -66,18 +107,26 @@ to pass _any_ options to XGGI right after
 the display number.
 
 
-
-3. Troubleshooting
+4. Troubleshooting
 ==================
 
 
 See README.help
 
 
-4. How can I help out?
+5. How can I help out?
 ======================
 
 You can help out in improving code, documentation
 and quality assurance in any way.
 
+Some ideas:
+
+- Your keyboard is not or only partially supported?
+  You may contribute a keymapping file.
+- You run into troubles and solved them, which are NOT
+  in README.help ?  Contribute your experience!
+
+
 See http.//www.ggi-project.org/contact.html#become_a_developer
+
