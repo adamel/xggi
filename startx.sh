@@ -9,13 +9,13 @@ fi
 
 # Use default wm
 if test -z "${WM}"; then
-	WM="./app/twm/src/twm"
+	WM="twm"
 fi
 if test -z "${XMODMAP}"; then
-	XMODMAP="./app/xmodmap/xmodmap"
+	XMODMAP="xmodmap"
 fi
 if test -z "${XAUTH}"; then
-	XAUTH="./app/xauth/xauth"
+	XAUTH="xauth"
 fi
 
 if test x"$XAUTHORITY" = x; then
@@ -82,14 +82,14 @@ LOGFILE=`echo ".XGGI${DIS}.log" | sed -e "s/:/./g"`
 ( # FIXME: export is bash specific!
  DISPLAY=${DIS}; export DISPLAY; \
  sleep 3; ${WM} & sleep 1 ;\
- ${XMODMAP} ./keymaps/xggimap.base ; \
- ${XMODMAP} ./keymaps/xggimap.de_de \
+ ${XMODMAP} /etc/X11/keymaps/xggimap.base ; \
+ ${XMODMAP} /etc/X11/keymaps/xggimap.de_de \
 ) &
 
 if test -z "${DEBUG}"; then
-	exec ./xserver/xggi/hw/ggi/XGGI $@ >$HOME/${LOGFILE} 2>&1
+	exec XGGI $@ >$HOME/${LOGFILE} 2>&1
 else
-	${DEBUG} ./xserver/xggi/hw/ggi/XGGI
+	${DEBUG} XGGI
 fi
 
 if test x"$removelist" != x; then
