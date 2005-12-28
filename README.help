@@ -250,7 +250,7 @@ where X and Y are numbers you can get from the output of cat /proc/bus/input/dev
 --------------------------------------------------------------------
 
 
-XGGI doesn't start up in my prefered video mode.
+XGGI doesn't start up in my preferred video mode.
 
 
 Cause 1:
@@ -260,7 +260,7 @@ GGI_DEFMODE isn't set (or exported) and you don't like the targets default mode.
 
 Solution 1:
 
-Set the GGI_DEFMODE environment variable to your prefered mode.
+Set the GGI_DEFMODE environment variable to your preferred mode.
 See libggi(7) for information on how to set it.
 
 
