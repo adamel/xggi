@@ -173,5 +173,97 @@ Solution:
 Make your Xauthority settings less strong. Check the xauth
 manual page for the details.
 
+
 --------------------------------------------------------------------
+
+
+I want to start XGGI on display-fbdev with startx.sh but then it hangs.
+
+
+Cause:
+
+You probably run startx.sh in the _back_ground.
+
+
+Solution:
+
+ALWAYS run startx.sh in the _fore_ground.
+
+
+--------------------------------------------------------------------
+
+
+XGGI starts up on display-fbdev, but I have no working keyboard or mouse.
+
+
+Cause 1:
+
+input-linux-mouse doesn't use the correct mouse protocol or device file.
+
+
+Cause 2:
+
+The opened device file doesn't have the right permissions.
+
+
+Cause 3:
+
+You specified an AT/PS2 keyboard/mouse but use the USB variants.
+
+
+Solution 1:
+
+Set GGI_FBDEV and GGI_INPUT:
+
+	% export GGI_DISPLAY="fbdev:-nomouse"
+	% export GGI_INPUT="input-linux-mouse:<protocol>,<device>"
+
+where <protocol> is your mouse protocol (see input-mouse(7) manual)
+and <device> is the right device file (i.e. /dev/input/mice).
+
+If you use evdev, then use input-linux-evdev(7)
+and check the output of cat /proc/bus/input/devices for the correct
+event files for both.
+
+
+Solution 2:
+
+You must have at least read or read-write permissions on the device file.
+
+
+Solution 3:
+
+Although input-linux-kbd and input-linux-mouse should work with USB devices,
+in some cases only input-linux-evdev works for keyboard, mouse or both.
+
+Disable input first:
+
+	% export GGI_DISPLAY="fbdev:-noinput"
+
+Then set GGI_INPUT to use input-linux-evdev for both:
+
+	% export GGI_INPUT="(input-linux-evdev:/dev/input/eventX):(input-linux-evdev:/dev/input/eventY)"
+
+where X and Y are numbers you can get from the output of cat /proc/bus/input/devices.
+
+
+--------------------------------------------------------------------
+
+
+XGGI doesn't start up in my prefered video mode.
+
+
+Cause 1:
+
+GGI_DEFMODE isn't set (or exported) and you don't like the targets default mode.
+
+
+Solution 1:
+
+Set the GGI_DEFMODE environment variable to your prefered mode.
+See libggi(7) for information on how to set it.
+
+
+--------------------------------------------------------------------
+
 
