@@ -512,6 +512,9 @@ do
 	shift
 	GGIPREFIX=$1
 	;;
+    --with-ggi=*)
+	GGIPREFIX=`echo $1 | cut -d"=" -f2-`
+	;;
     *)
 	PREFIX=$1
 	;;
@@ -521,11 +524,6 @@ do
 done
 
 if test x"${PREFIX}" = x ; then
-    usage
-    exit
-fi
-
-if test x"${GGIPREFIX}" = x ; then
     usage
     exit
 fi
