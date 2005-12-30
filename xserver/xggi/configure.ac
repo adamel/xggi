@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.12 2005/12/26 08:57:08 cegger Exp $
+dnl $Id: configure.ac,v 1.13 2005/12/26 10:27:19 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -904,6 +904,7 @@ AFB_LIB='$(top_builddir)/afb/libafb.la'
 
 dnl XGGI DDX
 GGI_INST_PATH
+GGI_CHECKLIB
 
 AC_MSG_CHECKING([whether to build XGGI DDX])
 XGGI=yes   # of course...
