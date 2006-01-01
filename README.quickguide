@@ -15,10 +15,20 @@ autoconf 2.57 or newer
 automake 1.9.0 or newer
 pkg-config 0.15.0 or newer
 libtool 1.5.14 or newer
+zlib-devel
 
 Also make sure, aclocal finds pkg.m4 and libtool.m4 even with a
 given -I xyz, where xyz points to any other directory but aclocal's
 share/aclocal/ or you will see many buildfailures.
+
+You can check this with 'aclocal -I xyz | grep pkg.m4' where xyz is any directory.
+Note, aclocal only runs in a directory with an existing configure.in
+or configure.ac respectively. If you don't see any output on stdout, then
+the aclocal test failed.
+
+On a note, the libXfont client lib assumes to have zlib libs and headers
+available without checking this. This is a bug in the xorg-tree.
+If you don't have this, it will fail with 'zlib.h: No such file or directory'
 
 In the current development stage of XGGI you also need the xorg
 sources. Fetch them:
