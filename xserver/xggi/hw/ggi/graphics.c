@@ -1,4 +1,4 @@
-/* $Id: graphics.c,v 1.4 2005/12/22 22:57:08 cegger Exp $
+/* $Id: graphics.c,v 1.5 2005/12/26 09:40:08 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of graphics output
@@ -781,6 +781,9 @@ void InitOutput(ScreenInfo *_screenInfo, int argc, char *argv[])
 	if (!ggiinit) {
 		InitGGI(_screenInfo, argc, argv);
 	}
+
+	/* Enable BackingStore by default */
+	enableBackingStore = TRUE;
 
 	/* Set up pixmap formats */
 	memcpy(_screenInfo->formats, pixmap_formats,
