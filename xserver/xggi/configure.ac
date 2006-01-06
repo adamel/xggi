@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.13 2005/12/26 10:27:19 cegger Exp $
+dnl $Id: configure.ac,v 1.14 2005/12/30 11:01:13 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -803,6 +803,18 @@ dnl ---------------------------------------------------------------------------
 dnl DDX section.
 dnl ---------------------------------------------------------------------------
 
+dnl Disable non-XGGI DDX
+XDMX=no
+XVFB=no
+XNEST=no
+XORG=no
+XPRINT=no
+XWIN=no
+
+dnl Enable the only true DDX :-)
+XGGI=yes
+
+
 dnl These are used to define Xorg module, loader and general server defines
 MODULE_DEFINES=""
 LOADER_DEFINES=""
@@ -887,7 +899,6 @@ fi
 dnl Xorg DDX
 
 AC_MSG_CHECKING([whether to build Xorg DDX])
-XORG=no
 AC_MSG_RESULT([$XORG])
 
 
