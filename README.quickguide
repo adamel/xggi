@@ -13,9 +13,15 @@ For an successful build you need the following tools:
 
 autoconf 2.57 or newer
 automake 1.9.0 or newer
-pkg-config 0.15.0 or newer
+pkg-config 0.18.0 or newer
 libtool 1.5.14 or newer
-zlib-devel
+
+
+zlib to build lib/Xfont
+yacc/lex to build app/twm
+libpng 1.2 or newer to build app/xconsole
+GL/Mesa for app/xdriinfo (disabled for now, XGGI has no DRI extension)
+
 
 Also make sure, aclocal finds pkg.m4 and libtool.m4 even with a
 given -I xyz, where xyz points to any other directory but aclocal's
