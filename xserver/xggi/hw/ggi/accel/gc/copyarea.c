@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.2 2003/11/19 19:26:55 cegger Exp $
+/* $Id: copyarea.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -89,7 +89,7 @@ RegionPtr xggiCopyArea(
 	  || (!DRAWABLE_HAS_MASTER_VISUAL_BPP(pDstDrawable, scr)))
 	  && (pGC->alu != GXcopy))
 	{
-		prgnExposed = GCBACKUP_OPS(scr, pGC)->CopyArea(
+		prgnExposed = GCBACKUP_OPS(scr, pGC).CopyArea(
 					pSrcDrawable, pDstDrawable,
 					pGC, srcx, srcy, width, height,
 					dstx, dsty);
