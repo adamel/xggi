@@ -118,7 +118,7 @@ To start XGGI on a different display number type:
 
 	% startx.sh :X
 
-where X is a integer number >= 0. You are free
+where X is an integer number >= 0. You are free
 to pass _any_ options to XGGI right after
 the display number.
 
@@ -127,7 +127,10 @@ the display number.
 ==================
 
 
-See README.help
+Check XGGI's logfile in ${HOME}/.xggi${DIS}.log where
+${DIS} is (or was) XGGI's displaynumber.
+
+Also see README.help
 
 
 5. How can I help out?
