@@ -228,7 +228,7 @@ build_app() {
     build app xditview
     build app xdm
     build app xdpyinfo
-    build app xdriinfo
+#    build app xdriinfo		# requires GL/Mesa
     build app xedit
     build app xev
     build app xeyes
