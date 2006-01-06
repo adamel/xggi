@@ -18,8 +18,8 @@ libtool 1.5.14 or newer
 
 
 zlib to build lib/Xfont
-yacc/lex to build app/twm
-libpng 1.2 or newer to build app/xconsole
+yacc/lex to build app/twm (and others)
+libpng 1.2 or newer to build app/xcursorgen
 GL/Mesa for app/xdriinfo (disabled for now, XGGI has no DRI extension)
 
 
