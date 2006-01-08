@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: copyarea.c,v 1.2 2006/01/06 19:18:25 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -44,7 +44,6 @@
 #include "xggi_struct.h"
 
 
-#if 0
 RegionPtr xggiCopyArea(
 	     DrawablePtr pSrcDrawable,
 	     DrawablePtr pDstDrawable,
@@ -303,5 +302,3 @@ RegionPtr xggiCopyArea(
 
 	return prgnExposed;
 }	/* xggiCopyArea */
-#endif
-

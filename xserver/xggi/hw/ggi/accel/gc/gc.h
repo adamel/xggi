@@ -1,4 +1,4 @@
-/* $Id: gc.h,v 1.3 2003/11/20 19:29:41 cegger Exp $
+/* $Id: gc.h,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -47,7 +47,6 @@
 #include "xggi_struct.h"
 
 
-#if 0
 RegionPtr xggiCopyArea(
 	     DrawablePtr pSrcDrawable,
 	     DrawablePtr pDstDrawable,
@@ -55,7 +54,6 @@ RegionPtr xggiCopyArea(
 	     int srcx, int srcy,
 	     int width, int height,
 	     int dstx, int dsty);
-#endif
 
 void xggiDestroyGC(GCPtr pGC);
 

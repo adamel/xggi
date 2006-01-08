@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 2003/12/30 17:44:57 cegger Exp $
+/* $Id: init.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -64,13 +64,14 @@ Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 	memcpy(&GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
 
 
-	/* now overload our own functions */
+	/* now overload our own functions
+	 */
 	pGC->funcs->DestroyGC = xggiDestroyGC;
 	pGC->ops->PutImage = xggiPutImage;
 
-#if 0	/* Disable xggiCopyArea, until it works correctly */
+	/* This is the ultimate scrolling booster in firefox,
+	 * openoffice, etc.. */
 	pGC->ops->CopyArea = xggiCopyArea;
-#endif
 
 	SCREEN_GCINIT(scr) = 1;
 	return TRUE;
