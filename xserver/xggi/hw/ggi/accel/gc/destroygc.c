@@ -1,4 +1,4 @@
-/* $Id: destroygc.c,v 1.2 2003/12/30 17:36:17 cegger Exp $
+/* $Id: destroygc.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -53,4 +53,4 @@ void xggiDestroyGC(GCPtr pGC)
 	}	/* if */
 
 	return /* ret */;
-}	/* xggiCreateGC */
+}	/* xggiDestroyGC */
