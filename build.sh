@@ -515,6 +515,10 @@ do
     --with-ggi=*)
 	GGIPREFIX=`echo $1 | cut -d"=" -f2-`
 	;;
+    -*) echo "Unknown option \"$1\""
+	usage
+	exit
+	;;
     *)
 	PREFIX=$1
 	;;
