@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.2 2006/01/06 19:18:25 cegger Exp $
+/* $Id: copyarea.c,v 1.3 2006/01/08 13:32:50 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -27,21 +27,7 @@
 */
 
 
-#define PSZ 8
-#include <ggi/gg.h>
-
-#include "mi.h"
-#include "cfb.h"
-#include "cfb16.h"
-#include "cfb24.h"
-#include "cfb32.h"
-
-#include "scrnintstr.h"
-#include "gcstruct.h"
-
-#include "xggi.h"
-#include "xggi_misc.h"
-#include "xggi_struct.h"
+#include "gc.h"
 
 
 RegionPtr xggiCopyArea(
