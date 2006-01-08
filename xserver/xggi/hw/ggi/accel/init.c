@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: init.c,v 1.2 2006/01/08 13:32:49 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -45,13 +45,16 @@
 Bool xggiAccelSetupGC(int scr, GCPtr pGC)
 {
 	if (SCREEN_GCINIT(scr) > 0) {
+#ifdef XGGI_DEBUG
+		ErrorF("xggiAccelSetupGC already initialized\n");
+#endif
 		SCREEN_GCINIT(scr)++;
 		return TRUE;
 	}	/* if */
 
 	if (SCREEN_GCIDX(scr) < 0) {
 #ifdef XGGI_DEBUG
-		fprintf(stderr, "xggiAccelSetupGC not ready\n");
+		ErrorF("xggiAccelSetupGC not ready\n");
 #endif
 		return FALSE;
 	}	/* if */
@@ -102,7 +105,7 @@ Bool xggiAccelInit(int scr)
 
 #ifdef XGGI_DEBUG
 	ErrorF("scr: %d, depth: %d, bpp:%d\n",
-		scr, SCREEN_DEPTH(scr), SCREEN_BPP(scr));
+		scr, MASTER_VISUAL_DEPTH(scr), MASTER_VISUAL_BPP(scr));
 #endif
 
 	pScreen = SCREEN_SCR(scr);
