@@ -1,4 +1,4 @@
-/* $Id: input.c,v 1.2 2005/12/20 22:27:21 cegger Exp $
+/* $Id: input.c,v 1.3 2005/12/28 23:08:51 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Handling of input devices
@@ -120,6 +120,10 @@ xggiQueueMouseEvent(ggi_event *ev)
 	if (ptrmove) goto wheel;
 
 	switch (ev->pbutton.button) {
+	case 1:
+		/* Left button */
+		xev.u.u.detail = 1;
+		break;
 	case 2:
 		/* Right button */
 		xev.u.u.detail = 3;
@@ -141,20 +145,13 @@ xggiQueueMouseEvent(ggi_event *ev)
 wheel:
 	/* Convert Wheel-Event to Buttons 4 and 5.
 	 * This way X-Applications receive wheel-events.
-	 *
-	 * XXX: Marking text with first button pressed doesn't
-	 *   seem to work anymore in xterm. But it still does in
-	 *   other applications such as firefox (1.0.7)
-	 *   and OpenOffice 2.0. You can still select a text in
-	 *   xterm by marking the start with first and the end
-	 *   with the second button. Is this a bug or a feature?
 	 */
 	do {
 		xEvent xev4;
 		xEvent xev5;
 
-		int curWheelButton4State;
-		int curWheelButton5State;
+		static int curWheelButton4State = ButtonRelease;
+		static int curWheelButton5State = ButtonRelease;
 
 
 		xev4.u.keyButtonPointer.time =
@@ -172,6 +169,16 @@ wheel:
 			curWheelButton5State = ButtonPress;
 		} else {
 			/* Wheel Stop */
+			if ((curWheelButton4State == ButtonRelease)
+			  && (curWheelButton5State == ButtonRelease))
+			{
+				/* Only send the wheel stop event
+				 * when it actually stopped.
+				 * Don't send the wheel stop event
+				 * when moving the mouse around...
+				 */
+				return;
+			}
 			curWheelButton4State = ButtonRelease;
 			curWheelButton5State = ButtonRelease;
 		}
