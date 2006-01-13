@@ -113,13 +113,13 @@ typedef struct _XGGIScreenBackup {
 	ListInstalledColormapsProcPtr ListInstalledColormaps;
 	StoreColorsProcPtr StoreColors;
 	ResolveColorProcPtr ResolveColor;
-} XGGIScreenBackupRec, *XGGIScreenBackupPtr;
+} xggiScreenBackupRec, *xggiScreenBackupPtr;
 
 
-typedef struct _XGGIGCBackup {
-	GCFuncs funcs;
+typedef struct _XGGIGCPriv {
+	GCFuncs *funcs;
 	GCOps ops;
-} XGGIGCBackupRec, *XGGIGCBackupPtr;
+} xggiGCPrivRec, *xggiGCPrivPtr;
 
 
 
@@ -162,9 +162,8 @@ struct xggiScreenInfo {
 	VisualID	defaultVisual;
 	struct xggiVisualInfo *visuals;
 
-	int		ScreenIndex;
-	int		GCIndex;
-	int		gcinited;
+	int		ScreenPrivateIndex;
+	int		GCPrivateIndex;
 };
 
 
@@ -178,16 +177,16 @@ extern struct xggiScreenInfo *xggiScreens;
 #define SCREEN_ISMAPPED(scr)		(SCREEN(scr).ismapped)
 #define SCREEN_VIS(scr, visnr)		(SCREEN(scr).visuals[visnr])
 #define SCREEN_ROOTDEPTH(scr)		(SCREEN(scr).rootdepth)
-#define SCREEN_SCRIDX(scr)		(SCREEN(scr).ScreenIndex)
-#define SCREEN_GCIDX(scr)		(SCREEN(scr).GCIndex)
-#define SCREEN_GCINIT(scr)		SCREEN(scr).gcinited
+#define SCREEN_SCRIDX(scr)		(SCREEN(scr).ScreenPrivateIndex)
+#define SCREEN_GCIDX(scr)		(SCREEN(scr).GCPrivateIndex)
 
 #define SCREEN_SCRPRIV(scr)		SCREEN_SCR(scr)->devPrivates[SCREEN_SCRIDX(scr)]
-#define SCREEN_SCRBACKUP(scr)		((XGGIScreenBackupPtr)SCREEN_SCRPRIV(scr).ptr)
+#define SCREEN_SCRBACKUP(scr)		((xggiScreenBackupPtr)SCREEN_SCRPRIV(scr).ptr)
+
 
 #define GC_SCR(gc)			(gc->pScreen)
 #define GCPRIV(scr, gc)			(gc)->devPrivates[SCREEN_GCIDX(scr)]
-#define GCBACKUP(scr, gc)		((XGGIGCBackupPtr)GCPRIV(scr, gc).ptr)
+#define GCBACKUP(scr, gc)		((xggiGCPrivPtr)GCPRIV(scr, gc).ptr)
 #define GCBACKUP_OPS(scr, gc)		GCBACKUP(scr, gc)->ops
 #define GCBACKUP_FUNCS(scr, gc)		GCBACKUP(scr, gc)->funcs
 

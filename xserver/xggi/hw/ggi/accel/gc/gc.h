@@ -1,4 +1,4 @@
-/* $Id: gc.h,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: gc.h,v 1.2 2006/01/08 13:32:50 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -55,7 +55,8 @@ RegionPtr xggiCopyArea(
 	     int width, int height,
 	     int dstx, int dsty);
 
-void xggiDestroyGC(GCPtr pGC);
+/* implements pScreen->CreateGC */
+Bool xggiCreateGC(GCPtr pGC);
 
 void xggiPutImage(DrawablePtr pDrawable,
 		     GCPtr pGC, int depth,

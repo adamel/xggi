@@ -6,7 +6,7 @@ noinst_LTLIBRARIES = libgc_drv.la
 
 libgc_drv_la_SOURCES =	\
 	copyarea.c	\
-	destroygc.c	\
+	gcfuncs.c	\
 	putimage.c
 
 

@@ -1,4 +1,4 @@
-/* $Id: done.c,v 1.2 2003/12/30 17:44:57 cegger Exp $
+/* $Id: done.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -44,29 +44,19 @@
 
 Bool xggiAccelDestroyGC(int scr, GCPtr pGC)
 {
-	if (SCREEN_GCINIT(scr) > 1) {
-		SCREEN_GCINIT(scr)--;
-
-		/* We can't return TRUE here, because we would
-		 * call ourself again in xggiDestroyGC().
-		 */
-		return FALSE;
-	}	/* if */
 	if (SCREEN_GCIDX(scr) < 0) {
-#ifdef XGGI_DEBUG
-		fprintf(stderr, "xggiAccelDestroyGC: Current idx: %i, create an idx for GC first\n",
+		ErrorF("xggiAccelDestroyGC: Current idx: %i, create an idx for GC first\n",
 			SCREEN_GCIDX(scr));
-#endif
 		return FALSE;
 	}	/* if */
 
 	/*
 	 * Copy the sw functions back to their old places
 	 */
+#if 0
 	memcpy(pGC->funcs, &GCBACKUP_FUNCS(scr, pGC), sizeof(*pGC->funcs));
 	memcpy(pGC->ops, &GCBACKUP_OPS(scr, pGC), sizeof(*pGC->ops));
-
-	SCREEN_GCINIT(scr) = 0;
+#endif
 
 	return TRUE;
 }	/* xggiAccelDestroyGC */

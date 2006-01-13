@@ -1,4 +1,4 @@
-/* $Id: xggi_misc.h,v 1.1 2003/11/11 18:05:47 cegger Exp $
+/* $Id: xggi_misc.h,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - helper functions
@@ -32,6 +32,16 @@
 #define _XGGI_MISC_H
 
 void *safe_alloc(unsigned long siz);
+
+
+#define wrap(priv, real, mem, func) do {	\
+	priv->mem = real->mem;			\
+	real->mem = func;			\
+} while(0)
+
+#define unwrap(priv, real, mem) do {		\
+	real->mem = priv->mem;			\
+} while(0)
 
 
 #endif

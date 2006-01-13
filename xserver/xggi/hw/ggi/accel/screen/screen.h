@@ -1,4 +1,4 @@
-/* $Id: screen.h,v 1.3 2003/11/20 23:25:35 cegger Exp $
+/* $Id: screen.h,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -54,9 +54,6 @@ void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 			int xorg,		/* X origin of region */
 			int yorg,		/* Y origin of region */
 			WindowPtr pWin);
-
-/* implements pScreen->CreateGC */
-Bool xggiCreateGC(GCPtr pGC);
 
 /* implements pScreen->CloseScreen */
 Bool xggiCloseScreen(int idx, ScreenPtr pScreen);

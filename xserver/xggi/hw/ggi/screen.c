@@ -1,4 +1,4 @@
-/* $Id: screen.c,v 1.2 2005/12/20 22:27:20 cegger Exp $
+/* $Id: screen.c,v 1.3 2005/12/22 23:06:39 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - screen implementation
@@ -67,7 +67,6 @@ static int xggiScreenReset(int scr)
 
 	SCREEN_SCRIDX(scr) = -1;
 	SCREEN_GCIDX(scr) = -1;
-	SCREEN_GCINIT(scr) = 0;
 
 	return 0;
 }	/* xggiScreenReset */
@@ -125,13 +124,13 @@ static Bool xggiAllocatePrivates(int scr)
 		return FALSE;
 	}	/* if */
 
-	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(XGGIGCBackupRec))) {
+	if (!AllocateGCPrivate(SCREEN_SCR(scr), SCREEN_GCIDX(scr), sizeof(xggiGCPrivRec))) {
 		ErrorF("xggiAllocatePrivates: AllocateGCPrivate() failed\n");
 		return FALSE;
 	}	/* if */
 
 	/* SCREEN_SCRBACKUP(scr) */
-	SCREEN_SCRPRIV(scr).ptr = (pointer)xalloc(sizeof(XGGIScreenBackupRec));
+	SCREEN_SCRPRIV(scr).ptr = (pointer)xalloc(sizeof(xggiScreenBackupRec));
 	if (!SCREEN_SCRBACKUP(scr)) {
 		ErrorF("xggiScreenReset: screen private allocation failed\n");
 		return FALSE;
