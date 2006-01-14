@@ -5,6 +5,8 @@
 ! This keymap gives you a German keymap on targets that have German
 ! keymapping.
 !
+! See the xmodmap(1) manpage for syntax explanation.
+!
 !==========================================================================
 
 

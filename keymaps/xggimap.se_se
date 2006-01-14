@@ -5,6 +5,8 @@
 ! This keymap gives you a Swedish keymap on targets that have Swedish
 ! keymapping.
 !
+! See the xmodmap(1) manpage for syntax explanation.
+!
 !==========================================================================
 
 

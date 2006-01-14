@@ -5,6 +5,8 @@
 ! This keymap gives you a US keymap on targets that have US keymaping.
 ! For other configurations you need to load one or more override maps.
 !
+! See the xmodmap(1) manpage for syntax explanation.
+!
 !==========================================================================
 
 

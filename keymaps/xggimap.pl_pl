@@ -5,6 +5,8 @@
 ! This keymap gives you a Polish keymap on targets that have Polish
 ! keymapping.
 !
+! See the xmodmap(1) manpage for syntax explanation.
+!
 ! Contributed by Jacek Konieczny <jajcus@zeus.polsl.gliwice.pl>
 !
 !==========================================================================
