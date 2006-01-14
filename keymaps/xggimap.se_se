@@ -27,8 +27,7 @@ keycode 147	= a	A		ae		AE
 keycode 148	= b	B		rightdoublequotemark apostrophe
 keycode 149	= c	C		cent		copyright
 keycode 150	= d	D		eth		ETH
-! Euro symbol requires a recent XFree version
-!keycode 151	= e	E		EuroSign
+keycode 151	= e	E		EuroSign
 keycode 152	= f	F		dstroke		ordfeminine
 keycode 153	= g	G		eng		ENG
 keycode 154	= h	H		hstroke		Hstroke

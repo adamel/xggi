@@ -22,8 +22,7 @@ keycode 144	= 7	slash
 keycode 145	= 8	parenleft
 keycode 146	= 9	parenright
 
-! Euro symbol requires a recent XFree version
-!keycode 151	= e	E	EuroSign
+keycode 151	= e	E	EuroSign
 
 keycode 173	= agrave	degree		numbersign
 keycode 181	= egrave	eacute		bracketleft	braceleft

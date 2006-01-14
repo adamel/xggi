@@ -21,8 +21,7 @@ keycode 144	= 7	slash		braceleft
 keycode 145	= 8	parenleft	bracketleft
 keycode 146	= 9	parenright	bracketright
 
-! Euro symbol requires a recent XFree version
-!keycode 151	= e	E		EuroSign
+keycode 151	= e	E		EuroSign
 keycode 159	= m	M		mu
 keycode 163	= q	Q		at
 
