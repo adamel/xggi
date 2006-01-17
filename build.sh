@@ -50,9 +50,16 @@ build() {
 	GGIROOT=
     fi
 
+    # The CVS tree has a autogen.sh script, the release tarball not.
+    if test -r "autogen.sh"; then
+	AUTOGEN="sh autogen.sh"
+    else
+	AUTOGEN="sh configure"
+    fi
+
 
     # Use "sh autogen.sh" since some scripts are not executable in CVS
-    sh autogen.sh --prefix=${PREFIX} ${MESA} ${GGIROOT} ${QUIET:+--quiet} \
+    ${AUTOGEN} --prefix=${PREFIX} ${MESA} ${GGIROOT} ${QUIET:+--quiet} \
         ${CACHE:+--cache-file=}${CACHE} ${CONFFLAGS} || failed autogen $1 $2
     make || failed make $1 $2
     if test x"$CLEAN" = x1; then
