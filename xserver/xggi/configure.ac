@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.14 2005/12/30 11:01:13 cegger Exp $
+dnl $Id: configure.ac,v 1.15 2006/01/06 07:29:49 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -1435,6 +1435,7 @@ randr/Makefile
 render/Makefile
 xkb/Makefile
 Xext/Makefile
+Xext/extmod/Makefile
 Xi/Makefile
 xfixes/Makefile
 hw/Makefile
