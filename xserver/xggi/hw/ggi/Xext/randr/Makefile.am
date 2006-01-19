@@ -1,4 +1,4 @@
-INCLUDES = @XORG_INCS@ -I../../include
+INCLUDES = @XORG_INCS@ -I$(srcdir)/../../include
 
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@
 

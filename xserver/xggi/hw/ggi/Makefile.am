@@ -5,7 +5,7 @@ DIST_SUBDIRS = $(SUBDIRS)
 bin_PROGRAMS = XGGI
 
 AM_CFLAGS = @XORG_CFLAGS@ @SERVER_DEFINES@
-INCLUDES = @XORG_INCS@ -Iinclude/
+INCLUDES = @XORG_INCS@ -I$(srcdir)/include/
 
 noinst_LTLIBRARIES = libxggi.la
 
