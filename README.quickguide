@@ -11,8 +11,6 @@
 
 For an successful build you need the following tools:
 
-autoconf 2.57 or newer
-automake 1.9.0 or newer
 pkg-config 0.18.0 or newer
 libtool 1.5.14 or newer
 
@@ -22,6 +20,12 @@ zlib to build lib/Xfont
 yacc/lex to build app/twm (and others)
 libpng 1.2 or newer to build app/xcursorgen
 GL/Mesa for app/xdriinfo (disabled for now, XGGI has no DRI extension)
+
+
+For an successful build from CVS (either xggi, xorg or both) you additionally need:
+
+autoconf 2.57 or newer
+automake 1.9.0 or newer
 
 
 Also make sure, aclocal finds pkg.m4 and libtool.m4 even with a
@@ -38,7 +42,11 @@ available without checking this. This is a bug in the xorg-tree.
 If you don't have this, it will fail with 'zlib.h: No such file or directory'
 
 In the current development stage of XGGI you also need the xorg
-sources. Fetch them:
+sources. Fetch the xorg X11R7 release tarballs:
+
+	% fetch-xorgballs.sh
+
+Or fetch the xorg tree from CVS:
 
 	% fetch-xorgtree.sh
 
