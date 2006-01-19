@@ -6,7 +6,7 @@
 #                    that Xorg loads
 noinst_LTLIBRARIES = libXext.la libXextbuiltin.la libXextmodule.la
 
-INCLUDES = -Iextmod -I$(top_srcdir)/hw/ggi/include
+INCLUDES = -I$(top_srcdir)/Xext/extmod -I$(top_srcdir)/hw/ggi/include
 
 AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
