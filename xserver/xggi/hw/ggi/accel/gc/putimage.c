@@ -1,4 +1,4 @@
-/* $Id: putimage.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
+/* $Id: putimage.c,v 1.2 2006/01/21 16:17:15 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -40,15 +40,18 @@ void xggiPutImage(DrawablePtr pDrawable,
 {
 	XGGI_GC_OP_PROLOGUE(pGC, pDrawable);
 
-#if 0	/* accel code is broken */
-	if ((DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
-	   && (pGC->alu == GXcopy) && (format == ZPixmap))
+	if (!w || !h) return;
+
+	if ((format == ZPixmap)
+	  && ((pGC->alu == GXcopy) || (pGC->alu == GXset))
+	  && (DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
+	  && (MASTER_VISUAL_BPP(scr) == depth))
 	{
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 
 		ggiPutBox(MASTER_VISUAL_VIS(scr),
-			  x + pDrawable->x, y + pDrawable->y,
-			  w, h, (void *) (pBits));
+			leftPad + x + pDrawable->x, y + pDrawable->y,
+			w, h, (void *) (pBits));
 		ggiFlush(MASTER_VISUAL_VIS(scr));
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
 				 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
@@ -59,7 +62,6 @@ void xggiPutImage(DrawablePtr pDrawable,
 		XGGI_GC_OP_EPILOGUE(pGC, pDrawable);
 		return;
 	}	/* if */
-#endif
 
 	pGC->ops->PutImage(pDrawable, pGC,
 			depth, x, y, w, h,
