@@ -1,4 +1,4 @@
-/* $Id: getspans.c,v 1.1 2003/11/01 23:45:08 cegger Exp $
+/* $Id: getspans.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -28,7 +28,7 @@
 
 #include "screen.h"
 
-#if 0	/* Disabled, because it causes a crash */
+#if 0	/* Disabled, not yet proved that this works */
 /*
  * xggiGetSpans - accelerated replacement for cfbGetSpans
  *
@@ -51,6 +51,8 @@ void xggiGetSpans(
 	ggiGetGCClipping(MASTER_VISUAL_VIS(scr),
 			&left, &top, &right, &bottom);
 
+	ErrorF("xggiGetSpans() called\n");
+
 	while (nspans--) {
 		w = MIN(ppt->x + *pwidth, right) - ppt->x;
 
@@ -63,5 +65,6 @@ void xggiGetSpans(
 	}	/* while */
 
 	return;
-}	/* cfbGetSpans */
+}	/* xggiGetSpans */
 #endif
+

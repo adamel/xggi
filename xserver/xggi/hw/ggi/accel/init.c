@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 2006/01/08 14:38:44 cegger Exp $
+/* $Id: init.c,v 1.4 2006/01/13 20:57:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -39,39 +39,6 @@
 
 #include "gc/gc.h"
 #include "screen/screen.h"
-
-
-
-Bool xggiAccelSetupGC(int scr, GCPtr pGC)
-{
-	if (SCREEN_GCIDX(scr) < 0) {
-#ifdef XGGI_DEBUG
-		ErrorF("xggiAccelSetupGC not ready\n");
-#endif
-		return FALSE;
-	}	/* if */
-
-
-	/*
-	 * Copy the sw functions to their new place :)
-	 */
-	memcpy(&GCBACKUP_OPS(scr, pGC), pGC->ops, sizeof(*pGC->ops));
-#if 0
-	GCBACKUP_OPS(scr, pGC) = pGC->ops;
-#endif
-
-	/* now overload our own functions
-	 */
-	pGC->ops->PutImage = xggiPutImage;
-
-	/* This is the ultimate scrolling booster in firefox,
-	 * openoffice, etc.. */
-	pGC->ops->CopyArea = xggiCopyArea;
-
-	return TRUE;
-
-}	/* xggiAccelSetupGC */
-
 
 
 Bool xggiAccelInitBackingStore(int scr)

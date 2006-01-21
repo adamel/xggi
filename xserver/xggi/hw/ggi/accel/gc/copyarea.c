@@ -1,10 +1,11 @@
-/* $Id: copyarea.c,v 1.3 2006/01/08 13:32:50 cegger Exp $
+/* $Id: copyarea.c,v 1.4 2006/01/08 15:16:48 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
 
    Copyright (C) 1997      Michael Krause	[rawstyle@ms.demo.org]
    Copyright (C) 1998-2000 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 2004-2006 Christoph Egger
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -38,7 +39,6 @@ RegionPtr xggiCopyArea(
 	     int width, int height,
 	     int dstx, int dsty)
 {
-	int scr;
 	RegionPtr prgnSrcClip = NULL;	/* may be a new region, or
 					 * just a copy */
 	Bool freeSrcClip = FALSE;
@@ -61,6 +61,16 @@ RegionPtr xggiCopyArea(
 	int             fastExpose = 0;	/* for fast exposures with pixmap
 					 * source */
 
+	XGGI_GC_OP_PROLOGUE(pGC, pDstDrawable);
+#if 1	/* Doesn't work right yet */
+	prgnExposed = pGC->ops->CopyArea(
+				pSrcDrawable, pDstDrawable,
+				pGC, srcx, srcy, width, height,
+				dstx, dsty);
+	XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
+	return prgnExposed;
+
+#else
 	origSource.x = srcx;
 	origSource.y = srcy;
 	origSource.width = width;
@@ -68,16 +78,15 @@ RegionPtr xggiCopyArea(
 	origDest.x = dstx;
 	origDest.y = dsty;
 
-	scr = xggiGetScreenIdx(pGC->pScreen);
-
 	if (((!DRAWABLE_HAS_MASTER_VISUAL_BPP(pSrcDrawable, scr))
 	  || (!DRAWABLE_HAS_MASTER_VISUAL_BPP(pDstDrawable, scr)))
 	  && (pGC->alu != GXcopy))
 	{
-		prgnExposed = GCBACKUP_OPS(scr, pGC).CopyArea(
+		prgnExposed = pGC->ops->CopyArea(
 					pSrcDrawable, pDstDrawable,
 					pGC, srcx, srcy, width, height,
 					dstx, dsty);
+		XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 		return prgnExposed;
 	}			/* if */
 
@@ -169,6 +178,8 @@ RegionPtr xggiCopyArea(
 				REGION_UNINIT(pGC->pScreen, &rgnDst);
 			if (freeSrcClip)
 				REGION_DESTROY(pGC->pScreen, prgnSrcClip);
+
+			XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 			return NULL;
 		}
 	}
@@ -245,6 +256,8 @@ RegionPtr xggiCopyArea(
 			REGION_UNINIT(pGC->pScreen, &rgnDst);
 			if (freeSrcClip)
 				REGION_DESTROY(pGC->pScreen, prgnSrcClip);
+
+			XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 			return NULL;
 		}
 		pbox = REGION_RECTS(&rgnDst);
@@ -286,5 +299,7 @@ RegionPtr xggiCopyArea(
 	if (freeSrcClip)
 		REGION_DESTROY(pGC->pScreen, prgnSrcClip);
 
+	XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 	return prgnExposed;
+#endif
 }	/* xggiCopyArea */

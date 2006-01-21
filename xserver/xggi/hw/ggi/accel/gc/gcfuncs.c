@@ -1,4 +1,4 @@
-/* $Id: destroygc.c,v 1.2 2006/01/08 14:45:19 cegger Exp $
+/* $Id: gcfuncs.c,v 1.1 2006/01/13 20:57:47 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC
@@ -61,6 +61,19 @@ GCFuncs xggiGCFuncs = {
 	xggiChangeClip, xggiDestroyClip, xggiCopyClip
 };
 
+GCOps xggiGCOps = {
+	xggiFillSpans, xggiSetSpans, xggiPutImage, xggiCopyArea,
+	xggiCopyPlane, xggiPolyPoint, xggiPolylines, xggiPolySegment,
+	xggiPolyRectangle, xggiPolyArc, xggiFillPolygon, xggiPolyFillRect,
+	xggiPolyFillArc, xggiPolyText8, xggiPolyText16, xggiImageText8,
+	xggiImageText16, xggiImageGlyphBlt, xggiPolyGlyphBlt,
+	xggiPushPixels,
+#ifdef NEED_LINEHELPER
+	NULL,
+#endif
+	{ NULL }	/* devPrivate */
+};
+
 
 
 Bool xggiCreateGC(GCPtr pGC)
@@ -78,7 +91,7 @@ Bool xggiCreateGC(GCPtr pGC)
 	unwrap (pScrPriv, pScreen, CreateGC);
 	ret = (*pScreen->CreateGC)(pGC);
 	if (ret) {
-		xggiAccelSetupGC(scr, pGC);
+		pGCPriv->ops = NULL;	/* don't wrap ops yet */
 		pGCPriv->funcs = pGC->funcs;
 		pGC->funcs = &xggiGCFuncs;
 	}
@@ -91,10 +104,12 @@ Bool xggiCreateGC(GCPtr pGC)
 #define XGGI_GC_FUNC_PROLOGUE(pGC)			\
 	int scr = xggiGetScreenIdx(pGC->pScreen);	\
 	xggiGCPrivPtr pGCPriv = GCBACKUP(scr, pGC);	\
-	unwrap(pGCPriv, pGC, funcs)
+	unwrap(pGCPriv, pGC, funcs);			\
+	if (pGCPriv->ops) unwrap(pGCPriv, pGC, ops)
 
 #define XGGI_GC_FUNC_EPILOGUE(pGC)			\
-	wrap (pGCPriv, pGC, funcs, &xggiGCFuncs)
+	wrap (pGCPriv, pGC, funcs, &xggiGCFuncs);	\
+	if (pGCPriv->ops) wrap(pGCPriv, pGC, ops, &xggiGCOps)
 
 
 static void
@@ -102,7 +117,7 @@ xggiValidateGC(GCPtr pGC, unsigned long changes, DrawablePtr pDrawable)
 {
 	XGGI_GC_FUNC_PROLOGUE(pGC);
 	(*pGC->funcs->ValidateGC)(pGC, changes, pDrawable);
-//	pGCPriv->ops = pGC->ops; /* just so it's not NULL */
+	pGCPriv->ops = pGC->ops;	/* let ops now wrap */
 	XGGI_GC_FUNC_EPILOGUE(pGC);
 }
 

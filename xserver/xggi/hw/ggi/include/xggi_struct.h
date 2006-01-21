@@ -118,7 +118,7 @@ typedef struct _XGGIScreenBackup {
 
 typedef struct _XGGIGCPriv {
 	GCFuncs *funcs;
-	GCOps ops;
+	GCOps *ops;
 } xggiGCPrivRec, *xggiGCPrivPtr;
 
 

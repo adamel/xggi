@@ -1,10 +1,11 @@
-/* $Id: putimage.c,v 1.3 2003/12/30 17:46:40 cegger Exp $
+/* $Id: putimage.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
 
    Copyright (C) 1997      Michael Krause	[rawstyle@ms.demo.org]
    Copyright (C) 1998-2000 Marcus Sundberg	[marcus@ggi-project.org]
+   Copyright (C) 2003-2006 Christoph Egger
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -37,10 +38,9 @@ void xggiPutImage(DrawablePtr pDrawable,
 		     int leftPad, int format,
 		     char *pBits)
 {
-	int scr;
+	XGGI_GC_OP_PROLOGUE(pGC, pDrawable);
 
-	scr = xggiGetScreenIdx(pGC->pScreen);
-
+#if 0	/* accel code is broken */
 	if ((DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
 	   && (pGC->alu == GXcopy) && (format == ZPixmap))
 	{
@@ -55,12 +55,16 @@ void xggiPutImage(DrawablePtr pDrawable,
 		{
 			FatalError("Unable to re-acquire DirectBuffer\n");
 		}	/* if */
+
+		XGGI_GC_OP_EPILOGUE(pGC, pDrawable);
 		return;
 	}	/* if */
+#endif
 
-	GCBACKUP_OPS(scr, pGC).PutImage(pDrawable,
-		pGC, depth, x, y, w, h,
-		leftPad, format, pBits);
+	pGC->ops->PutImage(pDrawable, pGC,
+			depth, x, y, w, h,
+			leftPad, format, pBits);
 
+	XGGI_GC_OP_EPILOGUE(pGC, pDrawable);
 	return;
 }	/* xggiPutImage */

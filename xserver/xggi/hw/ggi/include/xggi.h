@@ -35,8 +35,6 @@
 /* accel */
 Bool xggiAccelInit(int scr);
 Bool xggiAccelInitBackingStore(int scr);
-Bool xggiAccelSetupGC(int scr, GCPtr pGC);
-Bool xggiAccelDestroyGC(int scr, GCPtr pGC);
 
 
 /* mode */
