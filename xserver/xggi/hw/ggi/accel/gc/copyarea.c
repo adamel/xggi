@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.5 2006/01/21 16:17:14 cegger Exp $
+/* $Id: copyarea.c,v 1.6 2006/01/22 10:53:26 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -30,6 +30,13 @@
 
 #include "gc.h"
 
+static void doBitBlt(DrawablePtr pSrc, DrawablePtr pDst,
+		GCPtr pGC, RegionPtr prgnDst, DDXPointPtr pptSrc);
+static void doCopy(GCPtr pGC, int nbox,
+		DDXPointPtr pptSrc, BoxPtr pbox,
+		int xdir, int ydir);
+
+
 /* Algorithm copied from cfb/cfbbitblt.c, cfbBitBlt() */
 
 RegionPtr xggiCopyArea(
@@ -46,6 +53,7 @@ RegionPtr xggiCopyArea(
 
 	RegionPtr       prgnExposed;
 	RegionRec       rgnDst;
+	DDXPointPtr pptSrc, ppt;
 	register BoxPtr pbox;
 	int             i;
 	register int    dx;
@@ -62,15 +70,7 @@ RegionPtr xggiCopyArea(
 	int canaccel;
 
 	XGGI_GC_OP_PROLOGUE(pGC, pDstDrawable);
-#if 1	/* Doesn't work right yet. Scrolling in OpenOffice is broken. */
-	prgnExposed = pGC->ops->CopyArea(
-				pSrcDrawable, pDstDrawable,
-				pGC, srcx, srcy, width, height,
-				dstx, dsty);
-	XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
-	return prgnExposed;
 
-#else
 	origSource.x = srcx;
 	origSource.y = srcy;
 	origSource.width = width;
@@ -93,6 +93,7 @@ RegionPtr xggiCopyArea(
 		return prgnExposed;
 	}	/* if */
 
+
 	if ((pSrcDrawable != pDstDrawable) &&
 	    pSrcDrawable->pScreen->SourceValidate) {
 		(*pSrcDrawable->pScreen->SourceValidate)
@@ -107,11 +108,11 @@ RegionPtr xggiCopyArea(
 	if (pSrcDrawable->type == DRAWABLE_PIXMAP) {
 		if ((pSrcDrawable == pDstDrawable) &&
 		    (pGC->clientClipType == CT_NONE)) {
-			prgnSrcClip = cfbGetCompositeClip(pGC);
+			prgnSrcClip = pGC->pCompositeClip;
 		} else {
 			fastClip = 1;
 		}
-	} else {
+	} else {	/* Window */
 		if (pGC->subWindowMode == IncludeInferiors) {
 			/*
 			 * XGGI DDX empties the border clip when the
@@ -127,7 +128,7 @@ RegionPtr xggiCopyArea(
 				fastClip = 1;
 			} else if ((pSrcDrawable == pDstDrawable) &&
 				   (pGC->clientClipType == CT_NONE)) {
-				prgnSrcClip = cfbGetCompositeClip(pGC);
+				prgnSrcClip = pGC->pCompositeClip;
 			} else {
 				prgnSrcClip = NotClippedByChildren((WindowPtr) pSrcDrawable);
 				freeSrcClip = TRUE;
@@ -211,18 +212,14 @@ RegionPtr xggiCopyArea(
 		 * composite clip from an mfb gc
 		 */
 
-		cclip = cfbGetCompositeClip(pGC);
+		cclip = pGC->pCompositeClip;
 		if (REGION_NUM_RECTS(cclip) == 1) {
 			BoxPtr          pBox = REGION_RECTS(cclip);
 
-			if (fastBox.x1 < pBox->x1)
-				fastBox.x1 = pBox->x1;
-			if (fastBox.x2 > pBox->x2)
-				fastBox.x2 = pBox->x2;
-			if (fastBox.y1 < pBox->y1)
-				fastBox.y1 = pBox->y1;
-			if (fastBox.y2 > pBox->y2)
-				fastBox.y2 = pBox->y2;
+			if (fastBox.x1 < pBox->x1) fastBox.x1 = pBox->x1;
+			if (fastBox.x2 > pBox->x2) fastBox.x2 = pBox->x2;
+			if (fastBox.y1 < pBox->y1) fastBox.y1 = pBox->y1;
+			if (fastBox.y2 > pBox->y2) fastBox.y2 = pBox->y2;
 
 			/* Check to see if the region is empty */
 			if (fastBox.x1 >= fastBox.x2 || fastBox.y1 >= fastBox.y2) {
@@ -244,32 +241,35 @@ RegionPtr xggiCopyArea(
 	}
 
 	if (!fastClip) {
-		REGION_INTERSECT(pGC->pScreen, &rgnDst,
-				 &rgnDst,
-				 cfbGetCompositeClip(pGC));
+		REGION_INTERSECT(pGC->pScreen, &rgnDst, &rgnDst,
+				 pGC->pCompositeClip);
 	}
 
 
 	/* Do bit blitting */
 	numRects = REGION_NUM_RECTS(&rgnDst);
 
-	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 	if (numRects && width && height) {
-		pbox = REGION_RECTS(&rgnDst);
-		for (i = numRects; --i >= 0; pbox++) {
-			ggiCopyBox(MASTER_VISUAL_VIS(scr),
-					pbox->x1 + dx, pbox->y1 + dy,
-					width, height,
-					pbox->x1, pbox->y1);
+		if (!(pptSrc = (DDXPointPtr)ALLOCATE_LOCAL(numRects *
+						sizeof(DDXPointRec))))
+		{
+			REGION_UNINIT(pGC->pScreen, &rgnDst);
+			if (freeSrcClip)
+				REGION_DESTROY(pGC->pScreen, prgnSrcClip);
+			XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
+			return NULL;
 		}
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-	}
 
-	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-			 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-	{
-		FatalError("Unable to re-acquire DirectBuffer\n");
-	}	/* if */
+		pbox = REGION_RECTS(&rgnDst);
+		ppt = pptSrc;
+		for (i = numRects; --i >= 0; pbox++, ppt++) {
+			ppt->x = pbox->x1 + dx;
+			ppt->y = pbox->y1 + dy;
+		}
+
+		doBitBlt(pSrcDrawable, pDstDrawable, pGC, &rgnDst, pptSrc);
+		DEALLOCATE_LOCAL(pptSrc);
+	}
 
 
 	prgnExposed = NULL;
@@ -292,5 +292,208 @@ RegionPtr xggiCopyArea(
 
 	XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 	return prgnExposed;
-#endif
+
 }	/* xggiCopyArea */
+
+
+
+/* Copied from xorg's xaa/xaaBitBlt.c */
+static void doBitBlt(DrawablePtr pSrc, DrawablePtr pDst,
+		GCPtr pGC, RegionPtr prgnDst, DDXPointPtr pptSrc)
+{
+	int nbox, careful;
+	BoxPtr pbox, pboxTmp, pboxNext, pboxBase, pboxNew1, pboxNew2;
+	DDXPointPtr pptTmp, pptNew1, pptNew2;
+	int xdir, ydir;
+
+	/* XXX we have to err on the side of safety when both are windows,
+	 * because we don't know if IncludeInferiors is being used.
+	 */
+	careful = ((pSrc == pDst) ||
+		   ((pSrc->type == DRAWABLE_WINDOW) &&
+		    (pDst->type == DRAWABLE_WINDOW)));
+
+	pbox = REGION_RECTS(prgnDst);
+	nbox = REGION_NUM_RECTS(prgnDst);
+
+	pboxNew1 = NULL;
+	pptNew1 = NULL;
+	pboxNew2 = NULL;
+	pptNew2 = NULL;
+	if (careful && (pptSrc->y < pbox->y1)) {
+		/* walk source bottom to top */
+		ydir = -1;
+
+		if (nbox > 1) {
+			/* keep ordering in each hand, reverse order of bands */
+			pboxNew1 = (BoxPtr)ALLOCATE_LOCAL(sizeof(BoxRec) * nbox);
+			if (!pboxNew1) return;
+			pptNew1 = (DDXPointPtr)ALLOCATE_LOCAL(sizeof(DDXPointRec) * nbox);
+			if (!pptNew1) {
+				DEALLOCATE_LOCAL(pboxNew1);
+				return;
+			}	/* if */
+
+			pboxBase = pboxNext = pbox + nbox - 1;
+			while (pboxBase >= pbox) {
+				while ((pboxNext >= pbox) &&
+					(pboxBase->y1 == pboxNext->y1))
+				{
+					pboxNext--;
+				}	/* while */
+
+				pboxTmp = pboxNext + 1;
+				pptTmp = pptSrc + (pboxTmp - pbox);
+				while (pboxTmp <= pboxBase) {
+					*pboxNew1++ = *pboxTmp++;
+					*pptNew1++ = *pptTmp++;
+				}	/* while */
+				pboxBase = pboxNext;
+			}	/* while */
+			pboxNew1 -= nbox;
+			pbox = pboxNew1;
+			pptNew1 -= nbox;
+			pptSrc = pptNew1;
+		}	/* if */
+	} else {
+		/* walk source top to bottom */
+		ydir = 1;
+	}	/* if */
+
+	if (careful && (pptSrc->x < pbox->x1)) {
+		/* walk source right tao left */
+		xdir = -1;
+
+		if (nbox > 1) {
+			/* reverse order of rects in each band */
+			pboxNew2 = (BoxPtr)ALLOCATE_LOCAL(sizeof(DDXPointRec) * nbox);
+			pptNew2 = (DDXPointPtr)ALLOCATE_LOCAL(sizeof(DDXPointRec) * nbox);
+			if (!pboxNew2 || !pptNew2) {
+				if (pptNew2) DEALLOCATE_LOCAL(pptNew2);
+				if (pboxNew2) DEALLOCATE_LOCAL(pboxNew2);
+				if (pboxNew1) {
+					DEALLOCATE_LOCAL(pptNew1);
+					DEALLOCATE_LOCAL(pboxNew1);
+				}	/* if */
+				return;
+			}	/* if */
+
+			pboxBase = pboxNext = pbox;
+			while (pboxBase < pbox + nbox) {
+				while ((pboxNext < pbox + nbox) &&
+					(pboxNext->y1 == pboxBase->y1))
+				{
+					pboxNext++;
+				}	/* while */
+
+				pboxTmp = pboxNext;
+				pptTmp = pptSrc + (pboxTmp - pbox);
+				while (pboxTmp != pboxBase) {
+					*pboxNew2++ = *--pboxTmp;
+					*pptNew2++ = *--pptTmp;
+				}	/* while */
+				pboxBase = pboxNext;
+			}	/* while */
+			pboxNew2 -= nbox;
+			pbox = pboxNew2;
+			pptNew2 -= nbox;
+			pptSrc = pptNew2;
+		}	/* if */
+	} else {
+		/* walk source left to right */
+		xdir = 1;
+	}	/* if */
+
+	doCopy(pGC, nbox, pptSrc, pbox, xdir, ydir);
+
+	if (pboxNew2) {
+		DEALLOCATE_LOCAL(pptNew2);
+		DEALLOCATE_LOCAL(pboxNew2);
+	}
+	if (pboxNew1) {
+		DEALLOCATE_LOCAL(pptNew1);
+		DEALLOCATE_LOCAL(pboxNew1);
+	}
+
+}	/* doBitBlt */
+
+
+/* copied from xorg's xaa/xaaCpyArea.c */
+static void doCopy(GCPtr pGC, int nbox,
+		DDXPointPtr pptSrc, BoxPtr pbox,
+		int xdir, int ydir)
+{
+	int scr;
+
+	scr = xggiGetScreenIdx(pGC->pScreen);
+
+	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+	if ((xdir == ydir) && (xdir == 1)) {
+		for (; nbox; pbox++, pptSrc++, nbox--) {
+			ggiCopyBox(MASTER_VISUAL_VIS(scr),
+				pptSrc->x, pptSrc->y,
+				pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
+				pbox->x1, pbox->y1);
+		}	/* for */
+		goto out;
+	}	/* if */
+
+	/*
+	 * This is the case of a chip that only supports xdir = 1,
+	 * with ydir = 1 or ydir = -1, but we have xdir = -1.
+	 */
+	for (; nbox; pbox++, pptSrc++, nbox--) {
+		if (pptSrc->y != pbox->y1 || pptSrc->x >= pbox->x1) {
+			/* No problem. Do a xdir = 1 blit instead. */
+			ggiCopyBox(MASTER_VISUAL_VIS(scr),
+				pptSrc->x, pptSrc->y,
+				pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
+				pbox->x1, pbox->y1);
+		} else {
+			/*
+			 * This is the difficult case. Needs striping into
+			 * non-overlapping horizontal chunks.
+			 */
+			int stripeWidth, w, fullStripes, extra, i;
+			stripeWidth = 16;
+			w = pbox->x2 - pbox->x1;
+			if (pbox->x1 - pptSrc->x < stripeWidth)
+				stripeWidth = pbox->x1 - pptSrc->x;
+			fullStripes = w / stripeWidth;
+			extra = w % stripeWidth;
+
+			/* First, take care of the little bit on the far
+			 * right
+			 */
+			if (extra) {
+				ggiCopyBox(MASTER_VISUAL_VIS(scr),
+					pptSrc->x + fullStripes * stripeWidth,
+					pptSrc->y,
+					extra, pbox->y2 - pbox->y1,
+					pbox->x1 + fullStripes * stripeWidth,
+					pbox->y1);
+			}	/* if */
+
+			/* Now, take care of the rest of the blit */
+			for (i = fullStripes - 1; i >= 0; i--) {
+				ggiCopyBox(MASTER_VISUAL_VIS(scr),
+					pptSrc->x + i * stripeWidth,
+					pptSrc->y,
+					stripeWidth, pbox->y2 - pbox->y1,
+					pbox->x1 + i * stripeWidth,
+					pbox->y1);
+			}	/* for */
+		}	/* if */
+	}	/* for */
+
+
+out:
+	ggiFlush(MASTER_VISUAL_VIS(scr));
+	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
+			 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
+	{
+		FatalError("Unable to re-acquire DirectBuffer\n");
+	}	/* if */
+
+	return;
+}	/* doCopy */
