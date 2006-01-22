@@ -1,4 +1,4 @@
-/* $Id: putimage.c,v 1.2 2006/01/21 16:17:15 cegger Exp $
+/* $Id: putimage.c,v 1.3 2006/01/21 23:38:41 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -45,12 +45,14 @@ void xggiPutImage(DrawablePtr pDrawable,
 	if ((format == ZPixmap)
 	  && ((pGC->alu == GXcopy) || (pGC->alu == GXset))
 	  && (DRAWABLE_HAS_MASTER_VISUAL_BPP(pDrawable, scr))
-	  && (MASTER_VISUAL_BPP(scr) == depth))
+	  && (MASTER_VISUAL_BPP(scr) == depth)
+	/* only works in 32bit mode. Pity */
+	  && (MASTER_VISUAL_BPP(scr) == 32))
 	{
 		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 
 		ggiPutBox(MASTER_VISUAL_VIS(scr),
-			leftPad + x + pDrawable->x, y + pDrawable->y,
+			x + pDrawable->x, y + pDrawable->y,
 			w, h, (void *) (pBits));
 		ggiFlush(MASTER_VISUAL_VIS(scr));
 		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
@@ -62,6 +64,7 @@ void xggiPutImage(DrawablePtr pDrawable,
 		XGGI_GC_OP_EPILOGUE(pGC, pDrawable);
 		return;
 	}	/* if */
+
 
 	pGC->ops->PutImage(pDrawable, pGC,
 			depth, x, y, w, h,
