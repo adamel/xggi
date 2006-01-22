@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.4 2006/01/08 15:16:48 cegger Exp $
+/* $Id: copyarea.c,v 1.5 2006/01/21 16:17:14 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -30,6 +30,7 @@
 
 #include "gc.h"
 
+/* Algorithm copied from cfb/cfbbitblt.c, cfbBitBlt() */
 
 RegionPtr xggiCopyArea(
 	     DrawablePtr pSrcDrawable,
@@ -45,8 +46,6 @@ RegionPtr xggiCopyArea(
 
 	RegionPtr       prgnExposed;
 	RegionRec       rgnDst;
-	DDXPointPtr     pptSrc;
-	register DDXPointPtr ppt;
 	register BoxPtr pbox;
 	int             i;
 	register int    dx;
@@ -60,9 +59,10 @@ RegionPtr xggiCopyArea(
 					 * source */
 	int             fastExpose = 0;	/* for fast exposures with pixmap
 					 * source */
+	int canaccel;
 
 	XGGI_GC_OP_PROLOGUE(pGC, pDstDrawable);
-#if 1	/* Doesn't work right yet */
+#if 1	/* Doesn't work right yet. Scrolling in OpenOffice is broken. */
 	prgnExposed = pGC->ops->CopyArea(
 				pSrcDrawable, pDstDrawable,
 				pGC, srcx, srcy, width, height,
@@ -78,17 +78,20 @@ RegionPtr xggiCopyArea(
 	origDest.x = dstx;
 	origDest.y = dsty;
 
-	if (((!DRAWABLE_HAS_MASTER_VISUAL_BPP(pSrcDrawable, scr))
-	  || (!DRAWABLE_HAS_MASTER_VISUAL_BPP(pDstDrawable, scr)))
-	  && (pGC->alu != GXcopy))
-	{
+	canaccel = ((DRAWABLE_HAS_MASTER_VISUAL_BPP(pSrcDrawable, scr))
+		&& (DRAWABLE_HAS_MASTER_VISUAL_BPP(pDstDrawable, scr))
+		&& (pGC->alu == GXcopy)
+		&& (pSrcDrawable->type != DRAWABLE_PIXMAP)
+		&& (pDstDrawable->type != DRAWABLE_PIXMAP));
+
+	if (!canaccel) {
 		prgnExposed = pGC->ops->CopyArea(
 					pSrcDrawable, pDstDrawable,
 					pGC, srcx, srcy, width, height,
 					dstx, dsty);
 		XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
 		return prgnExposed;
-	}			/* if */
+	}	/* if */
 
 	if ((pSrcDrawable != pDstDrawable) &&
 	    pSrcDrawable->pScreen->SourceValidate) {
@@ -111,16 +114,16 @@ RegionPtr xggiCopyArea(
 	} else {
 		if (pGC->subWindowMode == IncludeInferiors) {
 			/*
-	                 * XGGI DDX empties the border clip when the
-	                 * VT is inactive
-	                 */
+			 * XGGI DDX empties the border clip when the
+			 * VT is inactive
+			 */
 			if (!((WindowPtr) pSrcDrawable)->parent &&
 			    REGION_NOTEMPTY(pSrcDrawable->pScreen,
 				 &((WindowPtr) pSrcDrawable)->borderClip)) {
 				/*
-		                 * special case bitblt from root window in
-		                 * IncludeInferiors mode; just like from a pixmap
-		                 */
+				 * special case bitblt from root window in
+				 * IncludeInferiors mode; just like from a pixmap
+				 */
 				fastClip = 1;
 			} else if ((pSrcDrawable == pDstDrawable) &&
 				   (pGC->clientClipType == CT_NONE)) {
@@ -223,7 +226,7 @@ RegionPtr xggiCopyArea(
 
 			/* Check to see if the region is empty */
 			if (fastBox.x1 >= fastBox.x2 || fastBox.y1 >= fastBox.y2) {
-				REGION_INIT(pGC->pScreen, &rgnDst, NullBox, 0);
+				REGION_NULL(pGC->pScreen, &rgnDst);
 			} else {
 				REGION_INIT(pGC->pScreen, &rgnDst, &fastBox, 1);
 			}
@@ -239,6 +242,7 @@ RegionPtr xggiCopyArea(
 	} else {
 		REGION_TRANSLATE(pGC->pScreen, &rgnDst, -dx, -dy);
 	}
+
 	if (!fastClip) {
 		REGION_INTERSECT(pGC->pScreen, &rgnDst,
 				 &rgnDst,
@@ -251,27 +255,14 @@ RegionPtr xggiCopyArea(
 
 	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
 	if (numRects && width && height) {
-		if (!(pptSrc = (DDXPointPtr) ALLOCATE_LOCAL(numRects *
-						    sizeof(DDXPointRec)))) {
-			REGION_UNINIT(pGC->pScreen, &rgnDst);
-			if (freeSrcClip)
-				REGION_DESTROY(pGC->pScreen, prgnSrcClip);
-
-			XGGI_GC_OP_EPILOGUE(pGC, pDstDrawable);
-			return NULL;
-		}
 		pbox = REGION_RECTS(&rgnDst);
-		ppt = pptSrc;
-		for (i = numRects; --i >= 0; pbox++, ppt++) {
-			ppt->x = pbox->x1 + dx;
-			ppt->y = pbox->y1 + dy;
-
+		for (i = numRects; --i >= 0; pbox++) {
 			ggiCopyBox(MASTER_VISUAL_VIS(scr),
-					ppt->x, ppt->y, width, height,
+					pbox->x1 + dx, pbox->y1 + dy,
+					width, height,
 					pbox->x1, pbox->y1);
 		}
 		ggiFlush(MASTER_VISUAL_VIS(scr));
-		DEALLOCATE_LOCAL(pptSrc);
 	}
 
 	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
