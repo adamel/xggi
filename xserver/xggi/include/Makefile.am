@@ -1,4 +1,4 @@
-sdk_HEADERS =		\
+noinst_HEADERS =	\
 	XIstubs.h	\
 	bstore.h	\
 	bstorestr.h	\

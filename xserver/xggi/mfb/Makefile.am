@@ -22,7 +22,7 @@ libmfb_la_SOURCES = mfbgc.c mfbwindow.c mfbfont.c \
 EXTRA_DIST = maskbits.h mergerop.h fastblt.h mfbline.c mfbblt.c mfbtile.c \
              mfbplygblt.c mfbimggblt.c mfbpntarea.c mfbtegblt.c mfbply1rct.c
 
-sdk_HEADERS = mfb.h
+noinst_HEADERS = mfb.h
 
 mfbseg.c:
 	echo "#define POLYSEGMENT" > $@

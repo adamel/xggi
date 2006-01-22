@@ -4,7 +4,7 @@ AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @MODULE_DEFINES@ @LOADER_DEFINES@
 
 INCLUDES = -I$(top_srcdir)/hw/xfree86/os-support
 
-sdk_HEADERS = shadow.h
+noinst_HEADERS = shadow.h
 
 libshadow_la_SOURCES =		\
 	shadow.c		\

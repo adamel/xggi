@@ -48,4 +48,4 @@ afbtileG.c:
 	echo "#define MROP 0" > $@
 	echo "#include \"$(srcdir)/afbtile.c\"" >> $@
 
-sdk_HEADERS = afb.h
+noinst_HEADERS = afb.h

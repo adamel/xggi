@@ -10,7 +10,7 @@ INCLUDES = -I$(top_srcdir)/Xext/extmod -I$(top_srcdir)/hw/ggi/include
 
 AM_CFLAGS = $(DIX_CFLAGS) @SERVER_DEFINES@ @LOADER_DEFINES@
 
-sdk_HEADERS = xvdix.h xvmcext.h
+noinst_HEADERS = xvdix.h xvmcext.h
 
 # Sources always included in libXextbuiltin.la & libXext.la
 BUILTIN_SRCS =			\
