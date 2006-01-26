@@ -24,6 +24,7 @@ do
 	do
 		DIR=`echo ${FILE} | sed -e 's;\(.*\)\.tar\.bz2;\1;'`
 		test -d ${DIR} && continue
+		test -f ${FILE} && continue
 
 		${WGET} "${DOWNLOAD_URL}/${MODULE}/${FILE}"
 #		tar xzf ${FILE}
