@@ -17,17 +17,17 @@ do
 	mkdir -p ${MODULE}
 	cd ${MODULE}
 	${WGET} "${DOWNLOAD_URL}/${MODULE}/"
-	FILES=`sed -n -e 's;.*HREF="\(.*\.tar\.gz\)".*;\1;p' index.html`
+	FILES=`sed -n -e 's;.*HREF="\(.*\.tar\.bz2\)".*;\1;p' index.html`
 	rm index.html
 
 	for FILE in ${FILES}
 	do
-		DIR=`echo ${FILE} | sed -e 's;\(.*\)\.tar\.gz;\1;'`
+		DIR=`echo ${FILE} | sed -e 's;\(.*\)\.tar\.bz2;\1;'`
 		test -d ${DIR} && continue
 
 		${WGET} "${DOWNLOAD_URL}/${MODULE}/${FILE}"
-		tar xzf ${FILE}
-		rm ${FILE}
+#		tar xzf ${FILE}
+#		rm ${FILE}
 	done
 
 	cd "${CWD}"
