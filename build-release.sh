@@ -1,5 +1,25 @@
 #!/bin/sh
 
+# ATTENTION:
+#   This file is a customized copy from xorg repository util/modular/build-from-tarball.shs
+#   to build the whole tree with XGGI.
+#   Whenever you update this file then follow these steps:
+#      1. Run 'cvs log build-release.sh' and search for the revision number of the LAST rev. number.
+#         Remember it.
+#      2. Commit a copy of the file. Always use "Update from xorg repository to rev. <number>"
+#         as commit log, where <number> is the rev. number from the xorg tree.
+#      3. Merge the customization back into this file: cvs update -Pd -jBASE -jNEWS build-release.sh
+#         BASE is the rev. number from step 1, NEW is the rev. number from step 2.
+#      4. Resolve evtl. conflicts, make sure the new version works as expected.
+#      5. Commit. Use "Merge customization diff from BASE to NEW" in the commitlog.
+#         Again BASE is the rev. number from step 1, NEW is the rev. number from step 2.
+#      6. You're done.
+#
+#   Whenever you do some customizations, please keep the diff to the xorg version
+#   as minimal as possible to keep the above update process as simple as possible.
+
+
+
 # global environment variables you may set:
 # CACHE: absolute path to a global autoconf cache
 # QUIET: hush the configure script noise
@@ -14,13 +34,13 @@ failed() {
 }
 
 build() {
-    test "$USEMODULEDIRS" = "yes" && cd $1
+    cd $1
 
     TARBALL=`ls -1rt $2-*.tar.$COMPRESSION 2> /dev/null | tail -1`
 
     if test x"$TARBALL" = x; then
 	echo "WARNING: $2 does not exist -- skipping"
-	test "$USEMODULEDIRS" = "yes" && cd ..
+	cd ..
 	return
     fi
     TARDIR=`echo $TARBALL | sed "s,.tar.$COMPRESSION,,"`
@@ -44,7 +64,13 @@ build() {
 	MESA=
     fi
 
-    sh configure --prefix=${PREFIX} ${MESA} ${QUIET:+--quiet} \
+    if test "$1" = "xserver" && test "$2" = "xggi-server"; then
+	GGIROOT="--with-ggi=${GGIPREFIX}"
+    else
+	GGIROOT=
+    fi
+
+    sh configure --prefix=${PREFIX} ${MESA} ${GGIROOT} ${QUIET:+--quiet} \
         ${CACHE:+--cache-file=}${CACHE} ${CONFFLAGS} || failed configure $1 $2
     make || failed make $1 $2
     if test x"$CLEAN" = x1; then
@@ -59,8 +85,7 @@ build() {
     $SUDO env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install || \
 	failed install $1 $2
 
-    cd ..
-    test "$USEMODULEDIRS" = "yes" && cd ..
+    cd ../..
 }
 
 # protocol headers have no build order dependencies
@@ -217,7 +242,7 @@ build_app() {
     build app xditview
     build app xdm
     build app xdpyinfo
-    build app xdriinfo
+#    build app xdriinfo
     build app xedit
     build app xev
     build app xeyes
@@ -274,7 +299,7 @@ build_app() {
 # The server requires at least the following libraries:
 # Xfont, Xau, Xdmcp
 build_xserver() {
-    build xserver xorg-server
+    build xserver xggi-server
 }
 
 build_driver_input() {
@@ -482,12 +507,11 @@ usage() {
     echo "  -s sudo-command : sudo command to use"
     echo "  -bz2 : use tarballs with bzip2 compression (default)"
     echo "  -gz : use tarballs with gzip compression"
-    echo "  -e : build from witin the 'everything' dir instead of module dirs"
+    echo "  --with-ggi : path to installed ggi"
 }
 
 # Initialize defaults
 COMPRESSION=bz2
-USEMODULEDIRS=yes
 
 # Process command line args
 while test $# != 0
@@ -519,8 +543,16 @@ do
     -gz)
 	COMPRESSION=gz
 	;;
-    -e)
-	USEMODULEDIRS=no
+    --with-ggi)
+	shift
+	GGIPREFIX=$1
+	;;
+    --with-ggi*)
+	GGIPREFIX=`echo $1 | cut -d"=" -f2-`
+	;;
+    -*) echo "Unknown option \"$1\""
+	usage
+	exit
 	;;
     *)
 	PREFIX=$1
@@ -591,7 +623,7 @@ build_lib
 build data xbitmaps
 build_app
 build_xserver
-build_driver
+#build_driver
 build_data
 build_font
 build_util
