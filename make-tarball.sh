@@ -50,7 +50,7 @@ build() {
 
 
 build_xserver() {
-	build xserver xggi
+	build xserver xggi || failed
 }
 
 
