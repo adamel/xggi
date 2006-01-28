@@ -547,7 +547,7 @@ do
 	shift
 	GGIPREFIX=$1
 	;;
-    --with-ggi*)
+    --with-ggi=*)
 	GGIPREFIX=`echo $1 | cut -d"=" -f2-`
 	;;
     -*) echo "Unknown option \"$1\""
