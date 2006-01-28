@@ -1,4 +1,4 @@
-/* $Id: bs_area.c,v 1.3 2003/11/19 18:56:52 cegger Exp $
+/* $Id: bs_area.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration for backingstore functions
@@ -55,7 +55,7 @@ void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 	pbox = REGION_RECTS(prgnSave);
 	nboxes = REGION_NUM_RECTS(prgnSave);
 
-	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+	DBUF_PROLOGUE(scr);
 	while(nboxes--) {
 		ggiCopyBox(MASTER_VISUAL_VIS(scr),
 			pbox->x1 + xorg, pbox->y1 + yorg,  
@@ -64,13 +64,7 @@ void xggiSaveRestoreAreas(PixmapPtr pPixmap,	/* Backing pixmap */
 			pPixmap->drawable.y + pbox->y1);
 		pbox++;
 	}	/* while */
-	ggiFlush(MASTER_VISUAL_VIS(scr));
-
-	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-			GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-	{
-		FatalError("Unable to re-acquire DirectBuffer\n");
-	}	/* if */
+	DBUF_EPILOGUE(scr);
 	return;
 
 }	/* xggiSaveAreas */

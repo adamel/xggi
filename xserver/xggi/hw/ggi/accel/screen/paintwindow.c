@@ -1,4 +1,4 @@
-/* $Id: paintwindow.c,v 1.2 2003/11/19 18:58:10 cegger Exp $
+/* $Id: paintwindow.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -80,7 +80,7 @@ void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 	if (!pPix) {
 		ggi_pixel oldfg;
 
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		DBUF_PROLOGUE(scr);
 		ggiGetGCForeground(MASTER_VISUAL_VIS(scr), &oldfg);
 		ggiSetGCForeground(MASTER_VISUAL_VIS(scr), (ggi_pixel)(fg));
 
@@ -92,13 +92,7 @@ void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		}	/* while */
 
 		ggiSetGCForeground(MASTER_VISUAL_VIS(scr), oldfg);
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-		{
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
+		DBUF_EPILOGUE(scr);
 		return;
 
 	} else if (pPix->drawable.type == DRAWABLE_PIXMAP) {
@@ -158,8 +152,7 @@ void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 		}	/* if */
 #endif
 
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
-
+		DBUF_PROLOGUE(scr);
 		while (nBox--) {
 			x = pBox->x1;
 			y = pBox->y1;
@@ -198,13 +191,8 @@ void xggiPaintWindow(WindowPtr pWin, RegionPtr prgn, int what)
 			}	/* while */
 			pBox++;
 		}	/* while */
-		ggiFlush(MASTER_VISUAL_VIS(scr));
 
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-		{
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
+		DBUF_EPILOGUE(scr);
 		return;
 	}	/* if */
 

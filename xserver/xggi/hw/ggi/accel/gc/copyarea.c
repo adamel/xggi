@@ -1,4 +1,4 @@
-/* $Id: copyarea.c,v 1.6 2006/01/22 10:53:26 cegger Exp $
+/* $Id: copyarea.c,v 1.7 2006/01/22 14:08:25 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -427,7 +427,7 @@ static void doCopy(GCPtr pGC, int nbox,
 
 	scr = xggiGetScreenIdx(pGC->pScreen);
 
-	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+	DBUF_PROLOGUE(scr);
 	if ((xdir == ydir) && (xdir == 1)) {
 		for (; nbox; pbox++, pptSrc++, nbox--) {
 			ggiCopyBox(MASTER_VISUAL_VIS(scr),
@@ -488,12 +488,6 @@ static void doCopy(GCPtr pGC, int nbox,
 
 
 out:
-	ggiFlush(MASTER_VISUAL_VIS(scr));
-	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-			 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-	{
-		FatalError("Unable to re-acquire DirectBuffer\n");
-	}	/* if */
-
+	DBUF_EPILOGUE(scr);
 	return;
 }	/* doCopy */

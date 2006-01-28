@@ -1,4 +1,4 @@
-/* $Id: putimage.c,v 1.3 2006/01/21 23:38:41 cegger Exp $
+/* $Id: putimage.c,v 1.4 2006/01/22 14:04:54 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - GC (graphics context) acceleration
@@ -49,18 +49,13 @@ void xggiPutImage(DrawablePtr pDrawable,
 	/* only works in 32bit mode. Pity */
 	  && (MASTER_VISUAL_BPP(scr) == 32))
 	{
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		DBUF_PROLOGUE(scr);
 
 		ggiPutBox(MASTER_VISUAL_VIS(scr),
 			x + pDrawable->x, y + pDrawable->y,
 			w, h, (void *) (pBits));
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				 GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-		{
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
 
+		DBUF_EPILOGUE(scr);
 		XGGI_GC_OP_EPILOGUE(pGC, pDrawable);
 		return;
 	}	/* if */

@@ -226,6 +226,18 @@ extern struct xggiScreenInfo *xggiScreens;
 #define WINDOW_HAS_MASTER_VISUAL_BPP(window, scr)	(window)->drawable.bitsPerPixel == MASTER_VISUAL_BPP(scr)
 #define DRAWABLE_HAS_MASTER_VISUAL_BPP(drawable, scr)	(drawable)->bitsPerPixel == MASTER_VISUAL_BPP(scr)
 
+/* convinient Directbuffer macros */
+#define DBUF_PROLOGUE(scr)						\
+	ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+
+#define DBUF_EPILOGUE(scr)						\
+	ggiFlush(MASTER_VISUAL_VIS(scr));				\
+	if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,	\
+			GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)	\
+	{								\
+		FatalError("Unable to re-acquire DirectBuffer\n");	\
+	}
+
 
 #define TVAL2TIME(tv)	((tv).tv_sec*1000 + (tv).tv_usec/1000)
 

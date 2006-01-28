@@ -1,4 +1,4 @@
-/* $Id: getimage.c,v 1.3 2003/11/19 18:58:54 cegger Exp $
+/* $Id: getimage.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -68,16 +68,11 @@ void xggiGetImage(DrawablePtr pDrawable,
 		box.x2 = w;
 		box.y2 = h;
 		REGION_INIT(pScreen, &rgnDst, &box, 1);
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		DBUF_PROLOGUE(scr);
 		ggiGetBox(MASTER_VISUAL_VIS(scr),
 			sx + pDrawable->x, sy + pDrawable->y,
 			w, h, (void *)pdstLine);
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ) != 0)
-		{
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
+		DBUF_EPILOGUE(scr);
 
 		REGION_UNINIT(pScreen, &rgnDst);
 		FreeScratchPixmapHeader(pPixmap);

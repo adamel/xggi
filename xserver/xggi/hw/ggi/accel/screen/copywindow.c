@@ -1,4 +1,4 @@
-/* $Id: copywindow.c,v 1.3 2003/11/19 18:56:52 cegger Exp $
+/* $Id: copywindow.c,v 1.1.1.1 2005/12/18 17:38:09 cegger Exp $
 ***************************************************************************
 
    X server for LibGGI - Graphics acceleration
@@ -158,7 +158,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				 &dummyGC, nbox, pboxOrig,
 				 ptOldOrg.x, ptOldOrg.y,
 				 pWin->drawable.x, pWin->drawable.y, ordering);
-		ggiResourceRelease(MASTER_VISUAL(scr).dbuf->resource);
+		DBUF_PROLOGUE(scr);
 		for (i = 0; i < nbox; i++) {
 			pbox = &pboxOrig[ordering[i]];
 			ggiCopyBox(MASTER_VISUAL_VIS(scr),
@@ -166,13 +166,7 @@ xggiCopyWindow(WindowPtr pWin, DDXPointRec ptOldOrg, RegionPtr prgnSrc)
 				   pbox->x2 - pbox->x1, pbox->y2 - pbox->y1,
 				   pbox->x1, pbox->y1);
 		}	/* for */
-		ggiFlush(MASTER_VISUAL_VIS(scr));
-		if (ggiResourceAcquire(MASTER_VISUAL(scr).dbuf->resource,
-				       GGI_ACTYPE_WRITE | GGI_ACTYPE_READ)
-		    != 0)
-		{
-			FatalError("Unable to re-acquire DirectBuffer\n");
-		}	/* if */
+		DBUF_EPILOGUE(scr);
 		DEALLOCATE_LOCAL(ordering);
 	}	/* if */
 
