@@ -1,4 +1,4 @@
-dnl $Id: configure.ac,v 1.15 2006/01/06 07:29:49 cegger Exp $
+dnl $Id: configure.ac,v 1.16 2006/01/18 23:05:03 cegger Exp $
 dnl
 dnl Copyright © 2003-2005 Keith Packard, Daniel Stone
 dnl
@@ -25,7 +25,7 @@ dnl Process this file with autoconf to create configure.
 AC_PREREQ(2.57)
 dnl This is the not the Xorg version number, it's the server version number.
 dnl Yes, that's weird.
-AC_INIT([xggi-server], 1.7.0, [http://www.ggi-project.org/contact.html], xggi-server)
+AC_INIT([xggi-server], 2.0.0-rc1, [http://www.ggi-project.org/contact.html], xggi-server)
 AC_CONFIG_SRCDIR([Makefile.am])
 AM_INIT_AUTOMAKE([dist-bzip2 foreign])
 AM_MAINTAINER_MODE
