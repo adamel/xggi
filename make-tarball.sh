@@ -58,7 +58,7 @@ create_release() {
 	mv ./xserver/xggi/xggi-server-*.tar.bz2 ./xserver/
 
 	FILELIST="./xserver/xggi-server-*.tar.bz2 ./keymaps/xggimap.* ./README.* ./fetch-xorgballs.sh ./build-release.sh ./startx.sh"
-	VERSION=`ls -1 ./xserver/xggi-server-*.tar.bz2 | sed -n -e 's;.*xggi-server-\([0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}\)\.tar\.bz2.*;\1;p'`
+	VERSION=`ls -1 ./xserver/xggi-server-*.tar.bz2 | sed -n -e 's;.*xggi-server-\([0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}.*\)\.tar\.bz2.*;\1;p'`
 
 	mkdir -p ./xggi-${VERSION}
 	mkdir -p ./xggi-${VERSION}/xserver
