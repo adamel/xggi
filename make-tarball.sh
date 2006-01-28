@@ -50,7 +50,7 @@ build() {
 
 
 build_xserver() {
-	build xserver xggi || failed
+	build xserver xggi
 }
 
 
@@ -60,12 +60,22 @@ create_release() {
 	FILELIST="./xserver/xggi-server-*.tar.bz2 ./keymaps/xggimap.* ./README.* ./fetch-xorgballs.sh ./build-release.sh ./startx.sh"
 	VERSION=`ls -1 ./xserver/xggi-server-*.tar.bz2 | sed -n -e 's;.*xggi-server-\([0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}\)\.tar\.bz2.*;\1;p'`
 
+	mkdir -p ./xggi-${VERSION}
+	mkdir -p ./xggi-${VERSION}/xserver
+	mkdir -p ./xggi-${VERSION}/keymaps
+
+	cp ${FILELIST} ./xggi-${VERSION}
+	mv ./xggi-${VERSION}/xggi-server-*.tar.bz2 ./xggi-${VERSION}/xserver/
+	mv ./xggi-${VERSION}/xggimap.* ./xggi-${VERSION}/keymaps/
+
 	XGGITAR="xggi-${VERSION}.src.tar"
-	tar -c -f ${XGGITAR} ${FILELIST}
+	tar -c -f ${XGGITAR} ./xggi-${VERSION}
 	bzip2 ${XGGITAR}
 
-	tar -c -f ${XGGITAR} ${FILELIST}
+	tar -c -f ${XGGITAR} ./xggi-${VERSION}
 	gzip ${XGGITAR}
+
+	rm -rf ./xggi-${VERSION}
 }
 
 
