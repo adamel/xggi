@@ -17,7 +17,6 @@ failed() {
 	exit 1
 }
 
-
 build() {
 	echo "Building $1 module component $2..."
 	cd $1/$2
@@ -55,13 +54,27 @@ build_xserver() {
 }
 
 
+create_release() {
+	mv ./xserver/xggi/xggi-server-*.tar.bz2 ./xserver/
+
+	FILELIST="./xserver/xggi-server-*.tar.bz2 ./keymaps/xggimap.* ./README.* ./fetch-xorgballs.sh ./build-release.sh ./startx.sh"
+	VERSION=`ls -1 ./xserver/xggi-server-*.tar.bz2 | sed -n -e 's;.*xggi-server-\([0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}\)\.tar\.bz2.*;\1;p'`
+
+	XGGITAR="xggi-${VERSION}.src.tar"
+	tar -c -f ${XGGITAR} ${FILELIST}
+	bzip2 ${XGGITAR}
+
+	tar -c -f ${XGGITAR} ${FILELIST}
+	gzip ${XGGITAR}
+}
+
+
 usage() {
 	echo "Usage: $0 [options] prefix"
 	echo "  where options are:"
 	echo "  -c : run make clean in addition to others"
 	echo "  -s sudo-command : sudo command to use"
 	echo "  --with-ggi : path to installed ggi"
-
 }
 
 # Process command line args
@@ -149,5 +162,7 @@ fi
 date
 
 build_xserver
+
+create_release
 
 date
