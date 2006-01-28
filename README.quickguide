@@ -62,14 +62,17 @@ Run build.sh <prefix>, where <prefix> is the install directory of XGGI.
 
 Example:
 
-	% build.sh /usr/XGGI
+	% build-release.sh /usr/XGGI
 
 If you have GGI installed in an non-default location, the --with-ggi
 option is necessary:
 
-	% build.sh --with-ggi /home/ggi/ggiroot /usr/XGGI
+	% build-release.sh --with-ggi=/home/ggi/ggiroot /usr/XGGI
 
-For other options, run build.sh without arguments.
+To see a list of available options, run build-release.sh without arguments.
+
+If you have xggi sources from CVS run build.sh instead. Options are
+equal to build-release.sh.
 
 There are also some global environment variables you may set:
 CACHE: absolute path to a global autoconf cache
