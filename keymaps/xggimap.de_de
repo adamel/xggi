@@ -25,6 +25,9 @@ keycode 151	= e	E		EuroSign
 keycode 159	= m	M		mu
 keycode 163	= q	Q		at
 
+keycode 93	= ssharp	question	backslash	questiondown
+
+# MS natural keyboards use a different keycode (see keycode 93)
 keycode 204	= ssharp	question	backslash	questiondown
 
 keycode 214	= comma		semicolon
