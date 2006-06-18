@@ -1,8 +1,8 @@
 #!/bin/sh
 
 WGET=`which wget`
-DOWNLOAD_SITE="ftp://ftp.x.org/"
-DOWNLOAD_URL="${DOWNLOAD_SITE}/pub/X11R7.0/src/"
+DOWNLOAD_SITE="ftp://ftp.x.org"
+DOWNLOAD_URL="${DOWNLOAD_SITE}/pub/X11R7.0/src"
 
 MODULES="app data doc font lib proto util"
 
@@ -17,7 +17,7 @@ do
 	mkdir -p ${MODULE}
 	cd ${MODULE}
 	${WGET} "${DOWNLOAD_URL}/${MODULE}/"
-	FILES=`sed -n -e 's;.*HREF="\(.*\.tar\.bz2\)".*;\1;p' index.html`
+	FILES=`sed -n -e 's;.*[Hh][Rr][Ee][Ff]="\(.*\.tar\.bz2\)".*;\1;p' index.html`
 	rm index.html
 
 	for FILE in ${FILES}
