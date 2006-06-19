@@ -17,7 +17,7 @@ do
 	mkdir -p ${MODULE}
 	cd ${MODULE}
 	${WGET} "${DOWNLOAD_URL}/${MODULE}/"
-	FILES=`sed -n -e 's;.*[Hh][Rr][Ee][Ff]="\(.*\.tar\.bz2\)".*;\1;p' index.html`
+	FILES=`sed -n -e 's;.*[Hh][Rr][Ee][Ff]="\(ftp://[^/]*/\)\{0,1\}\(.*\.tar\.bz2\)".*;\2;p' index.html`
 	rm index.html
 
 	for FILE in ${FILES}
