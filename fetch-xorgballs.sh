@@ -26,7 +26,8 @@ do
 		test -d ${DIR} && continue
 		test -f ${FILE} && continue
 
-		${WGET} "${DOWNLOAD_URL}/${MODULE}/${FILE}"
+		FILENAME=`basename ${FILE}`
+		${WGET} "${DOWNLOAD_URL}/${MODULE}/${FILENAME}"
 #		tar xzf ${FILE}
 #		rm ${FILE}
 	done
