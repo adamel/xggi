@@ -16,21 +16,7 @@ for MODULE in ${MODULES}
 do
 	mkdir -p ${MODULE}
 	cd ${MODULE}
-	${WGET} "${DOWNLOAD_URL}/${MODULE}/"
-	FILES=`sed -n -e 's;.*[Hh][Rr][Ee][Ff]="\(ftp://[^/]*/\)\{0,1\}\(.*\.tar\.bz2\)".*;\2;p' index.html`
-	rm index.html
-
-	for FILE in ${FILES}
-	do
-		DIR=`echo ${FILE} | sed -e 's;\(.*\)\.tar\.bz2;\1;'`
-		test -d ${DIR} && continue
-		test -f ${FILE} && continue
-
-		FILENAME=`basename ${FILE}`
-		${WGET} "${DOWNLOAD_URL}/${MODULE}/${FILENAME}"
-#		tar xzf ${FILE}
-#		rm ${FILE}
-	done
+	${WGET} --retr-symlinks -N "${DOWNLOAD_URL}/${MODULE}/*.tar.bz2"
 
 	cd "${CWD}"
 done
