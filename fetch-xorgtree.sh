@@ -1,6 +1,6 @@
 #!/bin/sh
 
-XORG_CVSROOT=":pserver:anoncvs@cvs.freedesktop.org:/cvs/xorg"
+XORG_CVSROOT=":pserver:anoncvs@anoncvs.freedesktop.org:/cvs/xorg"
 XORG_MODULES="app data doc font lib proto util/macros"
 
 XORG_BRANCH=
