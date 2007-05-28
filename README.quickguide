@@ -20,6 +20,7 @@ zlib to build lib/Xfont
 yacc/lex to build app/twm (and others)
 libpng 1.2 or newer to build app/xcursorgen
 GL/Mesa for app/xdriinfo (disabled for now, XGGI has no DRI extension)
+fontconfig 2.2 or newer to build lib/libXft
 
 
 For an successful build from CVS (either xggi, xorg or both) you additionally need:
