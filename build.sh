@@ -485,6 +485,7 @@ usage() {
     echo "  -n : do not quit after error; just print error message"
     echo "  -s sudo-command : sudo command to use"
     echo "  --with-ggi : path to installed ggi"
+    echo "  --server_only : Build XGGI server only"
 }
 
 # Process command line args
@@ -517,6 +518,9 @@ do
 	;;
     --with-ggi=*)
 	GGIPREFIX=`echo $1 | cut -d"=" -f2-`
+	;;
+    --server_only)
+	SERVER="1"
 	;;
     -*) echo "Unknown option \"$1\""
 	usage
@@ -581,6 +585,12 @@ fi
 $SUDO mkdir -p ${DESTDIR}${PREFIX}/var/log
 
 date
+
+if test "x${SERVER}" = "x1"; then
+  build_xserver
+  date
+  exit 0
+fi
 
 # We must install the global macros before anything else
 build util macros
