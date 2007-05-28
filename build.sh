@@ -195,7 +195,7 @@ build_app() {
     build app beforelight
     build app bitmap
     build app editres
-    build app fonttosfnt
+#    build app fonttosfnt
     build app fslsfonts
     build app fstobdf
     build app iceauth
@@ -251,7 +251,7 @@ build_app() {
     build app xkbprint
     build app xkbutils
     build app xkill
-    build app xload
+#    build app xload
     build app xlogo
     build app xlsatoms
     build app xlsclients
