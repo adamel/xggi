@@ -23,6 +23,7 @@ libpng 1.2 or newer to build app/xcursorgen
 GL/Mesa for app/xdriinfo (disabled for now, XGGI has no DRI extension)
 fontconfig 2.2 or newer to build lib/libXft
 freetype 2.2.x or newer to build lib/libXfont
+c++ compiler to build lib/libXau
 
 
 For an successful build from CVS (either xggi, xorg or both) you additionally need:
