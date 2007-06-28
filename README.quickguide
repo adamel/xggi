@@ -16,6 +16,7 @@ libtool 1.5.14 or newer
 
 GGI 2.2 or newer
 
+bzip2 to unpack tarballs
 zlib to build lib/Xfont
 yacc/lex to build app/twm (and others)
 libpng 1.2 or newer to build app/xcursorgen
