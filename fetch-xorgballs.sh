@@ -18,7 +18,7 @@ do
 	cd ${MODULE}
 	${WGET} --retr-symlinks -N "${DOWNLOAD_URL}/${MODULE}/*.tar.bz2"
 
-	if "${MODULE}" = "lib"; then
+	if test "${MODULE}" = "lib"; then
 		# Replace libXfont-X11R7.0-1.0.0.tar.bz2 with a version
 		# which builds with freetype2 2.3.x
 		# Hint taken from http://wiki.x.org/wiki/ModularDevelopersGuide
