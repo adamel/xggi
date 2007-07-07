@@ -6,6 +6,12 @@ DOWNLOAD_URL="${DOWNLOAD_SITE}/pub/X11R7.0/src"
 
 MODULES="app data doc font lib proto util"
 
+echo "${WGET}" | grep "^no wget" >/dev/null
+if test $? -eq 0; then
+	echo "wget not found"
+	exit 1
+fi
+
 if test -z "${WGET}"; then
 	echo "wget not found"
 	exit 1
