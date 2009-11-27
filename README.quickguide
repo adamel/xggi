@@ -14,7 +14,7 @@ For an successful build you need the following tools:
 pkg-config 0.18.0 or newer
 libtool 1.5.14 or newer
 
-GGI 2.2 or newer
+GGI 2.2.x
 
 bzip2 to unpack tarballs
 zlib to build lib/Xfont
